@@ -60,3 +60,24 @@ describe("plafond des aides sociales", () => {
     expect(l.simule!).toBeLessThan(8);
   });
 });
+
+describe("ménages ménage par ménage (onglet Population)", () => {
+  const m = PRECALC.donnees.menages!;
+  it("poids calés : 31,3 millions de ménages ; déciles et types dans leurs bornes", () => {
+    const total = m.poids.reduce((a, b) => a + b, 0);
+    expect(total / 1e6).toBeCloseTo(31.27, 1);
+    expect(m.decile.every((d) => d >= 0 && d <= 9)).toBe(true);
+    expect(m.type.every((t) => t >= 0 && t < m.types.length)).toBe(true);
+    expect(m.types.length).toBe(11);
+  });
+  it("personnes rangées par ménage : la première est la personne de référence", () => {
+    expect(m.debut[0]).toBe(0);
+    expect(m.debut.every((k, i) => m.personnes.lien[k] === 0 && (i === 0 || k > m.debut[i - 1]))).toBe(true);
+    expect(m.personnes.lien.filter((l) => l === 0).length).toBe(m.poids.length);
+  });
+  it("le revenu disponible total reste celui de la description par décile", () => {
+    const rd = m.poids.reduce((s, w, i) => s + w * m.revenuDisponible[i], 0) / 1e9;
+    const desc = PRECALC.donnees.deciles!.deciles.reduce((s, d) => s + d.revenuDisponible, 0);
+    expect(Math.abs(rd / desc - 1)).toBeLessThan(0.001);
+  });
+});

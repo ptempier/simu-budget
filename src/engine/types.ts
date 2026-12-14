@@ -205,6 +205,36 @@ export interface CsgPensions {
   retraites: Record<string, number>;
 }
 
+/** Ménages de la population, un par ligne (colonnes) ; personnes rangées par ménage, `debut[i]` = première personne du ménage i. Montants en € par an. */
+export interface MenagesDetail {
+  types: { id: string; label: string }[];
+  activites: string[];
+  statutsLogement: string[];
+  liens: string[];
+  regions: Record<string, string>;
+  poids: number[];
+  decile: number[];
+  type: number[];
+  region: string[];
+  logement: number[];
+  loyer: number[];
+  zoneApl: number[];
+  foyers: number[];
+  niveauVie: number[];
+  revenuDisponible: number[];
+  impotRevenu: number[];
+  rsa: number[];
+  ppa: number[];
+  /** Droits non demandés (non-recours tiré au sort aux taux DREES), €/an. */
+  rsaNonDemande: number[];
+  ppaNonDemandee: number[];
+  aideLogement: number[];
+  prestationsFamiliales: number[];
+  debut: number[];
+  personnes: { lien: number[]; age: number[]; sexe: number[]; activite: number[]; public: number[]; salaire: number[]; pension: number[]; chomage: number[]; independant: number[]; quotite: number[] };
+  sources: Source[];
+}
+
 /** Leviers précalculés connus du moteur (clé = nom du fichier sans empreinte). */
 export interface DonneesPrecalc {
   "plafond-aides"?: CourbePlafondAides;
@@ -213,6 +243,7 @@ export interface DonneesPrecalc {
   smic?: CourbeSmic;
   "foyers-ir"?: FoyersIR;
   "csg-pensions"?: CsgPensions;
+  menages?: MenagesDetail;
 }
 
 export interface Effects {

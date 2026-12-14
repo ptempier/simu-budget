@@ -16,14 +16,16 @@ import { MethodePanel } from "./components/MethodePanel";
 import { PolradarPanel } from "./components/PolradarPanel";
 import { AnnoncesPanel } from "./components/AnnoncesPanel";
 import { MenagesPanel } from "./components/MenagesPanel";
+import { PopulationPanel } from "./components/PopulationPanel";
 import { SynthesePanel } from "./components/SynthesePanel";
 
-type Onglet = "synthese" | "simulation" | "comparer" | "menages" | "annonces" | "chiffrages" | "hypotheses" | "methode";
+type Onglet = "synthese" | "simulation" | "comparer" | "menages" | "population" | "annonces" | "chiffrages" | "hypotheses" | "methode";
 const ONGLETS: { id: Onglet; label: string }[] = [
   { id: "synthese", label: "Synthèse" },
   { id: "simulation", label: "Atelier" },
   { id: "comparer", label: "Comparer les programmes" },
   { id: "menages", label: "Ménages" },
+  { id: "population", label: "Population" },
   { id: "annonces", label: "Annoncé / simulé" },
   { id: "chiffrages", label: "Chiffrages Polradar" },
   { id: "hypotheses", label: "Hypothèses" },
@@ -165,6 +167,7 @@ export function App() {
       )}
       {onglet === "comparer" && <ComparePanel state={state} anneeFin={anneeFin} debut={debut} />}
       {onglet === "menages" && <MenagesPanel state={state} />}
+      {onglet === "population" && <PopulationPanel />}
       {onglet === "annonces" && <AnnoncesPanel state={state} />}
       {onglet === "chiffrages" && <PolradarPanel state={state} dispatch={dispatch} />}
       {onglet === "hypotheses" && <HypothesesPanel state={state} dispatch={dispatch} />}

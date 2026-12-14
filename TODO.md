@@ -312,6 +312,24 @@ Ce sont les plus grosses incertitudes sur les niveaux. Elles s'annulent en grand
 - Niveaux de vie 10 à 15 % sous l'Insee à tous les déciles : revenus du patrimoine absents.
 - SMIC : le coût public n'est pas modélisé (sans diffusion aux salaires voisins, −12 Md€ pour +10 %, implausible).
 
+### 1.3 bis Précalcul : diagnostics du 14/12/2026
+- **Le bruit vient du petit nombre de ménages concernés** (erreur relative en 1/√n) :
+  - minima et logement : 43 ménages, ±50 % ;
+  - aides au logement ≤ 90 % du loyer : 106 ménages ;
+  - plafond Retailleau : 263 ménages, ±25 % ;
+  - IR : 10 899 ménages, ±3 %.
+
+  Remède : **sur-échantillonner** les ménages rares (monoparentaux, familles nombreuses, chômeurs et inactifs, HLM) au tirage dans `extrait_rp.py`, avec des poids corrigés, sans dépasser 20 000 ménages. Le tirage est aujourd'hui proportionnel à IPONDI. Le bootstrap sous-estime le bruit, car les revenus imputés et le non-recours y restent fixes.
+- **Foyers du précalcul comparés à l'IRCOM 2024** (RFR approché par 0,9 × salaires + 0,9 × pensions + autres) :
+  - seuils des déciles de RFR par part : écart inférieur à 2 % sauf D3 (+11 %) ;
+  - foyers : 35,0 M contre 41,6 M (−16 %), les manquants presque tous sous 30 000 € de RFR. Causes probables, à vérifier : personnes hors ménages ordinaires, jeunes rattachés qui déclarent seuls dans la réalité, déclarations multiples ;
+  - salaires −13 %, pensions −10 %, autres revenus dans le RFR 98 contre environ 184 Md€ (les revenus du patrimoine manquent) ;
+  - aucun foyer au-dessus de 300 000 € de RFR. IR au-dessus de 200 000 € : environ 6 contre 29 Md€. Entre 50 000 et 200 000 € : environ 63 contre 47 Md€. Le total (88,1 contre 91,7) ne tient que par compensation, donc les mesures sur les hauts revenus sont fausses dans le précalcul.
+
+  Remède : caler sur les tranches de RFR de l'IRCOM, ajouter une queue de distribution haute (salaires et capital) et les revenus du patrimoine (part fiscale : IRCOM et impositions forfaitaires DGFiP, déjà dans le dépôt ; part non fiscale : tableau Insee par décile, à trouver).
+- **Lieu de vie** : seul le département sert, et seulement pour la zone APL (zone tirée au sort hors petite couronne). Le loyer ne dépend pas du lieu. Un loyer par département et par parc ne toucherait que la mesure RN « aides ≤ 90 % du loyer » (au plus environ 1 Md€) : remis à plus tard.
+- **Ordre proposé** : sur-échantillonnage, puis lot de biais (ASF et pension alimentaire, AAH, chômage BIT et indemnisé, mois travaillés), puis patrimoine avec calage IRCOM et queue haute, puis fonctionnaires titulaires.
+
 ### 1.4 Trois mesures de l'impôt sur le revenu
 - Référence budgétaire : 95,0 Md€ (DGFiP 2025 : 94,9).
 - Micro-simulation du moteur (11 520 cellules IRCOM) : 90,8 Md€ (publié 91,25) ; foyers à 41 % : −48 % ; impôt des RFR 30 000 à 50 000 € : −26 %, 200 000 à 300 000 € : +29 %.

@@ -1,5 +1,5 @@
 {
-  "genere": "2026-12-13",
+  "genere": "2026-12-14",
   "openfisca": "177.1.7",
   "annee": 2025,
   "population": {
@@ -111,6 +111,11 @@
       "fichier": "csg-pensions.a3022bb218.json",
       "titre": "Pensions de retraite par taux de CSG et par décile",
       "octets": 852
+    },
+    "menages": {
+      "fichier": "menages.ff5100381b.json",
+      "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
+      "octets": 2310514
     }
   }
 }

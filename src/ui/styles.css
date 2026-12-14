@@ -268,3 +268,34 @@ th.triable[aria-sort="ascending"] .fleche, th.triable[aria-sort="descending"] .f
 .limites { border-left: 4px solid #8a94a6; background: #f1f3f6; border-radius: 4px; padding: 8px 12px; font-size: 0.9rem; }
 .limites ul { margin: 4px 0 0; padding-left: 18px; }
 .resume-params { font-size: 0.8rem; margin: 2px 0 0; }
+
+/* ── Onglet Population : grille type de ménage × décile, liste des ménages d'une case, fiche ── */
+.population-outils { display: flex; gap: 16px; align-items: center; margin: 8px 0; flex-wrap: wrap; }
+.grille-population-cadre { overflow-x: auto; }
+.grille-population { border-collapse: separate; border-spacing: 2px; font-size: 0.82rem; }
+.grille-population th { font-weight: 500; text-align: right; padding: 2px 6px; white-space: nowrap; }
+.grille-population thead th { text-align: center; color: var(--texte-2); }
+.grille-population td { padding: 0; }
+.grille-population td.total { padding: 2px 6px; text-align: right; color: var(--texte-2); font-variant-numeric: tabular-nums; }
+.case-pop { width: 52px; height: 30px; border: 1px solid transparent; border-radius: 4px; color: var(--texte); font: inherit;
+  font-variant-numeric: tabular-nums; cursor: pointer; padding: 0; }
+.case-pop.fonce { color: #fff; }
+.case-pop.fragile { background-image: repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.22) 0 1.5px, transparent 1.5px 6px) !important; }
+.case-pop:hover { border-color: var(--texte-2); }
+.case-pop.on { border: 2px solid var(--texte); }
+.population-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 900px) { .population-detail { grid-template-columns: 1fr; } }
+.liste-menages { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; }
+.liste-menages button { width: 100%; text-align: left; display: grid; grid-template-columns: 1fr; gap: 2px; padding: 6px 8px;
+  background: var(--surface); border: 1px solid var(--bord); border-radius: 6px; cursor: pointer; font: inherit; color: var(--texte); }
+.liste-menages button.on { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.liste-menages .resume { font-size: 0.86rem; }
+.liste-menages .niveau, .liste-menages .poids { font-size: 0.75rem; color: var(--texte-2); }
+.barre-poids { display: block; height: 6px; background: var(--fond); border-radius: 3px; overflow: hidden; }
+.barre-poids span { display: block; height: 100%; background: var(--accent); border-radius: 3px; }
+.fiche-menage { position: sticky; top: 8px; background: var(--surface); border: 1px solid var(--bord); border-radius: 8px; padding: 10px 14px; }
+.fiche-menage h3 { margin-top: 0; }
+.fiche-menage .avertissement { background: var(--fond); border-left: 3px solid var(--accent); padding: 6px 8px; }
+.fiche-menage tr.total td { font-weight: 600; border-top: 1px solid var(--texte-2); }
+.fiche-menage { overflow-x: auto; }
+@media (max-width: 900px) { .fiche-menage { position: static; } }

@@ -271,3 +271,81 @@ def intervalles_bootstrap(res: dict, poids: np.ndarray, pop, scenarios_smic: lis
         out[nom] = {"valeur": round(float(v.sum()), 3), "bas": round(float(np.quantile(sims, 0.05)), 3),
                     "haut": round(float(np.quantile(sims, 0.95)), 3), "menagesConcernes": int((x != 0).sum())}
     return out
+
+
+# ── Population ménage par ménage (onglet « Population » : grille type × décile, fiche d'un ménage) ──
+TYPES_MENAGE = [
+    ("seul-retraite", "Personne seule, retraitée"),
+    ("seul-autre", "Personne seule, active ou autre"),
+    ("couple-retraite", "Couple sans enfant, référence retraitée"),
+    ("couple-actif", "Couple sans enfant, référence active ou autre"),
+    ("couple-1", "Couple, 1 enfant mineur"),
+    ("couple-2", "Couple, 2 enfants mineurs"),
+    ("couple-3", "Couple, 3 enfants mineurs ou plus"),
+    ("couple-majeurs", "Couple, enfants majeurs seulement"),
+    ("isole-1", "Parent isolé, 1 enfant mineur"),
+    ("isole-2", "Parent isolé, 2 enfants mineurs ou plus"),
+    ("isole-majeurs", "Parent isolé, enfants majeurs seulement"),
+]
+ACTIVITES = ["actif", "chomeur", "retraite", "etudiant", "inactif"]
+STATUTS_LOGEMENT = ["proprietaire", "locataire_hlm", "locataire_vide", "locataire_meuble", "loge_gratuitement"]
+REGIONS = {"01": "Guadeloupe", "02": "Martinique", "03": "Guyane", "04": "La Réunion", "11": "Île-de-France", "24": "Centre-Val de Loire",
+           "27": "Bourgogne-Franche-Comté", "28": "Normandie", "32": "Hauts-de-France", "44": "Grand Est", "52": "Pays de la Loire",
+           "53": "Bretagne", "75": "Nouvelle-Aquitaine", "76": "Occitanie", "84": "Auvergne-Rhône-Alpes", "93": "Provence-Alpes-Côte d'Azur", "94": "Corse"}
+
+
+def typologie(pop) -> np.ndarray:
+    """Type de ménage en 11 catégories (indice dans TYPES_MENAGE) : type Insee, activité de la personne de référence,
+    nombre d'enfants mineurs du noyau."""
+    n = pop.n_menages
+    premier = np.r_[True, pop.menage[1:] != pop.menage[:-1]]
+    ref_retraite = np.zeros(n, bool); ref_retraite[pop.menage[premier]] = pop.activite[premier] == "retraite"
+    t, k = pop.type_menage, pop.mineurs
+    seul = np.isin(t, ["homme_seul", "femme_seule"])
+    return np.select(
+        [seul & ref_retraite, seul, (t == "couple_sans_enfant") & ref_retraite, t == "couple_sans_enfant",
+         (t == "couple_avec_enfants") & (k == 1), (t == "couple_avec_enfants") & (k == 2), (t == "couple_avec_enfants") & (k >= 3),
+         t == "couple_avec_enfants", (t == "monoparentale") & (k == 1), (t == "monoparentale") & (k >= 2)],
+        list(range(10)), 10)
+
+
+def menages_detail(pop, res: dict, poids: np.ndarray, dec: np.ndarray, niveau_vie: np.ndarray, region: np.ndarray, source_rp: dict,
+                   avant_recours: dict) -> dict:
+    """Une ligne par ménage (colonnes), une ligne par personne (colonnes, rangées par ménage : `debut` donne la première).
+    Montants en euros par an, arrondis à l'euro. Revenus imputés : ce ne sont pas les revenus de ménages réels."""
+    n = pop.n_menages
+    premier_m = np.r_[True, pop.menage[1:] != pop.menage[:-1]]
+    noyau = np.isin(pop.foyer, pop.foyer[premier_m])
+    lien = np.where(premier_m, 0, np.where(~noyau, 3, np.where(pop.role == "enfant", 2, 1)))
+    e = lambda x: [int(round(float(v))) for v in x]
+    pf = sum(res[v] for v in ["af", "cf", "asf", "paje_base", "ars"])
+    return {
+        "id": "menages",
+        "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
+        "unites": {"montants": "€ par an (législation 2025)", "poids": "ménages représentés", "niveauVie": "€ par an et par unité de consommation"},
+        "types": [{"id": i, "label": l} for i, l in TYPES_MENAGE],
+        "activites": ACTIVITES, "statutsLogement": STATUTS_LOGEMENT, "liens": ["référence", "conjoint", "enfant", "adulte hébergé"],
+        "regions": REGIONS,
+        "poids": [round(float(w), 1) for w in poids],
+        "decile": [int(d) for d in dec],
+        "type": [int(t) for t in typologie(pop)],
+        "region": [str(r) for r in region],
+        "logement": [STATUTS_LOGEMENT.index(s) for s in pop.statut_logement],
+        "loyer": e(pop.loyer * 12),
+        "zoneApl": [int(str(z)[-1]) for z in pop.zone_apl],
+        "foyers": [int(x) for x in np.bincount(pop.foyer_menage, minlength=n)],
+        "niveauVie": e(niveau_vie),
+        "revenuDisponible": e(res["revenu_disponible"]),
+        "impotRevenu": e(-res["impot_revenu_restant_a_payer"]),
+        "rsa": e(res["rsa"]), "ppa": e(res["ppa"]),
+        # Non-recours (tiré au sort aux taux DREES) : montant auquel le ménage aurait droit mais qu'il ne demande pas.
+        "rsaNonDemande": e(avant_recours["rsa"] - res["rsa"]), "ppaNonDemandee": e(avant_recours["ppa"] - res["ppa"]), "aideLogement": e(res["aide_logement"]), "prestationsFamiliales": e(pf),
+        "debut": [int(i) for i in np.flatnonzero(premier_m)],
+        "personnes": {
+            "lien": [int(x) for x in lien], "age": [int(a) for a in pop.age], "sexe": [int(s) for s in pop.sexe],
+            "activite": [ACTIVITES.index(a) for a in pop.activite], "public": [int(x) for x in pop.public],
+            "salaire": e(pop.salaire_brut * 12), "pension": e(pop.retraite_brute * 12), "chomage": e(pop.chomage_brut * 12),
+            "independant": e(pop.revenu_independant), "quotite": [round(float(q), 2) for q in pop.quotite],
+        },
+        "sources": [source_rp, {"titre": "OpenFisca-France, législation 2025 : prestations, impôt sur le revenu et revenu disponible de chaque ménage", "url": "https://github.com/openfisca/openfisca-france"}],
+    }

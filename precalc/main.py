@@ -8,7 +8,7 @@ import numpy as np
 import population as P
 from calage import BORNES, caler
 from export import ecrire
-from leviers import aides_logement_loyer, csg_pensions, deciles, description_deciles, foyers_ir, plafond_aides, smic, smic_budget, intervalles_bootstrap, unites_consommation
+from leviers import aides_logement_loyer, csg_pensions, deciles, description_deciles, foyers_ir, plafond_aides, smic, smic_budget, intervalles_bootstrap, menages_detail, unites_consommation
 from openfisca_run import VARIABLES, VARIABLES_EMPLOI, VARIABLES_FISCALES, Cache, calculer, version_openfisca
 
 MAX_MENAGES = 20_000
@@ -75,6 +75,7 @@ def main():
         masques[v] = rng.random(n) < taux
         recours[v] = taux
         print(f"Recours {v} : {eligibles[v]:.2f} M foyers éligibles (poids initiaux), recours {taux:.0%} ({src['titre']})")
+    res_avant_recours = res
     res = appliquer_recours(res, masques)
 
     # Marges : types de ménages (Insee, complexes répartis) + effectifs et montants des 3 prestations (DREES).
@@ -195,7 +196,11 @@ def main():
         "calage": {"bornes": list(BORNES), "converge": ok, **realisme},
         "sources": list(SOURCES.values()) + [src for _, src in RECOURS.values()],
     }
-    idx = ecrire(sortie, meta, [lev, lev_al, lev_dec, lev_smic, lev_foyers, lev_csg])
+    rp = P.lire_rp(n)
+    region = np.empty(n, dtype=object); ref_rp = rp["LPRM"] == "1"
+    region[rp["menage"][ref_rp].astype(int)] = rp["REGION"][ref_rp]
+    lev_menages = menages_detail(pop, res, poids, dec, res["revenu_disponible"] / uc, region, P.SOURCE_RP, res_avant_recours)
+    idx = ecrire(sortie, meta, [lev, lev_al, lev_dec, lev_smic, lev_foyers, lev_csg, lev_menages])
     print(f"Export : {', '.join(v['fichier'] for v in idx['leviers'].values())} en {time.perf_counter() - t0:.0f} s")
     i = lev["taux"].index(0.7)
     for k, p in lev["perimetres"].items():

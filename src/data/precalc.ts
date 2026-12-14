@@ -98,6 +98,23 @@ const csgPensionsSchema = z.object({
   sources: z.array(sourceSchema),
 });
 
+const colonne = z.array(z.number());
+const menagesSchema = z.object({
+  id: z.literal("menages"),
+  titre: z.string(),
+  types: z.array(z.object({ id: z.string(), label: z.string() })).min(1),
+  activites: z.array(z.string()), statutsLogement: z.array(z.string()), liens: z.array(z.string()),
+  regions: z.record(z.string(), z.string()),
+  poids: colonne.min(100), decile: colonne, type: colonne, region: z.array(z.string()), logement: colonne, loyer: colonne, zoneApl: colonne,
+  foyers: colonne, niveauVie: colonne, revenuDisponible: colonne, impotRevenu: colonne, rsa: colonne, ppa: colonne, rsaNonDemande: colonne, ppaNonDemandee: colonne, aideLogement: colonne,
+  prestationsFamiliales: colonne, debut: colonne,
+  personnes: z.object({ lien: colonne, age: colonne, sexe: colonne, activite: colonne, public: colonne, salaire: colonne, pension: colonne,
+    chomage: colonne, independant: colonne, quotite: colonne })
+    .refine((p) => Object.values(p).every((x) => x.length === p.lien.length), "colonnes des personnes de longueurs différentes"),
+  sources: z.array(sourceSchema),
+}).refine((m) => [m.decile, m.type, m.region, m.logement, m.loyer, m.zoneApl, m.foyers, m.niveauVie, m.revenuDisponible, m.impotRevenu,
+  m.rsa, m.ppa, m.rsaNonDemande, m.ppaNonDemandee, m.aideLogement, m.prestationsFamiliales, m.debut].every((x) => x.length === m.poids.length), "colonnes des ménages de longueurs différentes");
+
 const SCHEMAS: { [K in keyof DonneesPrecalc]-?: z.ZodType<NonNullable<DonneesPrecalc[K]>> } = {
   "plafond-aides": plafondAidesSchema,
   "aides-logement-loyer": alLoyerSchema,
@@ -105,6 +122,7 @@ const SCHEMAS: { [K in keyof DonneesPrecalc]-?: z.ZodType<NonNullable<DonneesPre
   smic: smicSchema,
   "foyers-ir": foyersSchema,
   "csg-pensions": csgPensionsSchema,
+  menages: menagesSchema,
 };
 export type LevierPrecalc = keyof DonneesPrecalc;
 export type DetailPlafondAides = z.infer<typeof plafondAidesSchema>;
