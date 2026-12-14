@@ -7,11 +7,14 @@
 #  Mettre à jour les snapshots       :  docker compose --profile test run --rm test npm run test:update
 #  Réimporter les chiffrages Polradar:  docker compose --profile tools run --rm import-polradar
 #  Import IRCOM (salaires/pensions par tranche) : docker compose --profile tools run --rm import-ircom
-#  Échantillon RP 2021 (ménages réels)  :  docker compose --profile tools run --rm extrait-rp [20000] [--diagnostic]
+#  Échantillon RP 2021 (ménages réels)  :  telecharger rp2021, puis docker compose --profile tools run --rm extrait-rp [20000] [--diagnostic]
 #  Export IR OpenFisca (législation + cas types) : docker compose --profile tools run --rm openfisca-export
 #  Cas types de ménages (OpenFisca)  :  docker compose --profile tools run --rm cas-types
 #  Précalcul OpenFisca (JSON dans public/precalc) : docker compose --profile tools run --rm precalc [10000]
-#  Base d'entreprises (étude)      :  docker compose --profile tools run --rm telecharger-entreprises && … gleif-groupes && … base-entreprises
+#  Téléchargements tracés (sources/manifeste.json) : docker compose --profile tools run --rm telecharger <rp2021|imports|entreprises>
+#  Séries Eurostat / tableaux publiés  : docker compose --profile tools run --rm import-historique | import-publications
+#  Base d'entreprises (étude)      :  telecharger entreprises, puis gleif-groupes, puis base-entreprises
+#  Tout régénérer et comparer       :  scripts/verifier_reproductibilite.sh [--complet]
 #  Banc d'essai OpenFisca            :  docker compose --profile bench run --rm bench-openfisca [1000 3000 10000]  (jamais plus de 20 000 ménages)
 # ======================================================================
 
@@ -104,7 +107,50 @@ services:
     volumes:
       - ./scripts:/scripts:ro
       - ./src/data/population:/out
+      - ./sources:/sources
     entrypoint: ["python", "-I", "/scripts/import_ircom.py"]
+
+  # ── Séries observées 1999-2025 (API Eurostat) : src/data/historique.json ──
+  import-historique:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 64m       # pic ≈ 23 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /w
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/w/src/data
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "/scripts/import-historique.py"]
+
+  # ── Tableaux publiés (DGFiP IR par dixième, Insee pouvoir d'achat et consommation par quintile) ──
+  # Entrées : donnees-brutes/imports (telecharger imports).
+  import-publications:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 320m      # pic ≈ 143 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./donnees-brutes:/d:ro
+      - ./src/data:/out
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/import_publications.py"]
+
+  # ── Téléchargement des fichiers sources volumineux (donnees-brutes/<groupe>), inscrits au manifeste sources/manifeste.json ──
+  # Groupes : rp2021 (recensement, 592 Mo), imports (DGFiP, Insee), entreprises (≈ 1,4 Go).
+  telecharger:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 256m      # pic ≈ 14 Mo mesuré (lecture par blocs de 1 Mo)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./donnees-brutes:/d
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "/scripts/telecharger.py"]
 
   # ── Échantillon de ménages du recensement (RP 2021, fichier détail Insee téléchargé dans donnees-brutes/rp2021) ──
   extrait-rp:
@@ -148,18 +194,7 @@ services:
     command: ["20000"]
 
   # ── Base d'entreprises (étude, pas encore utilisée par le moteur) : bilans INPI + Sirene calés sur la DGFiP ──
-  # 1. sources (≈ 1,4 Go dans donnees-brutes/entreprises, manifeste sources.json)
-  telecharger-entreprises:
-    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
-    image: simu-budget-donnees:latest
-    profiles: [tools]
-    mem_limit: 256m      # pic ≈ 14 Mo mesuré (lecture par blocs de 1 Mo)
-    user: "${UID:-1000}:${GID:-1000}"
-    volumes:
-      - ./scripts:/scripts:ro
-      - ./donnees-brutes/entreprises:/d
-    entrypoint: ["python", "-I", "/scripts/telecharger_entreprises.py"]
-
+  # 1. sources : docker compose --profile tools run --rm telecharger entreprises
   # 2. groupes de sociétés (GLEIF) : gleif/siren_groupe.parquet
   gleif-groupes:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }

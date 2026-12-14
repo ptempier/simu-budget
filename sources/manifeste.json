@@ -1,0 +1,72 @@
+{
+ "eurostat/gov_10a_exp": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=FR&sector=S13&unit=PC_GDP&cofog99=GF1002&na_item=TE&sinceTimePeriod=1999",
+  "date": "2026-12-14",
+  "octets": 3856,
+  "sha256": "26340a39f77ee3349d912ac1699520ea5b77e4e63217a142fb6eb498c8461944"
+ },
+ "eurostat/gov_10a_main": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&sector=S13&unit=MIO_EUR&unit=PC_GDP&na_item=TE&na_item=TR&sinceTimePeriod=1999",
+  "date": "2026-12-14",
+  "octets": 4787,
+  "sha256": "3267294f1831c9e23bb679af18b2625ab482824e6f1d9972226f62a053c8544f"
+ },
+ "eurostat/gov_10dd_edpt1": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&sector=S13&unit=MIO_EUR&unit=PC_GDP&na_item=B9&na_item=GD&na_item=D41PAY&sinceTimePeriod=1999",
+  "date": "2026-12-14",
+  "octets": 5481,
+  "sha256": "c22df23f3aacaf529125def92d2ff145720bf60ce3f3bda38e3e60d470647b1e"
+ },
+ "eurostat/irt_lt_mcby_a": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/irt_lt_mcby_a?geo=FR&int_rt=MCBY&sinceTimePeriod=1999",
+  "date": "2026-12-14",
+  "octets": 3415,
+  "sha256": "261ebbde66aa9d7e1d8922186434c5e2bad21250fee6accff00ec6d7e0e52cec"
+ },
+ "eurostat/nama_10_gdp": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?geo=FR&na_item=B1GQ&unit=CP_MEUR&unit=CLV_PCH_PRE&unit=PD_PCH_PRE_EUR&sinceTimePeriod=1999",
+  "date": "2026-12-14",
+  "octets": 4706,
+  "sha256": "7d9f505478836b63ab49cf0315ca8d652493e89b82f5b289a3ff28fe9be7f10b"
+ },
+ "eurostat/une_rt_a": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_a?geo=FR&age=Y15-74&sex=T&unit=PC_ACT&sinceTimePeriod=1999",
+  "date": "2026-12-14",
+  "octets": 4058,
+  "sha256": "454b10cae40290c83020d364382927653646d75e8224b37f5d9ff04dd655fbba"
+ },
+ "imports/dgfip_ir_25518.xls": {
+  "url": "https://www.impots.gouv.fr/node/25518",
+  "date": "2026-12-14",
+  "octets": 108644,
+  "sha256": "59eebbdbfb0af568f6ab0ddd28cc30c76deaee95d62f5bf795c1cca130e1f307",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "imports/dgfip_ir_25519.xls": {
+  "url": "https://www.impots.gouv.fr/node/25519",
+  "date": "2026-12-14",
+  "octets": 36224,
+  "sha256": "2fb279cf8d89e6737a0d1afe9b2dffd7719477944e09e69b442f50f653261f17",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "imports/econ-gen-revenu-dispo-pouv-achat-2.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/2830244/econ-gen-revenu-dispo-pouv-achat-2.xlsx",
+  "date": "2026-12-14",
+  "octets": 19153,
+  "sha256": "bd16317a1e5594357605a98bb098a4e6b85bbeda1b103c49b5d37f0a92b2ec99",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "imports/if338.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8272803/if338.xlsx",
+  "date": "2026-12-14",
+  "octets": 29263,
+  "sha256": "ae6d7f6a50e2ce8ba1caa2ce74f9ede9f58a3b95e2fbecdba0afc9b8409ba523",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "ircom/ircom-2025-revenus-2024.zip": {
+  "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip",
+  "date": "2026-12-14",
+  "octets": 18181698,
+  "sha256": "3df14c80f69afb76a8c6d1f13cd2fb9e861ba9e162bc1e516c6fb2ed77338b00"
+ }
+}

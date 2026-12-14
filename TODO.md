@@ -416,7 +416,7 @@ Pour les ménages, on avait plusieurs objets « ménage » calculés différemme
 Coût : important, mais par objet et dans l'ordre ci-dessus. Les salariés et les agents publics sont les plus simples et règlent aussi le SMIC ; les entreprises demandent d'abord de choisir les sources du compte agrégé.
 
 ## 6. Base d'entreprises (étude du 14/12/2026, non branchée sur le moteur)
-Scripts : `scripts/telecharger_entreprises.py` (sources et manifeste daté `sources.json`), `scripts/gleif_groupes.py`, `scripts/base_entreprises.py` ; services compose `telecharger-entreprises`, `gleif-groupes`, `base-entreprises`. Données dans `donnees-brutes/entreprises` (≈ 1,4 Go, non versionnées).
+Scripts : `scripts/telecharger.py entreprises` (manifeste daté `sources/manifeste.json`), `scripts/gleif_groupes.py`, `scripts/base_entreprises.py` ; services compose `telecharger`, `gleif-groupes`, `base-entreprises`. Données dans `donnees-brutes/entreprises` (≈ 1,4 Go, non versionnées).
 
 **Règle des sources** : un prélèvement, une source, celle de l'administration qui le perçoit (IS : DGFiP ; C3S : Urssaf via CCSS et CPO ; surtaxe des grandes entreprises : rapport AN n° 3189 ; cotisations et allègements : Urssaf). Eurostat et Ésane ne servent qu'aux recoupements (les données d'entreprises Eurostat pour la France sont Ésane). Pièges : groupe (Ésane, surtaxe) contre société juridique (INPI, C3S) ; redevable intégré fiscalement (DGFiP) ; produits bancaires bruts comptés comme CA (DGFiP, finance) ; années (Ésane 2023, DGFiP 2024 provisoire).
 

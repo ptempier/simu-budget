@@ -2,8 +2,8 @@
 
 Entrée  : /rp/RP2021_indreg.parquet (592 Mo, https://www.insee.fr/fr/statistiques/8205946, licence ouverte Etalab).
 Sortie  : /out/rp2021_menages.csv.gz, une ligne par personne des ménages tirés.
-Téléchargement (non versionné, 620 Mo) :
-  curl -L -o donnees-brutes/rp2021/RP2021_indreg.parquet https://www.insee.fr/fr/statistiques/fichier/8205946/RP2021_indreg.parquet
+Téléchargement (non versionné) :
+  docker compose --profile tools run --rm telecharger rp2021
 
 Tirage : ménages ordinaires (CATPC = 0), probabilité proportionnelle au poids Insee (IPONDI de la personne de référence),
 sans remise, par la méthode d'Efraimidis et Spirakis (clé u^(1/poids)). Les ménages sont écrits dans l'ordre des clés :

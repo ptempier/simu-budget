@@ -2,7 +2,7 @@
 
 Étude séparée : rien ici n'est encore utilisé par le moteur.
 
-Sources (donnees-brutes/entreprises, non versionnées ; téléchargement et manifeste : telecharger_entreprises.py) :
+Sources (donnees-brutes/entreprises, non versionnées ; téléchargement : telecharger.py entreprises, manifeste sources/manifeste.json) :
   - inpi_ratios_2021plus.parquet : « Ratios financiers BCE/INPI » (data.economie.gouv.fr, jeu ratios_inpi_bce),
     comptes annuels déposés au greffe, par SIREN et date de clôture ;
   - sirene_ul.parquet : stock Sirene des unités légales (Insee, data.gouv.fr) : activité, tranche d'effectif, catégorie ;

@@ -1,13 +1,16 @@
 """Séries observées des administrations publiques françaises (1999-dernière année), depuis l'API Eurostat.
 
-Usage (conteneur) :
-  docker run --rm -u 1000:1000 --memory 256m -v "$PWD":/w -w /w python:3.15-slim python -I scripts/import-historique.py
+Usage : docker compose --profile tools run --rm import-historique
 
 Écrit src/data/historique.json. Chaque série garde son jeu de données Eurostat, son URL et sa date de mise à jour.
 """
 import itertools
 import json
-import urllib.request
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sources_commun import lire_url  # noqa: E402
 
 API = "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/"
 DEBUT = 1999
@@ -30,8 +33,7 @@ REQUETES = {
 
 def lire(code, filtre):
     url = f"{API}{code}?{filtre}&sinceTimePeriod={DEBUT}"
-    with urllib.request.urlopen(url, timeout=120) as r:
-        d = json.load(r)
+    d = json.loads(lire_url(f"eurostat/{code}", url))
     ids, tailles, dims = d["id"], d["size"], d["dimension"]
     libelles = [sorted(dims[i]["category"]["index"].items(), key=lambda kv: kv[1]) for i in ids]
     it = ids.index("time")

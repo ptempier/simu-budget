@@ -2,31 +2,173 @@
   "annee_revenus": 2024,
   "description": "Impôt sur le revenu 2025 (revenus 2024) par dixième de revenu fiscal de référence (RFR) par part, plus les 1 % et 0,1 % les plus aisés. Montants en euros par part fiscale, moyennes de la tranche.",
   "sources": [
-    { "titre": "DGFiP : IR par dixième de RFR par part (revenus 2024, feuille a2024)", "url": "https://www.impots.gouv.fr/node/25518" },
-    { "titre": "DGFiP : foyers et impôt par tranche marginale du quotient familial (revenus 2024)", "url": "https://www.impots.gouv.fr/node/25519" },
-    { "titre": "DGFiP : réductions et crédits d'impôt par décile (revenus 2024)", "url": "https://www.impots.gouv.fr/node/25535" },
-    { "titre": "Page DGFiP « Impôt sur le revenu » (statistiques)", "url": "https://www.impots.gouv.fr/impot-sur-le-revenu" }
+    {
+      "titre": "DGFiP : IR par dixième de RFR par part (revenus 2024, feuille a2024)",
+      "url": "https://www.impots.gouv.fr/node/25518"
+    },
+    {
+      "titre": "DGFiP : foyers et impôt par tranche marginale du quotient familial (revenus 2024)",
+      "url": "https://www.impots.gouv.fr/node/25519"
+    },
+    {
+      "titre": "DGFiP : réductions et crédits d'impôt par décile (revenus 2024)",
+      "url": "https://www.impots.gouv.fr/node/25535"
+    },
+    {
+      "titre": "Page DGFiP « Impôt sur le revenu » (statistiques)",
+      "url": "https://www.impots.gouv.fr/impot-sur-le-revenu"
+    }
   ],
   "foyers": 41640000,
   "deciles": {
-    "seuilBasRfrPart": [null, 1970, 7640, 11250, 14130, 16880, 19600, 22770, 27310, 35880],
-    "parts": [1.53, 1.86, 1.74, 1.67, 1.70, 1.59, 1.55, 1.55, 1.55, 1.60],
-    "rfrPart": [310, 5030, 9510, 12680, 15510, 18210, 21110, 24860, 31020, 67310],
-    "baremePart": [10, 10, 0, 0, 60, 300, 710, 1290, 2510, 10050],
-    "forfaitairesPart": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1440],
-    "cehrPart": [0, 0, 0, 0, 0, 0, 0, 0, 0, 290],
-    "riciPart": [30, 50, 70, 90, 110, 140, 180, 260, 420, 1570],
-    "netPart": [-20, -40, -60, -80, -40, 180, 540, 1060, 2140, 10210]
+    "seuilBasRfrPart": [
+      null,
+      1970,
+      7640,
+      11250,
+      14130,
+      16880,
+      19600,
+      22770,
+      27310,
+      35880
+    ],
+    "parts": [
+      1.53,
+      1.86,
+      1.74,
+      1.67,
+      1.7,
+      1.59,
+      1.55,
+      1.55,
+      1.55,
+      1.6
+    ],
+    "rfrPart": [
+      310,
+      5030,
+      9510,
+      12680,
+      15510,
+      18210,
+      21110,
+      24860,
+      31020,
+      67310
+    ],
+    "baremePart": [
+      10,
+      10,
+      0,
+      0,
+      60,
+      300,
+      710,
+      1290,
+      2510,
+      10050
+    ],
+    "forfaitairesPart": [
+      0,
+      0,
+      10,
+      10,
+      10,
+      10,
+      20,
+      20,
+      50,
+      1440
+    ],
+    "cehrPart": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      290
+    ],
+    "riciPart": [
+      30,
+      50,
+      70,
+      90,
+      110,
+      140,
+      180,
+      260,
+      420,
+      1570
+    ],
+    "netPart": [
+      -20,
+      -40,
+      -60,
+      -80,
+      -40,
+      180,
+      540,
+      1060,
+      2140,
+      10210
+    ]
   },
-  "top1": { "seuilBasRfrPart": 89680, "parts": 1.73, "rfrPart": 216350, "baremePart": 33290, "forfaitairesPart": 11210, "cehrPart": 2680, "riciPart": 5150, "netPart": 42040 },
-  "top01": { "seuilBasRfrPart": 301760, "parts": 1.82, "rfrPart": 896810, "baremePart": 89720, "forfaitairesPart": 74080, "cehrPart": 24310, "riciPart": 17830, "netPart": 170270 },
-  "ensemble": { "parts": 1.63, "rfrPart": 20210, "baremePart": 1450, "riciPart": 290, "netPart": 1350 },
+  "top1": {
+    "seuilBasRfrPart": 89680,
+    "parts": 1.73,
+    "rfrPart": 216350,
+    "baremePart": 33290,
+    "forfaitairesPart": 11210,
+    "cehrPart": 2680,
+    "riciPart": 5150,
+    "netPart": 42040
+  },
+  "top01": {
+    "seuilBasRfrPart": 301760,
+    "parts": 1.82,
+    "rfrPart": 896810,
+    "baremePart": 89720,
+    "forfaitairesPart": 74080,
+    "cehrPart": 24310,
+    "riciPart": 17830,
+    "netPart": 170270
+  },
+  "ensemble": {
+    "parts": 1.63,
+    "rfrPart": 20210,
+    "baremePart": 1450,
+    "riciPart": 290,
+    "netPart": 1350
+  },
   "tranchesMarginales": {
-    "taux": [0, 0.11, 0.30, 0.41, 0.45],
-    "foyers": [13132148, 20930797, 6868031, 434112, 61476],
-    "impotNetMillions": [-597.1, 12657.8, 48857.9, 17791.4, 12541.0],
+    "taux": [
+      0.0,
+      0.11,
+      0.3,
+      0.41,
+      0.45
+    ],
+    "foyers": [
+      13132148,
+      20930797,
+      6868031,
+      434112,
+      61476
+    ],
+    "impotNetMillions": [
+      -597.1,
+      12657.8,
+      48857.9,
+      17791.4,
+      12541.0
+    ],
     "totalFoyers": 41426564,
     "totalImpotNetMillions": 91250.9
   },
-  "note": "Les impositions forfaitaires (prélèvement forfaitaire unique sur les revenus du capital, plus-values…) ne sont publiées par décile que pour le dernier dixième ; pour les déciles 1 à 9 elles sont mises à 0 (HYPOTHÈSE, montants négligeables)."
+  "note": "Montants publiés par la DGFiP en milliers d'euros par part (arrondis à 10 €), convertis en euros. Le premier dixième n'a pas de borne inférieure."
 }

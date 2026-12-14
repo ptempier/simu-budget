@@ -2,15 +2,18 @@
 par tranche de revenu fiscal de référence PAR FOYER. Écrit src/data/population/ircom-2024.json.
 Lancement : docker compose --profile tools run --rm import-ircom
 """
-import io, json, re, urllib.request, warnings, zipfile
+import io, json, os, re, sys, warnings, zipfile
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from sources_commun import lire_url  # noqa: E402
 
 warnings.filterwarnings("ignore")
 URL = ("https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/"
        "20260526-131537/ircom-2025-revenus-2024.zip")
 PAGE = "https://www.data.gouv.fr/datasets/limpot-sur-le-revenu-par-collectivite-territoriale-ircom"
 
-zf = zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(URL, timeout=120).read()))
+zf = zipfile.ZipFile(io.BytesIO(lire_url("ircom/ircom-2025-revenus-2024.zip", URL)))
 nom = next(n for n in zf.namelist() if n.endswith("national/national.xls"))
 df = pd.read_excel(io.BytesIO(zf.read(nom)), header=None)
 
