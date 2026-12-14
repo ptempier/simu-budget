@@ -88,7 +88,9 @@ describe("programmes ventilés : cohérence avec les totaux publiés", () => {
     PROGRAMMES.find((p) => p.id === id)!.mesures.filter((m) => m.enabled && filtre(m)).reduce((s, m) => s + (annonceMesure(m)?.montant ?? 0), 0);
   it("RN : les lignes du contre-budget 2027 retrouvent son solde de +71,6 Md€ (hors 1,1 Md€ net de retraites, compté ailleurs)", () => {
     const pdf = (m: MeasureInstance) => (m.source?.url ?? "").includes("GRN-CONTRE-BUDGET-2027");
-    expect(annonces("rn-2027", pdf)).toBeCloseTo(71.626 - (3 - 1.9), 2);
+    // Prestations réservées aux étrangers (−7,5) : ligne du contre-budget, désactivée par défaut (censure constitutionnelle de 2024).
+    const horsDefaut = annonceMesure(PROGRAMMES.find((p) => p.id === "rn-2027")!.mesures.find((m) => m.uid === "rn27-prestations-de-solidarite-reservees-aux-")!)!.montant;
+    expect(annonces("rn-2027", pdf) + horsDefaut).toBeCloseTo(71.626 - (3 - 1.9), 2);
   });
   it("Retailleau : 197 Md€ = économies ventilées (fiches presse 3 à 12) + 51 rendus (fiche 14)", () => {
     const eco = annonces("retailleau-2027", (m) => (annonceMesure(m)?.montant ?? 0) > 0 && m.uid !== "lr27-ia-budget");

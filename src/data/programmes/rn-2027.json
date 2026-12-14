@@ -333,7 +333,7 @@
       "uid": "rn27-prestations-de-solidarite-reservees-aux-",
       "template": "depense-ciblee",
       "label": "Prestations de solidarité réservées aux étrangers ayant 5 ans d'emploi en France",
-      "enabled": true,
+      "enabled": false,
       "params": {
         "montant": -7.5,
         "poste": "social",
@@ -344,7 +344,18 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "non-calculable"
+      "chiffrage": "non-calculable",
+      "references": [
+        {
+          "titre": "Club des juristes — pourquoi le référendum sur l'accès des étrangers aux prestations sociales n'aura pas lieu (décision 2024-6 RIP)",
+          "url": "https://www.leclubdesjuristes.com/justice/pourquoi-le-referendum-sur-lacces-des-etrangers-aux-prestations-sociales-naura-pas-lieu-5667/"
+        },
+        {
+          "titre": "Landot avocats — étrangers et durée d'attente avant les prestations sociales : « un délai oui, 5 ans non »",
+          "url": "https://blog.landot-avocats.net/2024/08/03/etrangers-et-duree-dattente-avant-de-recevoir-des-prestations-sociales-le-conseil-constitutionnel-plus-protecteur-que-la-cjue/amp/"
+        }
+      ],
+      "note": "Non calculé : montant du contre-budget. La condition existe déjà pour le RSA (titre de séjour autorisant à travailler depuis 5 ans, validée par le Conseil constitutionnel en 2011) : l'économie ne peut venir que des autres prestations. Le 11 avril 2024 (décision 2024-6 RIP), le Conseil constitutionnel a censuré une condition de 5 ans de résidence ou de 30 mois d'activité pour la plupart des prestations familiales, la jugeant disproportionnée ; 5 ans d'emploi est plus exigeant encore. Désactivée par défaut : contraire à la jurisprudence constitutionnelle actuelle (il faudrait réviser la Constitution) ; on peut la réactiver."
     },
     {
       "uid": "rn27-remplacement-de-l-ame-par-une-aide-medic",

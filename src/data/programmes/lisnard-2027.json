@@ -16,6 +16,14 @@
       "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
     },
     {
+      "titre": "Nouvelle Énergie — « Quelles économies propose David Lisnard ? »",
+      "url": "https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/"
+    },
+    {
+      "titre": "Meeting de la Maison de la Mutualité (Paris, 20/01/2026)",
+      "url": "https://www.youtube.com/watch?v=NPLdqhuClvI"
+    },
+    {
       "titre": "Europe 1 — « David Lisnard détaille son programme économique » (28/10/2026)",
       "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw"
     },
@@ -30,6 +38,10 @@
     {
       "titre": "Polradar — mesures de David Lisnard",
       "url": "https://polradar.fr/candidats/lisnard/"
+    },
+    {
+      "titre": "Le Journal des Français — « Ce qu'il faut retenir du discours du premier meeting de David Lisnard » (Lyon, 13/12/2026, d'après la retransmission de France 24)",
+      "url": "https://lejdf.fr/ce-quil-faut-retenir-du-discours-du-premier-meeting-de-david-lisnard/"
     }
   ],
   "mesures": [
@@ -38,14 +50,20 @@
       "template": "retraites",
       "label": "Retraites : âge légal à 65 ans et 43,5 annuités",
       "enabled": true,
-      "params": { "age": 65, "duree": 174 },
+      "params": {
+        "age": 65,
+        "duree": 174
+      },
       "fiabilite": "presse",
       "source": {
         "titre": "C à vous — David Lisnard : son programme, retraites… (26/11/2026), à 7 min 10 : « âge de départ à 65 ans, 43,5 »",
         "url": "https://www.youtube.com/watch?v=9_xRdj3CymI&t=430s"
       },
       "references": [
-        { "titre": "Polradar — « Porter l'âge légal de départ à 65 ans avec 43 ans et demi de cotisation »", "url": "https://polradar.fr/candidats/lisnard/" }
+        {
+          "titre": "Polradar — « Porter l'âge légal de départ à 65 ans avec 43 ans et demi de cotisation »",
+          "url": "https://polradar.fr/candidats/lisnard/"
+        }
       ],
       "note": "Calculé par génération (vitesses de hausse par défaut : 3 mois d'âge et 1 trimestre de durée par génération, non précisées par le candidat). La fin des régimes spéciaux, aussi annoncée, n'est pas modélisée."
     },
@@ -54,7 +72,10 @@
       "template": "retraite-indexation",
       "label": "Retraites : pensions au-dessus de 2 200 € revalorisées de la moitié de l'inflation",
       "enabled": true,
-      "params": { "ecartPts": -0.45, "annees": 3 },
+      "params": {
+        "ecartPts": -0.45,
+        "annees": 3
+      },
       "fiabilite": "presse",
       "parametres": "reconstitues",
       "source": {
@@ -62,21 +83,27 @@
         "url": "https://www.youtube.com/watch?v=_AWWtgUQ2dA&t=3140s"
       },
       "references": [
-        { "titre": "franceinfo — L'Heure de vérité (10/12/2026), à 40 min : « une désindexation partielle et provisoire au-dessus de 2 200 € »", "url": "https://www.youtube.com/watch?v=STiJWAERCFo&t=2414s" }
+        {
+          "titre": "franceinfo — L'Heure de vérité (10/12/2026), à 40 min : « une désindexation partielle et provisoire au-dessus de 2 200 € »",
+          "url": "https://www.youtube.com/watch?v=STiJWAERCFo&t=2414s"
+        }
       ],
       "note": "Reconstitué : les pensions de plus de 2 200 € par mois (environ 25 % des retraités et 45 % de la masse des pensions dans la population du précalcul, d'après la répartition DREES ; à vérifier) suivent la moitié de l'inflation, soit −1 point par an avec 2 % d'inflation, donc −0,45 point sur l'ensemble des pensions. Durée « provisoire » non chiffrée : 3 ans retenus (hypothèse). Le candidat la présente comme conditionnelle (« si on n'arrive pas à équilibrer une fois qu'on a augmenté l'âge »)."
     },
     {
       "uid": "ln27-fonction-publique",
       "template": "fonction-publique",
-      "label": "Fonction publique : 400 000 postes supprimés (sur 720 000 postes administratifs revus)",
+      "label": "Fonction publique : 450 000 postes d'agents publics en moins d'ici la fin du quinquennat",
       "enabled": true,
-      "params": { "postes": -400, "rampe": 5 },
+      "params": {
+        "postes": -450,
+        "rampe": 5
+      },
       "fiabilite": "presse",
       "parametres": "publies",
       "source": {
-        "titre": "Europe 1 (28/10/2026), vers 5 à 7 min : 12 % des agents, environ 700 000 postes administratifs, « 300 000 sur le terrain et 400 000 suppressions »",
-        "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=283s"
+        "titre": "Le Journal des Français — « Ce qu'il faut retenir du discours du premier meeting de David Lisnard » (Lyon, 13/12/2026, d'après la retransmission de France 24)",
+        "url": "https://lejdf.fr/ce-quil-faut-retenir-du-discours-du-premier-meeting-de-david-lisnard/"
       },
       "annonce": {
         "montant": 30,
@@ -86,28 +113,82 @@
         },
         "note": "Le candidat cite 450 000 agents pour 30 Md€ ; sur Europe 1, 400 000 suppressions."
       },
-      "note": "Calculé : 400 000 postes × coût moyen d'un poste (réglable). Les 300 000 agents redéployés « sur le terrain » ne changent pas la dépense."
+      "note": "Calculé : 450 000 postes × coût moyen d'un poste (réglable), sur les trois versants (État, territoriale, hospitalière). Le candidat annonce 30 Md€ par an ; l'écart vient surtout de la contribution de l'État à ses propres pensions, que le moteur ne compte pas (flux interne). Sur Europe 1, il parlait de 400 000 suppressions.",
+      "references": [
+        {
+          "titre": "Europe 1 (28/10/2026), vers 5 à 7 min : 12 % des agents, environ 700 000 postes administratifs revus, « 300 000 sur le terrain et 400 000 suppressions »",
+          "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=283s"
+        }
+      ]
+    },
+    {
+      "uid": "ln27-agences",
+      "template": "depense-ciblee",
+      "label": "Agences et organismes de l'État : moitié supprimée, ARS, DREAL et DREETS comprises",
+      "enabled": true,
+      "params": {
+        "montant": -17,
+        "poste": "autres",
+        "rampe": 3,
+        "anneeEuros": 2026
+      },
+      "fiabilite": "presse",
+      "parametres": "reconstitues",
+      "chiffrage": "non-calculable",
+      "source": {
+        "titre": "Meeting de la Maison de la Mutualité (20/01/2026), vers 83 min : agences « à minima 86 milliards » dans le budget de l'État, « jusqu'à 110 milliards » selon le périmètre ; « 10 ou 20 % d'économie sur ces agences »",
+        "url": "https://www.youtube.com/watch?v=NPLdqhuClvI&t=5010s"
+      },
+      "references": [
+        {
+          "titre": "Nouvelle Énergie — « Quelles économies propose David Lisnard ? » (mis à jour le 27/11/2026)",
+          "url": "https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/"
+        }
+      ],
+      "note": "Reconstitué : 20 % (haut de la fourchette « 10 ou 20 % » du candidat) de 86 Md€, le budget des agences qu'il cite. Sa base comprend des dépenses d'intervention (France compétences, Anah…) : le Sénat chiffre à 2,2 Md€ une baisse de 8 % des seules charges de personnel et de fonctionnement des opérateurs (≈ 27,5 Md€). Recoupe en partie les 450 000 postes (les agents des agences sont des agents publics)."
     },
     {
       "uid": "ln27-etrangers-prestations",
       "template": "depense-ciblee",
-      "label": "Allocations non contributives réservées aux étrangers résidant depuis 5 ans",
-      "enabled": true,
-      "params": { "montant": -8, "poste": "social", "anneeEuros": 2026 },
+      "label": "Allocations non contributives réservées aux étrangers résidant depuis 5 ans (extension aux prestations familiales et au logement)",
+      "enabled": false,
+      "params": {
+        "montant": -8,
+        "poste": "social",
+        "anneeEuros": 2026
+      },
       "fiabilite": "officiel",
       "chiffrage": "non-calculable",
       "source": {
         "titre": "Nouvelle Énergie — « Le programme est-il chiffré ? » : 8 Md€ par an (discours de La Gagne, 29/08/2026)",
         "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
       },
-      "note": "Non calculé : montant du candidat. Sur Europe 1 (28/10/2026), il parlait de 2 à 3 Md€ dès la première année. Le RN chiffre une mesure voisine à 7,5 Md€."
+      "note": "Non calculé : montant du candidat (La Gagne, 29/08/2026). À la Mutualité (20/01/2026), il citait 12 Md€ d'aides aux étrangers ; sur Europe 1 (28/10/2026), 2 à 3 Md€ dès la première année. La condition existe déjà pour le RSA (titre de séjour autorisant à travailler depuis 5 ans, validée par le Conseil constitutionnel en 2011) : l'économie ne peut venir que des autres prestations. Pour la plupart des prestations familiales, le Conseil constitutionnel a censuré une condition de 5 ans de résidence (ou 30 mois d'activité) le 11 avril 2024 (décision 2024-6 RIP), la jugeant disproportionnée : la mesure supposerait une révision de la Constitution. Le RN chiffre une mesure voisine à 7,5 Md€. Désactivée par défaut : contraire à la jurisprudence constitutionnelle actuelle (il faudrait réviser la Constitution) ; on peut la réactiver.",
+      "references": [
+        {
+          "titre": "Vie publique — proposition de loi sur la durée de résidence des étrangers pour les prestations sociales",
+          "url": "https://www.vie-publique.fr/loi/297802-etrangers-prestations-sociales-duree-residence-proposition-de-loi-boyer"
+        },
+        {
+          "titre": "Club des juristes — pourquoi le référendum sur l'accès des étrangers aux prestations sociales n'aura pas lieu (décision 2024-6 RIP)",
+          "url": "https://www.leclubdesjuristes.com/justice/pourquoi-le-referendum-sur-lacces-des-etrangers-aux-prestations-sociales-naura-pas-lieu-5667/"
+        },
+        {
+          "titre": "Landot avocats — étrangers et durée d'attente avant les prestations sociales : « un délai oui, 5 ans non »",
+          "url": "https://blog.landot-avocats.net/2024/08/03/etrangers-et-duree-dattente-avant-de-recevoir-des-prestations-sociales-le-conseil-constitutionnel-plus-protecteur-que-la-cjue/amp/"
+        }
+      ]
     },
     {
       "uid": "ln27-ame",
       "template": "depense-ciblee",
       "label": "AME remplacée par une aide médicale d'urgence",
       "enabled": true,
-      "params": { "montant": -0.7, "poste": "ame", "anneeEuros": 2026 },
+      "params": {
+        "montant": -0.7,
+        "poste": "ame",
+        "anneeEuros": 2026
+      },
       "fiabilite": "officiel",
       "chiffrage": "a-calculer",
       "source": {
@@ -118,9 +199,14 @@
     {
       "uid": "ln27-economies-non-ventilees",
       "template": "depense-ciblee",
-      "label": "Économies non ventilées (social, normes, agences, budget base zéro)",
+      "label": "Économies non ventilées (social, allocation unique, normes, budget base zéro)",
       "enabled": true,
-      "params": { "montant": -155, "poste": "autres", "rampe": 3, "anneeEuros": 2025 },
+      "params": {
+        "montant": -138,
+        "poste": "autres",
+        "rampe": 3,
+        "anneeEuros": 2025
+      },
       "fiabilite": "officiel",
       "chiffrage": "non-calculable",
       "source": {
@@ -128,31 +214,63 @@
         "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
       },
       "references": [
-        { "titre": "Europe 1 (28/10/2026), vers 1 min 30 à 4 min : priorité au social, « 5 % d'économies de fonctionnement » sur 930 Md€ (plus de 45 Md€), non-indexation et suppression de prestations, gel des aides sociales, assurance chômage", "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=88s" },
-        { "titre": "Le Crayon (11/10/2026), vers 27 min : agences et entités de l'État, « 100 milliards » de fonctionnement", "url": "https://www.youtube.com/watch?v=SdILU6uwqTs&t=1641s" }
+        {
+          "titre": "Europe 1 (28/10/2026), vers 1 min 30 à 4 min : priorité au social, « 5 % d'économies de fonctionnement » sur 930 Md€ (plus de 45 Md€), non-indexation et suppression de prestations, gel des aides sociales, assurance chômage",
+          "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=88s"
+        },
+        {
+          "titre": "Le Crayon (11/10/2026), vers 27 min : agences et entités de l'État, « 100 milliards » de fonctionnement",
+          "url": "https://www.youtube.com/watch?v=SdILU6uwqTs&t=1641s"
+        }
       ],
-      "note": "Non calculé : solde des 200 Md€ annoncés une fois retirés les montants identifiés (fonction publique 30, prestations des étrangers 8, AME 0,7) et l'effet calculé des deux mesures de retraites (≈ 6,5 Md€ en fin de quinquennat). Pistes citées sans montant : 5 % d'économies sur les 930 Md€ de dépenses sociales, gel des aides sociales, réforme de l'assurance chômage, suppression d'agences, moratoire sur les normes. Montée en charge sur 3 ans (80 Md€ la première année, 200 Md€ en rythme de croisière). 200 Md€ ≈ 7 points de PIB actuels : euros de 2025."
+      "note": "Non calculé : solde des 200 Md€ annoncés une fois retirés les montants identifiés (fonction publique 30, agences 17, prestations des étrangers 8, AME 0,7) et l'effet calculé des deux mesures de retraites (≈ 6,5 Md€ en fin de quinquennat). Pistes citées sans montant : allocation sociale unique plafonnée à un pourcentage du SMIC, 5 % d'économies sur les 930 Md€ de dépenses sociales, gel des aides sociales, réforme de l'assurance chômage, fin des subventions aux entreprises qui compensent leurs charges, moratoire sur les normes. Montée en charge sur 3 ans (80 Md€ la première année, soit 4,7 % de la dépense publique selon le candidat ; 200 Md€ en rythme de croisière). 200 Md€ ≈ 7 points de PIB actuels : euros de 2025."
+    },
+    {
+      "uid": "ln27-csg-actifs",
+      "template": "csg-taux",
+      "label": "CSG des actifs abaissée de 3 points (9,2 % → 6,2 %)",
+      "enabled": true,
+      "params": {
+        "activite": -3,
+        "rampe": 3
+      },
+      "fiabilite": "presse",
+      "parametres": "publies",
+      "source": {
+        "titre": "Le Journal des Français — « Ce qu'il faut retenir du discours du premier meeting de David Lisnard » (Lyon, 13/12/2026, d'après la retransmission de France 24)",
+        "url": "https://lejdf.fr/ce-quil-faut-retenir-du-discours-du-premier-meeting-de-david-lisnard/"
+      },
+      "note": "Calculé. Première forme annoncée des 120 Md€ « rendus en salaire net » : la ligne « Baisse des cotisations » est réduite d'autant."
     },
     {
       "uid": "ln27-cotisations",
       "template": "recette-ciblee",
-      "label": "Baisse des cotisations patronales et salariales (120 Md€ rendus en salaire net)",
+      "label": "Baisse des cotisations (reste des 120 Md€ rendus en salaire net)",
       "enabled": true,
-      "params": { "montant": -120, "poste": "cotisations", "rampe": 3, "anneeEuros": 2025 },
+      "params": {
+        "montant": -87.5,
+        "poste": "cotisations",
+        "rampe": 3,
+        "anneeEuros": 2025
+      },
       "fiabilite": "officiel",
       "chiffrage": "montant-fixe",
       "source": {
         "titre": "Nouvelle Énergie — « David Lisnard veut-il baisser les impôts ? » : 120 Md€ sur 200 rendus en pouvoir d'achat, cotisations patronales et salariales",
         "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/"
       },
-      "note": "Montant fixé par le candidat (60 % des économies). Il suit la montée en charge des économies : le candidat pose la condition de « réduire d'abord la dépense ». Répartition entre cotisations patronales et salariales non publiée."
+      "note": "Montant fixé par le candidat : 120 Md€ (60 % des économies), moins l'effet calculé de la baisse de 3 points de CSG des actifs (≈ 32,5 Md€). Il suit la montée en charge des économies : le candidat pose la condition de « réduire d'abord la dépense ». Répartition entre cotisations patronales et salariales non publiée."
     },
     {
       "uid": "ln27-production-c3s-cvae",
       "template": "impots-production",
       "label": "Suppression de la C3S et de la CVAE",
       "enabled": true,
-      "params": { "c3s": 100, "cvae": 100, "rampe": 3 },
+      "params": {
+        "c3s": 100,
+        "cvae": 100,
+        "rampe": 3
+      },
       "fiabilite": "officiel",
       "parametres": "publies",
       "source": {
@@ -173,7 +291,13 @@
       "template": "recette-ciblee",
       "label": "Autres baisses d'impôts de production (reste de l'enveloppe de 40 Md€)",
       "enabled": true,
-      "params": { "montant": -28.5, "poste": "autresImpots", "rampe": 3, "anneeEuros": 2025, "instrument": "offre" },
+      "params": {
+        "montant": -28.5,
+        "poste": "autresImpots",
+        "rampe": 3,
+        "anneeEuros": 2025,
+        "instrument": "offre"
+      },
       "fiabilite": "officiel",
       "chiffrage": "montant-fixe",
       "source": {
@@ -187,7 +311,12 @@
       "template": "depense-ciblee",
       "label": "Retraites : financement de la transition vers la capitalisation (1 point de PIB par an)",
       "enabled": true,
-      "params": { "montant": 30, "poste": "retraites", "rampe": 3, "anneeEuros": 2026 },
+      "params": {
+        "montant": 30,
+        "poste": "retraites",
+        "rampe": 3,
+        "anneeEuros": 2026
+      },
       "fiabilite": "presse",
       "chiffrage": "montant-fixe",
       "source": {
@@ -195,7 +324,10 @@
         "url": "https://www.youtube.com/watch?v=_AWWtgUQ2dA&t=3138s"
       },
       "references": [
-        { "titre": "Polradar — part capitalisée estimée par Nouvelle Énergie à 116 Md€ (≈ 40 % des retraites), en environ huit tranches", "url": "https://polradar.fr/candidats/lisnard/" }
+        {
+          "titre": "Polradar — part capitalisée estimée par Nouvelle Énergie à 116 Md€ (≈ 40 % des retraites), en environ huit tranches",
+          "url": "https://polradar.fr/candidats/lisnard/"
+        }
       ],
       "note": "Montant fixé par le candidat : les cotisations détournées vers la capitalisation manquent au régime par répartition. Le candidat le place « dans les économies que l'on devra faire », sans dire sur quelle part : pris sur les 40 Md€ destinés à la dette, il ramène le gain pour le solde public à ≈ 10 Md€. Montée en charge alignée sur les économies (hypothèse)."
     },
@@ -219,7 +351,10 @@
       "enabled": true,
       "params": {},
       "fiabilite": "tracker",
-      "source": { "titre": "Polradar — mesures de David Lisnard (fiscalité)", "url": "https://polradar.fr/candidats/lisnard/" }
+      "source": {
+        "titre": "Polradar — mesures de David Lisnard (fiscalité)",
+        "url": "https://polradar.fr/candidats/lisnard/"
+      }
     },
     {
       "uid": "ln27-successions",
@@ -228,7 +363,10 @@
       "enabled": true,
       "params": {},
       "fiabilite": "tracker",
-      "source": { "titre": "Polradar — mesures de David Lisnard (fiscalité)", "url": "https://polradar.fr/candidats/lisnard/" },
+      "source": {
+        "titre": "Polradar — mesures de David Lisnard (fiscalité)",
+        "url": "https://polradar.fr/candidats/lisnard/"
+      },
       "note": "Baisse de recettes non chiffrée par le candidat."
     },
     {
@@ -238,7 +376,36 @@
       "enabled": true,
       "params": {},
       "fiabilite": "tracker",
-      "source": { "titre": "Polradar — mesures de David Lisnard (travail)", "url": "https://polradar.fr/candidats/lisnard/" }
+      "source": {
+        "titre": "Polradar — mesures de David Lisnard (travail)",
+        "url": "https://polradar.fr/candidats/lisnard/"
+      }
+    },
+    {
+      "uid": "ln27-allocation-unique",
+      "template": "non-chiffree",
+      "label": "Allocation sociale unique plafonnée à un pourcentage du SMIC (minima sociaux regroupés)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Nouvelle Énergie — « Quel candidat veut regrouper les aides sociales en une allocation unique ? »",
+        "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-regrouper-les-aides-sociales-en-une-allocation-unique/"
+      },
+      "note": "Pourcentage du SMIC non fixé : le modèle « plafond des aides » (utilisé pour Retailleau à 70 %) pourra la chiffrer quand il sera annoncé. Comptée dans les économies non ventilées."
+    },
+    {
+      "uid": "ln27-electricite",
+      "template": "non-chiffree",
+      "label": "Suppression de la part de l'État dans la taxe sur l'électricité",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Le Journal des Français — « Ce qu'il faut retenir du discours du premier meeting de David Lisnard » (Lyon, 13/12/2026, d'après la retransmission de France 24)",
+        "url": "https://lejdf.fr/ce-quil-faut-retenir-du-discours-du-premier-meeting-de-david-lisnard/"
+      },
+      "note": "Annoncée à Lyon avec « 300 euros d'économie par an en moyenne pour les Français et 2,5 milliards d'euros rendus aux entreprises » (compte rendu de presse, à vérifier sur le discours)."
     }
   ]
 }
