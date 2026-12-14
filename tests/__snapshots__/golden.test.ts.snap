@@ -282,6 +282,100 @@ exports[`golden > lfi-2027 / prudent 1`] = `
 ]
 `;
 
+exports[`golden > lisnard-2027 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.49,
+    "deficit": 6.78,
+    "dette": 129.97,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.76,
+    "deficit": 8.17,
+    "dette": 150.92,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.69,
+    "deficit": 9.73,
+    "dette": 171.37,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.67,
+    "deficit": 11.83,
+    "dette": 195.23,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.67,
+    "deficit": 15.08,
+    "dette": 229.69,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.68,
+    "deficit": 19.97,
+    "dette": 279.21,
+  },
+]
+`;
+
+exports[`golden > lisnard-2027 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.22,
+    "deficit": 8,
+    "dette": 134.12,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.71,
+    "deficit": 11.06,
+    "dette": 167.58,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.64,
+    "deficit": 15.57,
+    "dette": 209.34,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.63,
+    "deficit": 23.99,
+    "dette": 273.7,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.63,
+    "deficit": 44.5,
+    "dette": 399.95,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.63,
+    "deficit": 118.95,
+    "dette": 728.35,
+  },
+]
+`;
+
 exports[`golden > macron-2022 / central 1`] = `
 [
   {
