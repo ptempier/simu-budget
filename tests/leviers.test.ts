@@ -106,6 +106,12 @@ describe("vraisemblance", () => {
     const v = controlerVraisemblance(BASELINE, [inst("depense-ciblee", { montant: 5, poste: "chomage" }), inst("recette-ciblee", { montant: 5, poste: "autresImpots" })]);
     expect(Object.keys(v.parMesure)).toHaveLength(0);
   });
+  it("une économie non ventilée n'est pas rattachée aux assiettes citées dans son intitulé (Lisnard : « agences »)", () => {
+    const m = PROGRAMMES.find((p) => p.id === "lisnard-2027")!.mesures;
+    const v = controlerVraisemblance(BASELINE, m);
+    expect(v.parMesure["ln27-economies-non-ventilees"]).toBeUndefined();
+    expect(v.parAssiette.find((a) => a.assiette === "operateurs")?.uids).toEqual(["ln27-agences"]);
+  });
 });
 
 import { LOI_2010, LOI_2023, ecartRetraites } from "../src/engine/measures/_retraites";

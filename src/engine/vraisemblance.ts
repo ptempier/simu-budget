@@ -44,6 +44,8 @@ const niveau = (part: number): Niveau =>
 
 /** Assiette pertinente d'une mesure : d'abord par son intitulé, sinon le poste de dépense ou de recette qu'elle vise. */
 export function assietteDe(m: MeasureInstance, baseline: Baseline): Omit<Vraisemblance, "part" | "niveau"> | null {
+  // Une économie « non ventilée » n'a pas d'assiette identifiable : les mots de son intitulé (« agences », « collectivités »…) ne sont que des pistes.
+  if (/non[- ]ventil/i.test(m.label)) return null;
   const ref = ASSIETTES_REFERENCE.find((a) => a.motif.test(m.label) && !a.exclure?.test(m.label));
   if (ref) return { assiette: ref.id, label: ref.label, montantAssiette: ref.montant, source: ref.source };
   const poste = m.params.poste;
