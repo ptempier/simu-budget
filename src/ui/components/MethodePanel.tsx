@@ -66,6 +66,12 @@ export function MethodePanel() {
           <ul>{m.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.titre}</a> : s.titre}</li>)}</ul>
         </details>
       ))}
+
+      <h2>Mesure d'audience</h2>
+      <p>
+        Le site publié compte les visites avec GoatCounter, sans cookie et sans conserver d'adresse IP. Seul le nom de l'onglet
+        consulté est envoyé, jamais le scénario ni les hypothèses choisis (la partie de l'adresse après « &amp;d= »).
+      </p>
     </main>
   );
 }

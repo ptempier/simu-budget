@@ -1,3 +1,4 @@
+import { compterOnglet } from "./audience";
 import { useEffect, useMemo, useReducer, useState } from "react";
 import { BASELINE, PROGRAMMES, SERVICES } from "../data";
 import { projeter } from "./projeter";
@@ -57,6 +58,8 @@ export function App() {
     return ONGLETS.some((x) => x.id === o) ? (o as Onglet) : "synthese";
   });
   const [debut, setDebut] = useState<Debut>(2015);
+
+  useEffect(() => compterOnglet(onglet), [onglet]);
 
   useEffect(() => {
     window.history.replaceState(null, "", `#o=${onglet}&d=${encodeState(state)}`);
