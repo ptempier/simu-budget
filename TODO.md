@@ -410,7 +410,31 @@ Pour les ménages, on avait plusieurs objets « ménage » calculés différemme
 2. **Salariés** : une distribution par tranche de SMIC, public et privé séparés, tirée du précalcul. Elle sert aux allègements, au SMIC, aux cotisations et à la CSG activité, avec un contrôle sur les totaux Urssaf.
 3. **Agents publics** : un seul compte (effectifs et masse par versant, DGAFP), partagé par point d'indice, postes, arrêts maladie et le calage du précalcul.
 4. **Retraités** : la masse des pensions de la référence (COR), répartie par taux de CSG et par décile selon le précalcul.
-5. **Entreprises** : pas de micro-données ouvertes, donc un compte agrégé unique (masse salariale par tranche, valeur ajoutée, excédent, base et produit de l'IS, impôts de production, aides). Les mesures le modifient et les interactions sont calculées une fois : déductibilité des impôts de production et des cotisations de la base de l'IS.
+5. **Entreprises** : une base de sociétés existe désormais en étude (section 6, bilans INPI calés sur la DGFiP) ; à défaut, un compte agrégé unique (masse salariale par tranche, valeur ajoutée, excédent, base et produit de l'IS, impôts de production, aides). Les mesures le modifient et les interactions sont calculées une fois : déductibilité des impôts de production et des cotisations de la base de l'IS.
 6. **Chômage** : une seule dépense d'indemnisation, partagée par la mesure et par la rétroaction d'Okun.
 
 Coût : important, mais par objet et dans l'ordre ci-dessus. Les salariés et les agents publics sont les plus simples et règlent aussi le SMIC ; les entreprises demandent d'abord de choisir les sources du compte agrégé.
+
+## 6. Base d'entreprises (étude du 14/12/2026, non branchée sur le moteur)
+Scripts : `scripts/telecharger_entreprises.py` (sources et manifeste daté `sources.json`), `scripts/gleif_groupes.py`, `scripts/base_entreprises.py` ; services compose `telecharger-entreprises`, `gleif-groupes`, `base-entreprises`. Données dans `donnees-brutes/entreprises` (≈ 1,4 Go, non versionnées).
+
+**Règle des sources** : un prélèvement, une source, celle de l'administration qui le perçoit (IS : DGFiP ; C3S : Urssaf via CCSS et CPO ; surtaxe des grandes entreprises : rapport AN n° 3189 ; cotisations et allègements : Urssaf). Eurostat et Ésane ne servent qu'aux recoupements (les données d'entreprises Eurostat pour la France sont Ésane). Pièges : groupe (Ésane, surtaxe) contre société juridique (INPI, C3S) ; redevable intégré fiscalement (DGFiP) ; produits bancaires bruts comptés comme CA (DGFiP, finance) ; années (Ésane 2023, DGFiP 2024 provisoire).
+
+**Méthode** : 594 000 bilans publics INPI (2023, sinon 2024 ou 2022) sur l'univers Sirene des sociétés commerciales actives, calés sur la DGFiP (nombres et CA par dixième, nombres par secteur), Sirene (sociétés de 50 salariés et plus, unités GE et ETI) et Ésane (EBE GE+ETI et PME) ; poids 1 au-delà de 1 Md€ de CA, bornés au-delà de 19 M€.
+
+**Contrôles indépendants (exercice 2023)** :
+| Contrôle | Base | Référence |
+|---|---|---|
+| C3S | 5,09 Md€ | 5,23 Md€ (CCSS, recette 2024) |
+| C3S de l'industrie B-E | 1,82 Md€ (36 %) | 1,43 Md€ (29,6 %, CPO, recette 2023) |
+| Groupes ≥ 3 Md€ / 1-3 Md€ (GLEIF) | 112 / 344 | 135 / 239 redevables de la surtaxe 2025 |
+| CA par secteur | −3 à −21 % ; immobilier +117 % | DGFiP 2023 |
+| IS (résultat d'exploitation × barème) | dixièmes 2 à 9 proches ; dernier dixième 76 Md€ | 57,5 Md€ (DGFiP, IS brut) |
+
+**Reste à faire** :
+1. IS réel : la ligne « impôts sur les bénéfices » des comptes INPI complets (compte gratuit data.inpi.fr à créer par l'utilisateur). Sans elle, l'IS des grandes sociétés est surestimé (pas de déficits reportés ni d'intégration fiscale).
+2. Immobilier (+117 %) : beaucoup de CA légitimement codé 68.20B (foncières de groupe, franchiseurs qui vivent des loyers de leurs franchisés comme McDonald's France), plus des sociétés HLM en partie exonérées d'IS et quelques codes douteux (START PEOPLE, intérim). Trouver comment la DGFiP classe ces sociétés avant de corriger quoi que ce soit.
+3. C3S de l'industrie (+30 %) : non expliqué ; la déduction des taxes sur les produits pétroliers (L651-5 CSS) ne pèse qu'environ 0,05 Md€.
+4. Groupes : GLEIF ne rattache que 11 227 sociétés françaises à une mère ; les petits groupes restent éclatés.
+5. Masse salariale : absente de l'extrait INPI (comptes complets), d'où pas de calage sur l'Urssaf. Les exonérations Urssaf par tranche de taille (77,4 Md€ d'allègements généraux en 2024) servent dès maintenant à répartir les allègements par taille.
+6. Moteur : rendement d'un point d'IS à 2,57 Md€ (bénéfice taxé à 25 % : 256,8 Md€ en 2025, DGFiP) au lieu de 2,8 (proposé, non appliqué).

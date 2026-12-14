@@ -12,6 +12,6 @@ ENV HOME=/tmp PYTHONUNBUFFERED=1
 
 # ── Imports de données (IRCOM : fichiers Excel de la DGFiP) ───────────
 FROM python:3.15-slim AS donnees
-# Versions épinglées (celles de l image en service) ; pyarrow lit le fichier détail du recensement (Parquet).
-RUN pip install --no-cache-dir pandas==3.1.2 numpy==2.5.5 xlrd==2.0.2 pyarrow==26.0.1
+# Versions épinglées (celles de l image en service) ; pyarrow lit le recensement, Sirene et l'INPI (Parquet) ; openpyxl lit Ésane.
+RUN pip install --no-cache-dir pandas==3.1.2 numpy==2.5.5 xlrd==2.0.2 pyarrow==26.0.1 openpyxl==3.1.5
 ENV HOME=/tmp PYTHONUNBUFFERED=1

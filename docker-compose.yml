@@ -11,6 +11,7 @@
 #  Export IR OpenFisca (législation + cas types) : docker compose --profile tools run --rm openfisca-export
 #  Cas types de ménages (OpenFisca)  :  docker compose --profile tools run --rm cas-types
 #  Précalcul OpenFisca (JSON dans public/precalc) : docker compose --profile tools run --rm precalc [10000]
+#  Base d'entreprises (étude)      :  docker compose --profile tools run --rm telecharger-entreprises && … gleif-groupes && … base-entreprises
 #  Banc d'essai OpenFisca            :  docker compose --profile bench run --rm bench-openfisca [1000 3000 10000]  (jamais plus de 20 000 ménages)
 # ======================================================================
 
@@ -145,6 +146,44 @@ services:
       - precalc-cache:/cache
     entrypoint: ["python", "main.py"]
     command: ["20000"]
+
+  # ── Base d'entreprises (étude, pas encore utilisée par le moteur) : bilans INPI + Sirene calés sur la DGFiP ──
+  # 1. sources (≈ 1,4 Go dans donnees-brutes/entreprises, manifeste sources.json)
+  telecharger-entreprises:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 256m      # pic ≈ 14 Mo mesuré (lecture par blocs de 1 Mo)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./donnees-brutes/entreprises:/d
+    entrypoint: ["python", "-I", "/scripts/telecharger_entreprises.py"]
+
+  # 2. groupes de sociétés (GLEIF) : gleif/siren_groupe.parquet
+  gleif-groupes:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 1g        # pic ≈ 515 Mo mesuré (fichier de 5 Go lu en flux)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./donnees-brutes/entreprises:/d
+    entrypoint: ["python", "-I", "/scripts/gleif_groupes.py"]
+
+  # 3. base calée et contrôles (base_2023.parquet, controles_2023.json)
+  base-entreprises:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 8g        # pic ≈ 3,7 Go mesuré (Sirene 4,4 M de sociétés + 594 000 bilans)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./precalc:/precalc:ro
+      - ./donnees-brutes/entreprises:/d
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/base_entreprises.py"]
 
 volumes:
   precalc-cache:
