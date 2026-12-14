@@ -1,0 +1,318 @@
+"""Population de ménages pondérés tirés du recensement (Insee, RP 2021, fichier détail), revenus imputés.
+
+Structure : les ménages, leurs membres, l'âge, le sexe, l'activité, le statut d'emploi (salarié, indépendant, CDD, apprenti),
+le temps partiel, le secteur d'activité, la catégorie sociale et le logement (propriétaire, HLM, locataire, meublé) viennent
+du recensement (donnees/rp2021_menages.csv.gz, voir scripts/extrait_rp.py). Le recensement ne donne aucun revenu : salaires,
+revenus des indépendants, pensions, allocations chômage, loyers et zone APL sont imputés à partir de distributions publiées
+(sources ci-dessous) ou d'hypothèses marquées « à vérifier », puis rattrapés par le calage (calage.py).
+
+Familles et foyers fiscaux : le noyau du ménage (personne de référence, conjoint, enfants de moins de 25 ans) forme une famille
+et un foyer fiscal ; chaque autre adulte (enfant de 25 ans ou plus, ascendant, ami, pensionnaire) forme les siens, comme
+le prévoient le RSA, la prime d'activité et l'impôt sur le revenu. Un logement, un loyer, une aide au logement : ceux du noyau (aide des autres familles du ménage mise à zéro).
+
+Tout est déterministe (graine fixe) : la version de la population est le hachage des paramètres, de l'échantillon et du code.
+"""
+from __future__ import annotations
+import csv, gzip, hashlib, json, pathlib
+from dataclasses import dataclass, replace
+import numpy as np
+
+ANNEE = 2025
+FICHIER_RP = pathlib.Path(__file__).parent / "donnees" / "rp2021_menages.csv.gz"
+SOURCE_RP = {"titre": "Insee, recensement de la population 2021, fichier détail « Individus localisés à la région » (ménages tirés au sort, voir scripts/extrait_rp.py)",
+             "url": "https://www.insee.fr/fr/statistiques/8205946"}
+
+# Insee, « Ménages selon la structure familiale », RP 2023, effectifs en milliers (marges de calage).
+# https://www.insee.fr/fr/statistiques/2381514 ; ménages complexes (1 122,7 k) répartis au prorata.
+MENAGES_INSEE_2023 = {
+    "homme_seul": 5440.0, "femme_seule": 6784.9, "couple_sans_enfant": 7799.6,
+    "couple_avec_enfants": 7162.5, "monoparentale": 2965.0,
+}
+MENAGES_TOTAL_2023 = 31274.7
+
+# Salaires du secteur privé en 2023 (Insee Première n° 2020, https://www.insee.fr/fr/statistiques/8270416).
+# Figure 3 : déciles du salaire mensuel net en EQTP ; bornes 0 et 100 % : hypothèses (SMIC net, plafond).
+QUANTILES_SALAIRE_NET_2023 = [
+    (0.0, 1383.0), (0.1, 1512.0), (0.2, 1671.0), (0.3, 1821.0), (0.4, 1988.0), (0.5, 2183.0), (0.6, 2432.0),
+    (0.7, 2769.0), (0.8, 3281.0), (0.9, 4302.0), (0.95, 5562.0), (0.99, 10222.0), (1.0, 20000.0),
+]
+# Figure 1 : salaires mensuels moyens en EQTP par catégorie sociale (brut, net) et part des effectifs EQTP (%).
+SALAIRES_CS_2023 = {"3": (6132.0, 4573.0, 23.4), "4": (3519.0, 2656.0, 20.4), "5": (2551.0, 1959.0, 26.9), "6": (2638.0, 2031.0, 29.3)}
+# Même publication : « à poste comparable », l'écart de salaire entre femmes et hommes est de 3,8 %.
+ECART_FEMMES_POSTE_COMPARABLE = 0.038
+# Indépendants (Insee Première n° 2012, https://www.insee.fr/fr/statistiques/8246378) : revenu d'activité mensuel moyen
+# de l'ensemble des non-salariés en 2022, y compris revenus nuls ou déficitaires et micro-entrepreneurs.
+REVENU_INDEPENDANTS_2022 = 2060.0
+# Statut d'occupation au 1er janvier 2023 (Insee-SDES, https://www.insee.fr/fr/statistiques/2415555), en % (marges de calage).
+STATUT_OCCUPATION_2023 = {"proprietaire": 57.5, "locataire_hlm": 17.4, "locataire_vide": 22.9, "loge_gratuitement": 2.2}
+# Pensions (DREES, Les retraités et les retraites, édition 2025, fiche 05, https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf).
+# Tableau 1 : pension totale brute mensuelle moyenne (droit direct, droit dérivé, majoration), retraités résidant en France, fin 2023.
+PENSION_TOTALE_2023 = {"femmes": 1580.0, "hommes": 2118.0}
+# Tableau 1, fin 2020 : pension de droit direct brute hors majoration ; texte du graphique 4 : part des retraités à 1 000 € ou moins
+# (49 % des femmes, 15 % des hommes) et au-dessus de 3 000 € (3 %, 14 %), fin 2020.
+DISTRIBUTION_PENSIONS_2020 = {"femmes": (1174.0, 0.49, 0.03), "hommes": (1951.0, 0.15, 0.14)}
+# Apprentis : salaire minimum légal de première année en % du SMIC selon l'âge (Code du travail, art. D6222-26).
+APPRENTIS_PART_SMIC = [(18, 0.27), (21, 0.43), (26, 0.53), (200, 1.00)]
+
+# Hypothèses (à vérifier) : corrigées en partie par le calage.
+HYP = {
+    "smic_brut": 1801.8, "evolution_salaires_2023_2025": 1.04, "evolution_revenus_2022_2025": 1.05,
+    # Salariés au SMIC : part des employés et ouvriers du privé tirés au SMIC ; le calage ramène l'effectif à 2,2 M (DARES).
+    "part_smic_employes_ouvriers": 0.18,
+    "temps_partiel": [0.5, 0.85],        # quotité des temps partiels (TP = 2 au recensement) : tirage uniforme
+    "contrat_court": [0.2, 0.7],         # CDD et intérim (EMPL 12, 15) : part de l'année travaillée, tirage uniforme
+    "sigma_independants": 1.0,           # dispersion (log) des revenus des indépendants
+    # Salariés du public selon le secteur (NA38) ; le calage ramène l'effectif aux 5,5 M d'agents civils (Insee).
+    "part_public": {"OZ": 0.95, "PZ": 0.80, "QA": 0.70, "QB": 0.30},
+    "chomage_indemnise": 0.5, "chomage_mensuel": [700.0, 2200.0],
+    "revalorisation_pensions_2023_2025": 1.06,   # revalorisations de fin 2023 à 2025, base et complémentaires confondues (à vérifier)
+    "loyer_hlm": 430.0, "loyer_prive": 720.0,
+    # Zone APL : Paris et petite couronne en zone 1 ; grande couronne en zone 1 avec cette probabilité, sinon zone 2 ;
+    # ailleurs, zone 2 avec cette probabilité, sinon zone 3 (communes de plus ou moins 100 000 habitants : non fourni par le RP).
+    "zone1_grande_couronne": 0.75, "zone2_province": 0.42,
+    "pension_alimentaire_part": 0.72, "pension_alimentaire_enfant": 190.0,   # parents isolés : part qui la perçoit, €/enfant/mois
+}
+GRAINE = 20251213
+NET_SUR_BRUT_INDEPENDANTS = 1.0   # revenu des indépendants : déjà net de cotisations (définition Insee), déclaré tel quel
+
+
+@dataclass
+class Population:
+    n_menages: int
+    type_menage: np.ndarray          # str, par ménage
+    mineurs: np.ndarray              # nombre d enfants de moins de 18 ans du noyau
+    poids: np.ndarray                # poids initiaux (avant calage)
+    statut_logement: np.ndarray      # str, valeurs de statut_occupation_logement (par ménage)
+    loyer: np.ndarray                # € / mois, par ménage
+    zone_apl: np.ndarray             # str, par ménage
+    foyer_menage: np.ndarray         # ménage de chaque foyer (famille et foyer fiscal)
+    # personnes
+    menage: np.ndarray               # indice du ménage de chaque personne
+    foyer: np.ndarray                # indice du foyer de chaque personne
+    role: np.ndarray                 # "parent" | "enfant" (dans son foyer)
+    age: np.ndarray
+    sexe: np.ndarray                 # 1 homme, 2 femme
+    activite: np.ndarray             # actif | chomeur | etudiant | retraite | inactif
+    salaire_brut: np.ndarray         # € / mois
+    chomage_brut: np.ndarray
+    retraite_brute: np.ndarray
+    revenu_independant: np.ndarray   # € / an (bénéfices imposables)
+    pension_alimentaire: np.ndarray  # perçue, € / mois
+    quotite: np.ndarray              # salariés : fraction d'un temps plein sur l'année (0 sinon) ; salaire / quotité = salaire EQTP
+    public: np.ndarray               # salarié du public (bool)
+    cadre: np.ndarray                # cadre (CS 3, bool)
+
+    @property
+    def n_foyers(self) -> int:
+        return len(self.foyer_menage)
+
+    @property
+    def n_adultes(self) -> np.ndarray:
+        return np.bincount(self.menage[self.role == "parent"], minlength=self.n_menages)
+
+    def lot(self, debut: int, fin: int) -> "Population":
+        """Sous-population des ménages [debut, fin[, indices renumérotés (personnes et foyers rangés par ménage)."""
+        m = (self.menage >= debut) & (self.menage < fin)
+        fm = (self.foyer_menage >= debut) & (self.foyer_menage < fin)
+        f0 = int(np.flatnonzero(fm)[0]) if fm.any() else 0
+        sl = slice(debut, fin)
+        perso = {k: getattr(self, k)[m] for k in PERSONNES}
+        perso["menage"] = self.menage[m] - debut
+        perso["foyer"] = self.foyer[m] - f0
+        return Population(fin - debut, self.type_menage[sl], self.mineurs[sl], self.poids[sl], self.statut_logement[sl], self.loyer[sl],
+                          self.zone_apl[sl], self.foyer_menage[fm] - debut, **perso)
+
+    @property
+    def au_smic(self) -> np.ndarray:
+        """Salariés du privé payés au SMIC horaire (salaire EQTP au plus 0,1 % au-dessus)."""
+        eqtp = np.where(self.quotite > 0, self.salaire_brut / np.maximum(self.quotite, 1e-9), np.inf)
+        return (eqtp <= HYP["smic_brut"] * 1.001) & ~self.public
+
+    def avec_smic(self, hausse: float) -> "Population":
+        """Salaires après une hausse du SMIC de `hausse` (fraction) : tout salaire horaire sous le nouveau SMIC y est
+        porté, à quotité inchangée (public compris : le minimum de traitement suit le SMIC). Hypothèse : pas de diffusion
+        aux salaires supérieurs, pas d'effet sur l'emploi. Les apprentis gardent leur pourcentage du SMIC, relevé d'autant."""
+        smic = HYP["smic_brut"] * (1 + hausse)
+        eqtp = np.where(self.quotite > 0, self.salaire_brut / np.maximum(self.quotite, 1e-9), 0.0)
+        sal = np.where((self.quotite > 0) & (eqtp < smic), smic * self.quotite, self.salaire_brut)
+        return replace(self, salaire_brut=sal)
+
+
+PERSONNES = ["menage", "foyer", "role", "age", "sexe", "activite", "salaire_brut", "chomage_brut", "retraite_brute", "revenu_independant",
+             "pension_alimentaire", "quotite", "public", "cadre"]
+
+
+def version(n: int) -> str:
+    code = pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes()
+    h = hashlib.sha256(code + json.dumps([n, GRAINE, HYP, MENAGES_INSEE_2023, QUANTILES_SALAIRE_NET_2023, SALAIRES_CS_2023,
+                                          STATUT_OCCUPATION_2023, PENSION_TOTALE_2023, DISTRIBUTION_PENSIONS_2020], sort_keys=True).encode())
+    return h.hexdigest()[:12]
+
+
+def lire_rp(n: int) -> dict[str, np.ndarray]:
+    """Les n premiers ménages de l'échantillon (chacun d'eux en est un tirage de taille n)."""
+    with gzip.open(FICHIER_RP, "rt", newline="") as f:
+        r = list(csv.DictReader(f))
+    r = [x for x in r if int(x["menage"]) < n]
+    if not r or int(r[-1]["menage"]) != n - 1:
+        raise SystemExit(f"L'échantillon {FICHIER_RP.name} compte moins de {n} ménages : relancer scripts/extrait_rp.py.")
+    return {k: np.array([x[k] for x in r]) for k in r[0]}
+
+
+def sigmas_salaires() -> dict[str, float]:
+    """Dispersion (log) du salaire net EQTP de chaque catégorie sociale : lois log-normales de moyenne publiée,
+    dont le mélange (parts publiées) reproduit au mieux les déciles publiés de l'ensemble (moindres carrés relatifs)."""
+    qs = np.array([q for q, _ in QUANTILES_SALAIRE_NET_2023[1:-1]])
+    vs = np.array([v for _, v in QUANTILES_SALAIRE_NET_2023[1:-1]])
+    grille = np.exp(np.linspace(np.log(1000), np.log(30000), 3000))
+    cs = list(SALAIRES_CS_2023)
+    parts = np.array([SALAIRES_CS_2023[c][2] for c in cs]); parts /= parts.sum()
+    from math import erf, sqrt
+
+    def cdf(sig):
+        F = np.zeros_like(grille)
+        for c, s, p in zip(cs, sig, parts):
+            mu = np.log(SALAIRES_CS_2023[c][1]) - s * s / 2
+            F += p * 0.5 * (1 + np.vectorize(erf)((np.log(grille) - mu) / (s * sqrt(2))))
+        return F
+
+    def err(sig):
+        return float(np.sum((np.interp(qs, cdf(sig), grille) / vs - 1) ** 2))
+
+    sig = [0.4] * len(cs)
+    for _ in range(4):                       # descente coordonnée par coordonnée sur une grille
+        for i in range(len(cs)):
+            essais = np.linspace(0.1, 0.9, 33)
+            sig[i] = float(min(essais, key=lambda s: err(sig[:i] + [s] + sig[i + 1:])))
+    return dict(zip(cs, sig))
+
+
+def sigmas_pensions() -> dict[str, float]:
+    """Dispersion (log) des pensions par sexe : la loi log-normale de moyenne DREES (2020) qui reproduit au mieux les parts
+    publiées à 1 000 € ou moins et au-dessus de 3 000 €."""
+    from math import erf, log, sqrt
+    phi = lambda x: 0.5 * (1 + erf(x / sqrt(2)))
+    out = {}
+    for s, (m, bas, haut) in DISTRIBUTION_PENSIONS_2020.items():
+        def err(sig):
+            mu = log(m) - sig * sig / 2
+            return (phi((log(1000) - mu) / sig) - bas) ** 2 + (1 - phi((log(3000) - mu) / sig) - haut) ** 2
+        out[s] = float(min(np.linspace(0.2, 1.2, 201), key=err))
+    return out
+
+
+def generer(n: int) -> Population:
+    rng = np.random.default_rng(GRAINE)
+    d = lire_rp(n)
+    menage = d["menage"].astype(int)
+    p = len(menage)
+    age = d["AGEREV"].astype(int)
+    lprm, tact, stat, empl = d["LPRM"], d["TACT"], d["STAT"], d["EMPL"]
+    sexe = d["SEXE"].astype(int)
+
+    # ── Familles et foyers : noyau (référence, conjoint, enfants de moins de 25 ans, petits-enfants et autres mineurs),
+    # puis un foyer par autre adulte.
+    noyau = np.isin(lprm, ["1", "2"]) | ((lprm == "3") & (age < 25)) | (~np.isin(lprm, ["1", "2", "3"]) & (age < 18))
+    role = np.where(np.isin(lprm, ["1", "2"]) | ~noyau, "parent", "enfant")
+    foyer = np.zeros(p, int); f = -1
+    foyer_menage = []
+    for i in range(p):
+        if i == 0 or menage[i] != menage[i - 1]:
+            f += 1; foyer_menage.append(menage[i]); f_noyau = f
+        if noyau[i]:
+            foyer[i] = f_noyau
+        else:
+            f += 1; foyer_menage.append(menage[i]); foyer[i] = f
+    foyer_menage = np.array(foyer_menage)
+    # Ordre des personnes : par ménage puis par foyer (le noyau d'abord), la personne de référence en tête.
+    ordre = np.lexsort((np.where(lprm == "1", 0, np.where(role == "parent", 1, 2)), foyer))
+    menage, foyer, role, age, sexe, lprm, tact, stat, empl = (x[ordre] for x in (menage, foyer, role, age, sexe, lprm, tact, stat, empl))
+    tp, na38, cs1 = d["TP"][ordre], d["NA38"][ordre], d["CS1"][ordre]
+    region, dept = d["REGION"][ordre], d["DEPT"][ordre]
+    stocd, noyau = d["STOCD"][ordre], noyau[ordre]
+
+    # ── Type de ménage (définition Insee : enfants de tout âge) et mineurs du noyau.
+    ref = lprm == "1"
+    conj = np.bincount(menage[lprm == "2"], minlength=n) > 0
+    enf = np.bincount(menage[lprm == "3"], minlength=n) > 0
+    taille = np.bincount(menage, minlength=n)
+    sexe_ref = np.zeros(n, int); sexe_ref[menage[ref]] = sexe[ref]
+    tm = np.where(conj & enf, "couple_avec_enfants", np.where(conj, "couple_sans_enfant", np.where(enf, "monoparentale",
+                  np.where(sexe_ref == 1, "homme_seul", "femme_seule"))))
+    # Ménages sans conjoint ni enfant mais à plusieurs (ascendants, amis) : classés selon le sexe de la référence (complexes répartis).
+    mineurs = np.bincount(menage[noyau & (role == "enfant") & (age < 18)], minlength=n)
+
+    # ── Activité.
+    activite = np.select([tact == "11", tact == "12", tact == "21", tact == "22", (tact == "23") & (age >= 3)],
+                         ["actif", "chomeur", "retraite", "etudiant", "etudiant"], "inactif")
+    salarie = (tact == "11") & (stat == "10")
+    independant = (tact == "11") & np.isin(stat, ["21", "22", "23"])
+
+    # ── Salaires : loi log-normale par catégorie sociale (CS 1-2 rares chez les salariés : rattachées aux ouvriers / PI).
+    sig = sigmas_salaires()
+    cs_sal = np.select([cs1 == "3", cs1 == "4", cs1 == "5"], ["3", "4", "5"], np.where(cs1 == "2", "4", "6"))
+    femmes_cs = {c: float(np.mean(sexe[salarie & (cs_sal == c)] == 2)) if (salarie & (cs_sal == c)).any() else 0.5 for c in SALAIRES_CS_2023}
+    net = np.zeros(p); brut_eqtp = np.zeros(p)
+    for c, (b, nt, _) in SALAIRES_CS_2023.items():
+        m = salarie & (cs_sal == c)
+        s = sig[c]
+        x = rng.lognormal(np.log(nt) - s * s / 2, s, m.sum())
+        pf = femmes_cs[c]
+        x *= np.where(sexe[m] == 2, 1 - ECART_FEMMES_POSTE_COMPARABLE * (1 - pf), 1 + ECART_FEMMES_POSTE_COMPARABLE * pf)
+        net[m] = x
+        brut_eqtp[m] = x * b / nt * HYP["evolution_salaires_2023_2025"]
+    public = np.zeros(p, bool)
+    for na, q in HYP["part_public"].items():
+        m = salarie & (na38 == na)
+        public[m] = rng.random(m.sum()) < q
+    smic = HYP["smic_brut"]
+    brut_eqtp = np.where(salarie, np.maximum(brut_eqtp, smic), 0.0)
+    au_smic = salarie & ~public & np.isin(cs_sal, ["5", "6"]) & (rng.random(p) < HYP["part_smic_employes_ouvriers"])
+    brut_eqtp = np.where(au_smic, smic, brut_eqtp)
+    apprenti = salarie & (empl == "11")
+    part_app = np.select([age < a for a, _ in APPRENTIS_PART_SMIC], [x for _, x in APPRENTIS_PART_SMIC], 1.0)
+    brut_eqtp = np.where(apprenti, smic * part_app, brut_eqtp)
+    quot = np.where(salarie, 1.0, 0.0)
+    tpart = salarie & (tp == "2")
+    quot[tpart] *= rng.uniform(*HYP["temps_partiel"], tpart.sum())
+    court = salarie & np.isin(empl, ["12", "15"])
+    quot[court] *= rng.uniform(*HYP["contrat_court"], court.sum())
+    sal = brut_eqtp * quot
+
+    # ── Indépendants : revenu annuel log-normal de moyenne publiée (Insee, 2022), porté en 2025.
+    s = HYP["sigma_independants"]
+    m_ind = REVENU_INDEPENDANTS_2022 * 12 * HYP["evolution_revenus_2022_2025"]
+    rev_ind = np.where(independant, rng.lognormal(np.log(m_ind) - s * s / 2, s, p), 0.0)
+
+    # ── Chômage, pensions.
+    cho = np.where((activite == "chomeur") & (rng.random(p) < HYP["chomage_indemnise"]), rng.uniform(*HYP["chomage_mensuel"], p), 0.0)
+    # Pension totale (droit direct, réversion, majoration) : log-normale par sexe, moyenne DREES fin 2023 portée en 2025,
+    # dispersion ajustée sur la distribution DREES fin 2020 (part à 1 000 € ou moins, part au-dessus de 3 000 €).
+    sig_p = sigmas_pensions()
+    moy_p = np.where(sexe == 2, PENSION_TOTALE_2023["femmes"], PENSION_TOTALE_2023["hommes"]) * HYP["revalorisation_pensions_2023_2025"]
+    s_p = np.where(sexe == 2, sig_p["femmes"], sig_p["hommes"])
+    ret = np.where(activite == "retraite", np.exp(np.log(moy_p) - s_p * s_p / 2 + s_p * rng.standard_normal(p)), 0.0)
+
+    # ── Logement : statut du recensement pour le noyau ; les autres foyers sont hébergés.
+    st_m = np.full(n, "loge_gratuitement", dtype=object)
+    st_rp = {"10": "proprietaire", "21": "locataire_vide", "22": "locataire_hlm", "23": "locataire_meuble", "30": "loge_gratuitement"}
+    st_m[menage[ref]] = [st_rp.get(x, "loge_gratuitement") for x in stocd[ref]]
+    base = np.where(st_m == "locataire_hlm", HYP["loyer_hlm"], HYP["loyer_prive"])
+    loyer_m = np.where(np.isin(st_m, ["proprietaire", "loge_gratuitement"]), 0.0, base * (0.8 + 0.12 * taille) * rng.lognormal(0, 0.2, n))
+    dep_m = np.empty(n, dtype=object); dep_m[menage[ref]] = dept[ref]
+    reg_m = np.empty(n, dtype=object); reg_m[menage[ref]] = region[ref]
+    u = rng.random(n)
+    zone_m = np.where(np.isin(dep_m, ["75", "92", "93", "94"]), "zone_1",
+                      np.where(reg_m == "11", np.where(u < HYP["zone1_grande_couronne"], "zone_1", "zone_2"),
+                               np.where(u < HYP["zone2_province"], "zone_2", "zone_3")))
+    st_m = st_m.astype(str)
+
+    # ── Pension alimentaire : parents isolés (noyau), enfants de moins de 20 ans.
+    enfants_20 = np.bincount(menage[noyau & (role == "enfant") & (age < 20)], minlength=n)
+    percoit = (tm == "monoparentale") & (rng.random(n) < HYP["pension_alimentaire_part"])
+    pa_m = np.where(percoit, enfants_20 * HYP["pension_alimentaire_enfant"], 0.0)
+    pension_alimentaire = np.where(ref, pa_m[menage], 0.0)
+
+    poids = np.full(n, MENAGES_TOTAL_2023 * 1000 / n)
+    return Population(n, tm, mineurs, poids, st_m, loyer_m, zone_m.astype(str), foyer_menage, menage, foyer, role, age, sexe, activite,
+                      sal, cho, ret, rev_ind, pension_alimentaire, quot, public, cs1 == "3")

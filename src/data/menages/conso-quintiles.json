@@ -1,0 +1,16 @@
+{
+ "annee": 2022,
+ "source": {
+  "titre": "Insee Focus n° 338, « Les comptes nationaux distribués » : épargne et consommation par quintile de niveau de vie, 2022 (fichier if338.xlsx)",
+  "url": "https://www.insee.fr/fr/statistiques/8272803"
+ },
+ "note": "Quintiles de revenu disponible net par unité de consommation. Taux d'épargne net (en % du revenu disponible net), revenu disponible net et consommation par UC en euros 2022, parts de la consommation en %.",
+ "quintiles": [
+  {"q": 1, "revenuNetUc": 14400, "consommationUc": 18500, "tauxEpargne": -29, "partAlimentation": 13.19, "partRestaurationHotels": 5.87, "partTransports": 11.1, "partLogementEnergie": 33.89},
+  {"q": 2, "revenuNetUc": 23000, "consommationUc": 22900, "tauxEpargne": 0, "partAlimentation": 13.41, "partRestaurationHotels": 6.42, "partTransports": 11.87, "partLogementEnergie": 30.45},
+  {"q": 3, "revenuNetUc": 28900, "consommationUc": 27000, "tauxEpargne": 6, "partAlimentation": 12.72, "partRestaurationHotels": 7.05, "partTransports": 12.65, "partLogementEnergie": 29.53},
+  {"q": 4, "revenuNetUc": 35700, "consommationUc": 32300, "tauxEpargne": 10, "partAlimentation": 11.97, "partRestaurationHotels": 7.72, "partTransports": 12.98, "partLogementEnergie": 27.16},
+  {"q": 5, "revenuNetUc": 58800, "consommationUc": 43000, "tauxEpargne": 27, "partAlimentation": 11.3, "partRestaurationHotels": 10.48, "partTransports": 13.48, "partLogementEnergie": 24.54}
+ ],
+ "tauxEpargneEnsemble": 11
+}

@@ -1,0 +1,66 @@
+import { PRECALC } from "../../data";
+import type { DetailPlafondAides } from "../../data/precalc";
+
+const nombre = (x: number) => (Math.abs(x) >= 1000 ? Math.round(x).toLocaleString("fr-FR") : x.toLocaleString("fr-FR", { maximumFractionDigits: 2 }));
+
+/** Provenance des résultats OpenFisca précalculés : population, calage, recours, sources. */
+export function PrecalcMethode() {
+  const idx = PRECALC.index;
+  if (PRECALC.erreur) return <p className="alerte">Données précalculées indisponibles ({PRECALC.erreur}) : les mesures qui en dépendent valent 0.</p>;
+  if (!idx) return <p>Aucune donnée précalculée chargée.</p>;
+  const pa = PRECALC.details["plafond-aides"] as DetailPlafondAides | undefined;
+  return (
+    <>
+      <p>
+        OpenFisca-France {idx.openfisca}, législation {idx.annee}. Ménages tirés du recensement (Insee, RP 2021, fichier détail) : {idx.population.menages.toLocaleString("fr-FR")} ménages
+        ({idx.population.personnes.toLocaleString("fr-FR")} personnes{idx.population.foyers ? `, ${idx.population.foyers.toLocaleString("fr-FR")} foyers fiscaux` : ""}, version {idx.population.version}), générée le {idx.genere}. Les poids sont calés
+        (méthode logit bornée, rapport aux poids initiaux entre {idx.calage.bornes[0]} et {idx.calage.bornes[1]}) sur les marges ci-dessous.
+        Les fichiers sont téléchargés seulement quand une mesure en a besoin.
+      </p>
+      {pa?.recours && (
+        <p>
+          Non-recours : parmi les foyers éligibles, ceux qui demandent la prestation sont tirés au sort au taux publié par la DREES
+          (RSA {Math.round(pa.recours.rsa * 100)} %, prime d'activité {Math.round(pa.recours.ppa * 100)} %).
+          {pa.eligiblesModele && <> Foyers éligibles dans le modèle avant calage : RSA {nombre(pa.eligiblesModele.rsa)} M, prime d'activité {nombre(pa.eligiblesModele.ppa)} M (DREES, fin 2021, métropole : 1,5 à 1,7 M et 6,6 à 7,1 M).</>}
+        </p>
+      )}
+      {pa?.realisme && (
+        <p>
+          Réalisme de la population : avant calage, les marges s'écartent en moyenne de {Math.round(pa.realisme.ecartMoyenAvantCalage * 100)} % de leur cible ;
+          après calage, {(pa.realisme.partAuxBornes * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} % des ménages ont un poids à la borne,
+          et 80 % des poids finaux restent entre {nombre(pa.realisme.rapportPoids[0])} et {nombre(pa.realisme.rapportPoids[2])} fois leur poids initial.
+          Le recensement donne la composition des ménages, l'âge, l'activité, le statut d'emploi, le temps partiel, le secteur, la catégorie sociale et le logement, mais aucun revenu : salaires (moyennes Insee par catégorie sociale, dispersion ajustée sur les déciles publiés), revenus des indépendants, pensions, chômage, loyers et zone APL sont imputés, en partie sur hypothèses.
+        </p>
+      )}
+      {pa?.intervalles && (
+        <>
+          <p>
+            Précision de l'échantillon (diagnostic) : intervalle à 90 % obtenu en retirant 200 fois les ménages avec remise, sans recaler les poids.
+            Un résultat qui repose sur peu de ménages a un intervalle large.
+          </p>
+          <table className="tableau-compact">
+            <thead><tr><th>Résultat</th><th>Valeur</th><th>Intervalle à 90 %</th><th>Ménages concernés</th></tr></thead>
+            <tbody>
+              {Object.entries(pa.intervalles).map(([nom, v]) => (
+                <tr key={nom}><td>{nom}</td><td>{nombre(v.valeur)}</td><td>{nombre(v.bas)} à {nombre(v.haut)}</td><td>{v.menagesConcernes.toLocaleString("fr-FR")}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+      {pa && (
+        <table className="tableau-compact">
+          <thead><tr><th>Marge de calage</th><th>Avant calage</th><th>Après</th><th>Cible</th></tr></thead>
+          <tbody>
+            {pa.calage.map((m) => (
+              <tr key={m.marge}><td>{m.marge}</td><td>{nombre(m.avantCalage)}</td><td>{nombre(m.apresCalage)}</td><td>{nombre(m.cible)}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      )}
+      <ul>
+        {idx.sources.map((s) => <li key={s.titre}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.titre}</a> : s.titre}</li>)}
+      </ul>
+    </>
+  );
+}

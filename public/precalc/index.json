@@ -1,0 +1,116 @@
+{
+  "genere": "2026-12-13",
+  "openfisca": "177.1.7",
+  "annee": 2025,
+  "population": {
+    "version": "fa6b25c4dfdc",
+    "menages": 20000,
+    "personnes": 43093,
+    "foyers": 21862,
+    "graine": 20251213
+  },
+  "calage": {
+    "bornes": [
+      0.2,
+      6.0
+    ],
+    "converge": true,
+    "ecartMoyenAvantCalage": 0.1162,
+    "partAuxBornes": 0.0001,
+    "rapportPoids": [
+      0.534,
+      0.968,
+      1.395
+    ]
+  },
+  "sources": [
+    {
+      "titre": "Insee, recensement de la population 2021, fichier détail « Individus localisés à la région » (ménages tirés au sort, voir scripts/extrait_rp.py)",
+      "url": "https://www.insee.fr/fr/statistiques/8205946"
+    },
+    {
+      "titre": "Insee Première n° 2065, 2066 et 2067 : salaires dans la fonction publique de l'État (2,3 millions d'agents civils), territoriale (2,0 millions) et hospitalière (1,2 million) en 2023",
+      "url": "https://www.insee.fr/fr/statistiques/8612453"
+    },
+    {
+      "titre": "Insee Première n° 2012 : revenus d'activité des non-salariés en 2022 (2 060 € par mois en moyenne)",
+      "url": "https://www.insee.fr/fr/statistiques/8246378"
+    },
+    {
+      "titre": "Insee, ménages selon la structure familiale (RP 2023)",
+      "url": "https://www.insee.fr/fr/statistiques/2381514"
+    },
+    {
+      "titre": "DREES, Minima sociaux et prestations sociales, édition 2025, fiche 33 : les prestations familiales (tableaux 3 et 4)",
+      "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2033%20-%20Les%20prestations%20familiales.pdf"
+    },
+    {
+      "titre": "Insee Première n° 2020 : salaires du secteur privé en 2023 (déciles)",
+      "url": "https://www.insee.fr/fr/statistiques/8270416"
+    },
+    {
+      "titre": "Insee-SDES, statut d'occupation des résidences principales",
+      "url": "https://www.insee.fr/fr/statistiques/2415555"
+    },
+    {
+      "titre": "Insee, France portrait social 2025 : emploi (29,0 millions en 2024)",
+      "url": "https://www.insee.fr/fr/statistiques/8612530"
+    },
+    {
+      "titre": "Insee, France portrait social 2025 : population active (31,4 millions en 2024)",
+      "url": "https://www.insee.fr/fr/statistiques/8612528"
+    },
+    {
+      "titre": "DREES, Les retraités et les retraites 2025, fiche 01 : 16,3 millions de retraités de droit direct vivant en France fin 2023",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2001%20-%20Les%20effectifs%20de%20retrait%C3%A9s.pdf"
+    },
+    {
+      "titre": "Insee, Emploi, chômage, revenus du travail, édition 2026, fiche Salaire minimum : 2,2 millions de salariés du privé (12,4 %) ont bénéficié de la revalorisation du 1er novembre 2024 (Dares, Acemo)",
+      "url": "https://www.insee.fr/fr/statistiques/8733087"
+    },
+    {
+      "titre": "DREES, Minima sociaux et prestations sociales, édition 2025, vue d'ensemble (tableau des effectifs et dépenses 2023)",
+      "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Vue%20d%27ensemble.pdf"
+    },
+    {
+      "titre": "DREES, Études et résultats n° 1370 : non-recours au RSA entre 33 % et 37 % fin 2021",
+      "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021"
+    },
+    {
+      "titre": "DREES, Études et résultats n° 1379 : non-recours à la prime d'activité entre 48 % et 52 % fin 2021",
+      "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260708-non-recours-prime-dactivite-2021"
+    }
+  ],
+  "leviers": {
+    "plafond-aides": {
+      "fichier": "plafond-aides.ba6d435280.json",
+      "titre": "Plafond du total des aides sociales par adulte",
+      "octets": 8370
+    },
+    "aides-logement-loyer": {
+      "fichier": "aides-logement-loyer.45a24a6512.json",
+      "titre": "Aides au logement plafonnées à un pourcentage du loyer",
+      "octets": 1342
+    },
+    "deciles": {
+      "fichier": "deciles.0c61ce5ee2.json",
+      "titre": "Population par décile de niveau de vie",
+      "octets": 3871
+    },
+    "smic": {
+      "fichier": "smic.d1b6170943.json",
+      "titre": "Hausse du SMIC : budget des ménages",
+      "octets": 2721
+    },
+    "foyers-ir": {
+      "fichier": "foyers-ir.4d00a6fa66.json",
+      "titre": "Foyers fiscaux de la population (revenus imposables et parts calculés par OpenFisca)",
+      "octets": 769490
+    },
+    "csg-pensions": {
+      "fichier": "csg-pensions.a3022bb218.json",
+      "titre": "Pensions de retraite par taux de CSG et par décile",
+      "octets": 852
+    }
+  }
+}

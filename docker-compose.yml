@@ -1,0 +1,150 @@
+# ======================================================================
+#  Simu-Budget — Docker Compose
+#
+#  Production (nginx, port 8095)   :  docker compose up -d --build
+#  Développement (Vite, port 5173) :  docker compose --profile dev up dev
+#  Tests de non-régression          :  docker compose --profile test run --rm test
+#  Mettre à jour les snapshots       :  docker compose --profile test run --rm test npm run test:update
+#  Réimporter les chiffrages Polradar:  docker compose --profile tools run --rm import-polradar
+#  Import IRCOM (salaires/pensions par tranche) : docker compose --profile tools run --rm import-ircom
+#  Échantillon RP 2021 (ménages réels)  :  docker compose --profile tools run --rm extrait-rp [20000] [--diagnostic]
+#  Export IR OpenFisca (législation + cas types) : docker compose --profile tools run --rm openfisca-export
+#  Cas types de ménages (OpenFisca)  :  docker compose --profile tools run --rm cas-types
+#  Précalcul OpenFisca (JSON dans public/precalc) : docker compose --profile tools run --rm precalc [10000]
+#  Banc d'essai OpenFisca            :  docker compose --profile bench run --rm bench-openfisca [1000 3000 10000]  (jamais plus de 20 000 ménages)
+# ======================================================================
+
+services:
+
+  # ── Site (image buildée : typecheck + tests + build + nginx) ─────────
+  simu-budget:
+    build: .
+    image: simu-budget:latest
+    mem_limit: 128m      # nginx : ≈ 10 Mo mesurés
+    container_name: simu-budget
+    ports:
+      - "8095:8080"
+    restart: unless-stopped
+
+  # ── Dev : rechargement à chaud, sources montées ──────────────────────
+  dev:
+    image: node:26-alpine
+    container_name: simu-budget-dev
+    profiles: [dev]
+    mem_limit: 1g        # npm install + Vite en rechargement à chaud
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    environment:
+      npm_config_cache: /tmp/.npm
+    volumes:
+      - ./:/app
+    ports:
+      - "5173:5173"
+    command: sh -c "npm install --no-audit --no-fund && npm run dev"
+
+  # ── Tests (typecheck + vitest) sur les sources montées ───────────────
+  test:
+    image: node:26-alpine
+    profiles: [test]
+    mem_limit: 1536m     # npm install + typecheck + 359 tests + build : pic ≈ 730 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    environment:
+      npm_config_cache: /tmp/.npm
+    volumes:
+      - ./:/app
+    command: sh -c "npm install --no-audit --no-fund && npm run typecheck && npm test"
+
+  # ── Import des chiffrages annoncés depuis l'API publique Polradar ─────
+  import-polradar:
+    image: node:26-alpine
+    profiles: [tools]
+    mem_limit: 128m      # pic ≈ 23 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    working_dir: /app
+    volumes:
+      - ./:/app
+    command: node scripts/import-polradar.mjs
+
+  # ── Outils Python : images construites une fois (outils.Dockerfile), lancées sans root ──
+  # Banc d'essai OpenFisca-France (temps de calcul sur population synthétique).
+  # Ne jamais dépasser 20 000 ménages : au-delà, la machine sature.
+  bench-openfisca:
+    build: { context: ., dockerfile: outils.Dockerfile, target: openfisca }
+    image: simu-budget-openfisca:latest
+    profiles: [bench]
+    mem_limit: 4g        # ≈ 0,4 Go à 1 000 ménages, 1,7 Go à 10 000 ; au-delà de ≈ 20 000, arrêt plutôt que saturer la machine
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./bench/openfisca:/bench:ro
+    entrypoint: ["python", "/bench/bench_openfisca.py"]
+    command: ["1000", "3000", "10000"]
+
+  # ── Export des paramètres IR + cas types de référence depuis OpenFisca ──
+  openfisca-export:
+    build: { context: ., dockerfile: outils.Dockerfile, target: openfisca }
+    image: simu-budget-openfisca:latest
+    profiles: [tools]
+    mem_limit: 512m      # pic ≈ 150 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./bench/openfisca:/bench:ro
+      - ./src/data/legislation:/out/legislation
+      - ./tests/fixtures:/out/fixtures
+    entrypoint: ["python", "/bench/export_ir.py"]
+
+  # ── Import IRCOM national (DGFiP) : salaires et pensions par tranche de RFR ──
+  import-ircom:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 512m      # pic ≈ 80 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data/population:/out
+    entrypoint: ["python", "-I", "/scripts/import_ircom.py"]
+
+  # ── Échantillon de ménages du recensement (RP 2021, fichier détail Insee téléchargé dans donnees-brutes/rp2021) ──
+  extrait-rp:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 10g       # pic ≈ 4,9 Go mesuré (17 M de lignes en codes entiers)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./donnees-brutes/rp2021:/rp:ro
+      - ./precalc/donnees:/out
+    entrypoint: ["python", "-I", "/scripts/extrait_rp.py"]
+    command: ["20000"]
+
+  # ── Cas types de ménages (budget détaillé, législation 2025) pour l'onglet « Ménages » ──
+  cas-types:
+    build: { context: ., dockerfile: outils.Dockerfile, target: openfisca }
+    image: simu-budget-openfisca:latest
+    profiles: [tools]
+    user: "${UID:-1000}:${GID:-1000}"
+    mem_limit: 1g
+    volumes:
+      - ./precalc:/precalc:ro
+      - ./src/data/menages:/out
+    entrypoint: ["python", "/precalc/cas_types.py"]
+
+  # ── Précalcul OpenFisca : population calée, cache SQLite, export JSON découpé (public/precalc) ──
+  precalc:
+    build: { context: ., dockerfile: outils.Dockerfile, target: openfisca }
+    image: simu-budget-openfisca:latest
+    profiles: [tools]
+    user: "${UID:-1000}:${GID:-1000}"
+    mem_limit: 7g        # 20 000 ménages (RP 2021) : pic ≈ 3,2 Go mesuré, 10 min
+    working_dir: /precalc
+    volumes:
+      - ./precalc:/precalc:ro
+      - ./public:/out
+      - precalc-cache:/cache
+    entrypoint: ["python", "main.py"]
+    command: ["20000"]
+
+volumes:
+  precalc-cache:

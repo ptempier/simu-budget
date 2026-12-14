@@ -1,0 +1,1862 @@
+{
+ "importeLe": "2026-12-13",
+ "licence": "ODbL 1.0 — base Polradar (https://polradar.fr/donnees/). Les documents cités gardent les conditions de leur producteur.",
+ "source": "https://polradar.fr/budget-programmes/",
+ "candidats": [
+  {
+   "id": "arthaud",
+   "nom": "Nathalie Arthaud",
+   "organisation": "Lutte ouvrière",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/arthaud/"
+  },
+  {
+   "id": "asselineau",
+   "nom": "François Asselineau",
+   "organisation": "Union populaire républicaine",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/asselineau/"
+  },
+  {
+   "id": "attal",
+   "nom": "Gabriel Attal",
+   "organisation": "Renaissance",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/attal/"
+  },
+  {
+   "id": "bascunana",
+   "nom": "Frédéric Bascuñana",
+   "organisation": "Le Pari de l’Intelligence Collective (PIC)",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/bascunana/"
+  },
+  {
+   "id": "batho",
+   "nom": "Delphine Batho",
+   "organisation": "Génération Écologie",
+   "statut": "Investie par son parti",
+   "url": "https://polradar.fr/candidats/batho/"
+  },
+  {
+   "id": "becht",
+   "nom": "Olivier Becht",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/becht/"
+  },
+  {
+   "id": "billetdoux",
+   "nom": "Augustin Billetdoux",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/billetdoux/"
+  },
+  {
+   "id": "bonnal",
+   "nom": "Sébastien Bonnal",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/bonnal/"
+  },
+  {
+   "id": "branco",
+   "nom": "Juan Branco",
+   "organisation": "Les Ruches",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/branco/"
+  },
+  {
+   "id": "cheve",
+   "nom": "Joël Chevé",
+   "organisation": "La France adulte",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/cheve/"
+  },
+  {
+   "id": "collovati",
+   "nom": "Christian Collovati",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/collovati/"
+  },
+  {
+   "id": "delmur",
+   "nom": "Mélody Delmur",
+   "organisation": "As de Cœur",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/delmur/"
+  },
+  {
+   "id": "dubuisson",
+   "nom": "Emmanuel Dubuisson",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/dubuisson/"
+  },
+  {
+   "id": "dupont-aignan",
+   "nom": "Nicolas Dupont-Aignan",
+   "organisation": "Debout la France",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/dupont-aignan/"
+  },
+  {
+   "id": "durif",
+   "nom": "Sylvain Durif",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/durif/"
+  },
+  {
+   "id": "egger",
+   "nom": "Clara Egger",
+   "organisation": "Solution démocratique",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/egger/"
+  },
+  {
+   "id": "glucksmann",
+   "nom": "Raphaël Glucksmann",
+   "organisation": "Place publique · PS",
+   "statut": "Désigné par une primaire",
+   "url": "https://polradar.fr/candidats/glucksmann/"
+  },
+  {
+   "id": "herlin",
+   "nom": "Philippe Herlin",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/herlin/"
+  },
+  {
+   "id": "kazib",
+   "nom": "Anasse Kazib",
+   "organisation": "Révolution permanente",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/kazib/"
+  },
+  {
+   "id": "labib",
+   "nom": "Selma Labib",
+   "organisation": "NPA-Révolutionnaires",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/labib/"
+  },
+  {
+   "id": "lalanne",
+   "nom": "Francis Lalanne",
+   "organisation": "France Libre",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/lalanne/"
+  },
+  {
+   "id": "lassalle",
+   "nom": "Jean Lassalle",
+   "organisation": "Résistons",
+   "statut": "Candidature envisagée",
+   "url": "https://polradar.fr/candidats/lassalle/"
+  },
+  {
+   "id": "legendre",
+   "nom": "Jean-François Legendre",
+   "organisation": "À nous maintenant",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/legendre/"
+  },
+  {
+   "id": "lepen",
+   "nom": "Marine Le Pen",
+   "organisation": "Rassemblement national",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/lepen/"
+  },
+  {
+   "id": "lisnard",
+   "nom": "David Lisnard",
+   "organisation": "Nouvelle Énergie",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/lisnard/"
+  },
+  {
+   "id": "marchal",
+   "nom": "Nicolas Marchal",
+   "organisation": "Sans étiquette",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/marchal/"
+  },
+  {
+   "id": "markovic",
+   "nom": "Mira Markovic",
+   "organisation": "Parti animaliste",
+   "statut": "Investie par son parti",
+   "url": "https://polradar.fr/candidats/markovic/"
+  },
+  {
+   "id": "mathieu",
+   "nom": "Benoît Mathieu",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/mathieu/"
+  },
+  {
+   "id": "melenchon",
+   "nom": "Jean-Luc Mélenchon",
+   "organisation": "La France insoumise",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/melenchon/"
+  },
+  {
+   "id": "mikolajczak",
+   "nom": "Antoine Mikolajczak",
+   "organisation": "Equinoxe",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/mikolajczak/"
+  },
+  {
+   "id": "mlekuz",
+   "nom": "Manolo Mlekuz",
+   "organisation": "Trajectoire",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/mlekuz/"
+  },
+  {
+   "id": "philippe",
+   "nom": "Édouard Philippe",
+   "organisation": "Horizons",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/philippe/"
+  },
+  {
+   "id": "philippot",
+   "nom": "Florian Philippot",
+   "organisation": "Les Patriotes",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/philippot/"
+  },
+  {
+   "id": "platret",
+   "nom": "Gilles Platret",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/platret/"
+  },
+  {
+   "id": "polony",
+   "nom": "Natacha Polony",
+   "organisation": "Nous sommes la France",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/polony/"
+  },
+  {
+   "id": "retailleau",
+   "nom": "Bruno Retailleau",
+   "organisation": "Les Républicains",
+   "statut": "Investi par son parti",
+   "url": "https://polradar.fr/candidats/retailleau/"
+  },
+  {
+   "id": "revillon-apreval",
+   "nom": "Rémi Revillon d’Apreval",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/revillon-apreval/"
+  },
+  {
+   "id": "riner",
+   "nom": "Teddy Riner",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/riner/"
+  },
+  {
+   "id": "rohou",
+   "nom": "Erwan Rohou",
+   "organisation": "Mouvement écologiste indépendant",
+   "statut": "Investi par son parti",
+   "url": "https://polradar.fr/candidats/rohou/"
+  },
+  {
+   "id": "roussel",
+   "nom": "Fabien Roussel",
+   "organisation": "Parti communiste français",
+   "statut": "Investi par son parti",
+   "url": "https://polradar.fr/candidats/roussel/"
+  },
+  {
+   "id": "saforcada",
+   "nom": "David Saforcada",
+   "organisation": "L’Appel au Peuple",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/saforcada/"
+  },
+  {
+   "id": "tinland",
+   "nom": "Serge Tinland",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/tinland/"
+  },
+  {
+   "id": "tondelier",
+   "nom": "Marine Tondelier",
+   "organisation": "Les Écologistes",
+   "statut": "Candidate en attente du vote des adhérents",
+   "url": "https://polradar.fr/candidats/tondelier/"
+  },
+  {
+   "id": "villepin",
+   "nom": "Dominique de Villepin",
+   "organisation": "La France Humaniste",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/villepin/"
+  },
+  {
+   "id": "zemmour",
+   "nom": "Éric Zemmour",
+   "organisation": "Reconquête",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/zemmour/"
+  },
+  {
+   "id": "ncho",
+   "nom": "Brigitte N’Cho",
+   "organisation": "Révélation",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/ncho/"
+  },
+  {
+   "id": "darboux",
+   "nom": "Éric Darboux",
+   "organisation": "Confluences",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/darboux/"
+  },
+  {
+   "id": "hatchikian",
+   "nom": "Stéphane Hatchikian",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/hatchikian/"
+  },
+  {
+   "id": "fauvergue",
+   "nom": "Jean-Michel Fauvergue",
+   "organisation": "Affiliation non renseignée",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/fauvergue/"
+  },
+  {
+   "id": "tonin",
+   "nom": "Dominique Tonin",
+   "organisation": "Totale Démocratie",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/tonin/"
+  },
+  {
+   "id": "mourguy",
+   "nom": "Alain Mourguy",
+   "organisation": "Union des gens de bon sens (UDG)",
+   "statut": "Déclarée",
+   "url": "https://polradar.fr/candidats/mourguy/"
+  }
+ ],
+ "budgets": [
+  {
+   "id": "polony-economies-niches",
+   "candidat": "polony",
+   "label": "Réduction des niches fiscales",
+   "nature": "economie",
+   "euros": 30000000000,
+   "periode": "non-precise",
+   "horizon": "Le livret ne précise pas la période de calcul.",
+   "perimetre": "Suppression ou recentrage d’avantages fiscaux.",
+   "hypotheses": "La candidate ne ventile pas le montant par dispositif et ne précise pas quelle part irait aux salaires.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Natacha Polony",
+   "approximatif": false,
+   "citation": "Page 19, premier poste d’économies sur les niches fiscales.",
+   "revuLe": "2026-12-12",
+   "source": {
+    "titre": "Natacha Polony · 15 mesures pour changer la France",
+    "url": "https://www.npolony.fr/projet/mesures/programme-mesures.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "polony-fonds-investissements",
+   "candidat": "polony",
+   "label": "Investissements du fonds souverain dans sept filières",
+   "nature": "financement",
+   "euros": 27000000000,
+   "periode": "annuel",
+   "horizon": "Chaque année pendant quinze ans",
+   "perimetre": "Financement industriel mobilisant notamment l’épargne des ménages.",
+   "hypotheses": "Le fonds serait doté d’au moins 400 milliards d’euros. La part publique des 27 milliards investis chaque année reste à préciser.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Natacha Polony",
+   "approximatif": false,
+   "citation": "Page 5, mesure 2, investissement annuel du fonds souverain.",
+   "revuLe": "2026-12-12",
+   "source": {
+    "titre": "Natacha Polony · 15 mesures pour changer la France",
+    "url": "https://www.npolony.fr/projet/mesures/programme-mesures.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "polony-recettes-patrimoine",
+   "candidat": "polony",
+   "label": "Fiscalité des très hauts patrimoines et des héritages de plusieurs millions",
+   "nature": "recette",
+   "euros": 5000000000,
+   "periode": "non-precise",
+   "horizon": "Le livret ne précise pas la période de calcul.",
+   "perimetre": "Recettes supplémentaires en préservant les actifs industriels et productifs.",
+   "hypotheses": "Le livret ne ventile pas les recettes entre les patrimoines et les successions et ne fixe pas de barème.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Natacha Polony",
+   "approximatif": false,
+   "citation": "Page 19, deuxième poste, fiscalité du patrimoine et des héritages.",
+   "revuLe": "2026-12-12",
+   "source": {
+    "titre": "Natacha Polony · 15 mesures pour changer la France",
+    "url": "https://www.npolony.fr/projet/mesures/programme-mesures.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "dupont-aignan-plan-secours-agricole",
+   "candidat": "dupont-aignan",
+   "label": "Plan de sauvetage agricole",
+   "nature": "depense",
+   "euros": 2100000000,
+   "periode": "annuel",
+   "horizon": "Montant annuel annoncé pour le plan agricole",
+   "perimetre": "Coût annuel annoncé pour l’État",
+   "hypotheses": "Le montant porte sur l’ensemble du plan. La prise en charge des intérêts en est une composante. Les gains attendus pour les exploitations mesurent autre chose.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Nicolas Dupont-Aignan",
+   "approximatif": false,
+   "citation": "Communiqué signé du 19 novembre, paragraphe donnant le coût annuel pour l’État, puis liste des mesures.",
+   "revuLe": "2026-11-24",
+   "source": {
+    "titre": "Nicolas Dupont-Aignan · Plan de sauvetage pour l’agriculture",
+    "url": "https://www.dupontaignan.fr/actualite/communique-plan-de-sauvetage-pour-notre-agriculture/",
+    "publie": "2026-11-19"
+   }
+  },
+  {
+   "id": "retailleau-ia-economies-terme",
+   "candidat": "retailleau",
+   "label": "Services publics et IA, économies annuelles estimées à terme",
+   "nature": "economie",
+   "euros": 15000000000,
+   "periode": "annuel",
+   "horizon": "Par an à terme dans la mesure 102",
+   "perimetre": "Masse salariale, achats publics et lutte contre la fraude",
+   "hypotheses": "La campagne distingue ces économies du redéploiement des agents qui continueraient à être payés. Elle affecte les économies au déficit.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Bruno Retailleau",
+   "approximatif": true,
+   "citation": "Mesure 102, « Le financement », mise à jour du 23 novembre 2026.",
+   "revuLe": "2026-11-24",
+   "source": {
+    "titre": "Bruno Retailleau · Simplifier les démarches et réduire les tâches administratives",
+    "url": "https://www.avecretailleau.fr/projet/mesure/simplifier-les-demarches-et-reduire-les-taches",
+    "publie": "2026-09-01"
+   }
+  },
+  {
+   "id": "retailleau-ia-transformation",
+   "candidat": "retailleau",
+   "label": "Services publics et IA, budget de transformation",
+   "nature": "depense",
+   "euros": 5000000000,
+   "periode": "pluriannuel",
+   "horizon": "Sur le quinquennat",
+   "perimetre": "Transformation des services publics prévue dans la mesure 102",
+   "hypotheses": "La campagne chiffre une enveloppe pour le quinquennat sans préciser de répartition annuelle.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Bruno Retailleau",
+   "approximatif": false,
+   "citation": "Mesure 102, « Le financement », mise à jour du 23 novembre 2026.",
+   "revuLe": "2026-11-24",
+   "source": {
+    "titre": "Bruno Retailleau · Simplifier les démarches et réduire les tâches administratives",
+    "url": "https://www.avecretailleau.fr/projet/mesure/simplifier-les-demarches-et-reduire-les-taches",
+    "publie": "2026-09-01"
+   }
+  },
+  {
+   "id": "villepin-strategie-agricole",
+   "candidat": "villepin",
+   "label": "Transformation de l’agriculture",
+   "nature": "depense",
+   "euros": 1500000000,
+   "periode": "annuel",
+   "horizon": "Montant annuel annoncé pour le plan agricole",
+   "perimetre": "Enveloppe annuelle supplémentaire de la stratégie agricole",
+   "hypotheses": "Le chapitre annonce des contrats par terroir. Il ne répartit pas l’enveloppe entre territoires et ne donne pas de ventilation par dépense.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Dominique de Villepin",
+   "approximatif": false,
+   "citation": "Chapitre 22, proposition 222, enveloppe annuelle supplémentaire et contrats territoriaux.",
+   "revuLe": "2026-11-24",
+   "source": {
+    "titre": "Dominique de Villepin · Réussir à nouveau, chapitre 22, la réconciliation agricole",
+    "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-22.html",
+    "publie": "2026-11-20"
+   }
+  },
+  {
+   "id": "asselineau-regions",
+   "candidat": "asselineau",
+   "label": "Suppression des régions",
+   "nature": "economie",
+   "euros": 6000000000,
+   "periode": "non-precise",
+   "horizon": "Période non précisée dans la synthèse du discours",
+   "perimetre": "Organisation des collectivités territoriales",
+   "hypotheses": "La présentation ne précise pas le délai de réalisation de l’économie.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "François Asselineau",
+   "approximatif": false,
+   "citation": "Réforme des institutions : suppression des régions",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "François Asselineau : orientations du discours de rentrée 2026",
+    "url": "https://upr.fr/universites/discours-de-rentree-2026-de-francois-asselineau-la-liberation-nationale",
+    "publie": "2026-09-30"
+   }
+  },
+  {
+   "id": "attal-economies-quinquennat",
+   "candidat": "attal",
+   "label": "Économies sur le quinquennat",
+   "nature": "economie",
+   "euros": 150000000000,
+   "periode": "pluriannuel",
+   "horizon": "Sur le quinquennat selon la campagne ; détail annuel non précisé",
+   "perimetre": "Ensemble des dépenses publiques sur le quinquennat",
+   "hypotheses": "Les deux tiers de l’effort sont annoncés sur les dépenses sociales. La lettre ne chiffre pas séparément chaque réforme.",
+   "statut": "enveloppe-non-ventilee",
+   "origine": "annonce",
+   "estimateur": "Gabriel Attal",
+   "approximatif": false,
+   "citation": "Un plan de 150 milliards d’euros d’économies sur cinq ans",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Gabriel Attal : lettre et plan de finances publiques",
+    "url": "https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques",
+    "publie": "2026-10-15"
+   }
+  },
+  {
+   "id": "branco-allocations-ciblees",
+   "candidat": "branco",
+   "label": "Suppression des allocations scolaires et du chèque énergie",
+   "nature": "economie",
+   "euros": 3000000000,
+   "periode": "annuel",
+   "horizon": "Par an",
+   "perimetre": "Bénéficiaires des aides citées et étudiants recevant les fournitures",
+   "hypotheses": "Le montant annuel couvre la suppression des aides et la fourniture de matériel scolaire. Le livret ne donne pas de part par dispositif.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Juan Branco",
+   "approximatif": false,
+   "citation": "PDF, page 28 : allocations scolaires, chèque énergie et fournitures scolaires",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Juan Branco : La Voie, programme intégral (PDF)",
+    "url": "https://ruches.org/projet-1784217879253.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "branco-foncier",
+   "candidat": "branco",
+   "label": "Modulation de la taxe foncière selon le patrimoine immobilier",
+   "nature": "economie",
+   "euros": 2000000000,
+   "periode": "annuel",
+   "horizon": "Par an ; montant qualifié d’économie par le projet",
+   "perimetre": "Propriétaires de biens à usage non professionnel",
+   "hypotheses": "Le projet retient les propriétés détenues dans le monde. Il classe le gain attendu parmi les économies sans détailler le calcul.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Juan Branco",
+   "approximatif": true,
+   "citation": "PDF, page 28 : coefficient de taxe foncière et déclaration des détentions foncières",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Juan Branco : La Voie, programme intégral (PDF)",
+    "url": "https://ruches.org/projet-1784217879253.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "branco-niches-travail",
+   "candidat": "branco",
+   "label": "Suppression de niches fiscales liées au travail",
+   "nature": "economie",
+   "euros": 5000000000,
+   "periode": "annuel",
+   "horizon": "Par an",
+   "perimetre": "Salariés qui bénéficient des titres cités",
+   "hypotheses": "Le projet vise plusieurs avantages fiscaux liés au travail. Le montant annuel les couvre ensemble.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Juan Branco",
+   "approximatif": true,
+   "citation": "PDF, page 28 : niches liées au travail (titres-restaurant, chèques-vacances, chèques-cadeaux)",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Juan Branco : La Voie, programme intégral (PDF)",
+    "url": "https://ruches.org/projet-1784217879253.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "branco-petites-taxes",
+   "candidat": "branco",
+   "label": "Suppression de taxes à faible rendement",
+   "nature": "baisse-recette",
+   "euros": 3000000000,
+   "periode": "non-precise",
+   "horizon": "Coût budgétaire estimé ; période non précisée",
+   "perimetre": "Taxes sectorielles examinées dans le projet",
+   "hypotheses": "La fourchette de 3 à 4 Md€ porte sur le coût de suppression. Le document prévoit un réexamen à six mois pour 44 taxes et ne précise pas la période de ce coût.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Juan Branco",
+   "approximatif": false,
+   "citation": "PDF, pages 27–28 : suppression et fusion de taxes à faible rendement",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Juan Branco : La Voie, programme intégral (PDF)",
+    "url": "https://ruches.org/projet-1784217879253.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "branco-ppv",
+   "candidat": "branco",
+   "label": "Suppression de la prime de partage de la valeur",
+   "nature": "recette",
+   "euros": 5000000000,
+   "periode": "annuel",
+   "horizon": "Recettes budgétaires supplémentaires annuelles annoncées",
+   "perimetre": "Entreprises et salariés concernés par la prime de partage de la valeur",
+   "hypotheses": "Les 5 Md€ correspondent aux recettes annuelles annoncées. Le projet indique séparément 100 à 200 M€ de frais de gestion économisés.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Juan Branco",
+   "approximatif": false,
+   "citation": "PDF, page 28 : suppression de la PPV",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Juan Branco : La Voie, programme intégral (PDF)",
+    "url": "https://ruches.org/projet-1784217879253.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "dupont-aignan-administration",
+   "candidat": "dupont-aignan",
+   "label": "Réduction du coût administratif",
+   "nature": "economie",
+   "euros": 40000000000,
+   "periode": "horizon",
+   "horizon": "Économie par an au terme de cinq ans",
+   "perimetre": "Agences de l’État et échelons administratifs",
+   "hypotheses": "L’objectif de 40 Md€ par an serait atteint après cinq ans. La suppression d’agences et la réforme des échelons territoriaux font partie du même ensemble.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Debout la France",
+   "approximatif": false,
+   "citation": "Supprimer le millefeuille administratif et les agences d’État inutiles",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Debout la France : économie et finances, trente mesures",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "publie": "2022-09-15"
+   }
+  },
+  {
+   "id": "dupont-aignan-agences",
+   "candidat": "dupont-aignan",
+   "label": "Suppression progressive d’agences",
+   "nature": "economie",
+   "euros": 20000000000,
+   "periode": "horizon",
+   "horizon": "Économie par an au terme de trois ans ; sous-ensemble de la réforme administrative",
+   "perimetre": "Agences de l’État et ministères de tutelle",
+   "hypotheses": "Le parti vise 20 Md€ d’économies annuelles après trois ans en transférant des missions aux ministères.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Debout la France",
+   "approximatif": false,
+   "citation": "Suppression progressive des agences d’État",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Debout la France : économie et finances, trente mesures",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "publie": "2022-09-15"
+   }
+  },
+  {
+   "id": "dupont-aignan-aides-ukraine",
+   "candidat": "dupont-aignan",
+   "label": "Fin des aides à l’Ukraine",
+   "nature": "economie",
+   "euros": 7000000000,
+   "periode": "annuel",
+   "horizon": "Par an ; aides françaises et quote-part des aides de l’UE",
+   "perimetre": "Budget français et quote-part européenne",
+   "hypotheses": "Les 7 Md€ annuels incluent la quote-part française de l’aide européenne selon le parti.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Debout la France",
+   "approximatif": false,
+   "citation": "Mettre fin aux aides à l’Ukraine",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Debout la France : économie et finances, trente mesures",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "publie": "2022-09-15"
+   }
+  },
+  {
+   "id": "dupont-aignan-fraude-sociale",
+   "candidat": "dupont-aignan",
+   "label": "Lutte contre la fraude sociale",
+   "nature": "economie",
+   "euros": 20000000000,
+   "periode": "non-precise",
+   "horizon": "Période non précisée dans ce passage",
+   "perimetre": "Finances de la Sécurité sociale",
+   "hypotheses": "L’objectif couvre plusieurs types de fraudes aux prestations. La page du parti ne précise pas l’horizon du gain.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Debout la France",
+   "approximatif": false,
+   "citation": "Mettre fin au scandale de la fraude sociale",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Debout la France : économie et finances, trente mesures",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "publie": "2022-09-15"
+   }
+  },
+  {
+   "id": "dupont-aignan-participation",
+   "candidat": "dupont-aignan",
+   "label": "Allègements liés à l’actionnariat salarié",
+   "nature": "baisse-recette",
+   "euros": 1000000000,
+   "periode": "non-precise",
+   "horizon": "Période non précisée dans ce passage",
+   "perimetre": "Entreprises et salariés participant au capital",
+   "hypotheses": "Le parti chiffre ensemble la baisse d’impôt sur les sociétés liée à l’actionnariat salarié et l’exonération de forfait social sur la participation. La période reste ouverte.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Debout la France",
+   "approximatif": false,
+   "citation": "Favoriser l’actionnariat salarié : coût de la mesure",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Debout la France : économie et finances, trente mesures",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "publie": "2022-09-15"
+   }
+  },
+  {
+   "id": "glucks-contribution-climatique",
+   "candidat": "glucksmann",
+   "label": "Contribution exceptionnelle sur les hauts patrimoines",
+   "nature": "recette",
+   "euros": 50000000000,
+   "periode": "ponctuel",
+   "horizon": "Prélèvement annoncé sur une seule année",
+   "perimetre": "Foyers situés au sommet de la distribution des patrimoines",
+   "hypotheses": "La campagne attend 50 Md€ en une année et destine cette recette au financement de l’investissement climatique du quinquennat.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Raphaël Glucksmann",
+   "approximatif": false,
+   "citation": "Les premiers 100 jours, p. 8",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Raphaël Glucksmann et Yannick Jadot : les 100 premiers jours, version accessible",
+    "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "glucks-investissement-climatique",
+   "candidat": "glucksmann",
+   "label": "Investissement public dans la transition",
+   "nature": "depense",
+   "euros": 200000000000,
+   "periode": "pluriannuel",
+   "horizon": "Sur cinq ans, montant total annoncé",
+   "perimetre": "Investissements publics de transition climatique",
+   "hypotheses": "Les 200 Md€ couvrent cinq ans. Le livret prévoit plusieurs sources de financement, dont la contribution exceptionnelle sur les plus hauts patrimoines.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Raphaël Glucksmann",
+   "approximatif": false,
+   "citation": "Les premiers 100 jours, p. 7",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Raphaël Glucksmann et Yannick Jadot : les 100 premiers jours, version accessible",
+    "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "glucks-securite-civile",
+   "candidat": "glucksmann",
+   "label": "Investissement dans la sécurité civile",
+   "nature": "depense",
+   "euros": 1000000000,
+   "periode": "ponctuel",
+   "horizon": "Dès juin 2027 ; récurrence non précisée",
+   "perimetre": "Sécurité civile",
+   "hypotheses": "L’investissement commence en juin 2027. Le livret ne précise ni récurrence, ni montant pour le fonds d’avance aux sinistrés cité dans la phrase suivante.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Raphaël Glucksmann",
+   "approximatif": false,
+   "citation": "Livret de révolution écologique : adaptation au changement climatique, sécurité civile",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Glucksmann et Jadot : livret de révolution écologique (PDF)",
+    "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf",
+    "publie": "2026-11-09"
+   }
+  },
+  {
+   "id": "groupe-rn-100-renov-2027",
+   "candidat": "lepen",
+   "label": "Remplacement de MaPrimeRénov’ par 100 % Renov’, montant annoncé",
+   "nature": "recette",
+   "euros": 5100000000,
+   "periode": "horizon",
+   "horizon": "Année 2027, poste classé dans les nouvelles recettes par le groupe RN",
+   "perimetre": "Contre-budget parlementaire pour 2027",
+   "hypotheses": "Le groupe RN classe 5,1 Md€ en nouvelles recettes liées au remplacement de MaPrimeRénov’. Le tableau ne détaille pas le calcul de cette recette.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe chiffrée, p. 12 du PDF, Remplacement de MaPrimeRenov",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-aah-seuil-pauvrete-2027",
+   "candidat": "lepen",
+   "label": "Maintien de l’allocation aux adultes handicapés au-dessus du seuil de pauvreté",
+   "nature": "depense",
+   "euros": 950000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Hausse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "Le groupe chiffre la dépense qui maintiendrait l’AAH au-dessus du seuil de pauvreté. Le barème mensuel et le nombre de bénéficiaires retenus ne sont pas précisés dans l’annexe.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe chiffrée, p. 12 du PDF, ligne consacrée au niveau de l’AAH.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-acces-specialistes-2027",
+   "candidat": "lepen",
+   "label": "Économie attendue de l’accès direct aux spécialistes",
+   "nature": "economie",
+   "euros": 1400000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Baisse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "Il s’agit de l’économie estimée par le groupe. Le tableau ne détaille pas le calcul.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe du contre-budget, p. 11, baisse des dépenses, rubrique Sécurité sociale, ligne sur le passage préalable par le médecin.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-ame-amu-2027",
+   "candidat": "lepen",
+   "label": "Économie attendue du remplacement de l’aide médicale de l’État",
+   "nature": "economie",
+   "euros": 1100000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, estimation du groupe RN à l’Assemblée nationale",
+   "perimetre": "Contre-budget parlementaire pour 2027",
+   "hypotheses": "Économie inscrite par le groupe pour la substitution des deux aides.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe, p. 11, ligne sur le remplacement de l’AME. Amendement II-CF681, p. 2.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-conge-proche-aidant-2027",
+   "candidat": "lepen",
+   "label": "Revalorisation du congé de proche aidant",
+   "nature": "depense",
+   "euros": 2000000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Hausse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "Le groupe chiffre la revalorisation du congé. L’annexe ne détaille ni l’indemnité individuelle retenue ni le nombre de congés pris en compte.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe chiffrée, p. 12 du PDF, ligne sur le congé de proche aidant.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-contributions-ue-2027",
+   "candidat": "lepen",
+   "label": "Effet budgétaire annoncé de deux mesures sur l’Union européenne",
+   "nature": "trajectoire",
+   "euros": 11097000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, estimation du groupe RN à l’Assemblée nationale",
+   "perimetre": "Relations financières entre la France et l’Union européenne",
+   "hypotheses": "Seul le reversement des droits de douane se rattache à cette fiche. La baisse de contribution est un autre poste.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe, p. 11, rubrique sur les contributions de la France à l’Union européenne.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-cumul-soignants-2027",
+   "candidat": "lepen",
+   "label": "Cumul emploi-retraite des soignants, baisse chiffrée de prélèvements",
+   "nature": "baisse-recette",
+   "euros": 200000000,
+   "periode": "horizon",
+   "horizon": "Année 2027, contre-budget du groupe RN",
+   "perimetre": "Contre-budget parlementaire pour 2027",
+   "hypotheses": "Le groupe inscrit cette ligne dans son contre-budget pour 2027.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe chiffrée, p. 12 du PDF, Favoriser le cumul-emploi retraite du personnel soignant",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-iff-2027",
+   "candidat": "lepen",
+   "label": "Impôt sur la fortune financière en remplacement de l’IFI",
+   "nature": "recette",
+   "euros": 5000000000,
+   "periode": "horizon",
+   "horizon": "Année 2027, contre-budget du groupe RN",
+   "perimetre": "Contre-budget parlementaire pour 2027",
+   "hypotheses": "Recette inscrite par le groupe pour le remplacement de l’impôt.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe chiffrée, p. 12 du PDF, IFF en remplacement de l’IFI",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-outre-mer-2027",
+   "candidat": "lepen",
+   "label": "Crédits supplémentaires pour les outre-mer",
+   "nature": "depense",
+   "euros": 600000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Hausse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "L’annexe donne une enveloppe globale sans répartition par territoire.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe du contre-budget, p. 12, hausse des dépenses, ligne sur les crédits budgétaires outre-mer.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-permis-jeunes-2027",
+   "candidat": "lepen",
+   "label": "Permis gratuit pour les jeunes au casier judiciaire vierge",
+   "nature": "depense",
+   "euros": 700000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Hausse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "Le calcul concerne les jeunes au casier judiciaire vierge. L’annexe ne donne ni effectif ni coût par permis.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe chiffrée, p. 12 du PDF, ligne sur le permis de conduire.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-postes-administratifs-hopitaux-2027",
+   "candidat": "lepen",
+   "label": "Baisse des dépenses liée aux postes administratifs hospitaliers",
+   "nature": "economie",
+   "euros": 160000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Baisse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "Le groupe inscrit cette économie pour 2027. Son objectif de réduction des postes administratifs porte sur cinq ans.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe du contre-budget, p. 11, baisse des dépenses, rubrique Sécurité sociale, ligne sur les hôpitaux publics.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-pret-menages-2027",
+   "candidat": "lepen",
+   "label": "Prêt aux jeunes ménages transformé en subvention au troisième enfant",
+   "nature": "depense",
+   "euros": 1600000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Hausse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "Montant global pour 2027. Le tableau ne précise ni le nombre de prêts ni le montant par ménage.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe du contre-budget, p. 12, hausse des dépenses, rubrique Pouvoir d’achat.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "groupe-rn-prisons-2027",
+   "candidat": "lepen",
+   "label": "Construction de 30 000 places de prison",
+   "nature": "depense",
+   "euros": 1000000000,
+   "periode": "horizon",
+   "horizon": "Exercice 2027, par rapport aux projets de loi de finances et de financement de la Sécurité sociale",
+   "perimetre": "Hausse des dépenses du contre-budget parlementaire pour 2027",
+   "hypotheses": "Le milliard est inscrit pour 2027. L’annexe ne donne ni le coût total du chantier ni le nombre de places livrées dans l’année.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Groupe Rassemblement national à l’Assemblée nationale",
+   "approximatif": false,
+   "citation": "Annexe du contre-budget, p. 12, hausse des dépenses, ligne Construction de 30 000 places de prison.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Groupe Rassemblement national à l’Assemblée nationale : contre-budget 2027",
+    "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "lepen-retraites-cout-brut",
+   "candidat": "lepen",
+   "label": "Coût brut annoncé des mesures d’âge et de droits",
+   "nature": "depense",
+   "euros": 18600000000,
+   "periode": "horizon",
+   "horizon": "Chiffrage du RN pour 2032",
+   "perimetre": "Retraites, mesures d’âge et de droits en 2032",
+   "hypotheses": "Le RN chiffre le coût des mesures d’âge et des droits avant les économies liées au plancher de trimestres et à la décote.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Jean-Philippe Tanguy pour le Rassemblement national",
+   "approximatif": false,
+   "citation": "Conférence du 17 novembre, chapitre Chiffrage à 31:34",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Marine Le Pen, Jordan Bardella et Jean-Philippe Tanguy : conférence sur les retraites",
+    "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8",
+    "publie": "2026-11-17"
+   }
+  },
+  {
+   "id": "lepen-retraites-parametres",
+   "candidat": "lepen",
+   "label": "Gains attribués aux paramètres de la réforme",
+   "nature": "economie",
+   "euros": 8500000000,
+   "periode": "horizon",
+   "horizon": "Pour 2032, somme des deux postes explicités dans le chiffrage",
+   "perimetre": "Paramètres de calcul des retraites, année 2032",
+   "hypotheses": "Polradar additionne deux montants annoncés par le RN pour 2032. Le plancher de 160 trimestres représente 5,8 Md€ et la modification de la décote 2,7 Md€.",
+   "statut": "reliee",
+   "origine": "calcul-polradar",
+   "estimateur": "Polradar, à partir des deux estimations présentées par Jean-Philippe Tanguy",
+   "approximatif": false,
+   "citation": "Conférence du 17 novembre, chapitre Chiffrage à 31:34",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Marine Le Pen, Jordan Bardella et Jean-Philippe Tanguy : conférence sur les retraites",
+    "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8",
+    "publie": "2026-11-17"
+   }
+  },
+  {
+   "id": "lisnard-economies",
+   "candidat": "lisnard",
+   "label": "Économies en rythme de croisière",
+   "nature": "economie",
+   "euros": 200000000000,
+   "periode": "annuel",
+   "horizon": "Par an à terme ; montée en charge progressive",
+   "perimetre": "Actifs, entreprises et finances de l’État",
+   "hypotheses": "Au rythme de croisière, le candidat affecte 120 Md€ aux cotisations, 40 Md€ aux impôts de production et 40 Md€ à la dette.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "David Lisnard",
+   "approximatif": false,
+   "citation": "Répartition des 200 milliards ; entretien au Crayon pour le rythme de croisière",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "David Lisnard : répartition des économies annoncées",
+    "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/",
+    "publie": null
+   }
+  },
+  {
+   "id": "lisnard-premiere-annee",
+   "candidat": "lisnard",
+   "label": "Économies visées la première année",
+   "nature": "economie",
+   "euros": 80000000000,
+   "periode": "horizon",
+   "horizon": "Première année, avant la cible annuelle de 200 milliards",
+   "perimetre": "Dépenses publiques durant la première année",
+   "hypotheses": "La campagne applique dès la première année sa clé de répartition de 60 %, 20 % et 20 %. Les montants en euros par destination ne sont pas détaillés pour cette étape.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "David Lisnard",
+   "approximatif": false,
+   "citation": "Entretien au Crayon, première étape de la trajectoire budgétaire.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "David Lisnard : trajectoire budgétaire présentée au Crayon",
+    "url": "https://www.unenouvelleenergie.fr/david-lisnard-au-crayon-letat-providence-est-mort-il-faut-inventer-un-nouveau-modele/",
+    "publie": "2026-10-15"
+   }
+  },
+  {
+   "id": "mathieu-convention",
+   "candidat": "mathieu",
+   "label": "Organisation de la convention constituante",
+   "nature": "depense",
+   "euros": 17000000,
+   "periode": "ponctuel",
+   "horizon": "Une convention de neuf mois",
+   "perimetre": "Organisation nationale du processus constituant",
+   "hypotheses": "L’estimation publiée porte sur l’organisation d’une convention de neuf mois.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Benoît Mathieu",
+   "approximatif": false,
+   "citation": "Programme, section sur le financement de la convention.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Benoît Mathieu : le programme pour une présidence de transition",
+    "url": "https://benoitmathieu2027.fr/programme",
+    "publie": null
+   }
+  },
+  {
+   "id": "mathieu-scrutin",
+   "candidat": "mathieu",
+   "label": "Organisation d’un référendum national",
+   "nature": "depense",
+   "euros": 150000000,
+   "periode": "ponctuel",
+   "horizon": "Coût annoncé pour un seul référendum",
+   "perimetre": "Organisation nationale du processus constituant",
+   "hypotheses": "La fourchette s’applique à un seul référendum. Le projet prévoit deux consultations.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Benoît Mathieu",
+   "approximatif": false,
+   "citation": "Programme, section sur le financement, estimation par référendum.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Benoît Mathieu : le programme pour une présidence de transition",
+    "url": "https://benoitmathieu2027.fr/programme",
+    "publie": null
+   }
+  },
+  {
+   "id": "melenchon-investissement-auto",
+   "candidat": "melenchon",
+   "label": "Plan automobile : part de l’État",
+   "nature": "depense",
+   "euros": 1400000000,
+   "periode": "annuel",
+   "horizon": "Investissements supplémentaires par an",
+   "perimetre": "Filière automobile, part de l’État",
+   "hypotheses": "L’État apporterait 1,4 Md€ supplémentaires par an. Les sept postes chiffrés dans cette colonne totalisent 1,37 Md€.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équipe de L’Avenir en commun",
+   "approximatif": false,
+   "citation": "Tableau « En millions d’euros par an », total de la colonne État",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Mélenchon 2027 : plan d’investissement automobile",
+    "url": "https://melenchon2027.fr/programme/plans-investissement/automobile/",
+    "publie": "2026-10-10"
+   }
+  },
+  {
+   "id": "melenchon-investissement-btp",
+   "candidat": "melenchon",
+   "label": "Plan BTP et logement : part de l’État",
+   "nature": "depense",
+   "euros": 12000000000,
+   "periode": "annuel",
+   "horizon": "Investissements supplémentaires par an",
+   "perimetre": "Logements et bâtiments, part de l’État",
+   "hypotheses": "Le tableau annonce 12 Md€ pour l’État. Les neuf postes renseignés totalisent 12,01 Md€. La colonne des autres opérateurs est distincte.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équipe de L’Avenir en commun",
+   "approximatif": false,
+   "citation": "Tableau « EN MILLIARDS D’EUROS PAR AN », total de la colonne État",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Mélenchon 2027 : plan d’investissement BTP et logement",
+    "url": "https://melenchon2027.fr/programme/plans-investissement/btp-logement/",
+    "publie": "2026-09-24"
+   }
+  },
+  {
+   "id": "melenchon-investissement-textile",
+   "candidat": "melenchon",
+   "label": "Plan textile : part de l’État",
+   "nature": "depense",
+   "euros": 240000000,
+   "periode": "annuel",
+   "horizon": "Investissements supplémentaires par an",
+   "perimetre": "Filière textile, investissements de l’État",
+   "hypotheses": "Le tableau répartit l’investissement annuel de l’État entre six postes. Les autres financeurs figurent dans une colonne distincte.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équipe de L’Avenir en commun",
+   "approximatif": false,
+   "citation": "Tableau « en millions d’euros par an », total de la colonne État",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Mélenchon 2027 : plan d’investissement textile",
+    "url": "https://melenchon2027.fr/plans-investissement/textile/",
+    "publie": "2026-11-12"
+   }
+  },
+  {
+   "id": "mikolajczak-canicules",
+   "candidat": "mikolajczak",
+   "label": "Adaptation aux canicules",
+   "nature": "depense",
+   "euros": 9500000000,
+   "periode": "annuel",
+   "horizon": "Année 2027 uniquement",
+   "perimetre": "Contre-budget pour 2027, plan d’adaptation aux canicules",
+   "hypotheses": "Le montant du plan couvre cinq postes. Dans le milliard affecté à la sécurité civile, le parti affecte 200 millions d’euros au recrutement des pompiers.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équinoxe",
+   "approximatif": false,
+   "citation": "Contre-budget 2027 : Adaptation aux canicules",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Équinoxe : contre-budget pour l’année 2027",
+    "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+    "publie": "2026-11-18"
+   }
+  },
+  {
+   "id": "mikolajczak-economies",
+   "candidat": "mikolajczak",
+   "label": "Économies du contre-budget",
+   "nature": "economie",
+   "euros": 46400000000,
+   "periode": "annuel",
+   "horizon": "Année 2027 uniquement",
+   "perimetre": "Finances publiques, exercice 2027",
+   "hypotheses": "Le plafond d’allocation chômage à 5 600 € représente 0,3 Md€ selon Équinoxe, dans les 6,6 Md€ de santé et protection sociale. Le total de 46,4 Md€ couvre aussi les retraites, l’État, les collectivités et la dette.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équinoxe",
+   "approximatif": false,
+   "citation": "Contre-budget 2027 : Économies du contre-budget",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Équinoxe : contre-budget pour l’année 2027",
+    "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+    "publie": "2026-11-18"
+   }
+  },
+  {
+   "id": "mikolajczak-pouvoir-achat",
+   "candidat": "mikolajczak",
+   "label": "Mesures de pouvoir d’achat",
+   "nature": "trajectoire",
+   "euros": 7000000000,
+   "periode": "annuel",
+   "horizon": "Année 2027 uniquement",
+   "perimetre": "Ménages, exercice 2027",
+   "hypotheses": "Le contre-budget ventile les 7 Md€ entre l’accise sur l’électricité (4,6 Md€), le chèque énergie (1,4 Md€) et le leasing social électrique (1 Md€).",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équinoxe",
+   "approximatif": false,
+   "citation": "Contre-budget 2027 : Mesures de pouvoir d’achat",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Équinoxe : contre-budget pour l’année 2027",
+    "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+    "publie": "2026-11-18"
+   }
+  },
+  {
+   "id": "mikolajczak-prets",
+   "candidat": "mikolajczak",
+   "label": "Prêts et apports de fonds propres",
+   "nature": "financement",
+   "euros": 5000000000,
+   "periode": "annuel",
+   "horizon": "Année 2027 uniquement",
+   "perimetre": "Prêts publics et apports en fonds propres, exercice 2027",
+   "hypotheses": "Équinoxe prévoit 3,8 Md€ pour la transition et 1,2 Md€ de prêts de Bpifrance pour la réindustrialisation. Dans le logement, 0,3 Md€ préfinanceraient le reste à charge des ménages. Le parti compte séparément la bonification des prêts en dépense.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équinoxe",
+   "approximatif": false,
+   "citation": "Encadré « Les prêts publics »",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Équinoxe : contre-budget pour l’année 2027",
+    "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+    "publie": "2026-11-18"
+   }
+  },
+  {
+   "id": "mikolajczak-recettes",
+   "candidat": "mikolajczak",
+   "label": "Recettes supplémentaires",
+   "nature": "recette",
+   "euros": 59000000000,
+   "periode": "annuel",
+   "horizon": "Année 2027 uniquement",
+   "perimetre": "Recettes publiques, exercice 2027",
+   "hypotheses": "Équinoxe chiffre le recentrage du crédit d’impôt recherche à 3 Md€ sur les 15 Md€ attendus des entreprises. Les 59 Md€ incluent aussi les recettes sur les ménages, les patrimoines, les retraites, l’environnement et la santé.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équinoxe",
+   "approximatif": false,
+   "citation": "Contre-budget 2027 : Recettes supplémentaires",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Équinoxe : contre-budget pour l’année 2027",
+    "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+    "publie": "2026-11-18"
+   }
+  },
+  {
+   "id": "mikolajczak-transition",
+   "candidat": "mikolajczak",
+   "label": "Transition écologique",
+   "nature": "depense",
+   "euros": 5800000000,
+   "periode": "annuel",
+   "horizon": "Année 2027 uniquement",
+   "perimetre": "Dépenses de transition écologique en 2027",
+   "hypotheses": "Le parti chiffre à 1 Md€ chacun le train, le logement et la restauration de la nature. Les 5,8 Md€ incluent aussi l’agriculture, l’électricité et 0,1 Md€ de bonification de prêts.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équinoxe",
+   "approximatif": false,
+   "citation": "Contre-budget 2027 : Transition écologique",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Équinoxe : contre-budget pour l’année 2027",
+    "url": "https://parti-equinoxe.fr/contre-budget-2027/",
+    "publie": "2026-11-18"
+   }
+  },
+  {
+   "id": "nda-capital",
+   "candidat": "dupont-aignan",
+   "label": "Capital retraite attribué à la naissance",
+   "nature": "depense",
+   "euros": 6000000000,
+   "periode": "annuel",
+   "horizon": "Par an",
+   "perimetre": "Nouveau-nés français",
+   "hypotheses": "Le parti estime le coût annuel de la dotation de 10 000 € à la naissance. Le rendement futur du placement relève d’une autre hypothèse.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Debout la France",
+   "approximatif": true,
+   "citation": "Capital retraite de 10 000 € à la naissance : coût annoncé d’environ 6 milliards d’euros par an",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Debout la France : économie et finances, trente mesures",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "publie": "2022-09-15"
+   }
+  },
+  {
+   "id": "nda-fonds",
+   "candidat": "dupont-aignan",
+   "label": "Fonds d’investissement et de relocalisation",
+   "nature": "depense",
+   "euros": 4000000000,
+   "periode": "annuel",
+   "horizon": "Par an",
+   "perimetre": "Fonds de relocalisation industrielle",
+   "hypotheses": "Dotation annuelle annoncée pour un fonds porté par la Caisse des dépôts.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Debout la France",
+   "approximatif": false,
+   "citation": "10 mesures pour créer et relocaliser 2 millions d’emplois : fonds d’investissement",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Debout la France : économie et finances, trente mesures",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "publie": "2022-09-15"
+   }
+  },
+  {
+   "id": "nda-plan-2031-2032",
+   "candidat": "dupont-aignan",
+   "label": "Économies et recettes nouvelles en 2031-2032",
+   "nature": "trajectoire",
+   "euros": 140000000000,
+   "periode": "annuel",
+   "horizon": "Exercice 2031-2032, hors recettes attendues de la relance",
+   "perimetre": "Finances publiques, exercice 2031–2032",
+   "hypotheses": "Les 100 Md€ d’économies et les 40 Md€ de recettes sont les ressources attendues sur cet exercice. Le tableau retrace la montée en charge et isole les effets de la relance.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Nicolas Dupont-Aignan",
+   "approximatif": false,
+   "citation": "Conférence, présentation du plan de redressement. Cahier PDF, p. 4 et 5, colonne 2031-2032.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Nicolas Dupont-Aignan · présentation du projet économique présidentiel du 12 novembre 2026",
+    "url": "https://www.dupontaignan.fr/actualite/presentation-du-projet-economique-2027/",
+    "publie": "2026-11-12"
+   }
+  },
+  {
+   "id": "philippe-trajectoire",
+   "candidat": "philippe",
+   "label": "Économies annoncées à la fin du quinquennat",
+   "nature": "trajectoire",
+   "euros": 150000000000,
+   "periode": "horizon",
+   "horizon": "Fin du quinquennat ; montant non présenté comme un cumul",
+   "perimetre": "Finances publiques à la fin du quinquennat",
+   "hypotheses": "L’objectif de déficit est inférieur à 2,5 % de la richesse nationale. Le candidat attribue la moitié de l’effort aux dépenses sociales, un quart à l’État et aux collectivités, un quart à la croissance.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Édouard Philippe",
+   "approximatif": true,
+   "citation": "Comment Édouard Philippe va-t-il rétablir les comptes publics ?",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Édouard Philippe : finances publiques",
+    "url": "https://www.edouardphilippe.fr/programme/comptes-publics",
+    "publie": null
+   }
+  },
+  {
+   "id": "philippot-economies",
+   "candidat": "philippot",
+   "label": "Économies annuelles visées dans le tableau",
+   "nature": "economie",
+   "euros": 60000000000,
+   "periode": "annuel",
+   "horizon": "Par an selon le tableau budgétaire",
+   "perimetre": "Finances publiques françaises",
+   "hypotheses": "Sur 60 Md€ attendus, le tableau attribue 15 Md€ à la contribution nette à l’UE. L’introduction du projet cite un autre ordre de grandeur. La fiche reprend le montant du tableau.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Les Patriotes",
+   "approximatif": false,
+   "citation": "PDF, page 9 (pages imprimées 15–16) : tableau des économies annuelles visées",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Les Patriotes : grandes orientations, édition 2026-2027",
+    "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "philippot-recettes",
+   "candidat": "philippot",
+   "label": "Recettes et gains budgétaires projetés",
+   "nature": "recette",
+   "euros": 74800000000,
+   "periode": "annuel",
+   "horizon": "Par an ; projections conditionnées aux hypothèses du projet",
+   "perimetre": "Recettes publiques françaises",
+   "hypotheses": "Le parti compte 3,5 Md€ de droits de douane aujourd’hui affectés à l’Union et 7 Md€ de droits supplémentaires. Son total de 74,8 Md€ inclut aussi une hypothèse de croissance de 3 %.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Les Patriotes",
+   "approximatif": false,
+   "citation": "PDF, page 9 (pages imprimées 15–16) : tableau des recettes annuelles visées",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Les Patriotes : grandes orientations, édition 2026-2027",
+    "url": "https://les-patriotes.fr/wp-content/uploads/2026/09/Projet-pour-la-France-2026-v2.pdf",
+    "publie": null
+   }
+  },
+  {
+   "id": "retailleau-depenses-perimetre",
+   "candidat": "retailleau",
+   "label": "Révision du périmètre des dépenses publiques",
+   "nature": "economie",
+   "euros": 32000000000,
+   "periode": "non-precise",
+   "horizon": "Mesure 119 du plan de finances publiques",
+   "perimetre": "Dépenses d’intervention et fonctionnement de l’État",
+   "hypotheses": "La campagne répartit les 32 Md€ entre transferts au secteur privé (5 Md€), réexamen de trois politiques (13 Md€) et suppression de dispositifs (14 Md€).",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Bruno Retailleau",
+   "approximatif": false,
+   "citation": "Le financement, mesure 119, mise à jour du 12 novembre",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Bruno Retailleau : mesure 119, réexamen des dépenses publiques",
+    "url": "https://www.avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs",
+    "publie": null
+   }
+  },
+  {
+   "id": "retailleau-trajectoire",
+   "candidat": "retailleau",
+   "label": "Économies annoncées en 2032",
+   "nature": "economie",
+   "euros": 197000000000,
+   "periode": "horizon",
+   "horizon": "En 2032 ; montant non présenté comme un cumul",
+   "perimetre": "Ensemble des finances publiques en 2032",
+   "hypotheses": "La campagne destine 146 Md€ à la réduction du déficit et 51 Md€ à la somme qu’elle prévoit de rendre. La cible concerne 2032.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Bruno Retailleau",
+   "approximatif": false,
+   "citation": "L’engagement et le financement",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Bruno Retailleau : trajectoire financière à l’horizon 2032",
+    "url": "https://www.avecretailleau.fr/projet/mesure/la-trajectoire-financiere-du-projet-197-md-dont-146-md-pour",
+    "publie": null
+   }
+  },
+  {
+   "id": "roussel-pacte-investissement",
+   "candidat": "roussel",
+   "label": "Financement du pacte d’investissement",
+   "nature": "financement",
+   "euros": 500000000000,
+   "periode": "pluriannuel",
+   "horizon": "Sur cinq ans",
+   "perimetre": "Emprunt pour l’industrie, le climat et la relance économique",
+   "hypotheses": "Fabien Roussel propose un emprunt de 500 Md€ sur cinq ans via la Caisse des dépôts et Bpifrance. Le discours cite plusieurs objectifs sans chiffrer la part de chacun.",
+   "statut": "enveloppe-non-ventilee",
+   "origine": "annonce",
+   "estimateur": "Parti communiste français, présenté par Fabien Roussel",
+   "approximatif": false,
+   "citation": "Passage sur le pacte d’avenir et de confiance : emprunt de 500 milliards sur cinq ans",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Fabien Roussel : pacte d’investissement présenté à la Fête de l’Huma 31",
+    "url": "https://www.pcf.fr/discours_de_fabien_roussel_fete_huma_31",
+    "publie": "2026-06-02"
+   }
+  },
+  {
+   "id": "ruffin-dividende-climatique",
+   "candidat": "ruffin",
+   "label": "Contribution climatique sur les dividendes",
+   "nature": "recette",
+   "euros": 6000000000,
+   "periode": "annuel",
+   "horizon": "Recettes estimées avec un taux de 2 % sur les dividendes",
+   "perimetre": "Dividendes distribués par les entreprises",
+   "hypotheses": "La campagne retient environ 6 Md€ avec un taux de 2 %. La note 9 renvoie à l’estimation de 6,01 Md€ donnée à l’Assemblée nationale pour cette assiette et ce taux.",
+   "statut": "reliee",
+   "origine": "estimation-externe",
+   "estimateur": "Équipe de François Ruffin, d’après le chiffrage du rapporteur général Thibault Bazin",
+   "approximatif": true,
+   "citation": "Annexe 1 : dividende climatique sur les distributions de dividendes",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "François Ruffin : plan de redressement",
+    "url": "https://nouspresident.fr/plan-de-redressement/",
+    "publie": "2026-10-21"
+   }
+  },
+  {
+   "id": "ruffin-fonds-communs-europe",
+   "candidat": "ruffin",
+   "label": "Contribution proposée au Sovereign Tech Fund européen",
+   "nature": "depense",
+   "euros": 150000000,
+   "periode": "annuel",
+   "horizon": "Par an",
+   "perimetre": "Contribution française aux communs logiciels européens",
+   "hypotheses": "Le cahier propose un financement annuel de projets du Sovereign Tech Fund européen.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "François Ruffin",
+   "approximatif": false,
+   "citation": "Cahier 10, partie 2, proposition 2 sur les communs numériques européens",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "François Ruffin : cahier 10, souverainetés numériques",
+    "url": "https://nouspresident.fr/de-la-colonie-numerique-aux-souverainetes-numeriques/",
+    "publie": "2026-11-17"
+   }
+  },
+  {
+   "id": "ruffin-investissements-2027",
+   "candidat": "ruffin",
+   "label": "Investissements supplémentaires prévus en 2027",
+   "nature": "depense",
+   "euros": 5700000000,
+   "periode": "annuel",
+   "horizon": "Coût supplémentaire pour l’exercice 2027",
+   "perimetre": "Dépenses publiques supplémentaires en 2027",
+   "hypotheses": "L’annexe publie six postes, dont les logements, les bâtiments publics et la sécurité civile. Le total affiché de 5,7 Md€ concerne 2027. La moyenne annoncée sur cinq ans est de 12,6 Md€ par an.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équipe de François Ruffin",
+   "approximatif": false,
+   "citation": "Annexe 2 : total du coût budgétaire supplémentaire en 2027",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "François Ruffin : plan de redressement",
+    "url": "https://nouspresident.fr/plan-de-redressement/",
+    "publie": "2026-10-21"
+   }
+  },
+  {
+   "id": "ruffin-labo",
+   "candidat": "ruffin",
+   "label": "Laboratoire public d’intelligence artificielle",
+   "nature": "depense",
+   "euros": 1000000000,
+   "periode": "annuel",
+   "horizon": "Par an",
+   "perimetre": "Laboratoire public de recherche en intelligence artificielle",
+   "hypotheses": "Le cahier associe cette enveloppe annuelle à une équipe de 500 personnes et à une commande publique.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "François Ruffin",
+   "approximatif": false,
+   "citation": "Notre plan pour une intelligence artificielle souveraine : laboratoire public de recherche",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "François Ruffin : cahier 10, souverainetés numériques",
+    "url": "https://nouspresident.fr/de-la-colonie-numerique-aux-souverainetes-numeriques/",
+    "publie": "2026-11-17"
+   }
+  },
+  {
+   "id": "ruffin-logements-jeunes",
+   "candidat": "ruffin",
+   "label": "Construction de logements étudiants et de jeunes actifs",
+   "nature": "depense",
+   "euros": 8000000000,
+   "periode": "pluriannuel",
+   "horizon": "Investissement additionnel total sur cinq ans",
+   "perimetre": "Étudiants et jeunes actifs",
+   "hypotheses": "Les 8 à 12 Md€ financeraient sur cinq ans un plan de logements pour les jeunes. La cible est de 200 000 places d’ici 2032, dont 150 000 pour les étudiants. Elle s’inscrit dans une politique plus large de logements publics.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équipe de François Ruffin",
+   "approximatif": false,
+   "citation": "Un choc de construction grâce à la mobilisation du foncier public et des friches privées",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "François Ruffin : cahier sur le logement",
+    "url": "https://nouspresident.fr/face-a-la-crise-du-logement/",
+    "publie": "2026-09-24"
+   }
+  },
+  {
+   "id": "ruffin-taxe-patrimoines",
+   "candidat": "ruffin",
+   "label": "Taxe sur les très hauts patrimoines",
+   "nature": "recette",
+   "euros": 18500000000,
+   "periode": "annuel",
+   "horizon": "Montant annuel estimé",
+   "perimetre": "Foyers dont le patrimoine dépasse 100 M€",
+   "hypotheses": "La campagne retient un minimum d’imposition de 2 %, impôts déjà acquittés déduits. Elle passe de 25 Md€ bruts à 18,5 Md€ en appliquant une hypothèse de réaction des contribuables inspirée des travaux de Jakobsen et al.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Équipe de François Ruffin",
+   "approximatif": true,
+   "citation": "Annexe 1 : taxe sur les très hauts patrimoines, dite taxe Zucman",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "François Ruffin : plan de redressement",
+    "url": "https://nouspresident.fr/plan-de-redressement/",
+    "publie": "2026-10-21"
+   }
+  },
+  {
+   "id": "tondelier-fonds-ecoles",
+   "candidat": "tondelier",
+   "label": "Fonds vert pour rénover les écoles",
+   "nature": "depense",
+   "euros": 2000000000,
+   "periode": "annuel",
+   "horizon": "Par an, pour les écoles, collèges et lycées",
+   "perimetre": "Bâtiments des écoles, collèges et lycées de France",
+   "hypotheses": "Le fonds financerait la rénovation du parc scolaire, évalué par la campagne à 130 millions de m². Le livret ne répartit pas la dotation annuelle par type d’établissement.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Campagne de Marine Tondelier",
+   "approximatif": false,
+   "citation": "PDF, page 29 : fonds vert pour l’école",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Les Écologistes : livret de campagne sur l’enfance",
+    "url": "https://lesecologistes.fr/document/1zrfjEXlD1ZXUpT2K7sLiu/livret-enfance-vf.pdf",
+    "publie": "2026-09-17"
+   }
+  },
+  {
+   "id": "tondelier-violences",
+   "candidat": "tondelier",
+   "label": "Loi intégrale contre les violences sexistes et sexuelles",
+   "nature": "depense",
+   "euros": 3000000000,
+   "periode": "non-precise",
+   "horizon": "Enveloppe annoncée ; période non précisée",
+   "perimetre": "Ensemble de la loi contre les violences sexistes et sexuelles",
+   "hypotheses": "Les violences sexuelles sur mineurs entrent dans la loi. Le livret ne donne ni montant propre aux mineurs, ni période pour les 3 Md€.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Campagne de Marine Tondelier",
+   "approximatif": false,
+   "citation": "PDF, page 18 : loi intégrale incluant les violences sexuelles sur mineurs",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Les Écologistes : livret de campagne sur l’enfance",
+    "url": "https://lesecologistes.fr/document/1zrfjEXlD1ZXUpT2K7sLiu/livret-enfance-vf.pdf",
+    "publie": "2026-09-17"
+   }
+  },
+  {
+   "id": "zemmour-economies-2032",
+   "candidat": "zemmour",
+   "label": "Réduction annuelle des dépenses publiques",
+   "nature": "economie",
+   "euros": 280000000000,
+   "periode": "annuel",
+   "horizon": "Objectif annuel à partir de 2032",
+   "perimetre": "Finances publiques à partir de 2032",
+   "hypotheses": "Le candidat destine 140 Md€ par an aux baisses d’impôts et 140 Md€ à la réduction du déficit. Il cite la CSG sur les revenus d’activité parmi les baisses sans lui attribuer la totalité de l’enveloppe.",
+   "statut": "reliee",
+   "origine": "annonce",
+   "estimateur": "Éric Zemmour",
+   "approximatif": false,
+   "citation": "Réponses sur la trajectoire budgétaire, 140 milliards pour chacune des deux affectations.",
+   "revuLe": "2026-11-23",
+   "source": {
+    "titre": "Le JDD · entretien avec Éric Zemmour sur son projet présidentiel et son chiffrage",
+    "url": "https://www.lejdd.fr/politique/eric-zemmour-au-jdd-tout-faire-pour-que-notre-avenir-soit-francais-188724",
+    "publie": "2026-11-15"
+   }
+  }
+ ]
+}

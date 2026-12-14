@@ -1,0 +1,245 @@
+{
+  "id": "philippe-2027",
+  "label": "Horizons — 2027 (É. Philippe)",
+  "election": 2027,
+  "candidat": "Édouard Philippe",
+  "statut": "provisoire",
+  "description": "Mesures du programme publié sur edouardphilippe.fr, relevées par Polradar.",
+  "chiffrageAnnonce": "150 Md€ d'économies à la fin du quinquennat, en niveau annuel. Moitié sur les dépenses sociales (retraites, chômage, arrêts maladie), un quart sur l'État et les collectivités, un quart attendu de la croissance. Objectif : déficit sous 2,5 % du PIB.",
+  "sources": [
+    {
+      "titre": "Édouard Philippe — programme, comptes publics",
+      "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+    },
+    {
+      "titre": "Polradar — mesures d'Édouard Philippe",
+      "url": "https://polradar.fr/candidats/philippe/"
+    },
+    {
+      "titre": "Polradar — budgets des programmes (ODbL)",
+      "url": "https://polradar.fr/budget-programmes/"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "ep27-retraite-65",
+      "template": "retraites",
+      "label": "Retraite à 65 ans et 45 annuités",
+      "enabled": true,
+      "params": {
+        "age": 65,
+        "duree": 180,
+        "vitesseAge": 3,
+        "vitesseDuree": 1
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Polradar — mesures d'Édouard Philippe",
+        "url": "https://polradar.fr/candidats/philippe/"
+      },
+      "note": "Calculé par génération : reprise de la réforme de 2023 puis +3 mois et +1 trimestre par génération jusqu'à 65 ans et 180 trimestres. Le candidat annonce ≈ 30 Md€ « en année pleine » ; le modèle trouve moins, car la durée ne retarde que ceux qui n'ont pas déjà leurs trimestres à l'âge légal.",
+      "annonce": {
+        "montant": 30,
+        "source": {
+          "titre": "AFP via La Gazette France (29/09/2026) : 65 ans et 45 annuités « en moins de 10 ans », « gain chiffré en année pleine d'environ 30 milliards d'euros » ; âge d'annulation de la décote inchangé (67 ans)",
+          "url": "https://www.lagazettefrance.fr/article/age-de-depart-a-65-ans-45-annuites-de-cotisation-edouard-philippe-devoile-son-projet-de-reforme-des-retraites"
+        }
+      }
+    },
+    {
+      "uid": "ep27-production",
+      "template": "impots-production",
+      "label": "Baisse de 50 Md€ des impôts de production",
+      "enabled": true,
+      "params": {
+        "cvae": 100,
+        "cfe": 100,
+        "c3s": 100,
+        "autres": 33,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Polradar — mesures d'Édouard Philippe",
+        "url": "https://polradar.fr/candidats/philippe/"
+      },
+      "annonce": {
+        "montant": -50,
+        "source": {
+          "titre": "Polradar — mesures d'Édouard Philippe",
+          "url": "https://polradar.fr/candidats/philippe/"
+        }
+      },
+      "note": "Seul le montant est publié. 50 Md€ = suppression de la CVAE, de la CFE et de la C3S (17,1 Md€) et un tiers des 116 Md€ d'autres impôts de production. Une partie revient en IS.",
+      "parametres": "reconstitues"
+    },
+    {
+      "uid": "ep27-aides",
+      "template": "aides-entreprises",
+      "label": "Suppression d'autant d'aides publiques jugées improductives",
+      "enabled": true,
+      "params": {
+        "subventions": 52.6,
+        "fiscales": 52.6,
+        "declassees": 52.6,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Polradar — mesures d'Édouard Philippe",
+        "url": "https://polradar.fr/candidats/philippe/"
+      },
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 50,
+        "source": {
+          "titre": "Public Sénat — premier débat des candidats (27/08/2026) : « effaçant 50 milliards d'impôts de production et 50 milliards d'aides aux entreprises »",
+          "url": "https://www.publicsenat.fr/actualites/politique/dette-retraites-fiscalite-que-retenir-du-premier-debat-des-candidats-a-lelection-presidentielle"
+        }
+      },
+      "note": "Reconstitué : 50 Md€ = 52,6 % de chaque catégorie d'aides du Sénat (subventions, dépenses fiscales, déclassées et TVA ; 95 Md€ hors allègements et Bpifrance), faute de liste publiée. Avec 70 % effectivement économisés par défaut. Contrepartie de la baisse de 50 Md€ des impôts de production (« jeu à somme nulle »)."
+    },
+    {
+      "uid": "ep27-epargne-1er-emploi",
+      "template": "capital-jeunes",
+      "label": "Plan d'épargne retraite au premier emploi (500 € versés par l'État)",
+      "enabled": true,
+      "params": {
+        "montant": 500,
+        "beneficiaires": "autre",
+        "effectif": 700
+      },
+      "fiabilite": "hypothese",
+      "source": {
+        "titre": "Polradar — mesures d'Édouard Philippe",
+        "url": "https://polradar.fr/candidats/philippe/"
+      },
+      "note": "Calculé : 500 € par premier emploi. L'effectif de 700 000 premiers emplois par an est une hypothèse à vérifier : aucune statistique publiée n'a été retenue.",
+      "parametres": "publies"
+    },
+    {
+      "uid": "ep27-eco-sociales",
+      "template": "depense-ciblee",
+      "label": "Économies sur les dépenses sociales (moitié des 150 Md€)",
+      "enabled": false,
+      "params": {
+        "montant": -75,
+        "poste": "autres",
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme, comptes publics",
+        "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+      },
+      "note": "Non ventilées, donc désactivées par défaut. La retraite à 65 ans en fait déjà partie : attention au double compte.",
+      "enveloppe": true,
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "ep27-eco-etat",
+      "template": "depense-ciblee",
+      "label": "Économies sur l'État et les collectivités (quart des 150 Md€)",
+      "enabled": false,
+      "params": {
+        "montant": -37.5,
+        "poste": "autres",
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme, comptes publics",
+        "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+      },
+      "note": "Non ventilées, donc désactivées par défaut. Le dernier quart est attendu de la croissance, ce que le modèle ne suppose pas.",
+      "enveloppe": true,
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "ep27-climat",
+      "template": "non-chiffree",
+      "label": "Fonds annuel de 2 Md€ pour l'adaptation climatique (regroupe le fonds Barnier et le Fonds vert)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Polradar — mesures d'Édouard Philippe",
+        "url": "https://polradar.fr/candidats/philippe/"
+      },
+      "note": "Il regroupe des fonds existants : le coût net n'est pas précisé."
+    },
+    {
+      "uid": "ep27-regle-or",
+      "template": "non-chiffree",
+      "label": "Règle d'or budgétaire dans la Constitution, aucun nouvel impôt",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Polradar — mesures d'Édouard Philippe",
+        "url": "https://polradar.fr/candidats/philippe/"
+      }
+    },
+    {
+      "uid": "ep27-impot-jeunes-enfants",
+      "template": "non-chiffree",
+      "label": "Pas d'IR pour les classes moyennes les 3 premières années de l'enfant (réduction de 3 000 € au-delà)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "tracker",
+      "source": {
+        "titre": "Polradar : alléger l'impôt des parents de jeunes enfants",
+        "url": "https://polradar.fr/mesures/philippe-social-impot-jeunes-enfants/"
+      },
+      "note": "Non simulable : la population synthétique ne connaît pas l'âge des enfants."
+    },
+    {
+      "uid": "ep27-chomage",
+      "template": "assurance-chomage",
+      "label": "Indemnisation chômage limitée à 12 mois pour les moins de 50 ans",
+      "enabled": true,
+      "params": {
+        "coefficient": 0.5,
+        "rampe": 3,
+        "modele": "comptable"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme Travail : « Limiter à 12 mois l'indemnisation chômage des moins de 50 ans »",
+        "url": "https://www.edouardphilippe.fr/programme/travail"
+      },
+      "note": "Durée maximale 18 → 12 mois traduite en coefficient 0,75 × 12/18 = 0,5. Raccourcit aussi les droits courts et les 50-54 ans : chiffrage du CAE pris au bas de la fourchette (modèle comptable) pour compenser. Fait partie des 75 Md€ sociaux (enveloppe désactivée)."
+    },
+    {
+      "uid": "ep27-postes",
+      "template": "fonction-publique",
+      "label": "250 000 postes de fonctionnaires en moins sur le quinquennat",
+      "enabled": true,
+      "params": {
+        "postes": -250,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme Comptes publics : « Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat »",
+        "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+      },
+      "note": "Fait partie du quart « État et collectivités » (enveloppe désactivée)."
+    },
+    {
+      "uid": "ep27-carence",
+      "template": "arrets-maladie",
+      "label": "Trois jours de carence pour tous (fonction publique)",
+      "enabled": true,
+      "params": {
+        "carenceFP": 3
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme Comptes publics : « trois jours de carence pour tous »",
+        "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+      },
+      "note": "Calculé pour la fonction publique (1 → 3 jours : 289 M€, inspections générales). Dans le privé, la carence de 3 jours existe déjà mais est souvent compensée par l'employeur : la rendre d'ordre public n'est pas chiffrée."
+    }
+  ]
+}

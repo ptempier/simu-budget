@@ -1,0 +1,58 @@
+{
+  "id": "pecresse-2022",
+  "label": "V. Pécresse — 2022 (historique)",
+  "election": 2022,
+  "candidat": "Valérie Pécresse",
+  "statut": "historique",
+  "description": "Programme 2022 appliqué à la situation de 2025.",
+  "sources": [
+    {
+      "titre": "Institut Montaigne — synthèse Pécresse",
+      "url": "https://www.institutmontaigne.org/presidentielle-2022/valerie-pecresse/synthese"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "vp22-retraite-65",
+      "template": "retraites",
+      "label": "Retraite à 65 ans",
+      "enabled": true,
+      "params": {
+        "age": 65,
+        "vitesseAge": 4
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — synthèse Pécresse",
+        "url": "https://www.institutmontaigne.org/presidentielle-2022/valerie-pecresse/synthese"
+      }
+    },
+    {
+      "uid": "vp22-fonctionnaires",
+      "template": "fonction-publique",
+      "label": "150 000 postes de fonctionnaires en moins",
+      "enabled": true,
+      "params": {
+        "postes": -150,
+        "rampe": 5
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut Montaigne — synthèse Pécresse",
+        "url": "https://www.institutmontaigne.org/presidentielle-2022/valerie-pecresse/synthese"
+      }
+    },
+    {
+      "uid": "vp22-salaires",
+      "template": "non-chiffree",
+      "label": "+10 % de salaire net par baisse des cotisations (jusqu'à 2,2 SMIC)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — synthèse Pécresse",
+        "url": "https://www.institutmontaigne.org/presidentielle-2022/valerie-pecresse/synthese"
+      }
+    }
+  ]
+}

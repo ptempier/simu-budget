@@ -1,0 +1,312 @@
+{
+  "id": "ps-2027",
+  "label": "PS / Place publique — 2027 (R. Glucksmann)",
+  "election": 2027,
+  "candidat": "Raphaël Glucksmann (avec Yannick Jadot)",
+  "statut": "provisoire",
+  "description": "Mesures reprises de déclarations de campagne et de sites de suivi.",
+  "sources": [
+    {
+      "titre": "Glucksmann & Jadot — les 100 premiers jours (livret, nov. 2026)",
+      "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf"
+    },
+    {
+      "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
+      "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+    },
+    {
+      "titre": "Polradar — budgets des programmes (ODbL)",
+      "url": "https://polradar.fr/budget-programmes/"
+    },
+    {
+      "titre": "Elyseescope — taxe Zucman",
+      "url": "https://www.elyseescope.com/questions/raphael-glucksmann-et-la-taxe-zucman-une-condition-centrale-pour-les"
+    },
+    {
+      "titre": "Elyseescope — réforme fiscale travail / héritage",
+      "url": "https://www.elyseescope.com/questions/raphael-glucksmann-sa-reforme-fiscale-pour-equilibrer-travail-et"
+    },
+    {
+      "titre": "Poligraph — montants annoncés (présidentielle 2027)",
+      "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+    },
+    {
+      "titre": "Public Sénat — « Raphaël Glucksmann met 200 milliards sur la table » (09/11/2026)",
+      "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+    },
+    {
+      "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
+      "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "ps27-contrib-exc",
+      "template": "impot-patrimoine",
+      "label": "Contribution exceptionnelle sur les plus hauts patrimoines (une fois)",
+      "enabled": true,
+      "params": {
+        "seuil": 100,
+        "taux": 5,
+        "impotsDejaPayes": 0,
+        "duree": 1
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Public Sénat — « Raphaël Glucksmann met 200 milliards sur la table » (09/11/2026)",
+        "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+      },
+      "annonce": {
+        "montant": 50,
+        "source": {
+          "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
+          "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+        }
+      },
+      "note": "Paramètres publiés (CEPIC) : 5 % des patrimoines de plus de 100 M€, une seule année, produit affecté à un fonds pour la transition. 5 % de ≈1 380 Md€ donnent ≈69 Md€ bruts ; les 50 Md€ annoncés supposent ≈28 % d'évitement, le simulateur en retient 50 % par défaut (réglable).",
+      "parametres": "publies",
+      "references": [
+        {
+          "titre": "Il Foglio (25/11/2026) : CEPIC à 5 % au-delà de 100 M€, une fois, à la place de la taxe Zucman",
+          "url": "https://www.ilfoglio.it/en/world/2026/11/25/news/permanent-wealth-tax-and-levy-on-arrears-gabriel-zucmans-plan-divides-france--414732"
+        }
+      ]
+    },
+    {
+      "uid": "ps27-transition",
+      "template": "depense-ciblee",
+      "label": "Investissement public dans la transition (200 Md€ sur 5 ans)",
+      "enabled": true,
+      "params": {
+        "montant": 40,
+        "poste": "autres",
+        "duree": 5,
+        "instrument": "investissement"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
+        "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+      },
+      "note": "« 200 milliards d'euros d'argent public » sur le quinquennat, engagés par l'ensemble des administrations publiques (État, collectivités, Sécurité sociale) selon Public Sénat. Le livret y range les mesures « vie chère » : chèque énergie exceptionnel (500 € pour 6 millions de familles, 200 € pour 10 millions, soit ≈5 Md€), leasing social (1 million de voitures), 1 million de pompes à chaleur à 1 € par jour, pass mobilité jeunes. Ni le calendrier, ni la part déjà prévue dans les budgets actuels ne sont publiés : 40 Md€ par an supposés entièrement nouveaux.",
+      "references": [
+        {
+          "titre": "Public Sénat — « Raphaël Glucksmann met 200 milliards sur la table » (09/11/2026) : SMIC à 1 502 € net, CEPIC à 5 %, 200 Md€ engagés par l'ensemble des administrations",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+        }
+      ],
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "ps27-secu-civile",
+      "template": "depense-ciblee",
+      "label": "Investissement dans la sécurité civile",
+      "enabled": true,
+      "params": {
+        "montant": 1,
+        "poste": "autres",
+        "duree": 1
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
+        "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "ps27-zucman",
+      "template": "impot-patrimoine",
+      "label": "Taxe Zucman : 2 % minimum sur les patrimoines de plus de 100 M€",
+      "enabled": false,
+      "params": {
+        "rampe": 2,
+        "taux": 2
+      },
+      "fiabilite": "presse",
+      "note": "Glucksmann soutenait la taxe Zucman (2 % au-delà de 100 M€) ; le programme de novembre 2026 la remplace par la contribution exceptionnelle CEPIC, prélevée une fois (Il Foglio, 25/11/2026). Désactivée pour ne pas compter deux fois les mêmes patrimoines.",
+      "annonce": {
+        "montant": 20,
+        "source": {
+          "titre": "Montant relayé par la presse et les sites de suivi, source primaire non retrouvée"
+        }
+      },
+      "parametres": "publies",
+      "source": {
+        "titre": "Il Foglio — « Permanent wealth tax and levy on arrears » (25/11/2026)",
+        "url": "https://www.ilfoglio.it/en/world/2026/11/25/news/permanent-wealth-tax-and-levy-on-arrears-gabriel-zucmans-plan-divides-france--414732"
+      },
+      "references": [
+        {
+          "titre": "Public Sénat — « Raphaël Glucksmann met 200 milliards sur la table » (09/11/2026) : SMIC à 1 502 € net, CEPIC à 5 %, 200 Md€ engagés par l'ensemble des administrations",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+        }
+      ]
+    },
+    {
+      "uid": "ps27-heritage",
+      "template": "droits-succession",
+      "label": "Hausse de la taxation des 1 % des plus gros héritages",
+      "enabled": true,
+      "params": {
+        "cible": "top1",
+        "tauxEffectif": 28,
+        "rampe": 2
+      },
+      "fiabilite": "presse",
+      "annonce": {
+        "montant": 15,
+        "source": {
+          "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
+          "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+        }
+      },
+      "note": "Paramètres publiés : taux marginal porté de 45 % à 50 % au-delà de 2 M€ transmis en ligne directe, réforme du pacte Dutreil, fin de la purge des plus-values latentes au décès ; 15 Md€ selon l'équipe de campagne (non certifié). Le module ne sait pas appliquer un barème : la réforme est approchée par un taux effectif de 28 % sur le 1 % qui hérite le plus (≈8 % aujourd'hui), ce qui donne 15 Md€ avant évitement.",
+      "parametres": "reconstitues",
+      "source": {
+        "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
+        "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+      }
+    },
+    {
+      "uid": "ps27-csg",
+      "template": "csg-taux",
+      "label": "Baisse des prélèvements sur les salaires jusqu'à 3 SMIC (15 Md€)",
+      "enabled": true,
+      "params": {
+        "activite": -1.24,
+        "rampe": 2
+      },
+      "fiabilite": "presse",
+      "annonce": {
+        "montant": -15,
+        "source": {
+          "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
+          "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+        }
+      },
+      "note": "Les 15 Md€ des héritages sont affectés à la baisse des « prélèvements sur les salaires jusqu'à trois fois le Smic ». L'instrument (CSG ou cotisations salariales) et la dégressivité ne sont pas publiés : approché par 1,24 point de CSG sur tous les revenus d'activité (12,1 Md€ le point). Une partie revient en impôt sur le revenu.",
+      "parametres": "reconstitues",
+      "source": {
+        "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
+        "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+      }
+    },
+    {
+      "uid": "ps27-smic",
+      "template": "smic",
+      "label": "SMIC à 1 600 € net en 2 ans",
+      "enabled": true,
+      "params": {
+        "hausse": 2.5,
+        "anneesMontee": 2
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
+        "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+      },
+      "note": "1 600 € net en deux ans. Le SMIC net est à 1 502 € au 1er janvier 2027 (annonce du Premier ministre, Public Sénat) : +6,5 % en nominal, dont ≈4 points viendraient de la revalorisation automatique sur deux ans (inflation à 2 %). Coup de pouce au-delà de la référence ≈2,5 %. L'ancienne valeur (+11 %) partait du SMIC de 2025.",
+      "references": [
+        {
+          "titre": "Public Sénat — « Raphaël Glucksmann met 200 milliards sur la table » (09/11/2026) : SMIC à 1 502 € net, CEPIC à 5 %, 200 Md€ engagés par l'ensemble des administrations",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+        }
+      ]
+    },
+    {
+      "uid": "ps27-violences",
+      "template": "depense-ciblee",
+      "label": "Plan contre les violences conjugales",
+      "enabled": true,
+      "params": {
+        "montant": 1,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Glucksmann — programme de candidature (09/11/2026), via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "ps27-superprofits",
+      "template": "non-chiffree",
+      "label": "Taxe européenne sur les superprofits pétroliers et gaziers",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
+        "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+      },
+      "note": "Défendue « au niveau européen » : pas d'effet direct sur le budget national modélisé."
+    },
+    {
+      "uid": "ps27-aviation",
+      "template": "recette-ciblee",
+      "label": "Fin de l'exonération de taxe sur le carburant des vols intérieurs",
+      "enabled": true,
+      "params": {
+        "montant": 0.3,
+        "poste": "autresImpots"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
+        "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
+      },
+      "note": "Livret : fin des exonérations fiscales sur le carburant des vols intérieurs dès les 100 premiers jours, hausse de la taxe sur les billets d'avion. Montant : chiffrage du ministère, ≈300 M€ pour les vols intérieurs métropolitains (QE 89260 ; autant pour l'outre-mer, non retenu faute de précision). Hausse de la taxe sur les billets non chiffrée.",
+      "references": [
+        {
+          "titre": "Assemblée nationale, réponse ministérielle à la question écrite n° 89260 : ≈300 M€ pour les vols intérieurs métropolitains, ≈300 M€ outre-mer",
+          "url": "https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE89260.pdf"
+        }
+      ],
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "ps27-defense-ue",
+      "template": "non-chiffree",
+      "label": "Fonds européen de défense de 500 Md€ par emprunt commun",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Glucksmann — programme de candidature (09/11/2026), via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Échelon européen : pas d'effet direct sur le budget national modélisé."
+    },
+    {
+      "uid": "ps27-pfu",
+      "template": "ir-bareme",
+      "label": "Imposition des revenus du capital alignée sur celle du travail (fin du prélèvement forfaitaire unique)",
+      "enabled": true,
+      "params": {
+        "capital": "bareme"
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
+        "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+      },
+      "note": "Calculé : la fin du prélèvement forfaitaire unique est simulée comme l'option « revenus du capital au barème » du module IR, sur la micro-simulation calée sur la DGFiP (la même que pour LFI). Le programme ne précise pas le traitement des abattements : l'option retenue est le barème sans abattement spécifique. Une partie du gain disparaît par les réactions des contribuables (paramètre « Part du gain perdue », 50 % par défaut)."
+    },
+    {
+      "uid": "ps27-enseignants",
+      "template": "non-chiffree",
+      "label": "Revalorisation continue du salaire de tous les enseignants sur 5 ans",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Votons 2027 — programme de Raphaël Glucksmann (mesures citées d'après le programme de Place publique)",
+        "url": "https://votons-2027.fr/candidats/glucksmann/programme"
+      },
+      "note": "Ni montant ni calendrier publiés."
+    }
+  ],
+  "chiffrageAnnonce": "Livret de novembre 2026 : 200 Md€ d'argent public pour la transition sur 5 ans ; contribution exceptionnelle (CEPIC) de 5 % sur les patrimoines de plus de 100 M€, prélevée une fois, annoncée à 50 Md€ ; objectif affiché de stabiliser la dette à l'horizon 2032. Réforme des héritages chiffrée à 15 Md€ par l'équipe de campagne, affectée à la baisse des prélèvements sur les salaires. Aucun tableau budgétaire d'ensemble publié."
+}

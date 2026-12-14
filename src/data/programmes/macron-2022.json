@@ -1,0 +1,61 @@
+{
+  "id": "macron-2022",
+  "label": "E. Macron — 2022 (historique)",
+  "election": 2022,
+  "candidat": "Emmanuel Macron",
+  "statut": "historique",
+  "description": "Programme 2022 appliqué à la situation de 2025. Certaines mesures ont depuis été mises en œuvre (suppression de la redevance, première moitié de la suppression de la CVAE, retraite à 64 ans) : seul ce qui reste à faire est chiffré.",
+  "sources": [
+    {
+      "titre": "Institut Montaigne — Présidentielle 2022",
+      "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-demmanuel-macron"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "em22-retraite-65",
+      "template": "retraites",
+      "label": "Retraite à 65 ans",
+      "enabled": true,
+      "params": {
+        "age": 65,
+        "vitesseAge": 4
+      },
+      "fiabilite": "officiel",
+      "note": "La réforme de 2023 a finalement retenu 64 ans.",
+      "source": {
+        "titre": "Institut Montaigne — Présidentielle 2022",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-demmanuel-macron"
+      }
+    },
+    {
+      "uid": "em22-cvae",
+      "template": "impots-production",
+      "label": "Suppression de la CVAE (part restante)",
+      "enabled": true,
+      "params": {
+        "cvae": 100,
+        "rampe": 2
+      },
+      "fiabilite": "hypothese",
+      "note": "Appliquée au produit 2025 de la CVAE (3,7 Md€), dont une partie revient en impôt sur les sociétés.",
+      "parametres": "publies",
+      "source": {
+        "titre": "Institut Montaigne — Présidentielle 2022",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-demmanuel-macron"
+      }
+    },
+    {
+      "uid": "em22-rsa",
+      "template": "non-chiffree",
+      "label": "RSA conditionné à 15 à 20 h d'activité",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — Présidentielle 2022",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-demmanuel-macron"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1035 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`golden > attal-2027 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.88,
+    "deficit": 5.74,
+    "dette": 127.79,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.81,
+    "deficit": 6.77,
+    "dette": 141.94,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.82,
+    "deficit": 8.08,
+    "dette": 156.81,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.81,
+    "deficit": 9.56,
+    "dette": 173.66,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.81,
+    "deficit": 11.82,
+    "dette": 198.12,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.81,
+    "deficit": 15,
+    "dette": 232.54,
+  },
+]
+`;
+
+exports[`golden > attal-2027 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.88,
+    "deficit": 6.13,
+    "dette": 130.36,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.81,
+    "deficit": 7.91,
+    "dette": 149.93,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.82,
+    "deficit": 10.61,
+    "dette": 174.83,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.81,
+    "deficit": 14.66,
+    "dette": 209.83,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.81,
+    "deficit": 22.64,
+    "dette": 270.36,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.81,
+    "deficit": 41.35,
+    "dette": 387.3,
+  },
+]
+`;
+
+exports[`golden > lepen-2022 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.57,
+    "deficit": 6.89,
+    "dette": 130.43,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.75,
+    "deficit": 8.73,
+    "dette": 153.03,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.77,
+    "deficit": 10.63,
+    "dette": 177.16,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.76,
+    "deficit": 12.96,
+    "dette": 204.98,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.76,
+    "deficit": 16.62,
+    "dette": 244.29,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.76,
+    "deficit": 22.32,
+    "dette": 300.95,
+  },
+]
+`;
+
+exports[`golden > lepen-2022 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.57,
+    "deficit": 7.29,
+    "dette": 133.03,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.75,
+    "deficit": 10.12,
+    "dette": 161.79,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.77,
+    "deficit": 14.14,
+    "dette": 199.07,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.76,
+    "deficit": 21.02,
+    "dette": 254.35,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.76,
+    "deficit": 36.75,
+    "dette": 357.73,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.76,
+    "deficit": 86.42,
+    "dette": 600.8,
+  },
+]
+`;
+
+exports[`golden > lfi-2027 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.67,
+    "deficit": 7.09,
+    "dette": 130.92,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.91,
+    "deficit": 9.01,
+    "dette": 154.86,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.92,
+    "deficit": 10.91,
+    "dette": 180.04,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.91,
+    "deficit": 13.25,
+    "dette": 208.7,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.91,
+    "deficit": 16.97,
+    "dette": 248.94,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.9,
+    "deficit": 22.83,
+    "dette": 306.95,
+  },
+]
+`;
+
+exports[`golden > lfi-2027 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.64,
+    "deficit": 7.6,
+    "dette": 133.8,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.9,
+    "deficit": 10.65,
+    "dette": 164.85,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.91,
+    "deficit": 14.92,
+    "dette": 204.86,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.91,
+    "deficit": 22.45,
+    "dette": 264.56,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.9,
+    "deficit": 40.26,
+    "dette": 378.24,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.89,
+    "deficit": 100.41,
+    "dette": 658.29,
+  },
+]
+`;
+
+exports[`golden > macron-2022 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.78,
+    "deficit": 6.05,
+    "dette": 128.4,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.86,
+    "deficit": 7.05,
+    "dette": 144.45,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.78,
+    "deficit": 8.42,
+    "dette": 160.16,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.78,
+    "deficit": 10.07,
+    "dette": 178.54,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.79,
+    "deficit": 12.57,
+    "dette": 205.3,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.79,
+    "deficit": 16.15,
+    "dette": 243.24,
+  },
+]
+`;
+
+exports[`golden > macron-2022 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.78,
+    "deficit": 6.43,
+    "dette": 130.98,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.86,
+    "deficit": 8.25,
+    "dette": 152.63,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.78,
+    "deficit": 11.11,
+    "dette": 178.93,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.78,
+    "deficit": 15.61,
+    "dette": 216.91,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.79,
+    "deficit": 24.65,
+    "dette": 283.61,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.79,
+    "deficit": 46.83,
+    "dette": 416.52,
+  },
+]
+`;
+
+exports[`golden > melenchon-2022 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.35,
+    "deficit": 7.59,
+    "dette": 131.98,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.73,
+    "deficit": 9.89,
+    "dette": 159.75,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.74,
+    "deficit": 12.1,
+    "dette": 189.16,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.73,
+    "deficit": 14.94,
+    "dette": 223.27,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.73,
+    "deficit": 19.53,
+    "dette": 271.51,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.72,
+    "deficit": 27.1,
+    "dette": 342.6,
+  },
+]
+`;
+
+exports[`golden > melenchon-2022 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.35,
+    "deficit": 8,
+    "dette": 134.59,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.73,
+    "deficit": 11.45,
+    "dette": 169.01,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.74,
+    "deficit": 16.29,
+    "dette": 213.7,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.73,
+    "deficit": 25.2,
+    "dette": 282.04,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.73,
+    "deficit": 47.58,
+    "dette": 417.19,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.72,
+    "deficit": 133.5,
+    "dette": 782.27,
+  },
+]
+`;
+
+exports[`golden > pecresse-2022 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.86,
+    "deficit": 5.85,
+    "dette": 128.05,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.88,
+    "deficit": 6.65,
+    "dette": 142.39,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.8,
+    "deficit": 7.89,
+    "dette": 156.17,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.8,
+    "deficit": 9.37,
+    "dette": 172.24,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.8,
+    "deficit": 11.6,
+    "dette": 195.93,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.8,
+    "deficit": 14.71,
+    "dette": 229.47,
+  },
+]
+`;
+
+exports[`golden > pecresse-2022 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.86,
+    "deficit": 6.23,
+    "dette": 130.63,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.88,
+    "deficit": 7.81,
+    "dette": 150.44,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.8,
+    "deficit": 10.41,
+    "dette": 174.27,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.8,
+    "deficit": 14.41,
+    "dette": 208.34,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.8,
+    "deficit": 22.19,
+    "dette": 267.41,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.8,
+    "deficit": 40.23,
+    "dette": 381.04,
+  },
+]
+`;
+
+exports[`golden > philippe-2027 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.9,
+    "deficit": 5.77,
+    "dette": 127.97,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.89,
+    "deficit": 6.5,
+    "dette": 141.7,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.82,
+    "deficit": 7.44,
+    "dette": 154.01,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.79,
+    "deficit": 8.71,
+    "dette": 167.62,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.79,
+    "deficit": 10.7,
+    "dette": 188.29,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.79,
+    "deficit": 13.42,
+    "dette": 217.69,
+  },
+]
+`;
+
+exports[`golden > philippe-2027 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.9,
+    "deficit": 6.15,
+    "dette": 130.54,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.89,
+    "deficit": 7.64,
+    "dette": 149.72,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.82,
+    "deficit": 9.89,
+    "dette": 171.88,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.79,
+    "deficit": 13.47,
+    "dette": 202.61,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.79,
+    "deficit": 20.36,
+    "dette": 255.82,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.79,
+    "deficit": 35.66,
+    "dette": 355.78,
+  },
+]
+`;
+
+exports[`golden > ps-2027 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.31,
+    "deficit": 6.39,
+    "dette": 128.11,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.93,
+    "deficit": 7.2,
+    "dette": 145.89,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.8,
+    "deficit": 8.46,
+    "dette": 161.47,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.8,
+    "deficit": 10.08,
+    "dette": 179.73,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.8,
+    "deficit": 12.53,
+    "dette": 206.2,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.8,
+    "deficit": 16.05,
+    "dette": 243.66,
+  },
+]
+`;
+
+exports[`golden > ps-2027 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.3,
+    "deficit": 6.77,
+    "dette": 130.66,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.93,
+    "deficit": 8.43,
+    "dette": 154.15,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.8,
+    "deficit": 11.23,
+    "dette": 180.6,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.8,
+    "deficit": 15.79,
+    "dette": 219.02,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.8,
+    "deficit": 24.98,
+    "dette": 286.61,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.8,
+    "deficit": 47.75,
+    "dette": 422.05,
+  },
+]
+`;
+
+exports[`golden > reference / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.8,
+    "deficit": 6.03,
+    "dette": 128.34,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.8,
+    "deficit": 7.28,
+    "dette": 144.64,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.8,
+    "deficit": 8.77,
+    "dette": 162.01,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.8,
+    "deficit": 10.5,
+    "dette": 181.93,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.8,
+    "deficit": 13.13,
+    "dette": 210.5,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.8,
+    "deficit": 16.94,
+    "dette": 250.89,
+  },
+]
+`;
+
+exports[`golden > reference / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.8,
+    "deficit": 6.41,
+    "dette": 130.92,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.8,
+    "deficit": 8.47,
+    "dette": 152.8,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.8,
+    "deficit": 11.52,
+    "dette": 180.9,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.8,
+    "deficit": 16.26,
+    "dette": 221.11,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.8,
+    "deficit": 25.95,
+    "dette": 291.9,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.8,
+    "deficit": 50.47,
+    "dette": 435.35,
+  },
+]
+`;
+
+exports[`golden > retailleau-2027 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.83,
+    "deficit": 4.71,
+    "dette": 127.13,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.27,
+    "deficit": 3.76,
+    "dette": 129.04,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.17,
+    "deficit": 4.06,
+    "dette": 128.5,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.17,
+    "deficit": 4.36,
+    "dette": 127.81,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.17,
+    "deficit": 4.95,
+    "dette": 130.33,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.17,
+    "deficit": 5.66,
+    "dette": 135.99,
+  },
+]
+`;
+
+exports[`golden > retailleau-2027 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.74,
+    "deficit": 5.34,
+    "dette": 130.07,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.24,
+    "deficit": 5.33,
+    "dette": 139.36,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.16,
+    "deficit": 6.58,
+    "dette": 149.28,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.16,
+    "deficit": 8.14,
+    "dette": 162.56,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.16,
+    "deficit": 10.81,
+    "dette": 185.33,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.16,
+    "deficit": 15.34,
+    "dette": 222.95,
+  },
+]
+`;
+
+exports[`golden > rn-2027 / central 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.76,
+    "deficit": 5.94,
+    "dette": 127.96,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.77,
+    "deficit": 7.22,
+    "dette": 144.08,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.78,
+    "deficit": 8.63,
+    "dette": 161.09,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.78,
+    "deficit": 10.22,
+    "dette": 180.13,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.77,
+    "deficit": 12.68,
+    "dette": 207.21,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.77,
+    "deficit": 16.22,
+    "dette": 245.24,
+  },
+]
+`;
+
+exports[`golden > rn-2027 / prudent 1`] = `
+[
+  {
+    "annee": 2025,
+    "chomage": 7.7,
+    "deficit": 5.07,
+    "dette": 115.68,
+  },
+  {
+    "annee": 2030,
+    "chomage": 7.65,
+    "deficit": 6.75,
+    "dette": 131.67,
+  },
+  {
+    "annee": 2035,
+    "chomage": 7.74,
+    "deficit": 9.16,
+    "dette": 156.46,
+  },
+  {
+    "annee": 2040,
+    "chomage": 7.75,
+    "deficit": 12.55,
+    "dette": 188.28,
+  },
+  {
+    "annee": 2045,
+    "chomage": 7.75,
+    "deficit": 18.05,
+    "dette": 234.17,
+  },
+  {
+    "annee": 2050,
+    "chomage": 7.75,
+    "deficit": 29.78,
+    "dette": 316.59,
+  },
+  {
+    "annee": 2055,
+    "chomage": 7.74,
+    "deficit": 62.07,
+    "dette": 492.86,
+  },
+]
+`;

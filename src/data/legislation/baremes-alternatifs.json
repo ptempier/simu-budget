@@ -1,0 +1,46 @@
+[
+  {
+    "id": "lfi-i316-2026",
+    "label": "LFI : 14 tranches de 5 % à 70 % (amendement I-316 au PLF 2027)",
+    "bareme": [
+      { "seuil": 0, "taux": 0 },
+      { "seuil": 10653, "taux": 0.05 },
+      { "seuil": 15967, "taux": 0.10 },
+      { "seuil": 21294, "taux": 0.15 },
+      { "seuil": 28743, "taux": 0.20 },
+      { "seuil": 32968, "taux": 0.25 },
+      { "seuil": 36159, "taux": 0.275 },
+      { "seuil": 39652, "taux": 0.325 },
+      { "seuil": 45791, "taux": 0.40 },
+      { "seuil": 63893, "taux": 0.45 },
+      { "seuil": 104291, "taux": 0.50 },
+      { "seuil": 146015, "taux": 0.55 },
+      { "seuil": 261173, "taux": 0.65 },
+      { "seuil": 400000, "taux": 0.70 }
+    ],
+    "source": { "titre": "Amendement LFI I-316 (PLF 2027, 7/10/2026), barème par part relevé par L'Atelier insoumis", "url": "https://atelier-insoumis.fr/blog/programme-lfi-impot-sur-le-revenu-14-tranches/" },
+    "note": "Le livre « L'Avenir en commun 2027 » ne fixe ni taux ni seuils ; ce barème est celui du dernier amendement du groupe. Seuils de revenus 2026 appliqués aux revenus 2024. La clause « pas de hausse jusqu'à 4 000 € net par mois » n'est pas modélisée (source non primaire, à vérifier)."
+  },
+  {
+    "id": "lfi-2022",
+    "label": "LFI : 14 tranches de 1 % à 90 % (programme 2022)",
+    "bareme": [
+      { "seuil": 0, "taux": 0.01 },
+      { "seuil": 10292, "taux": 0.05 },
+      { "seuil": 15438, "taux": 0.10 },
+      { "seuil": 20584, "taux": 0.15 },
+      { "seuil": 27789, "taux": 0.20 },
+      { "seuil": 30876, "taux": 0.25 },
+      { "seuil": 33964, "taux": 0.30 },
+      { "seuil": 38081, "taux": 0.35 },
+      { "seuil": 44256, "taux": 0.40 },
+      { "seuil": 61752, "taux": 0.45 },
+      { "seuil": 102921, "taux": 0.50 },
+      { "seuil": 144089, "taux": 0.55 },
+      { "seuil": 267594, "taux": 0.60 },
+      { "seuil": 411683, "taux": 0.90 }
+    ],
+    "source": { "titre": "Barème LFI 2022 (amendement au PLF 2022), relevé par ToutSurMesFinances", "url": "https://www.toutsurmesfinances.com/impots/programme-nouveau-front-populaire-impots.html" },
+    "note": "Seuils de 2022, non réindexés. Source secondaire : à vérifier sur le texte de l'amendement."
+  }
+]

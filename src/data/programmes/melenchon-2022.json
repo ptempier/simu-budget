@@ -1,0 +1,101 @@
+{
+  "id": "melenchon-2022",
+  "label": "J.-L. Mélenchon — 2022 (historique)",
+  "election": 2022,
+  "candidat": "Jean-Luc Mélenchon",
+  "statut": "historique",
+  "description": "Programme 2022 (« L'Avenir en commun ») appliqué à la situation de 2025.",
+  "chiffrageAnnonce": "Chiffrage du candidat (2022, à vérifier) : ≈ 250 Md€ de dépenses nouvelles et 267 Md€ de recettes sur le quinquennat.",
+  "sources": [
+    {
+      "titre": "Institut Montaigne — retraite à 60 ans (2022)",
+      "url": "https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/retablir-la-retraite-a-60-ans-apres-40-ans-annees-de-cotisation/"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "jlm22-retraite-60",
+      "template": "retraites",
+      "label": "Retraite à 60 ans après 40 annuités",
+      "enabled": true,
+      "params": {
+        "age": 60,
+        "duree": 160
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — retraite à 60 ans (2022)",
+        "url": "https://www.institutmontaigne.org/presidentielle-2022/jean-luc-melenchon/retablir-la-retraite-a-60-ans-apres-40-ans-annees-de-cotisation/"
+      }
+    },
+    {
+      "uid": "jlm22-isf",
+      "template": "impot-patrimoine",
+      "label": "Rétablissement de l'ISF",
+      "enabled": true,
+      "params": {
+        "forme": "isf",
+        "remplaceIFI": "oui",
+        "evitement": 0
+      },
+      "fiabilite": "hypothese",
+      "note": "Barème de l'ISF 2017, calé sur son rendement observé (4,2 Md€, soit 5,3 Md€ de 2025), moins les 2,3 Md€ de l'IFI qu'il remplace. Évitement à 0 : déjà dans le rendement observé.",
+      "parametres": "publies",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      }
+    },
+    {
+      "uid": "jlm22-gaj",
+      "template": "revenu-universel",
+      "label": "Garantie d'autonomie pour les jeunes (1 063 €/mois)",
+      "enabled": true,
+      "params": {
+        "montant": 1063,
+        "population": 1.5,
+        "substitution": 0,
+        "rampe": 2
+      },
+      "fiabilite": "hypothese",
+      "note": "Population éligible inconnue : 1,5 million est une hypothèse à ajuster. Version différentielle non modélisée.",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      }
+    },
+    {
+      "uid": "jlm22-smic",
+      "template": "non-chiffree",
+      "label": "SMIC à 1 400 € net (niveau déjà dépassé en 2026)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      }
+    },
+    {
+      "uid": "jlm22-ir",
+      "template": "ir-bareme",
+      "label": "Impôt sur le revenu à 14 tranches (1 % à 90 %)",
+      "enabled": true,
+      "params": {
+        "variante": "lfi-2022",
+        "seuilsPct": 10
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Barème LFI 2022 (ToutSurMesFinances)",
+        "url": "https://www.toutsurmesfinances.com/impots/programme-nouveau-front-populaire-impots.html"
+      },
+      "annonce": {
+        "montant": 5,
+        "source": {
+          "titre": "L'Atelier insoumis : barème à 14 tranches (amendements I-1648 et I-316)",
+          "url": "https://atelier-insoumis.fr/blog/programme-lfi-impot-sur-le-revenu-14-tranches/"
+        },
+        "note": "5 Md€ de recettes nettes annoncés par Éric Coquerel (mars 2022)."
+      },
+      "note": "Seuils de 2022 relevés de 10 % (revalorisation du barème légal entre les revenus 2022 et 2024)."
+    }
+  ]
+}

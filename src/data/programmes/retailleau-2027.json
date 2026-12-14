@@ -1,0 +1,1109 @@
+{
+  "id": "retailleau-2027",
+  "label": "LR — 2027 (B. Retailleau)",
+  "election": 2027,
+  "candidat": "Bruno Retailleau",
+  "statut": "provisoire",
+  "description": "Plan de 197 Md€ présenté le 12/10/2026, ventilé par poste d'après LCP, l'AFP et L'Opinion (via Metahodos) : État 96, social 91, collectivités 10 ; 146 pour le déficit, 51 de baisses de prélèvements (21 ménages, 30 entreprises). Mesures numérotées de avecretailleau.fr, relevées par Polradar.",
+  "chiffrageAnnonce": "197 Md€ d'économies en 2032 : État 96 (dont 25 pour 400 000 départs non remplacés), social 91 (dont retraites 42, chômage et solidarité 30), collectivités 10. 146 Md€ réduisent le déficit, 51 sont rendus (21 aux ménages, 30 aux entreprises). Trajectoire en niveau annuel : 12 Md€ en 2027, 58 en 2028, 95 en 2029, 131 en 2030, 169 en 2031, 197 en 2032 (L'Opinion). L'AFP parle au contraire d'économies « cumulées » jusqu'en 2032 : non tranché.",
+  "sources": [
+    {
+      "titre": "LCP — Retailleau présente un plan d'économies de 197 Md€ (12/10/2026)",
+      "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
+    },
+    {
+      "titre": "Metahodos, d'après L'Opinion — économiser 197 Md€ d'ici 2032 : ventilation LR (18/11/2026)",
+      "url": "https://metahodos.fr/2026/11/18/economiser-197-milliards-divi-2032/"
+    },
+    {
+      "titre": "Bruno Retailleau — trajectoire financière 2032 (197 Md€ dont 146 pour le déficit)",
+      "url": "https://www.avecretailleau.fr/projet/mesure/la-trajectoire-financiere-du-projet-197-md-dont-146-md-pour"
+    },
+    {
+      "titre": "Bruno Retailleau — mesure 102, services publics et IA",
+      "url": "https://www.avecretailleau.fr/projet/mesure/simplifier-les-demarches-et-reduire-les-taches"
+    },
+    {
+      "titre": "Bruno Retailleau — mesure 119, réexamen des dépenses publiques",
+      "url": "https://www.avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+    },
+    {
+      "titre": "Polradar — budgets des programmes (ODbL)",
+      "url": "https://polradar.fr/budget-programmes/"
+    },
+    {
+      "titre": "votons-2027 — programme économie",
+      "url": "https://votons-2027.fr/candidats/retailleau/programme/economie"
+    },
+    {
+      "titre": "France-Vote",
+      "url": "https://www.france-vote.fr/actualites/programme-bruno-retailleau-2027"
+    },
+    {
+      "titre": "Poligraph — montants annoncés (présidentielle 2027)",
+      "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "lr27-departs",
+      "template": "fonction-publique",
+      "label": "400 000 départs à la retraite non remplacés d'ici 2032",
+      "enabled": true,
+      "params": {
+        "postes": -400,
+        "rampe": 6
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "LCP — Retailleau présente un plan d'économies de 197 Md€ (12/10/2026)",
+        "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
+      },
+      "parametres": "publies",
+      "annonce": {
+        "montant": 25,
+        "source": {
+          "titre": "Metahodos, d'après L'Opinion — économiser 197 Md€ d'ici 2032 : ventilation LR (18/11/2026)",
+          "url": "https://metahodos.fr/2026/11/18/economiser-197-milliards-divi-2032/"
+        },
+        "note": "« 25 milliards d'euros pour les seuls départs non remplacés »."
+      },
+      "note": "Calculé : 400 000 postes × coût moyen employeur (55 k€ par défaut, réglable). Fait partie des 56 Md€ « fonctionnaires et fonctionnement de l'État »."
+    },
+    {
+      "uid": "lr27-ia",
+      "template": "depense-ciblee",
+      "label": "Services publics et IA : économies à terme",
+      "enabled": false,
+      "params": {
+        "montant": -15,
+        "poste": "fonctionPublique",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 102, services publics et IA",
+        "url": "https://www.avecretailleau.fr/projet/mesure/simplifier-les-demarches-et-reduire-les-taches"
+      },
+      "note": "Mesure 102 : ≈15 Md€ à terme (masse salariale 7,5, achats 4, fraude 3 à 4). Absente de la ventilation des 56 Md€ remise à la presse et recoupant les départs non remplacés et la fraude : désactivée pour éviter un double compte.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-agences",
+      "template": "operateurs",
+      "label": "Agences et opérateurs",
+      "enabled": true,
+      "params": {
+        "moyens": 27,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
+        "url": "https://acteurspublics.fr/articles/agences-effectifs-temps-de-travail-le-plan-de-bruno-retailleau-pour-amaigrir-letat-cela-na-jamais-tue-personne-bruno-retailleau-veut-faire-travailler-davantage-le/"
+      },
+      "note": "Reconstitué : 7,5 Md€ = 27 % des ≈ 27,5 Md€ de charges de personnel et de fonctionnement des opérateurs (Sénat, 2025). Les deux lignes « Agences et opérateurs » et « Contrats non renouvelés (opérateurs) » réunies retirent 45 % de ces moyens, bien au-delà des 20 % des fonctions support que le Sénat juge « très volontaristes » (540 M€) : elles supposent d'abandonner des missions. Montée en charge sur 5 ans (2032 chez le candidat).",
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 7.5,
+        "source": {
+          "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
+          "url": "https://acteurspublics.fr/articles/agences-effectifs-temps-de-travail-le-plan-de-bruno-retailleau-pour-amaigrir-letat-cela-na-jamais-tue-personne-bruno-retailleau-veut-faire-travailler-davantage-le/"
+        },
+        "anneeEuros": 2032
+      },
+      "references": [
+        {
+          "titre": "Sénat, commission d'enquête sur les agences de l'État (rapport n° 807, juillet 2025) : 8 % des charges de personnel et de fonctionnement des opérateurs = 2,2 Md€ ; 20 % des fonctions support = 540 M€",
+          "url": "https://www.senat.fr/rap/r24-807-1/r24-807-1-syn.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "lr27-contrats",
+      "template": "operateurs",
+      "label": "Contrats non renouvelés et départs volontaires (opérateurs)",
+      "enabled": true,
+      "params": {
+        "moyens": 18,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
+        "url": "https://acteurspublics.fr/articles/agences-effectifs-temps-de-travail-le-plan-de-bruno-retailleau-pour-amaigrir-letat-cela-na-jamais-tue-personne-bruno-retailleau-veut-faire-travailler-davantage-le/"
+      },
+      "note": "Reconstitué : 5 Md€ = 18 % des mêmes charges (Sénat, 2025). Les deux lignes « Agences et opérateurs » et « Contrats non renouvelés (opérateurs) » réunies retirent 45 % de ces moyens, bien au-delà des 20 % des fonctions support que le Sénat juge « très volontaristes » (540 M€) : elles supposent d'abandonner des missions. Montée en charge sur 5 ans (2032 chez le candidat).",
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 5,
+        "source": {
+          "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
+          "url": "https://acteurspublics.fr/articles/agences-effectifs-temps-de-travail-le-plan-de-bruno-retailleau-pour-amaigrir-letat-cela-na-jamais-tue-personne-bruno-retailleau-veut-faire-travailler-davantage-le/"
+        },
+        "anneeEuros": 2032
+      },
+      "references": [
+        {
+          "titre": "Sénat, commission d'enquête sur les agences de l'État (rapport n° 807, juillet 2025) : 8 % des charges de personnel et de fonctionnement des opérateurs = 2,2 Md€ ; 20 % des fonctions support = 540 M€",
+          "url": "https://www.senat.fr/rap/r24-807-1/r24-807-1-syn.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "lr27-base-zero",
+      "template": "depense-ciblee",
+      "label": "Budget base zéro sur les interventions de l'État",
+      "enabled": true,
+      "params": {
+        "montant": -11.5,
+        "poste": "autres",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
+        "url": "https://acteurspublics.fr/articles/agences-effectifs-temps-de-travail-le-plan-de-bruno-retailleau-pour-amaigrir-letat-cela-na-jamais-tue-personne-bruno-retailleau-veut-faire-travailler-davantage-le/"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-doublons",
+      "template": "depense-ciblee",
+      "label": "Doublons État-collectivités",
+      "enabled": true,
+      "params": {
+        "montant": -4,
+        "poste": "autres",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
+        "url": "https://acteurspublics.fr/articles/agences-effectifs-temps-de-travail-le-plan-de-bruno-retailleau-pour-amaigrir-letat-cela-na-jamais-tue-personne-bruno-retailleau-veut-faire-travailler-davantage-le/"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-absenteisme",
+      "template": "arrets-maladie",
+      "label": "Absentéisme dans la fonction publique : trois jours de carence",
+      "enabled": true,
+      "params": {
+        "carenceFP": 3,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 3",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "annonce": {
+        "montant": 3,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 3",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "note": "3 Md€ pour « trois jours de carence, autorisations d'absence » (Cour des comptes 2023, DGAFP)."
+      },
+      "note": "Seuls les trois jours de carence sont calculés (chiffrage des inspections générales : 289 M€). La réduction des autorisations d'absence n'est pas détaillée par le candidat : elle n'est pas simulée."
+    },
+    {
+      "uid": "lr27-perimetre-prive",
+      "template": "depense-ciblee",
+      "label": "Périmètre : confier au privé ce qu'il fait mieux",
+      "enabled": true,
+      "params": {
+        "montant": -5,
+        "poste": "autres",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+        "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-perimetre-formation",
+      "template": "depense-ciblee",
+      "label": "Périmètre : formation professionnelle",
+      "enabled": true,
+      "params": {
+        "montant": -6,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        }
+      ],
+      "note": "Base citée par le candidat : Dares 2026 (56,6 Md€ de dépense de formation) ; Sénat, CPF 2026. Non calculé : montant de l'annonce (niveau de 2032).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-enr",
+      "template": "soutien-enr",
+      "label": "Périmètre : énergies intermittentes subventionnées",
+      "enabled": true,
+      "params": {
+        "part": 75,
+        "perimetre": "tous"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        },
+        {
+          "titre": "CRE, délibération n° 2026-149 (15/07/2026), tableau 3 : soutien à l'éolien et au photovoltaïque 5,31 Md€ constatés en 2025",
+          "url": "https://www.cre.fr/fileadmin/Documents/Deliberations/2026/260715_2026-149_CSPE_2026-2027.pdf"
+        }
+      ],
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 4,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "anneeEuros": 2032
+      },
+      "note": "Reconstitué : 4 Md€ en 2032 = 75 % des 5,31 Md€ de soutien à l'éolien et au photovoltaïque (CRE, 2025). Le candidat cite « programme 345 : 6,6 Md€ (CRE) ; fonds vert » sans dire si les contrats en cours sont touchés. S'il ne s'agit que des nouveaux projets, supprimer tout leur soutien éviterait ≈ 1,1 Md€ de plus chaque année, soit 5,5 Md€ en 2031 : choisir « Nouveaux projets » et 73 % pour retrouver 4 Md€ cette année-là."
+    },
+    {
+      "uid": "lr27-perimetre-immigration",
+      "template": "depense-ciblee",
+      "label": "Périmètre : immigration, volet État (fiche 9)",
+      "enabled": true,
+      "params": {
+        "montant": -3,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        }
+      ],
+      "note": "Base citée par le candidat : OID, février 2025. Non calculé : montant de l'annonce (niveau de 2032).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-perimetre-cooperation",
+      "template": "aide-developpement",
+      "label": "Périmètre : coopération (aide au développement)",
+      "enabled": true,
+      "params": {
+        "mission": 98,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        },
+        {
+          "titre": "Sénat, « L'essentiel » mission APD, PLF 2027 : crédits de la mission 3,57 Md€ en LFI 2026 ; APD totale 12,9 Md€ en 2025",
+          "url": "https://www.senat.fr/fileadmin/cru-1792598966/Commissions/Finances/2026-2027/PLF_2027/Essentiels/Essentiel_APD_PLF_2027__post_commission.pdf"
+        }
+      ],
+      "note": "Reconstitué : 3,5 Md€ en 2032 = 98 % des 3,57 Md€ de crédits de la mission APD en LFI 2026 (la base citée par le candidat), soit la quasi-suppression de la mission. L'APD totale de la France (12,9 Md€ en 2025) baisserait d'un quart.",
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 3.5,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "anneeEuros": 2032
+      }
+    },
+    {
+      "uid": "lr27-perimetre-culture",
+      "template": "depense-ciblee",
+      "label": "Périmètre : culture et médias",
+      "enabled": true,
+      "params": {
+        "montant": -2.6,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        }
+      ],
+      "note": "Base citée par le candidat : dotation de l'audiovisuel public ≈ 4 Md€ ; Pass Culture, programme 361. Non calculé : montant de l'annonce (niveau de 2032).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-perimetre-maprimerenov",
+      "template": "depense-ciblee",
+      "label": "Périmètre : transition, MaPrimeRénov'",
+      "enabled": true,
+      "params": {
+        "montant": -2,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        },
+        {
+          "titre": "Sénat, avis n° 157 (2026-2027), tome VI « Logement » : dotation de l'État à l'Anah ≈ 1,42 Md€ en 2026, 1,2 Md€ au PLF 2027",
+          "url": "https://www.senat.fr/rap/a26-157-6/a26-157-6-syn.pdf"
+        }
+      ],
+      "note": "Base citée par le candidat : PLF 2027 ; Cour des comptes 2021. Non calculé : montant de l'annonce (niveau de 2032). 2 Md€ dépassent toute la dotation de l'État à l'Anah (≈ 1,42 Md€ en 2026, 1,2 au PLF 2027) : la mesure ne peut pas être recalculée avec le module MaPrimeRénov' sans savoir quels autres dispositifs sont visés. Le candidat prévoit par ailleurs 3 Md€ pour un « relais de MaPrimeRénov' » (fiche 14).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-perimetre-emploi",
+      "template": "depense-ciblee",
+      "label": "Périmètre : contrats aidés, service civique, SNU",
+      "enabled": true,
+      "params": {
+        "montant": -1,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        }
+      ],
+      "note": "Base citée par le candidat : LFI 2026. Non calculé : montant de l'annonce (niveau de 2032).",
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "lr27-perimetre-autres",
+      "template": "depense-ciblee",
+      "label": "Périmètre : niches, politique de la ville, zonages",
+      "enabled": true,
+      "params": {
+        "montant": -4.9,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
+        }
+      ],
+      "note": "Base citée par le candidat : Cour des comptes 2024 ; programme 147. Non calculé : montant de l'annonce (niveau de 2032).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-fraudes",
+      "template": "depense-ciblee",
+      "label": "Fraudes et subventions contestées",
+      "enabled": true,
+      "params": {
+        "montant": -8,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Metahodos, d'après L'Opinion — économiser 197 Md€ d'ici 2032 : ventilation LR (18/11/2026)",
+        "url": "https://metahodos.fr/2026/11/18/economiser-197-milliards-divi-2032/"
+      },
+      "note": "Niveau annuel en 2032, atteint progressivement (12 Md€ d'économies en 2027, 197 en 2032).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-retraites-param",
+      "template": "retraites",
+      "label": "Retraites : départ dès 63 ans, taux plein pour tous à 65 ans",
+      "enabled": true,
+      "params": {
+        "age": 63,
+        "ageTauxPlein": 65,
+        "tauxPleinParDuree": "non",
+        "decote": 7,
+        "ecartAnticipes": 0
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 14.01 : départ dès 63 ans, taux plein garanti à 65 ans quels que soient les trimestres ; « près de 9 milliards d'euros à l'horizon 2032 »",
+        "url": "https://avecretailleau.fr/projet/mesure/d"
+      },
+      "note": "Calculé par génération : départ possible dès 63 ans avec 7 % de décote par année manquante, taux plein à 65 ans pour tous. La fiche presse 6 (12/10/2026) précise « aucun départ avant 63 ans hors handicap, invalidité et incapacité » : les départs anticipés (carrières longues) partent donc à 63 ans (écart de 0 an). Un reportage d'Europe 1 (23/09/2026) disait au contraire les carrières longues maintenues par accords de branche : la fiche écrite, plus récente, est retenue. L'indexation de l'âge du taux plein sur l'espérance de vie n'est pas modélisée. Le candidat annonce 12 Md€ en 2032 (modèle Prisme de la Cour des comptes).",
+      "annonce": {
+        "montant": 12,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "note": "Mesures d'âge (63/65 ans, carrières longues) : 12 Md€ en 2032.",
+        "anneeEuros": 2032
+      }
+    },
+    {
+      "uid": "lr27-retraites-reserves",
+      "template": "recette-ciblee",
+      "label": "Retraites : produits financiers des réserves placées à long terme",
+      "enabled": true,
+      "params": {
+        "montant": 7.5,
+        "poste": "autresRecettes",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "7,5 Md€ en 2032 (base du candidat : rendement du RAFP, 4,2 %/an depuis 2006). Suppose ≈ 180 Md€ de réserves : seul le surcroît de rendement par rapport au placement actuel améliorerait le solde. Non calculé, jugé flou (VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 7.5,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "anneeEuros": 2032
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-retraites-agirc",
+      "template": "depense-ciblee",
+      "label": "Retraites : alignement sur les règles de l'Agirc-Arrco",
+      "enabled": true,
+      "params": {
+        "montant": -7.2,
+        "poste": "retraites",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "7,2 Md€ en 2032 (base du candidat : Agirc-Arrco). Les règles alignées ne sont pas précisées. Non calculable : sans les règles d'alignement, le montant ne peut pas être recalculé.",
+      "annonce": {
+        "montant": 7.2,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "anneeEuros": 2032
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-retraites-cotisation-1pct",
+      "template": "cotisation-salaires",
+      "label": "Retraites : cotisation dédiée de 1 % du salaire brut (capitalisation)",
+      "enabled": true,
+      "params": {
+        "taux": 1,
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "1 % de la masse salariale privée soumise à cotisations (739 Md€ en 2025, Urssaf). Le candidat compte 6 Md€ sur une base de ≈ 600 Md€. Prélèvement nouveau : il n'améliore le solde que si les fonds restent dans un organisme public (réglage « part gérée par un organisme public »).",
+      "annonce": {
+        "montant": 6.0,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        }
+      }
+    },
+    {
+      "uid": "lr27-retraites-rafp",
+      "template": "recette-ciblee",
+      "label": "Retraites : RAFP doublée sur les primes (part des agents)",
+      "enabled": true,
+      "params": {
+        "montant": 2.15,
+        "poste": "cotisations",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "4,3 Md€ annoncés. Le RAFP est financé à parts égales par l'agent et l'employeur public : la part employeur (≈ 2,15 Md€) est un transfert entre administrations publiques, sans effet sur le solde. Seule la part des agents est retenue.",
+      "annonce": {
+        "montant": 4.3,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "note": "4,3 Md€ annoncés, dont la moitié payée par les employeurs publics (transfert interne)."
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "lr27-retraites-regimes-speciaux",
+      "template": "depense-ciblee",
+      "label": "Retraites : conséquence de la fermeture des régimes spéciaux en 2023",
+      "enabled": true,
+      "params": {
+        "montant": -3.0,
+        "poste": "retraites",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "3 Md€ en 2032 (base du candidat : mission Régimes sociaux et de retraite, ≈ 6 Md€).",
+      "annonce": {
+        "montant": 3.0,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "anneeEuros": 2032
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-retraites-fraude",
+      "template": "depense-ciblee",
+      "label": "Retraites : fraude, indus et frais de gestion",
+      "enabled": true,
+      "params": {
+        "montant": -2.0,
+        "poste": "retraites",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "2 Md€ en 2032, sans base publiée.",
+      "annonce": {
+        "montant": 2.0,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "anneeEuros": 2032
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-chomage-regles-2024",
+      "template": "assurance-chomage",
+      "label": "Assurance chômage : appliquer les règles de juin 2024 (durée maximale 15 mois, affiliation 8 mois)",
+      "enabled": true,
+      "params": {
+        "coefficient": 0.625,
+        "affiliation": "oui",
+        "rampe": 3
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 03.04 : réduire les durées et plafonner les allocations chômage (12,5 à 15,7 Md€ par an, dont 4 à 5 Md€ pour les règles de juin 2024)",
+        "url": "https://avecretailleau.fr/projet/mesure/reduire-les-durees-et-plafonner-les-allocations-chomage"
+      },
+      "annonce": {
+        "montant": 4.5,
+        "source": {
+          "titre": "Bruno Retailleau — mesure 03.04 : réduire les durées et plafonner les allocations chômage (12,5 à 15,7 Md€ par an, dont 4 à 5 Md€ pour les règles de juin 2024)",
+          "url": "https://avecretailleau.fr/projet/mesure/reduire-les-durees-et-plafonner-les-allocations-chomage"
+        },
+        "note": "4 à 5 Md€ par an selon le candidat"
+      },
+      "note": "Calculé : durée maximale de 18 à 15 mois traduite en coefficient 0,75 × 15/18 = 0,625, plus l'affiliation de 8 mois. Le modèle (chiffrages CAE) retrouve ≈ 4,2 Md€ en régime de croisière."
+    },
+    {
+      "uid": "lr27-ruptures-conventionnelles",
+      "template": "assurance-chomage",
+      "label": "Assurance chômage : ruptures conventionnelles indemnisées six mois au plus, allocation plafonnée",
+      "enabled": true,
+      "params": {
+        "coefficient": 0.75,
+        "ruptures": 78,
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 03.04 : réduire les durées et plafonner les allocations chômage (12,5 à 15,7 Md€ par an, dont 4 à 5 Md€ pour les règles de juin 2024)",
+        "url": "https://avecretailleau.fr/projet/mesure/reduire-les-durees-et-plafonner-les-allocations-chomage"
+      },
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 7.5,
+        "source": {
+          "titre": "Bruno Retailleau — mesure 03.04 : réduire les durées et plafonner les allocations chômage (12,5 à 15,7 Md€ par an, dont 4 à 5 Md€ pour les règles de juin 2024)",
+          "url": "https://avecretailleau.fr/projet/mesure/reduire-les-durees-et-plafonner-les-allocations-chomage"
+        },
+        "note": "7 à 8 Md€ par an selon le candidat"
+      },
+      "references": [
+        {
+          "titre": "Unédic, panorama statistique sur les ruptures conventionnelles (févr. 2026) : 9,4 Md€ d'allocations liées aux ruptures conventionnelles en 2024, soit 26 % des dépenses d'allocation",
+          "url": "https://www.unedic.org/publications/panorama-statistique-sur-les-ruptures-conventionnelles"
+        },
+        {
+          "titre": "Unédic, étude d'impact de la réduction de la durée de droit post-rupture conventionnelle (oct. 2026) : passer de 18 à 15 mois rapporte 730 à 900 M€ par an en 2030",
+          "url": "https://www.unedic.org/publications/etude-dimpact-de-la-reduction-de-la-duree-de-droit-post-rupture-conventionnelle"
+        }
+      ],
+      "note": "Reconstitué : 7,5 Md€ = 78 % des ≈ 9,6 Md€ d'allocations versées après une rupture conventionnelle (Unédic : 9,4 Md€ en 2024, 26 % des allocations). Le candidat écrit que les ruptures conventionnelles « coûtent entre 7 et 8 milliards » : son économie revient à supprimer presque toute leur indemnisation. Ordre de grandeur : l'Unédic chiffre à 730 à 900 M€ par an le passage de 18 à 15 mois (en vigueur depuis septembre 2026) ; une limite à six mois rapporterait davantage, mais pas l'essentiel des allocations, qui restent versées pendant les six premiers mois. Chiffrage comptable, sans effet de comportement."
+    },
+    {
+      "uid": "lr27-chomage-autres",
+      "template": "depense-ciblee",
+      "label": "Assurance chômage : frontaliers, alternance emploi-chômage",
+      "enabled": true,
+      "params": {
+        "montant": -2.1,
+        "poste": "chomage",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 03.04 : réduire les durées et plafonner les allocations chômage (12,5 à 15,7 Md€ par an, dont 4 à 5 Md€ pour les règles de juin 2024)",
+        "url": "https://avecretailleau.fr/projet/mesure/reduire-les-durees-et-plafonner-les-allocations-chomage"
+      },
+      "note": "Milieu des fourchettes du candidat : frontaliers 0,5 à 0,7, alternance emploi-chômage 1 à 2 Md€. Non modélisable avec les leviers du CAE : montant non calculé, repris de l'annonce. Les ruptures conventionnelles (7 à 8 Md€) sont calculées dans la ligne dédiée.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-aides-70-smic",
+      "template": "plafond-aides",
+      "label": "Plafonner les aides sociales à 70 % du SMIC (compte social unique, fraude)",
+      "enabled": true,
+      "params": {
+        "taux": 70,
+        "perimetre": "avec-famille",
+        "rampe": 2
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 03.05 : plafonner les aides sociales à 70 % du SMIC (compte social unique et lutte contre la fraude : 10 Md€)",
+        "url": "https://avecretailleau.fr/projet/mesure/plafonner-les-aides-sociales-a-70-du-smic"
+      },
+      "note": "Plafond calculé par OpenFisca-France sur une population synthétique calée (DREES, Insee), hors gratuités, tarifs sociaux et aides facultatives. Le texte de la mesure : « le total ne pourra pas dépasser 70 % du SMIC net par adulte, hors handicap, dépendance et vieillesse. Ni la retraite ni le chômage n'entrent dans ce calcul ».",
+      "annonce": {
+        "montant": 10,
+        "source": {
+          "titre": "Bruno Retailleau — mesure 03.05 : plafonner les aides sociales à 70 % du SMIC (compte social unique et lutte contre la fraude : 10 Md€)",
+          "url": "https://avecretailleau.fr/projet/mesure/plafonner-les-aides-sociales-a-70-du-smic"
+        },
+        "note": "10 Md€ annoncés pour l'ensemble : recensement des aides, compte social unique, lutte contre la fraude et plafond. Seul le plafond est simulé."
+      }
+    },
+    {
+      "uid": "lr27-travail-reste",
+      "template": "depense-ciblee",
+      "label": "Revenu d'incitation à l'activité (fusion RSA, prime d'activité, ASS)",
+      "enabled": true,
+      "params": {
+        "montant": -2,
+        "poste": "social",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 8",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "Fiche 8 : 30 Md€ = assurance chômage 14 + compte social unique 10 + gain mécanique d'IS 4 + RIA 2. Le gain d'IS (15 Md€ de baisse de cotisations patronales × 25 %) est un effet de second tour de la baisse de cotisations, pas une économie : il n'est pas retenu ici. Non calculable : aucun barème n'est publié pour le revenu d'activité (RIA) ni pour le compte social unique.",
+      "annonce": {
+        "montant": 5.9,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 8",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "note": "Reste du thème Travail : 30 − 14,1 (assurance chômage) − 10 (compte social unique) = 5,9, soit RIA 2 + gain mécanique d'IS 4 (arrondis du candidat). Seul le RIA est retenu."
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-arrets-maladie",
+      "template": "arrets-maladie",
+      "label": "Arrêts maladie",
+      "enabled": true,
+      "params": {
+        "carenceFP": 1,
+        "baisseIJ": 41,
+        "report": 20,
+        "rampe": 5
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "LCP — Retailleau présente un plan d'économies de 197 Md€ (12/10/2026)",
+        "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
+      },
+      "note": "Reconstitué : le candidat ne détaille pas la mesure (LCP : « 4 milliards sur les arrêts maladie », niveau de 2032). 4 Md€ = 41 % des 12,1 Md€ d'indemnités journalières maladie (DREES), net des 20 % reportés sur les employeurs publics. Les trois jours de carence de la fonction publique sont comptés à part (ligne « Absentéisme »).",
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 4,
+        "source": {
+          "titre": "LCP — Retailleau présente un plan d'économies de 197 Md€ (12/10/2026)",
+          "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
+        },
+        "anneeEuros": 2032
+      }
+    },
+    {
+      "uid": "lr27-fraude-sociale",
+      "template": "depense-ciblee",
+      "label": "Fraude sociale (prestations, travail dissimulé)",
+      "enabled": true,
+      "params": {
+        "montant": -4,
+        "poste": "social",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 10",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "Fiche 10 : fraude aux prestations 2,7 (détection de 2,2 à 5 Md€, recouvrement de 30 à 70 %) + travail dissimulé 1,6 (encaisser la moitié des redressements) − 0,3 compté avec les retraites. Pour comparaison, le CAE chiffre l'ensemble de la lutte contre la fraude à ≈ 4,1 Md€ par an.",
+      "annonce": {
+        "montant": 4,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 10",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        }
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-gestion-secu",
+      "template": "depense-ciblee",
+      "label": "Gestion de la Sécurité sociale",
+      "enabled": true,
+      "params": {
+        "montant": -4,
+        "poste": "sante",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Metahodos, d'après L'Opinion — économiser 197 Md€ d'ici 2032 : ventilation LR (18/11/2026)",
+        "url": "https://metahodos.fr/2026/11/18/economiser-197-milliards-divi-2032/"
+      },
+      "note": "Niveau annuel en 2032, atteint progressivement (12 Md€ d'économies en 2027, 197 en 2032).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-immigration-eco",
+      "template": "depense-ciblee",
+      "label": "Immigration : économies (prestations, aides)",
+      "enabled": true,
+      "params": {
+        "montant": -7,
+        "poste": "social",
+        "rampe": 6
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 9",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "Fiche 9 : 10 Md€ au total, dont 7 sur la sphère sociale et 3 sur l'État ; les 3 Md€ « État » sont déjà comptés dans la ligne « politiques passées au tamis » (fiche 4). Détail : prestations après 5 ans de séjour et de travail 3,6 (révision constitutionnelle) ; immigration familiale 1,5 ; étudiants 1,5 ; asile 0,9 ; AME 0,7 ; titres 0,5 ; hébergement d'urgence 0,5 ; MNA et contentieux 0,8 (bases : OID).",
+      "annonce": {
+        "montant": 7,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 9",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        }
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-collectivites",
+      "template": "collectivites",
+      "label": "Effort des collectivités locales",
+      "enabled": true,
+      "params": {
+        "moderation": 0.92,
+        "duree": 5
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "LCP — Retailleau présente un plan d'économies de 197 Md€ (12/10/2026)",
+        "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
+      },
+      "note": "Reconstitué : 10 Md€ = dépenses de fonctionnement des collectivités (221 Md€) progressant de 0,92 point par an de moins que la tendance pendant 5 ans.",
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 10,
+        "source": {
+          "titre": "LCP — Retailleau présente un plan d'économies de 197 Md€ (12/10/2026)",
+          "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
+        }
+      }
+    },
+    {
+      "uid": "lr27-production",
+      "template": "impots-production",
+      "label": "Suppression des impôts de production (C3S, CVAE, CFE)",
+      "enabled": true,
+      "params": {
+        "cvae": 100,
+        "cfe": 100,
+        "c3s": 100,
+        "rampe": 3
+      },
+      "fiabilite": "tracker",
+      "note": "Entreprises : 30 Md€ de baisses dont « la suppression d'impôts de production » (LCP). C3S 5,3, CVAE 3,7, CFE 8,1 Md€ en 2025, dont une partie revient en IS. Le montant de 15 Md€ vient de sites de suivi.",
+      "annonce": {
+        "montant": -15,
+        "source": {
+          "titre": "Bruno Retailleau — trajectoire financière 2032 (197 Md€ dont 146 pour le déficit)",
+          "url": "https://www.avecretailleau.fr/projet/mesure/la-trajectoire-financiere-du-projet-197-md-dont-146-md-pour"
+        }
+      },
+      "parametres": "publies",
+      "source": {
+        "titre": "votons-2027 — programme économie de Bruno Retailleau (site de suivi)",
+        "url": "https://votons-2027.fr/candidats/retailleau/programme/economie"
+      }
+    },
+    {
+      "uid": "lr27-protection-sociale",
+      "template": "allegements-generaux",
+      "label": "Baisse des charges (réforme du financement de la protection sociale)",
+      "enabled": true,
+      "params": {
+        "g1": 20,
+        "g2": 20,
+        "g3": 20,
+        "g4": 20,
+        "rampe": 3
+      },
+      "parametres": "reconstitues",
+      "fiabilite": "tracker",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      },
+      "annonce": {
+        "montant": -15,
+        "source": {
+          "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+        }
+      },
+      "note": "Reconstitué : 15 Md€ = +20 % d'allègements dans chaque tranche (répartition non publiée). Les emplois créés (élasticités Bozio-Wasmer) réduisent le chômage et rapportent des cotisations."
+    },
+    {
+      "uid": "lr27-heures-sup",
+      "template": "recette-ciblee",
+      "label": "Exonération de cotisations sur les heures supplémentaires",
+      "enabled": true,
+      "params": {
+        "montant": -4,
+        "poste": "cotisations",
+        "rampe": 2
+      },
+      "fiabilite": "officiel",
+      "note": "Seuil zéro cotisation sur les heures supplémentaires (patronales et salariales, hors CSG-CRDS). Le candidat le dit « autofinancé » (fiche 14). Coût statique retenu : 4 Md€ sur les heures existantes ; les 6 Md€ restants portent sur des heures nouvelles, qui ne font perdre aucune recette. Repères : OFCE 2017, 2,6 à 3 Md€ ; TEPA, 4,9 Md€ (https://www.ofce.sciences-po.fr/pdf/pbrief/2017/pbrief23.pdf).",
+      "source": {
+        "titre": "Les Républicains — présentation « Travail gagnant » (07/01/2026) : 4 Md€ sur les heures supplémentaires déjà réalisées, + 6 Md€ si les autres salariés en faisaient autant",
+        "url": "https://republicains.fr/wp-content/uploads/2026/01/Slide-presentation-Travail-gagnant-07-01-26.pdf"
+      },
+      "annonce": {
+        "montant": 0,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 14",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        },
+        "note": "Présenté comme autofinancé (10 Md€ d'avantage de compétitivité)."
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "lr27-cotisations-salariales",
+      "template": "cotisation-salaires",
+      "label": "Ménages : baisse des cotisations salariales dès le premier euro",
+      "enabled": true,
+      "params": {
+        "taux": -2.03,
+        "partPublique": 100,
+        "rampe": 3
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 14",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "Reconstitué : la fiche 14 chiffre la baisse à 15 Md€ sans publier de taux. Sur la masse salariale privée soumise à cotisations (739 Md€ en 2025), cela revient à baisser les cotisations salariales de 2,03 points ; si la baisse vise aussi les agents publics, le taux serait plus faible. Montée en charge sur 3 ans comme l'ensemble de la fiche.",
+      "annonce": {
+        "montant": -15,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 14",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        }
+      },
+      "parametres": "reconstitues"
+    },
+    {
+      "uid": "lr27-menages-autres",
+      "template": "recette-ciblee",
+      "label": "Ménages : familles et transmission, relais de MaPrimeRénov' et TVA sur les certificats",
+      "enabled": true,
+      "params": {
+        "montant": -6,
+        "poste": "cotisations",
+        "rampe": 3
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 14",
+        "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+      },
+      "note": "Fiche 14 : ménages 21 Md€ = cotisations salariales en moins dès le premier euro 15 (ligne précédente, calculée) + familles et transmission d'entreprises 3 + relais de MaPrimeRénov' et TVA sur les certificats 3. Les heures supplémentaires (10) et la fin des CEE (4) s'y ajoutent, présentées comme autofinancées ; la fin des CEE n'a pas d'effet budgétaire (mécanisme hors administrations publiques).",
+      "annonce": {
+        "montant": -6,
+        "source": {
+          "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 14",
+          "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
+        }
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lr27-is",
+      "template": "is-taux",
+      "label": "IS à 20 %",
+      "enabled": false,
+      "params": {
+        "taux": 20
+      },
+      "fiabilite": "tracker",
+      "note": "Attribuée par une seule source : désactivée par défaut.",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      }
+    },
+    {
+      "uid": "lr27-ia-budget",
+      "template": "depense-ciblee",
+      "label": "Services publics et IA : budget de transformation (5 Md€ sur le quinquennat)",
+      "enabled": true,
+      "params": {
+        "montant": 1,
+        "poste": "autres",
+        "duree": 5,
+        "instrument": "investissement"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure 102, services publics et IA",
+        "url": "https://www.avecretailleau.fr/projet/mesure/simplifier-les-demarches-et-reduire-les-taches"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lr27-immigration",
+      "template": "depense-ciblee",
+      "label": "Moyens contre l'immigration irrégulière : de 1,6 à environ 4 Md€/an",
+      "enabled": true,
+      "params": {
+        "montant": 2.4,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — programme de candidature, via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lr27-cpf",
+      "template": "depense-ciblee",
+      "label": "Abondement ciblé du CPF (TPE, demandeurs d'emploi)",
+      "enabled": true,
+      "params": {
+        "montant": 1,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — programme de candidature, via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lr27-isf",
+      "template": "non-chiffree",
+      "label": "Refus du rétablissement de l'ISF",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "tracker",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      }
+    }
+  ]
+}

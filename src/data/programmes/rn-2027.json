@@ -1,0 +1,2298 @@
+{
+  "id": "rn-2027",
+  "label": "RN — 2027 (provisoire)",
+  "election": 2027,
+  "candidat": "Marine Le Pen (ou Jordan Bardella)",
+  "statut": "provisoire",
+  "description": "Mesures du contre-budget 2027 du groupe RN à l'Assemblée (octobre 2026), ligne à ligne d'après son annexe : lignes de 0,5 Md€ ou plus une par une, les plus petites regroupées par catégorie. Retraites : conférence du 17/11/2026. Le contre-budget est un document parlementaire, pas encore le programme présidentiel complet.",
+  "chiffrageAnnonce": "Contre-budget 2027 : +71,6 Md€ sur le solde la première année (77,8 d'économies + 59,5 de recettes − 53,8 de baisses d'impôts − 15,5 de dépenses nouvelles + 3,6 de mesures du gouvernement conservées). Retraites (chiffrage RN pour 2032) : 18,6 Md€ de coût brut, dont 8,5 compensés par le plancher de 160 trimestres et la décote. Discours du 6/10/2026 : 140 Md€ nets d'économies en 2032 par rapport à 2026, et au moins 30 Md€ nets de baisses d'impôts, non ventilés.",
+  "sources": [
+    {
+      "titre": "Groupe RN — contre-budget 2027 (oct. 2026), via Polradar",
+      "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+    },
+    {
+      "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
+      "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+    },
+    {
+      "titre": "Polradar — budgets des programmes (ODbL)",
+      "url": "https://polradar.fr/budget-programmes/"
+    },
+    {
+      "titre": "franceinfo — le RN boucle son programme",
+      "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-2027-le-rassemblement-national-boucle-son-programme-en-attendant-de-designer-son-candidat_8013449.html"
+    },
+    {
+      "titre": "Poligraph — montants annoncés (présidentielle 2027)",
+      "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "rn27-tva-energie",
+      "template": "tva-energie",
+      "label": "TVA à 5,5 % sur l'énergie (électricité, gaz, carburants)",
+      "enabled": true,
+      "params": {
+        "taux": 5.5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": -12.2,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-retraite-62",
+      "template": "retraites",
+      "label": "Abrogation de la réforme 2023 (retour à 62 ans, carrières longues à 60 ans, plancher de 160 trimestres)",
+      "enabled": true,
+      "params": {
+        "age": 62,
+        "plancher": 160
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
+        "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+      },
+      "note": "Le module fait partir les départs anticipés deux ans avant l'âge légal : le retour à 62 ans ramène donc les carrières longues à 60 ans, comme le propose le RN. Le plancher de 160 trimestres oblige les assurés qui partiraient à 62 ans avec décote à attendre d'avoir 160 trimestres : le modèle n'en tire que 0,3 Md€ en 2032, contre 5,8 annoncés, car peu d'assurés partant avec décote ont moins de 160 trimestres à 62 ans. Le contre-budget 2027 inscrit pour la première année 1,9 Md€ de coût et 3 Md€ d'économies (« réparation du système de retraite actuel ») : non ajoutés ici pour ne pas compter deux fois les retraites.",
+      "annonce": {
+        "montant": -12.8,
+        "source": {
+          "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
+          "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+        },
+        "note": "Chiffrage RN pour 2032 : 18,6 Md€ de coût brut pour les mesures d'âge et de droits (dont les carrières longues), moins 5,8 Md€ d'économies attribuées au plancher de 160 trimestres.",
+        "anneeEuros": 2032
+      }
+    },
+    {
+      "uid": "rn27-carrieres-longues",
+      "template": "depense-ciblee",
+      "label": "Départ à 60 ans pour les carrières commencées avant 20 ans",
+      "enabled": false,
+      "params": {
+        "montant": 4,
+        "poste": "retraites",
+        "rampe": 3,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
+        "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+      },
+      "note": "Déjà compris dans la ligne « Abrogation de la réforme 2023 » : le module fait partir les départs anticipés deux ans avant l'âge légal, soit 60 ans avec un âge légal à 62 (≈ 6,7 Md€ en 2031). Ligne gardée pour mémoire, désactivée pour éviter un double compte.",
+      "annonce": {
+        "montant": -4,
+        "source": {
+          "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
+          "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+        },
+        "anneeEuros": 2032
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-retraite-parametres",
+      "template": "depense-ciblee",
+      "label": "Retraites : modification de la décote (nouveau taux non publié)",
+      "enabled": true,
+      "params": {
+        "montant": -2.7,
+        "poste": "retraites",
+        "rampe": 5,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
+        "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+      },
+      "note": "2,7 Md€ d'économies en 2032 selon le RN (Polradar : « gains attribués aux paramètres de la réforme »). Le nouveau taux de décote n'est pas publié : montant non calculé, repris de l'annonce. Ordre de grandeur du module retraites : même en doublant la décote (10 % par année manquante au lieu de 5 %), l'économie n'est que de 1,3 Md€ en 2032, car seuls ≈ 11 % des retraités partent avec une décote (DREES). Le plancher de 160 trimestres (5,8 Md€ annoncés) est désormais calculé dans la ligne « Abrogation de la réforme 2023 ».",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-iff",
+      "template": "impot-patrimoine",
+      "label": "Impôt sur la fortune financière à la place de l'IFI",
+      "enabled": true,
+      "params": {
+        "forme": "isf",
+        "remplaceIFI": "oui",
+        "partImposable": 60,
+        "evitement": 0
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": 5.0,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "note": "Barème de l'IFI/ISF (Public Sénat) sur le seul patrimoine financier, hors résidence principale et biens professionnels : hypothèse de 60 % de l'ancienne assiette de l'ISF. Remplace l'IFI (2,3 Md€) : le gain net est faible.",
+      "parametres": "publies"
+    },
+    {
+      "uid": "rn27-part-2e-enfant",
+      "template": "ir-bareme",
+      "label": "Part fiscale pleine dès le 2e enfant",
+      "enabled": true,
+      "params": {
+        "deuxiemeEnfant": "pleine"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": -3.5,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Institut Montaigne (via LexImpact) : 3,4 Md€.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-demi-part-veufs",
+      "template": "non-chiffree",
+      "label": "Demi-part fiscale pour les veuves et les veufs",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": -1.0,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Coût 2027 selon le contre-budget. L'amendement n° 662 (NosParlementaires) l'estimait à 3,3 Md€.",
+        "anneeEuros": 2027
+      },
+      "note": "Non simulable : la population synthétique ne distingue pas les veufs."
+    },
+    {
+      "uid": "rn27-impots-production",
+      "template": "impots-production",
+      "label": "Suppression de la CFE, de la CVAE et de la C3S",
+      "enabled": true,
+      "params": {
+        "cvae": 100,
+        "cfe": 100,
+        "c3s": 100
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "parametres": "publies",
+      "annonce": {
+        "montant": -12.825,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "17,1 Md€ de baisses (CFE 8,1, C3S 5,3, CVAE 3,7) moins 4,275 Md€ de « retour d'IS lié à la baisse des impôts de production », inscrit par le RN en recettes.",
+        "anneeEuros": 2027
+      },
+      "note": "Produits 2025 de chaque impôt ; le retour en IS est une hypothèse réglable (20 % par défaut, 25 % dans le chiffrage RN)."
+    },
+    {
+      "uid": "rn27-35-h-appliquees-dans-la-fonction-publiqu",
+      "template": "collectivites",
+      "label": "35 h appliquées dans la fonction publique territoriale (baisse de DGF)",
+      "enabled": true,
+      "params": {
+        "dgf": 0.5,
+        "compensation": 50,
+        "rampe": 1
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "parametres": "publies",
+      "annonce": {
+        "montant": 0.5,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "note": "Calculé : le RN baisse la DGF de 0,5 Md€ à hauteur des économies attendues du passage effectif aux 35 h dans la fonction publique territoriale. Seule la part que les collectivités ne compensent pas (hausse d'impôts locaux, endettement : 50 % par défaut) réduit le déficit."
+    },
+    {
+      "uid": "rn27-ajustement-des-effectifs-apres-rationali",
+      "template": "depense-ciblee",
+      "label": "Ajustement des effectifs après rationalisation des compétences des collectivités",
+      "enabled": true,
+      "params": {
+        "montant": -0.8,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-baisse-des-subventions-des-collectivites",
+      "template": "depense-ciblee",
+      "label": "Baisse des subventions des collectivités aux associations hors intérêt général",
+      "enabled": true,
+      "params": {
+        "montant": -2.0,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-fin-des-tarifs-preferentiels-des-energie",
+      "template": "soutien-enr",
+      "label": "Fin des tarifs préférentiels des énergies intermittentes (prix national de l'électricité)",
+      "enabled": true,
+      "params": {
+        "part": 100,
+        "perimetre": "tous"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "parametres": "publies",
+      "annonce": {
+        "montant": 5.6,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "references": [
+        {
+          "titre": "CRE, délibération n° 2026-149 (15/07/2026), tableau 3 : soutien à l'éolien et au photovoltaïque 5,31 Md€ constatés en 2025",
+          "url": "https://www.cre.fr/fileadmin/Documents/Deliberations/2026/260715_2026-149_CSPE_2026-2027.pdf"
+        }
+      ],
+      "note": "Calculé : fin du soutien à l'éolien et au photovoltaïque, contrats en cours compris, soit 5,31 Md€ (CRE, 2025), contre 5,6 annoncés. Revenir sur des contrats d'achat signés expose l'État à des contentieux : non chiffré."
+    },
+    {
+      "uid": "rn27-reforme-du-cartel-des-marches-publics",
+      "template": "depense-ciblee",
+      "label": "Réforme du cartel des marchés publics",
+      "enabled": true,
+      "params": {
+        "montant": -1.2,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-prestations-de-solidarite-reservees-aux-",
+      "template": "depense-ciblee",
+      "label": "Prestations de solidarité réservées aux étrangers ayant 5 ans d'emploi en France",
+      "enabled": true,
+      "params": {
+        "montant": -7.5,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-remplacement-de-l-ame-par-une-aide-medic",
+      "template": "depense-ciblee",
+      "label": "Remplacement de l'AME par une aide médicale d'urgence",
+      "enabled": true,
+      "params": {
+        "montant": -1.1,
+        "poste": "ame",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-reforme-de-la-politique-de-l-asile",
+      "template": "depense-ciblee",
+      "label": "Réforme de la politique de l'asile",
+      "enabled": true,
+      "params": {
+        "montant": -0.9,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-suppression-du-visa-pour-soins",
+      "template": "depense-ciblee",
+      "label": "Suppression du visa pour soins",
+      "enabled": true,
+      "params": {
+        "montant": -1.0,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-hausse-des-frais-de-scolarite-des-etudia",
+      "template": "depense-ciblee",
+      "label": "Hausse des frais de scolarité des étudiants étrangers",
+      "enabled": true,
+      "params": {
+        "montant": -1.1,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-mesures-indirectes-baisse-des-depenses-l",
+      "template": "depense-ciblee",
+      "label": "Mesures indirectes : baisse des dépenses liées à l'insécurité",
+      "enabled": true,
+      "params": {
+        "montant": -0.5,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-mecenat-d-entreprise-passe-en-regime-de-",
+      "template": "depense-ciblee",
+      "label": "Mécénat d'entreprise passé en régime de déductibilité",
+      "enabled": true,
+      "params": {
+        "montant": -0.523,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-economie-sur-le-cout-de-la-dette",
+      "template": "depense-ciblee",
+      "label": "Économie sur le coût de la dette",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Ramené à 0 : double compte avec la charge d'intérêts, que le moteur calcule à partir de la dette (Institut de l'Entreprise ; VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 1.296,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Montant de l'annexe du contre-budget, 2027.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-une-rupture-conventionnelle-au-plus-tous",
+      "template": "depense-ciblee",
+      "label": "Une rupture conventionnelle au plus tous les 10 ans",
+      "enabled": true,
+      "params": {
+        "montant": -0.9,
+        "poste": "chomage",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-aide-publique-au-developpement-et-action",
+      "template": "aide-developpement",
+      "label": "Aide publique au développement et action extérieure de l'État",
+      "enabled": true,
+      "params": {
+        "mission": 59
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 2.1,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "references": [
+        {
+          "titre": "Sénat, « L'essentiel » mission APD, PLF 2027 : crédits de la mission 3,57 Md€ en LFI 2026 ; APD totale 12,9 Md€ en 2025",
+          "url": "https://www.senat.fr/fileadmin/cru-1792598966/Commissions/Finances/2026-2027/PLF_2027/Essentiels/Essentiel_APD_PLF_2027__post_commission.pdf"
+        }
+      ],
+      "note": "Reconstitué : 2,1 Md€ = 59 % des 3,57 Md€ de crédits de la mission APD (LFI 2026). La ligne du RN comprend aussi l'action extérieure de l'État, sans ventilation publiée : tout est imputé ici à l'APD."
+    },
+    {
+      "uid": "rn27-baisse-des-subventions-de-l-etat-aux-ass",
+      "template": "depense-ciblee",
+      "label": "Baisse des subventions de l'État aux associations hors intérêt général",
+      "enabled": true,
+      "params": {
+        "montant": -2.0,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-politique-de-la-ville-et-quartiers-2030",
+      "template": "depense-ciblee",
+      "label": "Politique de la ville et Quartiers 2030",
+      "enabled": true,
+      "params": {
+        "montant": -0.65,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "rn27-cheques-apprentissage-reserves-aux-etudi",
+      "template": "depense-ciblee",
+      "label": "Chèques apprentissage réservés aux étudiants avant la licence",
+      "enabled": true,
+      "params": {
+        "montant": -1.6,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-aides-au-logement-plafonnees-a-90-du-loy",
+      "template": "aides-logement-loyer",
+      "label": "Aides au logement plafonnées à 90 % du loyer",
+      "enabled": true,
+      "params": {
+        "taux": 90
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "parametres": "publies",
+      "annonce": {
+        "montant": 1.0,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "note": "Calculé (précalcul OpenFisca, population synthétique calée) : seules les aides qui dépassent 90 % du loyer sont écrêtées. Le RN annonce 1,0 Md€ ; le modèle trouve beaucoup moins, car peu de ménages synthétiques ont une aide aussi proche de leur loyer. Le résultat dépend de la distribution des loyers, hypothèse du modèle (430 € en HLM, 720 € dans le privé, modulés par la taille du ménage). Ancienne version : −6 % de toutes les aides, reconstitué."
+    },
+    {
+      "uid": "rn27-suppression-de-la-compensation-carbone-d",
+      "template": "depense-ciblee",
+      "label": "Suppression de la compensation carbone des industries électro-intensives",
+      "enabled": true,
+      "params": {
+        "montant": -0.814,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-gestion-des-bons-du-tresor-a-taux-fixe-e",
+      "template": "depense-ciblee",
+      "label": "Gestion des bons du Trésor à taux fixe et intérêt précompté",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Ramené à 0 : aucun effet en comptabilité nationale, où les intérêts sont enregistrés en droits constatés (Institut de l'Entreprise ; VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 4.2,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Montant de l'annexe du contre-budget, 2027.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-meilleure-gestion-du-parc-immobilier-de-",
+      "template": "depense-ciblee",
+      "label": "Meilleure gestion du parc immobilier de l'État",
+      "enabled": true,
+      "params": {
+        "montant": -1.0,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-logement-social-dont-fin-de-l-exoneratio",
+      "template": "depense-ciblee",
+      "label": "Logement social, dont fin de l'exonération de taxe foncière des bailleurs sociaux",
+      "enabled": true,
+      "params": {
+        "montant": -3.2,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-suppression-et-reinternalisation-d-agenc",
+      "template": "operateurs",
+      "label": "Suppression et réinternalisation d'agences et d'opérateurs",
+      "enabled": true,
+      "params": {
+        "moyens": 12,
+        "rampe": 1
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 3.4,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "references": [
+        {
+          "titre": "Sénat, commission d'enquête sur les agences de l'État (rapport n° 807, juillet 2025) : 8 % des charges de personnel et de fonctionnement des opérateurs = 2,2 Md€ ; 20 % des fonctions support = 540 M€",
+          "url": "https://www.senat.fr/rap/r24-807-1/r24-807-1-syn.pdf"
+        }
+      ],
+      "note": "Reconstitué : 3,4 Md€ = 12 % des ≈ 27,5 Md€ de charges de personnel et de fonctionnement des opérateurs (Sénat, 2025), dès 2027. À missions constantes, le Sénat n'attend que 540 M€ d'une baisse de 20 % des fonctions support ; une réinternalisation transfère aussi une partie des coûts aux ministères."
+    },
+    {
+      "uid": "rn27-baisse-du-train-de-vie-de-l-etat-elysee-",
+      "template": "depense-ciblee",
+      "label": "Baisse du train de vie de l'État (Élysée, AN, Sénat, CESE…)",
+      "enabled": true,
+      "params": {
+        "montant": -0.54,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-acces-direct-au-kinesitherapeute-et-aux-",
+      "template": "depense-ciblee",
+      "label": "Accès direct au kinésithérapeute et aux spécialistes",
+      "enabled": true,
+      "params": {
+        "montant": -1.4,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-systemes-d-information-et-gouvernance-de",
+      "template": "depense-ciblee",
+      "label": "Systèmes d'information et gouvernance de la Sécurité sociale",
+      "enabled": true,
+      "params": {
+        "montant": -2.0,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-couts-hospitaliers-et-parcours-de-soins",
+      "template": "depense-ciblee",
+      "label": "Coûts hospitaliers et parcours de soins",
+      "enabled": true,
+      "params": {
+        "montant": -3.21,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-lutte-contre-les-depenses-indues-carte-v",
+      "template": "depense-ciblee",
+      "label": "Lutte contre les dépenses indues (carte Vitale biométrique, contrôles)",
+      "enabled": true,
+      "params": {
+        "montant": -2.2,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-controles-du-travail-dissimule",
+      "template": "depense-ciblee",
+      "label": "Contrôles du travail dissimulé",
+      "enabled": true,
+      "params": {
+        "montant": -0.98,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-entretien-systematique-des-primo-demande",
+      "template": "depense-ciblee",
+      "label": "Entretien systématique des primo-demandeurs d'AAH",
+      "enabled": true,
+      "params": {
+        "montant": -0.5,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-rationalisation-des-affections-de-longue",
+      "template": "depense-ciblee",
+      "label": "Rationalisation des affections de longue durée (ALD)",
+      "enabled": true,
+      "params": {
+        "montant": -3.0,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-delivrance-des-medicaments-a-l-unite",
+      "template": "depense-ciblee",
+      "label": "Délivrance des médicaments à l'unité",
+      "enabled": true,
+      "params": {
+        "montant": -0.85,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-bareme-de-l-apa-plus-degressif",
+      "template": "depense-ciblee",
+      "label": "Barème de l'APA plus dégressif",
+      "enabled": true,
+      "params": {
+        "montant": -0.5,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-baisse-de-la-contribution-de-la-france-a",
+      "template": "depense-ciblee",
+      "label": "Baisse de la contribution de la France à l'UE",
+      "enabled": true,
+      "params": {
+        "montant": -8.897,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-restitution-a-la-france-de-sa-part-des-d",
+      "template": "depense-ciblee",
+      "label": "Restitution à la France de sa part des droits de douane",
+      "enabled": true,
+      "params": {
+        "montant": -2.2,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-hausse-d-un-point-par-an-de-la-cotisatio",
+      "template": "recette-ciblee",
+      "label": "Hausse d'un point par an de la cotisation employeur de la FPT",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "poste": "cotisations",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Ramené à 0 : transfert entre administrations publiques (collectivités vers CNRACL), neutre sur le solde consolidé (Institut de l'Entreprise ; VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 1.0,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Montant de l'annexe du contre-budget, 2027.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-ecretement-puis-rebudgetisation-de-la-tv",
+      "template": "recette-ciblee",
+      "label": "Écrêtement puis rebudgétisation de la TVA transférée aux collectivités",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Ramené à 0 : transfert entre administrations publiques, neutre tant que les collectivités ne baissent pas leurs dépenses (Institut de l'Entreprise ; VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 3.4,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Montant de l'annexe du contre-budget, 2027.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-export-en-europe-du-surplus-d-electricit",
+      "template": "recette-ciblee",
+      "label": "Export en Europe du surplus d'électricité (dividendes EDF)",
+      "enabled": true,
+      "params": {
+        "montant": 3.7,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-autorite-de-la-concurrence-renforcee-ent",
+      "template": "recette-ciblee",
+      "label": "Autorité de la concurrence renforcée (ententes, cartels)",
+      "enabled": true,
+      "params": {
+        "montant": 1.2,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-correction-de-l-is-assis-sur-le-chiffre-",
+      "template": "recette-ciblee",
+      "label": "Correction de l'IS assis sur le chiffre d'affaires et non sur le bénéfice",
+      "enabled": true,
+      "params": {
+        "montant": 3.75,
+        "poste": "is",
+        "instrument": "offre",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-taxe-de-1-000-an-sur-l-embauche-d-un-sal",
+      "template": "recette-ciblee",
+      "label": "Taxe de 1 000 €/an sur l'embauche d'un salarié extra-européen",
+      "enabled": true,
+      "params": {
+        "montant": 1.0,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-taxation-a-14-des-transferts-d-argent-ve",
+      "template": "taxe-transferts",
+      "label": "Taxation à 14 % des transferts d'argent vers les pays tiers",
+      "enabled": true,
+      "params": {
+        "taux": 14
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": 1.92,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "note": "14 % des envois de fonds des travailleurs (11,2 Md€ en 2020, Banque de France). Le RN suppose une assiette de 13,7 Md€ sans réaction des contribuables ; le simulateur retient 30 % d'évitement (espèces, circuits par d'autres pays), hypothèse réglable."
+    },
+    {
+      "uid": "rn27-redevance-d-acces-au-marche-historique-e",
+      "template": "recette-ciblee",
+      "label": "Redevance d'accès au marché historique électrique et gazier",
+      "enabled": true,
+      "params": {
+        "montant": 0.8,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-regularisation-des-rapatries-fiscaux",
+      "template": "recette-ciblee",
+      "label": "Régularisation des rapatriés fiscaux",
+      "enabled": true,
+      "params": {
+        "montant": 0.9,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-taxe-sur-les-rachats-d-actions",
+      "template": "rachats-actions",
+      "label": "Taxe sur les rachats d'actions (régime permanent)",
+      "enabled": true,
+      "params": {
+        "taux": 15.5,
+        "assiette": "actuelle",
+        "elasticite": 10
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Reconstitué : annexe du RN, 11,35 Md€ en 2027 puis 0,34 Md€ par an, sans taux publié. 0,34 Md€ de plus que la taxe actuelle (≈ 0,36 Md€) reviennent à presque doubler son taux sur la même assiette (15,5 % au lieu de 8 %). La recette de 2027 est dans la ligne suivante. Le rapport AN n° 3189 constate que la taxe actuelle a rapporté plus que prévu (532 M€ en 2025 contre 200 M€) sans réduire les rachats.",
+      "annonce": {
+        "montant": 0.34,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "parametres": "reconstitues",
+      "references": [
+        {
+          "titre": "Assemblée nationale, rapport d'information n° 3189 (23/09/2026) : taxe sur les rachats d'actions, 532 M€ en 2025 (prévision 200 M€), rachats du CAC 40 34,8 Md€, aucune incidence observée sur les rachats",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b3189_rapport-information.pdf"
+        },
+        {
+          "titre": "Bersingéco, « RN : la règle d'or est en toc » (6/10/2026) : 11,4 Md€ supposeraient de taxer ≈ 30 % de la valeur des rachats ; la taxe américaine de 1 % les a réduits de 25 %",
+          "url": "https://img1.wsimg.com/blobby/go/65161c13-9a53-4a2b-b14f-eb8b783e98e3/downloads/a704fe07-0739-401f-8639-b56097dd6b31/Bersing%C3%A9co%20-%20Contre_budget_RN%20-%206%20octobre%2026.pdf?ver=1791289076377"
+        },
+        {
+          "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026) : le rendement affiché suppose de prélever le tiers des rachats du CAC 40",
+          "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "rn27-rachats-2027",
+      "template": "rachats-actions",
+      "label": "Taxe sur les rachats d'actions (recette ponctuelle 2027)",
+      "enabled": true,
+      "params": {
+        "taux": 32.5,
+        "assiette": "marche",
+        "elasticite": 10,
+        "duree": 1
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Reconstitué : 11,35 Md€ en 2027 dans l'annexe, dont 0,34 permanents (ligne précédente), soit 11,01 Md€ ponctuels. Il faut taxer à 32,5 % la valeur de marché des rachats du CAC 40 (34,8 Md€ en 2025) pour les obtenir, comme le relèvent l'Institut de l'Entreprise et Bersingéco. Avec la réaction par défaut des entreprises, les rachats cessent et la recette est nulle (et la taxe actuelle est perdue cette année-là).",
+      "annonce": {
+        "montant": 11.01,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "parametres": "reconstitues",
+      "references": [
+        {
+          "titre": "Assemblée nationale, rapport d'information n° 3189 (23/09/2026) : taxe sur les rachats d'actions, 532 M€ en 2025 (prévision 200 M€), rachats du CAC 40 34,8 Md€, aucune incidence observée sur les rachats",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b3189_rapport-information.pdf"
+        },
+        {
+          "titre": "Bersingéco, « RN : la règle d'or est en toc » (6/10/2026) : 11,4 Md€ supposeraient de taxer ≈ 30 % de la valeur des rachats ; la taxe américaine de 1 % les a réduits de 25 %",
+          "url": "https://img1.wsimg.com/blobby/go/65161c13-9a53-4a2b-b14f-eb8b783e98e3/downloads/a704fe07-0739-401f-8639-b56097dd6b31/Bersing%C3%A9co%20-%20Contre_budget_RN%20-%206%20octobre%2026.pdf?ver=1791289076377"
+        },
+        {
+          "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026) : le rendement affiché suppose de prélever le tiers des rachats du CAC 40",
+          "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "rn27-taxe-sur-les-superdividendes",
+      "template": "recette-ciblee",
+      "label": "Taxe sur les superdividendes",
+      "enabled": true,
+      "params": {
+        "montant": 0.75,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-remplacement-de-maprimerenov-par-100-ren",
+      "template": "depense-ciblee",
+      "label": "Remplacement de MaPrimeRénov' par « 100 % Rénov' »",
+      "enabled": true,
+      "params": {
+        "montant": -5.1,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "references": [
+        {
+          "titre": "Sénat, avis n° 157 (2026-2027), tome VI « Logement » : dotation de l'État à l'Anah ≈ 1,42 Md€ en 2026, 1,2 Md€ au PLF 2027",
+          "url": "https://www.senat.fr/rap/a26-157-6/a26-157-6-syn.pdf"
+        }
+      ],
+      "note": "Non calculé : montant repris de l'annonce, sans mécanisme publié pour « 100 % Rénov' ». Le RN la classe en recette ; c'est une économie sur la dépense de rénovation, comptée ici en dépense (−5,1 Md€). 5,1 Md€ représentent plus de trois fois la dotation de l'État à l'Anah (≈ 1,42 Md€ en 2026) : supprimer toute la dotation n'en rapporterait que 1,4 (module MaPrimeRénov').",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-plan-100-clim",
+      "template": "recette-ciblee",
+      "label": "Plan « 100 % Clim' »",
+      "enabled": true,
+      "params": {
+        "montant": 0.84,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-retour-de-tva-lie-a-la-baisse-des-depens",
+      "template": "recette-ciblee",
+      "label": "Retour de TVA lié à la baisse des « dépenses contraintes »",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "poste": "tva",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Ramené à 0 : effet de second tour, déjà calculé par les rétroactions macroéconomiques du moteur (Institut de l'Entreprise ; VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 2.64,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Montant de l'annexe du contre-budget, 2027.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-rebudgetisation-des-certificats-d-econom",
+      "template": "recette-ciblee",
+      "label": "Rebudgétisation des certificats d'économies d'énergie",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Ramené à 0 : les CEE sont hors administrations publiques ; les rebudgétiser ne rapporte que si l'on supprime les aides qu'ils financent, ce qui revient à créer un prélèvement sur les factures (Institut de l'Entreprise ; VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 8.0,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Montant de l'annexe du contre-budget, 2027.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-economies-sur-le-turpe-tarif-des-reseaux",
+      "template": "recette-ciblee",
+      "label": "Économies sur le TURPE (tarif des réseaux électriques)",
+      "enabled": true,
+      "params": {
+        "montant": 2.0,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-pacte-dutreil-fin-de-la-taxation-contre-",
+      "template": "recette-ciblee",
+      "label": "Pacte Dutreil : fin de la taxation contre détention de 10 ans",
+      "enabled": true,
+      "params": {
+        "montant": -1.75,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-flat-tax-ramenee-a-30-annulation-de-la-h",
+      "template": "recette-ciblee",
+      "label": "Flat tax ramenée à 30 % (annulation de la hausse de 1,4 point)",
+      "enabled": true,
+      "params": {
+        "montant": -1.5,
+        "poste": "csg",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-tva-a-0-sur-100-produits-de-premiere-nec",
+      "template": "tva-produits",
+      "label": "TVA à 0 % sur 100 produits de première nécessité",
+      "enabled": true,
+      "params": {
+        "classe": "alimentation",
+        "taux": 0,
+        "part": 43
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": -3.5,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "parametres": "reconstitues",
+      "note": "Reconstitué : le RN annonce 3,5 Md€ sans publier la liste des 100 produits. Un taux nul sur toute l'alimentation à 5,5 % (147,5 Md€ HT en 2024, Insee) coûterait ≈ 8,1 Md€ (7 Md€ en 2021 selon le CPO) : 3,5 Md€ correspondent à 43 % de cette assiette. Si la liste contient des produits d'hygiène (taux normal), la part alimentaire serait plus faible. Le CPO juge l'effet redistributif des taux réduits quasi nul.",
+      "references": [
+        {
+          "titre": "Insee, comptes nationaux annuels base 2020 — Consommation des ménages en 2024, consommation effective par fonction (T_CONSO_EFF_FONCTION)",
+          "url": "https://www.insee.fr/fr/statistiques/8574673"
+        },
+        {
+          "titre": "Fipeco (14/12/2023), « Les nouvelles possibilités de baisse des taux de TVA », d'après le rapport 2023 du CPO : un taux nul sur l'alimentation coûterait 7 Md€ (2021)",
+          "url": "https://fipeco.fr/pdf/TauxReduitsTVA2023.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "rn27-ticpe-ramenee-a-son-niveau-de-2017",
+      "template": "ticpe-carburants",
+      "label": "TICPE ramenée à son niveau de 2017",
+      "enabled": true,
+      "params": {
+        "tarifGazole": 53.07,
+        "tarifEssence": 63.07
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": -3.9,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Chiffré pour 2027 seulement dans l'annexe ; le coût est en fait permanent.",
+        "anneeEuros": 2027
+      },
+      "note": "Retour aux tarifs de 2017 : gazole 59,40 → 53,07 c€/l, essence E10 66,29 → 63,07 (E5 : même écart). Appliqué aux livraisons 2025 (Ufip), TVA comprise sur la part des ménages. L'annexe du RN ne chiffre la mesure qu'en 2027 (3,9 Md€) ; le simulateur la garde permanente."
+    },
+    {
+      "uid": "rn27-prime-d-activite-pour-les-etudiants-qui-",
+      "template": "depense-ciblee",
+      "label": "Prime d'activité pour les étudiants qui réussissent leurs examens",
+      "enabled": true,
+      "params": {
+        "montant": 0.6,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable",
+      "note": "Non calculé : montant repris de l'annonce. La prime d'activité est une prestation : elle est comptée en dépense sociale (+0,6 Md€), et non en baisse d'impôt."
+    },
+    {
+      "uid": "rn27-exoneration-d-ir-des-jeunes-actifs-jusqu",
+      "template": "recette-ciblee",
+      "label": "Exonération d'IR des jeunes actifs jusqu'à 30 ans (jusqu'à 4 SMIC)",
+      "enabled": true,
+      "params": {
+        "montant": -2.0,
+        "poste": "ir",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-successions-exoneration-de-l-immobilier-",
+      "template": "recette-ciblee",
+      "label": "Successions : exonération de l'immobilier transmis jusqu'à 300 k€",
+      "enabled": true,
+      "params": {
+        "montant": -1.2,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-donations-100-k-par-enfant-tous-les-10-a",
+      "template": "recette-ciblee",
+      "label": "Donations : 100 k€ par enfant tous les 10 ans, grands-parents alignés",
+      "enabled": true,
+      "params": {
+        "montant": -0.5,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-reforme-de-l-octroi-de-mer",
+      "template": "recette-ciblee",
+      "label": "Réforme de l'octroi de mer",
+      "enabled": true,
+      "params": {
+        "montant": -1.8,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-suramortissement-industriel-et-agricole-",
+      "template": "recette-ciblee",
+      "label": "Suramortissement industriel et agricole (robotisation, numérique)",
+      "enabled": true,
+      "params": {
+        "montant": -2.1,
+        "poste": "is",
+        "instrument": "offre",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-pret-jeunes-menages-transforme-en-subven",
+      "template": "depense-ciblee",
+      "label": "Prêt « jeunes ménages » transformé en subvention au 3e enfant",
+      "enabled": true,
+      "params": {
+        "montant": 1.6,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-investissement-public-dans-la-recherche",
+      "template": "depense-ciblee",
+      "label": "Investissement public dans la recherche",
+      "enabled": true,
+      "params": {
+        "montant": 1.8,
+        "poste": "autres",
+        "instrument": "investissement",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "rn27-credits-supplementaires-pour-l-outre-mer",
+      "template": "depense-ciblee",
+      "label": "Crédits supplémentaires pour l'outre-mer",
+      "enabled": true,
+      "params": {
+        "montant": 0.6,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "rn27-permis-de-conduire-gratuit-pour-les-jeun",
+      "template": "depense-ciblee",
+      "label": "Permis de conduire gratuit pour les jeunes au casier vierge",
+      "enabled": true,
+      "params": {
+        "montant": 0.7,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-construction-de-30-000-places-de-prison",
+      "template": "depense-ciblee",
+      "label": "Construction de 30 000 places de prison",
+      "enabled": true,
+      "params": {
+        "montant": 1.0,
+        "poste": "autres",
+        "instrument": "investissement",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "rn27-mesures-sectorielles-du-programme-presid",
+      "template": "depense-ciblee",
+      "label": "Mesures sectorielles du programme présidentiel",
+      "enabled": true,
+      "params": {
+        "montant": 3.0,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-aah-toujours-au-dessus-du-seuil-de-pauvr",
+      "template": "depense-ciblee",
+      "label": "AAH toujours au-dessus du seuil de pauvreté",
+      "enabled": true,
+      "params": {
+        "montant": 0.95,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-revalorisation-du-conge-de-proche-aidant",
+      "template": "depense-ciblee",
+      "label": "Revalorisation du congé de proche aidant",
+      "enabled": true,
+      "params": {
+        "montant": 2.0,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-soins-dentaires-rembourses-a-100",
+      "template": "depense-ciblee",
+      "label": "Soins dentaires remboursés à 100 %",
+      "enabled": true,
+      "params": {
+        "montant": 1.4,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-eco-collectivites-territoriales-autres",
+      "template": "depense-ciblee",
+      "label": "Autres économies « Collectivités territoriales » (3 lignes)",
+      "enabled": true,
+      "params": {
+        "montant": -0.45,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Optimisation du FCTVA : +0,400 ; Suppression des EPCI et des métropoles : -0,250 ; Application stricte des compétences des collectivités : +0,300",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-depart-des-etrangers-sans-emploi-depuis-",
+      "template": "depense-ciblee",
+      "label": "Départ des étrangers sans emploi depuis longtemps",
+      "enabled": true,
+      "params": {
+        "montant": -0.1,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-pointage-mensuel-a-france-travail-pour-t",
+      "template": "depense-ciblee",
+      "label": "Pointage mensuel à France Travail pour toucher le chômage",
+      "enabled": true,
+      "params": {
+        "montant": -0.15,
+        "poste": "chomage",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-eco-rationalisation-des-depenses-autres",
+      "template": "depense-ciblee",
+      "label": "Autres économies « Rationalisation des dépenses » (3 lignes)",
+      "enabled": true,
+      "params": {
+        "montant": -0.454,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Baisse de la dotation à l'audiovisuel public, puis privatisation : +0,154 ; Aides à la presse : +0,030 ; Fin de la subvention d'équilibre à France Compétences : +0,270",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-eco-securite-sociale-sante",
+      "template": "depense-ciblee",
+      "label": "Autres économies « Sécurité sociale » (9 lignes)",
+      "enabled": true,
+      "params": {
+        "montant": -2.359,
+        "poste": "sante",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "10 % de postes administratifs en moins dans les hôpitaux publics : +0,163 ; Rationalisation des structures et aides aux professionnels de santé : +0,419 ; Coût des produits de santé : +0,262 ; Suppression des salles de shoot : +0,009 ; Fusion URSSAF-DGFiP, achats de la CNSA, modernisation : +0,272 ; Freinage des dépenses de biologie médicale : +0,390 ; Baisse des forfaits techniques d'IRM et de scanner : +0,390 ; IRM des membres inférieurs remplacées par des radiographies : +0,254 ; Désactivation des cartes Vitale après 2 ans d'inactivité : +0,200",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-suspension-des-prestations-familiales-de",
+      "template": "depense-ciblee",
+      "label": "Suspension des prestations familiales des parents d'enfants délinquants",
+      "enabled": true,
+      "params": {
+        "montant": -0.22,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-prelevement-de-la-tva-a-la-source",
+      "template": "recette-ciblee",
+      "label": "Prélèvement de la TVA à la source",
+      "enabled": true,
+      "params": {
+        "montant": -0.1,
+        "poste": "tva",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-rec-justice-fiscale-et-sociale-autresimp",
+      "template": "recette-ciblee",
+      "label": "Autres recettes nouvelles « Justice fiscale et sociale » (4 lignes)",
+      "enabled": true,
+      "params": {
+        "montant": 0.9,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Fin de l'exonération de taxe foncière de l'éolien, taxe éolienne en mer : +0,200 ; Timbre sur les visas touristiques : +0,100 ; Accessibilité bancaire financée par les banques : +0,300 ; Financement des réseaux numériques par les géants du numérique : +0,300",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-rec-justice-fiscale-et-sociale-autresrec",
+      "template": "recette-ciblee",
+      "label": "Autres recettes nouvelles « Justice fiscale et sociale » (3 lignes)",
+      "enabled": true,
+      "params": {
+        "montant": 0.55,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Principe casseur-payeur : +0,200 ; Ticket modérateur d'accès à la justice : +0,150 ; Récupération des aides des entreprises qui délocalisent : +0,200",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-suppression-de-la-niche-des-journalistes",
+      "template": "recette-ciblee",
+      "label": "Suppression de la niche des journalistes et conseillers régionaux",
+      "enabled": true,
+      "params": {
+        "montant": 0.1,
+        "poste": "ir",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-rebudgetisation-des-certificats-de-produ",
+      "template": "recette-ciblee",
+      "label": "Rebudgétisation des certificats de production de biogaz",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "poste": "autresRecettes",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Ramené à 0 : même raisonnement que pour les CEE (certificats hors administrations publiques) (Institut de l'Entreprise ; VERIF-PROGRAMMES.md).",
+      "annonce": {
+        "montant": 0.25,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "note": "Montant de l'annexe du contre-budget, 2027.",
+        "anneeEuros": 2027
+      }
+    },
+    {
+      "uid": "rn27-malus-automobile-calcule-sur-toute-la-ch",
+      "template": "recette-ciblee",
+      "label": "Malus automobile calculé sur toute la chaîne de fabrication",
+      "enabled": true,
+      "params": {
+        "montant": -0.1,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-baisse-programme-presidentiel-autresimpo",
+      "template": "recette-ciblee",
+      "label": "Autres baisses d'impôts « Programme présidentiel » (2 lignes)",
+      "enabled": true,
+      "params": {
+        "montant": -0.388,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Suppression des taxes à faible rendement : -0,200 ; Suppression de la CVEC, compensée aux universités : -0,188",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-tva-sur-les-frais-veterinaires-0-refuges",
+      "template": "tva-produits",
+      "label": "TVA sur les frais vétérinaires : 0 % refuges, 10 % particuliers",
+      "enabled": true,
+      "params": {
+        "classe": "veterinaires",
+        "taux": 10,
+        "part": 84
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "annonce": {
+        "montant": -0.42,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "parametres": "reconstitues",
+      "note": "Reconstitué : passer de 20 % à 10 % sur les services vétérinaires (6,0 Md€ TTC en 2024, Insee, poste qui inclut aussi le toilettage et la garde) coûterait 0,50 Md€ ; les 0,42 Md€ annoncés correspondent à 84 % du poste. Le taux nul des refuges (dépenses marginales) n'est pas chiffré à part.",
+      "references": [
+        {
+          "titre": "Insee, comptes nationaux annuels base 2020 — Consommation des ménages en 2024, consommation effective par fonction (T_CONSO_EFF_FONCTION)",
+          "url": "https://www.insee.fr/fr/statistiques/8574673"
+        },
+        {
+          "titre": "Fipeco (14/12/2023), « Les nouvelles possibilités de baisse des taux de TVA », d'après le rapport 2023 du CPO : un taux nul sur l'alimentation coûterait 7 Md€ (2021)",
+          "url": "https://fipeco.fr/pdf/TauxReduitsTVA2023.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "rn27-cumul-emploi-retraite-des-soignants-dans",
+      "template": "recette-ciblee",
+      "label": "Cumul emploi-retraite des soignants dans les déserts médicaux",
+      "enabled": true,
+      "params": {
+        "montant": -0.2,
+        "poste": "cotisations",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-fonds-vert-contre-les-risques-climatique",
+      "template": "depense-ciblee",
+      "label": "Fonds vert contre les risques climatiques",
+      "enabled": true,
+      "params": {
+        "montant": 0.1,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "rn27-part-de-la-tsca-aux-sdis-et-compensation",
+      "template": "depense-ciblee",
+      "label": "Part de la TSCA aux SDIS et compensation à la Sécurité sociale",
+      "enabled": true,
+      "params": {
+        "montant": 0.4,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "rn27-mesures-gouv",
+      "template": "recette-ciblee",
+      "label": "Mesures du PLF et du PLFSS 2027 conservées par le RN (solde net)",
+      "enabled": true,
+      "params": {
+        "montant": 3.616,
+        "poste": "autresImpots",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+        "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+      },
+      "note": "Le contre-budget part du PLF/PLFSS 2027 et garde certaines mesures du gouvernement (effet net +3,6 Md€). Notre référence est à politique inchangée : ces mesures y sont absentes, on les ajoute en bloc.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-ttf",
+      "template": "recette-ciblee",
+      "label": "Taxe sur les transactions financières intra-journalières",
+      "enabled": false,
+      "params": {
+        "montant": 3,
+        "poste": "autresImpots"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "RN — programme de parti / contre-budget 2026 (oct. 2025), via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Absente du contre-budget 2027 : désactivée par défaut. Non calculé : la TTF actuelle exonère les opérations intra-journalières, et aucune source ne chiffre leur volume taxable ; le module TTF ne porte que sur le taux.",
+      "references": [
+        {
+          "titre": "Assemblée nationale, rapport d'information n° 3189 (23/09/2026) : TTF à 0,4 %, ≈ 3 Md€ par an ; −14 % de volumes à l'introduction en 2012",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b3189_rapport-information.pdf"
+        }
+      ],
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "rn27-dgf",
+      "template": "collectivites",
+      "label": "Baisse de la dotation de fonctionnement des régions et des intercommunalités",
+      "enabled": false,
+      "params": {
+        "dgf": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "RN — programme de parti / contre-budget 2026 (oct. 2025), via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Absente du contre-budget 2027 (qui chiffre autrement les collectivités) : désactivée par défaut. Calculé : seule la part de la baisse de DGF que les collectivités ne compensent pas (50 % par défaut) réduit le déficit.",
+      "annonce": {
+        "montant": 5,
+        "source": {
+          "titre": "RN — programme de parti / contre-budget 2026 (oct. 2025), via Poligraph",
+          "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+        }
+      }
+    },
+    {
+      "uid": "rn27-agri",
+      "template": "depense-ciblee",
+      "label": "Annulation de la baisse des crédits agricoles",
+      "enabled": false,
+      "params": {
+        "montant": 0.5,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "RN — programme de parti / contre-budget 2026 (oct. 2025), via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Absente du contre-budget 2027 : désactivée par défaut.",
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "rn27-2031-immigration",
+      "template": "depense-ciblee",
+      "label": "Trajectoire 2031 — Immigration (dont prestations réservées : 12,2 + 5,9 en 2031)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": -13.9,
+        "poste": "social",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : 29.0 − 15.1 = +13.9 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-ue",
+      "template": "depense-ciblee",
+      "label": "Trajectoire 2031 — Union européenne (contribution, droits de douane, tabac)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": -8.4,
+        "poste": "autres",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : 19.5 − 11.1 = +8.4 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-energie",
+      "template": "depense-ciblee",
+      "label": "Trajectoire 2031 — Énergie, réseaux, concessions",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": -8.4,
+        "poste": "autres",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : 29.0 − 20.6 = +8.4 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-fraude",
+      "template": "recette-ciblee",
+      "label": "Trajectoire 2031 — Fraude (TVA prélevée à la source 18, cartels des marchés publics 5,8)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": 22.7,
+        "poste": "tva",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : 23.8 − 1.1 = +22.7 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-secu",
+      "template": "depense-ciblee",
+      "label": "Trajectoire 2031 — Sécurité sociale (réparation des retraites, dépenses indues, coûts hospitaliers)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": -34.1,
+        "poste": "sante",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : 53.1 − 19.0 = +34.1 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-etat",
+      "template": "depense-ciblee",
+      "label": "Trajectoire 2031 — État, opérateurs, collectivités (agences 10,1 en 2031)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": -6.6,
+        "poste": "autres",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : 29.0 − 22.4 = +6.6 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-grandes-entreprises",
+      "template": "recette-ciblee",
+      "label": "Trajectoire 2031 — Grandes entreprises (la taxe sur les rachats d'actions tombe de 11,35 à 0,34)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": -7.5,
+        "poste": "is",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : 5.6 − 13.1 = -7.5 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-entreprises",
+      "template": "recette-ciblee",
+      "label": "Trajectoire 2031 — Ensemble des entreprises (impôts)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": 0.9,
+        "poste": "autresImpots",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : -11.1 − -12.0 = +0.9 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-menages-fiscalite",
+      "template": "recette-ciblee",
+      "label": "Trajectoire 2031 — Ménages : fiscalité",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": 2.6,
+        "poste": "ir",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : -22.1 − -24.7 = +2.6 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-2031-menages-prestations",
+      "template": "depense-ciblee",
+      "label": "Trajectoire 2031 — Ménages : prestations et droits (réforme des retraites, enfants, aidants)",
+      "enabled": false,
+      "enveloppe": true,
+      "params": {
+        "montant": 19.2,
+        "poste": "social",
+        "rampe": 5,
+        "anneeEuros": 2031
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut de l'Entreprise, analyse du contre-budget RN (6/10/2026), p. 4 : ventilation par contributeur de l'annexe RN, 2027 et 2031 (amélioration nette affichée 71,6 puis 141,7 Md€)",
+        "url": "https://www.institut-entreprise.fr/wp-content/uploads/2026/10/Analyse-primaire-contre-budget-RN-Note-de-contexte-IDEP.pdf"
+      },
+      "note": "Écart 2031 − 2027 de l'annexe RN : -19.1 − 0.1 = -19.2 Md€ sur le solde. Les lignes 2027 sont déjà dans le contre-budget ; ces écarts mènent à 2031 (montée sur 5 ans, donc 20 % dès 2027). Annexe RN non retrouvée en ligne : chiffres retranscrits par l'Institut de l'Entreprise, qui juge 80 % des montants non documentés ou fragiles.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-baisse-impots",
+      "template": "recette-ciblee",
+      "label": "Objectif : au moins 30 Md€ nets de baisses d'impôts (non ventilées)",
+      "enabled": false,
+      "params": {
+        "montant": -30,
+        "poste": "autresImpots",
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Poligraph — montants annoncés (présidentielle 2027)",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Désactivée par défaut : objectif global. Le contre-budget 2027 n'en contient pas la ventilation : en 2027, ses hausses de recettes (59,5 Md€) dépassent ses baisses (53,8 Md€).",
+      "enveloppe": true,
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "rn27-nucleaire",
+      "template": "non-chiffree",
+      "label": "Relance du nucléaire (6 à 14 nouveaux réacteurs)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "tracker",
+      "source": {
+        "titre": "Trajectoires France — programme du RN (site de suivi)",
+        "url": "https://trajectoiresfrance.com/programmes/rn/"
+      }
+    },
+    {
+      "uid": "rn27-droit-sol",
+      "template": "non-chiffree",
+      "label": "Suppression du droit du sol",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "tracker",
+      "source": {
+        "titre": "Trajectoires France — programme du RN (site de suivi)",
+        "url": "https://trajectoiresfrance.com/programmes/rn/"
+      }
+    }
+  ]
+}

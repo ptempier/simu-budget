@@ -1,0 +1,828 @@
+{
+  "id": "lfi-2027",
+  "label": "LFI — 2027 (Avenir en commun, 2026)",
+  "election": 2027,
+  "candidat": "Jean-Luc Mélenchon",
+  "statut": "provisoire",
+  "description": "« L'Avenir en commun », 5e édition (2026), et contre-budget présenté le 14 octobre 2026.",
+  "chiffrageAnnonce": "Budget 2027 présenté le 14/10/2026 (dossier de presse) : +106,4 Md€ de recettes, +81,7 Md€ de dépenses, 24,7 Md€ de réduction du déficit, plus 100 Md€ par an d'investissements du pôle public bancaire. Selon LFI, ce n'est pas un chiffrage complet du programme, qui doit arriver début 2027. Des économistes le jugent « optimiste ».",
+  "sources": [
+    {
+      "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+      "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+    },
+    {
+      "titre": "LCP — contre-budget LFI",
+      "url": "https://lcp.fr/actualites/contre-budget-lfi-propose-1064-milliards-d-euros-de-recettes-supplementaires-et-817"
+    },
+    {
+      "titre": "France 24 / AFP — avis d'économistes",
+      "url": "https://www.france24.com/fr/info-en-continu/20261014-des-%C3%A9conomistes-jugent-peu-d%C3%A9taill%C3%A9-et-optimiste-le-contre-budget-de-lfi"
+    },
+    {
+      "titre": "Polradar — budgets des programmes (ODbL)",
+      "url": "https://polradar.fr/budget-programmes/"
+    },
+    {
+      "titre": "Poligraph — montants annoncés (présidentielle 2027)",
+      "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "lfi27-retraite-60",
+      "template": "retraites",
+      "label": "Retraite à 60 ans",
+      "enabled": true,
+      "params": {
+        "age": 60,
+        "duree": 160
+      },
+      "fiabilite": "officiel",
+      "note": "Objectif du mandat : 60 ans et 40 annuités. Le budget 2027 ne prévoit que l'abrogation de la réforme de 2023 (retour à 62 ans, 9 Md€) comme « premier pas ». Le module applique la cible dès 2027 : les premières années sont surestimées, l'état final est le bon. L'IFRAP chiffre le passage de 62 à 60 ans entre 20,3 et 40,7 Md€ par an.",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "references": [
+        {
+          "titre": "LFI — dossier de presse du budget 2027 (14/10/2026) : 10 Md€ de planification écologique en 2027, retour à 62 ans 9 Md€",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        },
+        {
+          "titre": "Fondation IFRAP, « Retraite à 60 ans : entre 20 et 40 milliards d'euros de coût » (passage de 62 à 60 ans : 20,3 à 40,7 Md€ par an)",
+          "url": "https://www.ifrap.org/retraite/retraite-60-ans-entre-20-et-40-milliards-deuros-de-cout"
+        }
+      ]
+    },
+    {
+      "uid": "lfi27-smic",
+      "template": "smic",
+      "label": "SMIC à 1 700 € net",
+      "enabled": true,
+      "params": {
+        "hausse": 13,
+        "anneesMontee": 1
+      },
+      "fiabilite": "officiel",
+      "note": "SMIC à 1 700 € net, mesure d'urgence non chiffrée dans le budget. Le SMIC net est à 1 502 € au 1er janvier 2027 (Public Sénat) : +13 %, supposé immédiat. L'ancienne valeur (+18 %) partait du SMIC de 2026.",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "references": [
+        {
+          "titre": "Public Sénat — « Raphaël Glucksmann met 200 milliards sur la table » (09/11/2026) : SMIC à 1 502 € net, CEPIC à 5 %, 200 Md€ engagés par l'ensemble des administrations",
+          "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+        }
+      ]
+    },
+    {
+      "uid": "lfi27-zucman",
+      "template": "impot-patrimoine",
+      "label": "Impôt plancher sur les très grands patrimoines (taxe Zucman)",
+      "enabled": true,
+      "params": {
+        "taux": 2
+      },
+      "fiabilite": "officiel",
+      "annonce": {
+        "montant": 15,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "note": "Paramètres publiés (taxe Zucman) : 2 % minimum au-delà de 100 M€, impôts déjà payés déduits. LFI en attend 15 Md€.",
+      "parametres": "publies",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      }
+    },
+    {
+      "uid": "lfi27-succession",
+      "template": "droits-succession",
+      "label": "Hausse des droits de succession sur les gros héritages",
+      "enabled": true,
+      "params": {
+        "cible": "top1",
+        "tauxEffectif": 34
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "annonce": {
+        "montant": 20,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "note": "« Réforme des droits de succession (20 milliards d'euros la première année) » : aucun paramètre publié. Reconstitué : taux effectif du 1 % qui hérite le plus porté d'environ 8 % à 34 %, soit 20 Md€ avant évitement.",
+      "parametres": "reconstitues"
+    },
+    {
+      "uid": "lfi27-niches",
+      "template": "niches-fiscales",
+      "label": "Réduction des niches fiscales",
+      "enabled": true,
+      "params": {
+        "autres": 46
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "annonce": {
+        "montant": 22,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "note": "« Rabotage et suppression des niches fiscales et sociales les plus injustes » : 22 Md€ en 2027 (crédit d'impôt recherche, pacte Dutreil cités). L'arrêt des exonérations de cotisations au-dessus de 2 SMIC est annoncé à part, sans montant : supposé inclus. Reconstitué comme 46 % des niches hors les neuf principales, rendement de 70 %.",
+      "parametres": "reconstitues"
+    },
+    {
+      "uid": "lfi27-point-indice",
+      "template": "point-indice",
+      "label": "Hausse de 10 % du point d'indice en 2027",
+      "enabled": true,
+      "params": {
+        "hausse": 10
+      },
+      "fiabilite": "officiel",
+      "note": "LFI chiffre la mesure à 17 Md€. Le modèle retient 2,4 Md€ bruts par point (gouvernement, 2026), dont 37 % reviennent aux administrations en cotisations et impôts : ≈15 Md€ nets.",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "annonce": {
+        "montant": -17,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        },
+        "note": "Coût annoncé par LFI."
+      }
+    },
+    {
+      "uid": "lfi27-gafam",
+      "template": "recette-ciblee",
+      "label": "Renforcement de la taxe GAFAM",
+      "enabled": true,
+      "params": {
+        "montant": 3.9,
+        "poste": "autresImpots"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Taxe sur les services numériques portée à 15 % : 3,9 Md€ selon LFI.",
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "lfi27-fraude",
+      "template": "recette-ciblee",
+      "label": "Lutte contre la fraude fiscale (effectifs reconstruits)",
+      "enabled": true,
+      "params": {
+        "montant": 2,
+        "poste": "autresImpots"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Montant annoncé pour la première année.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lfi27-rachats",
+      "template": "rachats-actions",
+      "label": "Hausse de la taxe sur les rachats d'actions",
+      "enabled": true,
+      "params": {
+        "taux": 8,
+        "assiette": "marche",
+        "elasticite": 10
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 2.5,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "references": [
+        {
+          "titre": "Assemblée nationale, rapport d'information n° 3189 (23/09/2026) : taxe sur les rachats d'actions, 532 M€ en 2025 (prévision 200 M€), rachats du CAC 40 34,8 Md€, aucune incidence observée sur les rachats",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b3189_rapport-information.pdf"
+        },
+        {
+          "titre": "Bersingéco, « RN : la règle d'or est en toc » (6/10/2026) : 11,4 Md€ supposeraient de taxer ≈ 30 % de la valeur des rachats ; la taxe américaine de 1 % les a réduits de 25 %",
+          "url": "https://img1.wsimg.com/blobby/go/65161c13-9a53-4a2b-b14f-eb8b783e98e3/downloads/a704fe07-0739-401f-8639-b56097dd6b31/Bersing%C3%A9co%20-%20Contre_budget_RN%20-%206%20octobre%2026.pdf?ver=1791289076377"
+        }
+      ],
+      "note": "Reconstitué : le dossier de presse annonce 2,5 Md€ sans publier de taux. Taxe actuelle (8 % de la réduction de capital) ≈ 0,36 Md€ ; 2,5 Md€ de plus reviennent à taxer à 8 % la valeur de marché des rachats (34,8 Md€ pour le CAC 40 en 2025), soit un taux effectif sept fois plus lourd. Avant réaction des entreprises : 2,43 Md€. Avec la baisse des rachats par défaut (10 % par point de taux effectif), le gain tombe vers 0,5 Md€."
+    },
+    {
+      "uid": "lfi27-chomage",
+      "template": "assurance-chomage",
+      "label": "Abrogation des réformes de l'assurance chômage depuis 2017",
+      "enabled": true,
+      "params": {
+        "coefficient": 1,
+        "affiliation": "non",
+        "rampe": 2
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "annonce": {
+        "montant": -3,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "note": "Calculé sur la seule durée (coefficient 0,75 → 1, retour avant 2023), extrapolée des chiffrages CAE : au-delà de la plage chiffrée. Le retour au calcul du salaire journalier d'avant 2021 n'est pas modélisé (≈ −18 % d'indemnisation pour les contrats discontinus selon le CAE)."
+    },
+    {
+      "uid": "lfi27-hopital",
+      "template": "depense-ciblee",
+      "label": "Budget des hôpitaux (+10 000 soignants)",
+      "enabled": true,
+      "params": {
+        "montant": 3,
+        "poste": "sante"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "lfi27-services",
+      "template": "depense-ciblee",
+      "label": "Annulation des coupes dans les services publics depuis 2026",
+      "enabled": true,
+      "params": {
+        "montant": 7,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lfi27-logement-urgence",
+      "template": "depense-ciblee",
+      "label": "Logements d'urgence et réquisitions",
+      "enabled": true,
+      "params": {
+        "montant": 3,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Montant annoncé pour 2027, supposé reconduit.",
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lfi27-ir-14",
+      "template": "ir-bareme",
+      "label": "Impôt sur le revenu à 14 tranches (barème de l'amendement I-316)",
+      "enabled": true,
+      "params": {
+        "variante": "lfi-i316-2026"
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "L'Atelier insoumis : barème à 14 tranches (amendements I-1648 et I-316)",
+        "url": "https://atelier-insoumis.fr/blog/programme-lfi-impot-sur-le-revenu-14-tranches/"
+      },
+      "annonce": {
+        "montant": 5.2,
+        "source": {
+          "titre": "L'Atelier insoumis : barème à 14 tranches (amendements I-1648 et I-316)",
+          "url": "https://atelier-insoumis.fr/blog/programme-lfi-impot-sur-le-revenu-14-tranches/"
+        },
+        "note": "Chiffrage annoncé pour le même barème déposé en 2025 (amendement I-1648). Aucun chiffrage publié pour I-316 ; le livre 2027 ne fixe pas le barème."
+      },
+      "note": "Le budget 2027 renvoie la réforme « au cours du mandat », sans montant. Barème du dernier amendement du groupe LFI (I-316), pas du programme lui-même. Effet calculé par micro-simulation."
+    },
+    {
+      "uid": "lfi27-flat-tax",
+      "template": "ir-bareme",
+      "label": "Fin de la flat tax : revenus du capital au barème",
+      "enabled": true,
+      "params": {
+        "capital": "bareme"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "annonce": {
+        "montant": 9,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "note": "Simulé séparément du nouveau barème : l'interaction (capital imposé à 14 tranches) n'est pas comptée."
+    },
+    {
+      "uid": "lfi27-isf-climat",
+      "template": "impot-patrimoine",
+      "label": "Impôt sur la fortune renforcé (« ISF climatique »)",
+      "enabled": true,
+      "params": {
+        "forme": "excedent",
+        "seuil": 2,
+        "taux": 0.5,
+        "remplaceIFI": "oui"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "annonce": {
+        "montant": 10,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "note": "« Rétablissement d'un impôt sur la fortune renforcé (10 milliards d'euros) » : barème et assiette non publiés. Reconstitué : 0,5 % sur la part du patrimoine au-delà de 2 M€, biens professionnels compris, en remplacement de l'IFI, soit 10 Md€ avant évitement (l'ancien ISF rapportait 4,2 Md€ net en 2017). Recouvre en partie l'assiette de la taxe Zucman.",
+      "parametres": "reconstitues"
+    },
+    {
+      "uid": "lfi27-plan-btp",
+      "template": "depense-ciblee",
+      "label": "Plan BTP et logement : part de l'État",
+      "enabled": true,
+      "params": {
+        "montant": 12,
+        "poste": "autres",
+        "instrument": "investissement"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Mélenchon 2027 — plan BTP et logement",
+        "url": "https://melenchon2027.fr/programme/plans-investissement/btp-logement/"
+      },
+      "note": "Part de l'État dans les investissements supplémentaires du plan (tableau du plan), en régime de croisière. Le budget 2027 prévoit 10 Md€ de « planification écologique » pour la première année : supposés compris dans les plans, pas de ligne à part.",
+      "references": [
+        {
+          "titre": "LFI — dossier de presse du budget 2027 (14/10/2026) : 10 Md€ de planification écologique en 2027, retour à 62 ans 9 Md€",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      ],
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lfi27-plan-auto",
+      "template": "depense-ciblee",
+      "label": "Plan automobile : part de l'État",
+      "enabled": true,
+      "params": {
+        "montant": 1.4,
+        "poste": "autres",
+        "instrument": "offre"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Mélenchon 2027 — plan automobile",
+        "url": "https://melenchon2027.fr/programme/plans-investissement/automobile/"
+      },
+      "note": "Part de l'État dans les investissements supplémentaires du plan (tableau du plan), en régime de croisière. Le budget 2027 prévoit 10 Md€ de « planification écologique » pour la première année : supposés compris dans les plans, pas de ligne à part.",
+      "references": [
+        {
+          "titre": "LFI — dossier de presse du budget 2027 (14/10/2026) : 10 Md€ de planification écologique en 2027, retour à 62 ans 9 Md€",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      ],
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lfi27-plan-textile",
+      "template": "depense-ciblee",
+      "label": "Plan textile : part de l'État",
+      "enabled": true,
+      "params": {
+        "montant": 0.24,
+        "poste": "autres",
+        "instrument": "offre"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Mélenchon 2027 — plan textile",
+        "url": "https://melenchon2027.fr/programme/plans-investissement/textile/"
+      },
+      "note": "Part de l'État dans les investissements supplémentaires du plan (tableau du plan), en régime de croisière. Le budget 2027 prévoit 10 Md€ de « planification écologique » pour la première année : supposés compris dans les plans, pas de ligne à part.",
+      "references": [
+        {
+          "titre": "LFI — dossier de presse du budget 2027 (14/10/2026) : 10 Md€ de planification écologique en 2027, retour à 62 ans 9 Md€",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      ],
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lfi27-plan-nature",
+      "template": "depense-ciblee",
+      "label": "Plan restauration de la nature : part de l'État",
+      "enabled": true,
+      "params": {
+        "montant": 1.5,
+        "poste": "autres",
+        "instrument": "investissement"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Mélenchon 2027 — plan d'investissement « restauration de la nature »",
+        "url": "https://melenchon2027.fr/programme/plans-investissement/restauration-nature/"
+      },
+      "note": "Part de l'État dans les investissements supplémentaires du plan (1,5 Md€ par an ; 5,8 Md€ pour le pôle public bancaire et les autres acteurs).",
+      "references": [
+        {
+          "titre": "LFI — dossier de presse du budget 2027 (14/10/2026) : 10 Md€ de planification écologique en 2027, retour à 62 ans 9 Md€",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      ],
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lfi27-apl",
+      "template": "aides-logement",
+      "label": "Indexation des prestations et hausse de 10 % des APL",
+      "enabled": true,
+      "params": {
+        "variation": 10
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "LFI chiffre l'ensemble (indexation des prestations et hausse de 10 % des APL) à 8 Md€. La référence du simulateur indexe déjà pensions et prestations : seule la hausse de 10 % des APL est calculée, soit 1,65 Md€ (10 % de 16,5 Md€, Sénat).",
+      "annonce": {
+        "montant": -8,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "parametres": "publies"
+    },
+    {
+      "uid": "lfi27-garantie-autonomie",
+      "template": "revenu-universel",
+      "label": "Garantie d'autonomie des jeunes (1 337 € par mois)",
+      "enabled": true,
+      "params": {
+        "montant": 1337,
+        "population": 0.6,
+        "substitution": 0,
+        "rampe": 1
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Reconstitué : LFI publie le montant (1 337 € par mois, seuil de pauvreté) et le coût (9,5 Md€), pas le nombre de bénéficiaires ni le caractère différentiel. 9,5 Md€ correspondent à ≈ 0,6 million de jeunes à taux plein (ou davantage en version différentielle). Aucune prestation remplacée n'est comptée.",
+      "annonce": {
+        "montant": -9.5,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "parametres": "reconstitues"
+    },
+    {
+      "uid": "lfi27-cantine",
+      "template": "depense-ciblee",
+      "label": "Gratuité de la cantine scolaire",
+      "enabled": true,
+      "params": {
+        "montant": 3.6,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "3,6 Md€ selon LFI.",
+      "annonce": {
+        "montant": -3.6,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "lfi27-enseignants",
+      "template": "fonction-publique",
+      "label": "10 000 postes d'enseignants",
+      "enabled": true,
+      "params": {
+        "postes": 10,
+        "versant": "etat"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "10 000 postes d'enseignants (LFI), versant État : coût moyen d'un poste 48 k€ ajusté au salaire de l'État (+10 %, DGAFP), soit ≈ 53 k€, contre 50 k€ retenus par LFI. Embauches étalées sur 5 ans par défaut.",
+      "annonce": {
+        "montant": -0.5,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "parametres": "publies"
+    },
+    {
+      "uid": "lfi27-universite",
+      "template": "depense-ciblee",
+      "label": "250 000 places à l'université",
+      "enabled": true,
+      "params": {
+        "montant": 3.5,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "3,5 Md€ selon LFI.",
+      "annonce": {
+        "montant": -3.5,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "lfi27-violences",
+      "template": "depense-ciblee",
+      "label": "Plans contre les violences sexistes et sexuelles et les violences faites aux enfants",
+      "enabled": true,
+      "params": {
+        "montant": 4.6,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "2,6 Md€ pour porter le budget à 3 Md€ (demande des associations) et 2 Md€ pour les violences faites aux enfants.",
+      "annonce": {
+        "montant": -4.6,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "lfi27-cvae",
+      "template": "impots-production",
+      "label": "Rétablissement de la CVAE sur les plus grandes entreprises",
+      "enabled": true,
+      "params": {
+        "cvae": -81
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "« Rétablissement de la CVAE sur les plus grandes entreprises (3 milliards) » : seuil et taux non publiés. Reconstitué comme une hausse de 81 % du produit actuel de la CVAE (3,7 Md€), soit 3 Md€ avant le retour sur l'impôt sur les sociétés.",
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 3,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      }
+    },
+    {
+      "uid": "lfi27-is",
+      "template": "recette-ciblee",
+      "label": "Réforme de l'impôt sur les sociétés (plus progressif)",
+      "enabled": true,
+      "params": {
+        "montant": 3,
+        "poste": "is"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "3 Md€ selon LFI ; barème non publié.",
+      "annonce": {
+        "montant": 3,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lfi27-multinationales",
+      "template": "recette-ciblee",
+      "label": "Taxe universelle sur les multinationales",
+      "enabled": true,
+      "params": {
+        "montant": 5,
+        "poste": "is"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "5 Md€ la première année selon LFI. Imposer selon l'activité réalisée en France suppose de renégocier les conventions fiscales : juridiquement fragile.",
+      "annonce": {
+        "montant": 5,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lfi27-superprofits",
+      "template": "recette-ciblee",
+      "label": "Taxe sur les superprofits",
+      "enabled": true,
+      "params": {
+        "montant": 5,
+        "poste": "is"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "5 Md€ selon LFI ; définition des superprofits non publiée.",
+      "annonce": {
+        "montant": 5,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lfi27-ttf",
+      "template": "ttf",
+      "label": "Hausse de la taxe sur les transactions financières",
+      "enabled": true,
+      "params": {
+        "taux": 1.05
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Reconstitué : LFI annonce 5 Md€ sans publier de taux. Avec ≈ 3 Md€ de rendement à 0,4 %, il faut porter le taux à ≈ 1,05 % (2,6 fois le taux actuel) pour gagner 5 Md€ à volumes inchangés. Avec la baisse des volumes par défaut (7 % par dixième de point), le gain tombe vers 1,3 Md€.",
+      "annonce": {
+        "montant": 5,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "parametres": "reconstitues",
+      "references": [
+        {
+          "titre": "Assemblée nationale, rapport d'information n° 3189 (23/09/2026) : TTF à 0,4 %, ≈ 3 Md€ par an ; −14 % de volumes à l'introduction en 2012",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/rapports/cion_fin/l17b3189_rapport-information.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "lfi27-crypto",
+      "template": "recette-ciblee",
+      "label": "Taxe sur les crypto-actifs",
+      "enabled": true,
+      "params": {
+        "montant": 1,
+        "poste": "autresImpots"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "1 Md€ selon LFI.",
+      "annonce": {
+        "montant": 1,
+        "source": {
+          "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+        }
+      },
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "lfi27-carburant",
+      "template": "non-chiffree",
+      "label": "Blocage du prix des carburants à 1,70 € le litre",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Décret de blocage des prix : coût éventuel pour l'État (compensation des distributeurs) non chiffré."
+    },
+    {
+      "uid": "lfi27-minimum-pension",
+      "template": "non-chiffree",
+      "label": "Pension minimum au niveau du SMIC pour une carrière complète",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Non chiffrée dans le budget 2027."
+    },
+    {
+      "uid": "lfi27-bce",
+      "template": "non-chiffree",
+      "label": "Gel ou annulation de la dette détenue par la BCE",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Suppose une décision de la BCE : hors du pouvoir national."
+    },
+    {
+      "uid": "lfi27-pole-bancaire",
+      "template": "non-chiffree",
+      "label": "Pôle public bancaire : 100 Md€ d'investissements par an",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
+        "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
+      },
+      "note": "Financé par l'épargne (livret A, « livret B ») : hors budget des administrations dans ce modèle."
+    }
+  ]
+}

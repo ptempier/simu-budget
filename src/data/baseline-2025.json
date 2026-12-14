@@ -1,0 +1,408 @@
+{
+  "annee": 2025,
+  "pib": 2991.1,
+  "dette": 3460.1,
+  "dettePrecedente": 3306.1,
+  "interets": 65.7,
+  "chomage": 7.7,
+  "recettes": {
+    "tva": 212,
+    "ir": 95,
+    "is": 69,
+    "csg": 157,
+    "cotisations": 446.3,
+    "autresImpots": 349.0,
+    "autresRecettes": 234.2
+  },
+  "depenses": {
+    "retraites": 422,
+    "sante": 265,
+    "chomage": 45.3,
+    "defense": 50.5,
+    "ukraine": 2,
+    "aideInternationale": 12.9,
+    "ame": 1.3,
+    "social": 0,
+    "fonctionPublique": 0,
+    "autres": 849.4
+  },
+  "retraitesPctPib": [
+    {
+      "annee": 2025,
+      "valeur": 14.1
+    },
+    {
+      "annee": 2045,
+      "valeur": 14.1
+    },
+    {
+      "annee": 2070,
+      "valeur": 15.3
+    }
+  ],
+  "trajectoire": {
+    "croissancePotentielle": [
+      {
+        "annee": 2025,
+        "valeur": 1.2
+      },
+      {
+        "annee": 2026,
+        "valeur": 1.1
+      },
+      {
+        "annee": 2027,
+        "valeur": 1.0
+      },
+      {
+        "annee": 2028,
+        "valeur": 0.8
+      },
+      {
+        "annee": 2029,
+        "valeur": 0.7
+      },
+      {
+        "annee": 2030,
+        "valeur": 0.6
+      },
+      {
+        "annee": 2031,
+        "valeur": 0.6
+      },
+      {
+        "annee": 2032,
+        "valeur": 0.7
+      },
+      {
+        "annee": 2033,
+        "valeur": 0.7
+      },
+      {
+        "annee": 2034,
+        "valeur": 0.7
+      },
+      {
+        "annee": 2035,
+        "valeur": 0.6
+      },
+      {
+        "annee": 2036,
+        "valeur": 0.8
+      },
+      {
+        "annee": 2038,
+        "valeur": 1.175
+      },
+      {
+        "annee": 2040,
+        "valeur": 1.511
+      },
+      {
+        "annee": 2042,
+        "valeur": 1.563
+      },
+      {
+        "annee": 2044,
+        "valeur": 1.474
+      },
+      {
+        "annee": 2046,
+        "valeur": 1.399
+      },
+      {
+        "annee": 2048,
+        "valeur": 1.343
+      },
+      {
+        "annee": 2050,
+        "valeur": 1.307
+      },
+      {
+        "annee": 2052,
+        "valeur": 1.279
+      },
+      {
+        "annee": 2054,
+        "valeur": 1.269
+      },
+      {
+        "annee": 2056,
+        "valeur": 1.273
+      },
+      {
+        "annee": 2058,
+        "valeur": 1.28
+      },
+      {
+        "annee": 2060,
+        "valeur": 1.257
+      },
+      {
+        "annee": 2062,
+        "valeur": 1.21
+      },
+      {
+        "annee": 2064,
+        "valeur": 1.135
+      },
+      {
+        "annee": 2066,
+        "valeur": 1.067
+      },
+      {
+        "annee": 2068,
+        "valeur": 0.998
+      },
+      {
+        "annee": 2070,
+        "valeur": 0.948
+      }
+    ],
+    "ecartProduction": [
+      {
+        "annee": 2025,
+        "valeur": 0.2
+      },
+      {
+        "annee": 2026,
+        "valeur": -0.5
+      },
+      {
+        "annee": 2030,
+        "valeur": 0
+      }
+    ],
+    "anneeTauxLongTerme": 2055,
+    "santePctPib": [
+      {
+        "annee": 2025,
+        "valeur": 8.412
+      },
+      {
+        "annee": 2026,
+        "valeur": 8.439
+      },
+      {
+        "annee": 2030,
+        "valeur": 8.546
+      },
+      {
+        "annee": 2035,
+        "valeur": 8.674
+      },
+      {
+        "annee": 2040,
+        "valeur": 8.79
+      },
+      {
+        "annee": 2045,
+        "valeur": 8.869
+      },
+      {
+        "annee": 2050,
+        "valeur": 8.92
+      },
+      {
+        "annee": 2055,
+        "valeur": 8.963
+      },
+      {
+        "annee": 2060,
+        "valeur": 9.017
+      },
+      {
+        "annee": 2065,
+        "valeur": 9.048
+      },
+      {
+        "annee": 2070,
+        "valeur": 9.07
+      }
+    ],
+    "dependancePctPib": [
+      {
+        "annee": 2025,
+        "valeur": 1.903
+      },
+      {
+        "annee": 2026,
+        "valeur": 1.911
+      },
+      {
+        "annee": 2030,
+        "valeur": 1.977
+      },
+      {
+        "annee": 2035,
+        "valeur": 2.12
+      },
+      {
+        "annee": 2040,
+        "valeur": 2.253
+      },
+      {
+        "annee": 2045,
+        "valeur": 2.345
+      },
+      {
+        "annee": 2050,
+        "valeur": 2.428
+      },
+      {
+        "annee": 2055,
+        "valeur": 2.491
+      },
+      {
+        "annee": 2060,
+        "valeur": 2.528
+      },
+      {
+        "annee": 2065,
+        "valeur": 2.546
+      },
+      {
+        "annee": 2070,
+        "valeur": 2.614
+      }
+    ],
+    "educationPctPib": [
+      {
+        "annee": 2025,
+        "valeur": 4.606
+      },
+      {
+        "annee": 2026,
+        "valeur": 4.555
+      },
+      {
+        "annee": 2030,
+        "valeur": 4.368
+      },
+      {
+        "annee": 2035,
+        "valeur": 4.161
+      },
+      {
+        "annee": 2040,
+        "valeur": 4.099
+      },
+      {
+        "annee": 2045,
+        "valeur": 4.102
+      },
+      {
+        "annee": 2050,
+        "valeur": 4.115
+      },
+      {
+        "annee": 2055,
+        "valeur": 4.088
+      },
+      {
+        "annee": 2060,
+        "valeur": 4.002
+      },
+      {
+        "annee": 2065,
+        "valeur": 3.92
+      },
+      {
+        "annee": 2070,
+        "valeur": 3.901
+      }
+    ],
+    "prevision": {
+      "annee": 2026,
+      "soldePrimairePct": -2.74,
+      "interetsPct": 2.7,
+      "ajustementStockFluxPct": 0.5
+    }
+  },
+  "sources": {
+    "deficit": {
+      "titre": "INSEE — Déficit public 2025 : 152,5 Md€, 5,1 % du PIB ; dette 115,6 % du PIB",
+      "url": "https://www.insee.fr/fr/statistiques/8956575"
+    },
+    "comptes": {
+      "titre": "Eurostat gov_10a_main : recettes totales 2025 de 1 562,5 Md€ et dépenses totales de 1 714,1 Md€, dont 65,7 d’intérêts (mise à jour 2026-10-21)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&sector=S13&unit=MIO_EUR&time=2025&na_item=TR&na_item=TE&na_item=D2REC&na_item=D5REC&na_item=D91REC&na_item=D611REC&na_item=D613REC&na_item=D61REC&na_item=D41PAY"
+    },
+    "pib": {
+      "titre": "Eurostat nama_10_gdp : PIB 2025 en valeur, 2 991,1 Md€ (mise à jour 2026-12-09)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?geo=FR&na_item=B1GQ&unit=CP_MEUR&unit=CLV_PCH_PRE&unit=PD_PCH_PRE_EUR&sinceTimePeriod=1999"
+    },
+    "dette2024": {
+      "titre": "Eurostat gov_10dd_edpt1 : dette de Maastricht fin 2024, 3 306,1 Md€, et fin 2025, 3 460,1 Md€ (notification PDE, mise à jour 2026-10-21)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?geo=FR&sector=S13&unit=MIO_EUR&unit=PC_GDP&na_item=B9&na_item=GD&na_item=D41PAY&sinceTimePeriod=1999"
+    },
+    "interets": {
+      "titre": "Eurostat gov_10a_main : intérêts versés (D41) en 2025, 65,7 Md€ (mise à jour 2026-10-21)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&sector=S13&unit=MIO_EUR&time=2025&na_item=TR&na_item=TE&na_item=D2REC&na_item=D5REC&na_item=D91REC&na_item=D611REC&na_item=D613REC&na_item=D61REC&na_item=D41PAY"
+    },
+    "chomage": {
+      "titre": "INSEE — chômage BIT moyen 2025 : 7,7 %",
+      "url": "https://www.insee.fr/fr/statistiques/8735266"
+    },
+    "impots": {
+      "titre": "DGFiP 2025 : TVA 211,7 Md€, IR 94,9 Md€, IS 69,3 Md€ ; CSG 157 Md€",
+      "url": "https://www.legifiscal.fr/actualites-fiscales/4454-classement-2025-principales-recettes-fiscales-tva-devant-ir-is.html"
+    },
+    "ventilation": {
+      "titre": "Eurostat gov_10a_main, 2025 : cotisations sociales effectives 446,3 Md€ (employeurs D611 304,9 + ménages D613 141,4) ; autres impôts 349,0 = impôts sur la production (D2, 470,4) + impôts courants sur le revenu (D5, 389,9) + impôts en capital (D91, 21,7) − TVA, IR, IS et CSG du modèle ; recettes non fiscales 234,2 = le reste des recettes totales (ventes, revenus de la propriété, transferts, cotisations imputées 52,4)",
+      "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&sector=S13&unit=MIO_EUR&time=2025&na_item=TR&na_item=TE&na_item=D2REC&na_item=D5REC&na_item=D91REC&na_item=D611REC&na_item=D613REC&na_item=D61REC&na_item=D41PAY"
+    },
+    "retraites": {
+      "titre": "COR, rapport annuel juin 2026 — 422 Md€ (14,1 % du PIB) en 2025, stable jusqu'en 2045, 15,3 % en 2070",
+      "url": "https://www.cor-retraites.fr/sites/default/files/2026-06/Synth%C3%A8se_RA_2026.pdf"
+    },
+    "chomageDep": {
+      "titre": "Unédic — dépenses 2025 : 45,3 Md€",
+      "url": "https://www.unedic.org/actualites/previsions-financieres-de-l-assurance-chomage-les-partenaires-sociaux-gardent-le-cap-malgre-des-incertitudes-et-des-contraintes"
+    },
+    "sante": {
+      "titre": "ONDAM 2025 ≈ 265 Md€ (LFSS 2025)"
+    },
+    "defense": {
+      "titre": "Budget des armées 2025 ≈ 50,5 Md€ (LPM)"
+    },
+    "ukraine": {
+      "titre": "HYPOTHÈSE ≈ 2 Md€/an d'aide bilatérale à l'Ukraine (ordre de grandeur, pas de chiffre officiel annuel). Revue Conflits (2026), d'après le rapport au Parlement sur les exportations d'armement (août 2026) : soutien militaire cumulé 6,5 Md€ fin 2025 (Facilité européenne pour la paix comprise), dont 940 M€ de matériel livré en 2025 ; Kiel Institute : 7,9 Md€ d'aide bilatérale 2022-2025 (6,2 militaire, 0,9 humanitaire, 0,8 financière) ; hors part française de l'aide passant par l'UE",
+      "url": "https://www.revueconflits.com/how-much-has-france-given-to-ukraine/"
+    },
+    "apd": {
+      "titre": "Sénat, commission des finances, « L'essentiel » mission Aide publique au développement, PLF 2027 : APD totale de la France 12,9 Md€ en 2025 (0,42 % du RNB, au sens de l'OCDE) ; crédits de la mission 3,57 Md€ en LFI 2026",
+      "url": "https://www.senat.fr/fileadmin/cru-1792598966/Commissions/Finances/2026-2027/PLF_2027/Essentiels/Essentiel_APD_PLF_2027__post_commission.pdf"
+    },
+    "ame": {
+      "titre": "HYPOTHÈSE ≈ 1,3 Md€ d'aide médicale d'État — à vérifier (PLF, mission Santé)"
+    },
+    "autres": {
+      "titre": "Autres dépenses : solde pour atteindre 57,2 % du PIB de dépenses totales"
+    },
+    "croissancePotentielle": {
+      "titre": "Croissance potentielle : Commission européenne, Debt Sustainability Monitor 2025 (Institutional Paper 332, fiche France) pour 2025-2036, puis Ageing Report 2024 (annexe statistique, France) au-delà",
+      "url": "https://economy-finance.ec.europa.eu/document/download/39b3b61d-42c1-46d7-8088-0aad82e8731e_en?filename=ip332_en.pdf"
+    },
+    "ageingReport": {
+      "titre": "Ageing Report 2024, annexe statistique (France) : santé, dépendance et éducation en % du PIB, croissance potentielle après 2036",
+      "url": "https://economy-finance.ec.europa.eu/document/download/e248db46-f876-4e72-8821-efae678e81ea_en?filename=2024_Ageing_Report-Statistical_annex_all_countryfiches.xlsx"
+    },
+    "prevision2026": {
+      "titre": "HCFP, avis n° 2026-6 sur le PLFG 2026 (2 novembre 2026) : déficit 2026 de 5,44 % du PIB, charge d'intérêts 2,7 % (d'où un solde primaire de −2,74 %), ajustement stock-flux +0,5 point, solde conjoncturel +0,1 (2025) et −0,3 (2026)",
+      "url": "https://www.hcfp.fr/sites/default/files/2026-11/Avis%20HCFP-2026-6%20-%20PLFG%202026.pdf"
+    },
+    "ecartProduction": {
+      "titre": "Écart de production : +0,2 % en 2025 et −0,5 % en 2026, déduits des soldes conjoncturels du HCFP (semi-élasticité ≈ 0,6) ; fermeture en 2030 selon la convention de la Commission (DSM 2025, encadré I.1)",
+      "url": "https://economy-finance.ec.europa.eu/document/download/39b3b61d-42c1-46d7-8088-0aad82e8731e_en?filename=ip332_en.pdf"
+    },
+    "tauxLongTerme": {
+      "titre": "Taux des nouvelles émissions : convergence vers 4 % nominal (2 % réel + 2 % d'inflation) en T+30, soit 2055 (DSM 2025, encadré I.1)",
+      "url": "https://economy-finance.ec.europa.eu/document/download/39b3b61d-42c1-46d7-8088-0aad82e8731e_en?filename=ip332_en.pdf"
+    },
+    "inflation": {
+      "titre": "Inflation (déflateur du PIB) de 2 % par an : cible de la BCE, retenue par la Commission à long terme (DSM 2025 : 2,0 % en moyenne 2026-2035 ; Ageing Report 2024 : 2 % dès 2027)",
+      "url": "https://economy-finance.ec.europa.eu/document/download/39b3b61d-42c1-46d7-8088-0aad82e8731e_en?filename=ip332_en.pdf"
+    }
+  }
+}

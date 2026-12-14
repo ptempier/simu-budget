@@ -1,0 +1,1836 @@
+{
+ "source": "OpenFisca-France 177.1.7, paramètres au 2024-01-01 (barème appliqué aux revenus 2024)",
+ "note": "ip_net = impôt après plafonnement du QF et décote, avant réductions/crédits ; CEHR à part.",
+ "cas": [
+  {
+   "id": "celib-8000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    8000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 7200.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 889.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 7200.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-8000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    4800.0,
+    3200.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 6992.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 6992.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-8000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    4800.0,
+    3200.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 6992.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 6992.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-8000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    4000.0,
+    4000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 6992.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 6992.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-8000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    8000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 7200.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 889.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 7200.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-15000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    15000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 13500.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 220.33,
+    "decote": 789.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 13500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-15000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    9000.0,
+    6000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 13500.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 13500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-15000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    9000.0,
+    6000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 13500.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 13500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-15000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    7500.0,
+    7500.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 13500.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 13500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-15000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    15000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 13500.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 889.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 13500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-20000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    20000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 18000.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 715.33,
+    "decote": 565.0,
+    "ip_net": 150.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 18000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-20000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    12000.0,
+    8000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 18000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 18000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-20000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    12000.0,
+    8000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 18000.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 18000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-20000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    10000.0,
+    10000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 18000.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 18000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-20000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    20000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 18000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 889.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 18000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-25000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    25000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 22500.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 1210.33,
+    "decote": 341.0,
+    "ip_net": 869.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 22500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-25000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    15000.0,
+    10000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 22500.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 22500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-25000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    15000.0,
+    10000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 22500.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 22500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-25000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    12500.0,
+    12500.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 22500.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 22500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-25000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    25000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 22500.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 889.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 22500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-30000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    30000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 27000.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 1705.33,
+    "decote": 117.0,
+    "ip_net": 1588.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 27000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-30000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    18000.0,
+    12000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 27000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 440.66,
+    "decote": 1270.0,
+    "ip_net": -0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 27000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-30000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    18000.0,
+    12000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 27000.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 27000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-30000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    15000.0,
+    15000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 27000.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 27000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-30000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    30000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 27000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 440.66,
+    "decote": 689.0,
+    "ip_net": -0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 27000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-40000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    40000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 36000.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 3965.48,
+    "decote": 0.0,
+    "ip_net": 3965.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 36000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-40000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    24000.0,
+    16000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 36000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 1430.66,
+    "decote": 822.0,
+    "ip_net": 609.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 36000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-40000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    24000.0,
+    16000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 36000.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 165.99,
+    "decote": 1395.0,
+    "ip_net": -0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 36000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-40000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    20000.0,
+    20000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 36000.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 36000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-40000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    40000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 36000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 1430.66,
+    "decote": 241.0,
+    "ip_net": 1190.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 36000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-50000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    50000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 45000.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 6665.48,
+    "decote": 0.0,
+    "ip_net": 6665.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 45000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-50000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    30000.0,
+    20000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 45000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 2420.66,
+    "decote": 374.0,
+    "ip_net": 2047.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 45000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-50000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    30000.0,
+    20000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 45000.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 1155.99,
+    "decote": 947.0,
+    "ip_net": 209.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 45000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-50000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    25000.0,
+    25000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 45000.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 45000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-50000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    50000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 45000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 2441.48,
+    "decote": 0.0,
+    "ip_net": 2441.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 45000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-75000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    75000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 67500.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 13415.48,
+    "decote": 0.0,
+    "ip_net": 13415.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 67500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-75000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    45000.0,
+    30000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 67500.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 6580.96,
+    "decote": 0.0,
+    "ip_net": 6581.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 67500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-75000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    45000.0,
+    30000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 67500.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 3630.99,
+    "decote": 0.0,
+    "ip_net": 3631.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 67500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-75000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    37500.0,
+    37500.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 67500.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 2366.32,
+    "decote": 399.0,
+    "ip_net": 1967.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 67500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-75000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    75000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 67500.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 9191.48,
+    "decote": 0.0,
+    "ip_net": 9191.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 67500.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-100000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    100000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 90000.01,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 20844.95,
+    "decote": 0.0,
+    "ip_net": 20845.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 90000.01,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-100000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    60000.0,
+    40000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 90000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 13330.96,
+    "decote": 0.0,
+    "ip_net": 13331.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 90000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-100000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    60000.0,
+    40000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 90000.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 9748.96,
+    "decote": 0.0,
+    "ip_net": 9749.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 90000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-100000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    50000.0,
+    50000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 90000.01,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 6166.96,
+    "decote": 0.0,
+    "ip_net": 6167.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 90000.01,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-100000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    100000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 90000.01,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 16620.95,
+    "decote": 0.0,
+    "ip_net": 16621.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 90000.01,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-150000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    150000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 135574.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 39530.29,
+    "decote": 0.0,
+    "ip_net": 39530.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 135574.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-150000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    90000.0,
+    60000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 135000.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 26830.96,
+    "decote": 0.0,
+    "ip_net": 26831.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 135000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-150000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    90000.0,
+    60000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 135000.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 23248.96,
+    "decote": 0.0,
+    "ip_net": 23249.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 135000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-150000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    75000.0,
+    75000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 135000.0,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 19666.96,
+    "decote": 0.0,
+    "ip_net": 19667.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 135000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-150000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    150000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 135574.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 35306.29,
+    "decote": 0.0,
+    "ip_net": 35306.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 135574.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-250000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    250000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 235573.98,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 82741.48,
+    "decote": 0.0,
+    "ip_net": 82741.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 235573.98,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-250000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    150000.0,
+    100000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 225574.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 60375.24,
+    "decote": 0.0,
+    "ip_net": 60375.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 225574.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-250000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    150000.0,
+    100000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 225574.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 56793.24,
+    "decote": 0.0,
+    "ip_net": 56793.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 225574.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-250000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    125000.0,
+    125000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 224999.98,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 52975.89,
+    "decote": 0.0,
+    "ip_net": 52976.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 224999.98,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-250000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    250000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 235573.98,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 78517.48,
+    "decote": 0.0,
+    "ip_net": 78517.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 235573.98,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-400000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    400000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 385574.03,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 150241.5,
+    "decote": 0.0,
+    "ip_net": 150242.0,
+    "contribution_exceptionnelle_hauts_revenus": 4067.0,
+    "rfr": 385574.03,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-400000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    240000.0,
+    160000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 371148.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 120482.98,
+    "decote": 0.0,
+    "ip_net": 120483.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 371148.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-400000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    240000.0,
+    160000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 371148.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 116900.98,
+    "decote": 0.0,
+    "ip_net": 116901.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 371148.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-400000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    200000.0,
+    200000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 371148.03,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 113318.99,
+    "decote": 0.0,
+    "ip_net": 113319.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 371148.03,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-400000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    400000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 385574.03,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 146017.5,
+    "decote": 0.0,
+    "ip_net": 146018.0,
+    "contribution_exceptionnelle_hauts_revenus": 4067.0,
+    "rfr": 385574.03,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "celib-800000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    800000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 785574.06,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 330241.53,
+    "decote": 0.0,
+    "ip_net": 330242.0,
+    "contribution_exceptionnelle_hauts_revenus": 18923.0,
+    "rfr": 785574.06,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple-800000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    480000.0,
+    320000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 771148.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 300482.97,
+    "decote": 0.0,
+    "ip_net": 300483.0,
+    "contribution_exceptionnelle_hauts_revenus": 8134.0,
+    "rfr": 771148.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple2e-800000",
+   "couple": true,
+   "enfants": 2,
+   "salaires": [
+    480000.0,
+    320000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 771148.0,
+    "nbptr": 3.0,
+    "ir_plaf_qf": 296900.97,
+    "decote": 0.0,
+    "ip_net": 296901.0,
+    "contribution_exceptionnelle_hauts_revenus": 8134.0,
+    "rfr": 771148.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "couple3e-800000",
+   "couple": true,
+   "enfants": 3,
+   "salaires": [
+    400000.0,
+    400000.0
+   ],
+   "pensions": [
+    0,
+    0
+   ],
+   "openfisca": {
+    "rni": 771148.06,
+    "nbptr": 4.0,
+    "ir_plaf_qf": 293319.0,
+    "decote": 0.0,
+    "ip_net": 293319.0,
+    "contribution_exceptionnelle_hauts_revenus": 8134.0,
+    "rfr": 771148.06,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "isole1e-800000",
+   "couple": false,
+   "enfants": 1,
+   "salaires": [
+    800000
+   ],
+   "pensions": [
+    0
+   ],
+   "openfisca": {
+    "rni": 785574.06,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 326017.53,
+    "decote": 0.0,
+    "ip_net": 326018.0,
+    "contribution_exceptionnelle_hauts_revenus": 18923.0,
+    "rfr": 785574.06,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "capital-30000-5000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    30000
+   ],
+   "pensions": [
+    0
+   ],
+   "interets": 5000,
+   "openfisca": {
+    "rni": 27000.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 1705.33,
+    "decote": 117.0,
+    "ip_net": 1588.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 32000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 640.0
+   }
+  },
+  {
+   "id": "capital-50000-20000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    50000
+   ],
+   "pensions": [
+    0
+   ],
+   "interets": 20000,
+   "openfisca": {
+    "rni": 45000.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 6665.48,
+    "decote": 0.0,
+    "ip_net": 6665.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 65000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 2560.0
+   }
+  },
+  {
+   "id": "capital-100000-100000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    100000
+   ],
+   "pensions": [
+    0
+   ],
+   "interets": 100000,
+   "openfisca": {
+    "rni": 90000.01,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 20844.95,
+    "decote": 0.0,
+    "ip_net": 20845.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 190000.02,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 12800.0
+   }
+  },
+  {
+   "id": "capital-0-30000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    0
+   ],
+   "pensions": [
+    0
+   ],
+   "interets": 30000,
+   "openfisca": {
+    "rni": 0.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 889.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 30000.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 3840.0
+   }
+  },
+  {
+   "id": "retraite-12000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    0
+   ],
+   "pensions": [
+    12000
+   ],
+   "openfisca": {
+    "rni": 8004.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 889.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 8004.0,
+    "abat_spe": 2796.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraites-couple-12000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    0,
+    0
+   ],
+   "pensions": [
+    7200.0,
+    4800.0
+   ],
+   "openfisca": {
+    "rni": 5208.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 5208.0,
+    "abat_spe": 5592.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraite-20000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    0
+   ],
+   "pensions": [
+    20000
+   ],
+   "openfisca": {
+    "rni": 16602.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 561.55,
+    "decote": 635.0,
+    "ip_net": -0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 16602.0,
+    "abat_spe": 1398.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraites-couple-20000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    0,
+    0
+   ],
+   "pensions": [
+    12000.0,
+    8000.0
+   ],
+   "openfisca": {
+    "rni": 15204.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 0.0,
+    "decote": 1470.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 15204.0,
+    "abat_spe": 2796.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraite-30000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    0
+   ],
+   "pensions": [
+    30000
+   ],
+   "openfisca": {
+    "rni": 25602.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 1551.55,
+    "decote": 187.0,
+    "ip_net": 1365.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 25602.0,
+    "abat_spe": 1398.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraites-couple-30000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    0,
+    0
+   ],
+   "pensions": [
+    18000.0,
+    12000.0
+   ],
+   "openfisca": {
+    "rni": 24204.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 133.1,
+    "decote": 1410.0,
+    "ip_net": 0.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 24204.0,
+    "abat_spe": 2796.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraite-50000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    0
+   ],
+   "pensions": [
+    50000
+   ],
+   "openfisca": {
+    "rni": 45601.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 6845.78,
+    "decote": 0.0,
+    "ip_net": 6846.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 45601.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraites-couple-50000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    0,
+    0
+   ],
+   "pensions": [
+    30000.0,
+    20000.0
+   ],
+   "openfisca": {
+    "rni": 45601.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 2486.77,
+    "decote": 345.0,
+    "ip_net": 2142.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 45601.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraite-80000",
+   "couple": false,
+   "enfants": 0,
+   "salaires": [
+    0
+   ],
+   "pensions": [
+    80000
+   ],
+   "openfisca": {
+    "rni": 75601.0,
+    "nbptr": 1.0,
+    "ir_plaf_qf": 15845.78,
+    "decote": 0.0,
+    "ip_net": 15846.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 75601.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  },
+  {
+   "id": "retraites-couple-80000",
+   "couple": true,
+   "enfants": 0,
+   "salaires": [
+    0,
+    0
+   ],
+   "pensions": [
+    48000.0,
+    32000.0
+   ],
+   "openfisca": {
+    "rni": 75601.0,
+    "nbptr": 2.0,
+    "ir_plaf_qf": 9011.26,
+    "decote": 0.0,
+    "ip_net": 9011.0,
+    "contribution_exceptionnelle_hauts_revenus": 0.0,
+    "rfr": 75601.0,
+    "abat_spe": 0.0,
+    "prelevement_forfaitaire_unique_ir": 0.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,231 @@
+[
+  {
+    "uid": "cat-ukraine",
+    "template": "depense-ciblee",
+    "label": "Soutien renforcé à l'Ukraine",
+    "enabled": true,
+    "params": {
+      "montant": 3,
+      "poste": "ukraine"
+    }
+  },
+  {
+    "uid": "cat-ukraine-stop",
+    "template": "depense-ciblee",
+    "label": "Arrêt du soutien bilatéral à l'Ukraine",
+    "enabled": true,
+    "params": {
+      "montant": -2,
+      "poste": "ukraine"
+    }
+  },
+  {
+    "uid": "cat-defense",
+    "template": "depense-ciblee",
+    "label": "Hausse du budget de la défense",
+    "enabled": true,
+    "params": {
+      "montant": 10,
+      "poste": "defense",
+      "rampe": 5
+    }
+  },
+  {
+    "uid": "cat-ame",
+    "template": "depense-ciblee",
+    "label": "Suppression de l'AME",
+    "enabled": true,
+    "params": {
+      "montant": -1.3,
+      "poste": "ame"
+    }
+  },
+  {
+    "uid": "cat-apd",
+    "template": "depense-ciblee",
+    "label": "Baisse de l'aide publique au développement",
+    "enabled": true,
+    "params": {
+      "montant": -3,
+      "poste": "aideInternationale"
+    }
+  },
+  {
+    "uid": "cat-ru",
+    "template": "revenu-universel",
+    "label": "Revenu universel (500 €/mois)",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-tva-sociale",
+    "template": "tva-taux-normal",
+    "label": "TVA sociale (+2 points)",
+    "enabled": true,
+    "params": {
+      "taux": 22
+    }
+  },
+  {
+    "uid": "cat-ir",
+    "template": "ir-variation",
+    "label": "Hausse ou baisse de l'impôt sur le revenu",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-ir-bareme",
+    "template": "ir-bareme",
+    "label": "Réforme du barème de l'IR (micro-simulation)",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-ir-tranche-sup",
+    "template": "ir-bareme",
+    "label": "Tranche d'IR à 50 % au-delà de 250 k€ par part",
+    "enabled": true,
+    "params": {
+      "trancheSupTaux": 50,
+      "trancheSupSeuil": 250
+    }
+  },
+  {
+    "uid": "cat-fin-flat-tax",
+    "template": "ir-bareme",
+    "label": "Fin de la flat tax : revenus du capital au barème",
+    "enabled": true,
+    "params": {
+      "capital": "bareme"
+    }
+  },
+  {
+    "uid": "cat-ondam",
+    "template": "secu-ondam",
+    "label": "Freinage des dépenses de santé (−0,5 pt/an)",
+    "enabled": true,
+    "params": {
+      "ecartPts": -0.5
+    }
+  },
+  {
+    "uid": "cat-sous-indexation",
+    "template": "retraite-indexation",
+    "label": "Sous-indexation des pensions (−0,5 pt pendant 3 ans)",
+    "enabled": true,
+    "params": {
+      "ecartPts": -0.5,
+      "annees": 3
+    }
+  },
+  {
+    "uid": "cat-zucman",
+    "template": "impot-patrimoine",
+    "label": "Taxe Zucman : 2 % minimum au-delà de 100 M€",
+    "enabled": true,
+    "params": {
+      "taux": 2
+    }
+  },
+  {
+    "uid": "cat-isf",
+    "template": "impot-patrimoine",
+    "label": "Rétablissement de l'ISF (à la place de l'IFI)",
+    "enabled": true,
+    "params": {
+      "forme": "isf",
+      "remplaceIFI": "oui",
+      "evitement": 0
+    }
+  },
+  {
+    "uid": "cat-production",
+    "template": "impots-production",
+    "label": "Baisse des impôts de production",
+    "enabled": true,
+    "params": {
+      "cvae": 100
+    }
+  },
+  {
+    "uid": "cat-succession",
+    "template": "droits-succession",
+    "label": "Droits de succession : élargissement de l'assiette (CAE)",
+    "enabled": true,
+    "params": {
+      "assiette": "assiette-1"
+    }
+  },
+  {
+    "uid": "cat-niches",
+    "template": "niches-fiscales",
+    "label": "Réduction des niches fiscales",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-csg",
+    "template": "csg-taux",
+    "label": "CSG : changement de taux",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-retraites",
+    "template": "retraites",
+    "label": "Réforme des retraites (âges, durée, par génération)",
+    "enabled": true,
+    "params": {
+      "age": 64
+    }
+  },
+  {
+    "uid": "cat-chomage",
+    "template": "assurance-chomage",
+    "label": "Assurance chômage (durée, montant)",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-plafond-aides",
+    "template": "plafond-aides",
+    "label": "Plafond des aides sociales par adulte",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-allegements",
+    "template": "allegements-generaux",
+    "label": "Allègements de cotisations patronales",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-arrets",
+    "template": "arrets-maladie",
+    "label": "Arrêts maladie (carence, indemnités)",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-aides",
+    "template": "aides-entreprises",
+    "label": "Aides publiques aux entreprises",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-collectivites",
+    "template": "collectivites",
+    "label": "Collectivités locales",
+    "enabled": true,
+    "params": {}
+  },
+  {
+    "uid": "cat-aides-logement-loyer",
+    "template": "aides-logement-loyer",
+    "label": "Aides au logement plafonnées à un % du loyer",
+    "enabled": true,
+    "params": {}
+  }
+]

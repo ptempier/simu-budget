@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.version
+donnees-brutes/
+build_and_push.sh

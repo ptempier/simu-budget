@@ -1,0 +1,88 @@
+{
+  "annee_revenus": 2024,
+  "source": "OpenFisca-France 177.1.7, paramètres au 2024-01-01 (barème appliqué aux revenus 2024)",
+  "bareme": [
+    {
+      "seuil": 0.0,
+      "taux": 0.0
+    },
+    {
+      "seuil": 11497.0,
+      "taux": 0.11
+    },
+    {
+      "seuil": 29315.0,
+      "taux": 0.3
+    },
+    {
+      "seuil": 83823.0,
+      "taux": 0.41
+    },
+    {
+      "seuil": 180294.0,
+      "taux": 0.45
+    }
+  ],
+  "plafondDemiPart": 1791.0,
+  "plafondDemiPartParentIsole": 4224.0,
+  "decote": {
+    "seuilCelib": 889.0,
+    "seuilCouple": 1470.0,
+    "taux": 0.4525
+  },
+  "abattementSalaires": {
+    "taux": 0.1,
+    "min": 504.0,
+    "max": 14426.0
+  },
+  "abattementPensions": {
+    "taux": 0.1,
+    "min": 450.0,
+    "max": 4399.0
+  },
+  "cehr": {
+    "celib": [
+      {
+        "seuil": 0.0,
+        "taux": 0.0
+      },
+      {
+        "seuil": 250000.0,
+        "taux": 0.03
+      },
+      {
+        "seuil": 500000.0,
+        "taux": 0.04
+      }
+    ],
+    "couple": [
+      {
+        "seuil": 0.0,
+        "taux": 0.0
+      },
+      {
+        "seuil": 500000.0,
+        "taux": 0.03
+      },
+      {
+        "seuil": 1000000.0,
+        "taux": 0.04
+      }
+    ]
+  },
+  "abattementAge": [
+    {
+      "seuil": 0.0,
+      "montant": 2796.0
+    },
+    {
+      "seuil": 17510.0,
+      "montant": 1398.0
+    },
+    {
+      "seuil": 28170.0,
+      "montant": 0.0
+    }
+  ],
+  "tauxPFU": 0.128
+}

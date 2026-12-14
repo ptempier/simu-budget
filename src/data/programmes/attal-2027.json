@@ -1,0 +1,233 @@
+{
+  "id": "attal-2027",
+  "label": "Renaissance — 2027 (G. Attal)",
+  "election": 2027,
+  "candidat": "Gabriel Attal",
+  "statut": "provisoire",
+  "description": "Programme publié sur le site de campagne (256 mesures), complété par des analyses de presse.",
+  "chiffrageAnnonce": "Lettre d'octobre 2026 : 150 Md€ d'économies sur le quinquennat, dont deux tiers sur les dépenses sociales, sans chiffrage séparé de chaque réforme (Polradar : « enveloppe non ventilée »).",
+  "sources": [
+    {
+      "titre": "Gabriel Attal — lettre et plan de finances publiques (15/10/2026)",
+      "url": "https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques"
+    },
+    {
+      "titre": "Polradar — budgets des programmes (ODbL)",
+      "url": "https://polradar.fr/budget-programmes/"
+    },
+    {
+      "titre": "attalpresident.fr — programme",
+      "url": "https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale"
+    },
+    {
+      "titre": "Ligne par Ligne — analyse",
+      "url": "https://ligneparligne.com/presidentielle-2027/attal"
+    },
+    {
+      "titre": "La Martingale — programme économique",
+      "url": "https://lamartingale.io/tous/presidentielle-2027-ce-que-le-programme-dattal-changerait-pour-votre-argent/"
+    },
+    {
+      "titre": "Poligraph — montants annoncés (présidentielle 2027)",
+      "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "attal27-annee-blanche",
+      "template": "retraite-indexation",
+      "label": "Année blanche : pas de revalorisation des pensions pendant 1 an",
+      "enabled": true,
+      "params": {
+        "ecartPts": -1.75,
+        "annees": 1
+      },
+      "fiabilite": "presse",
+      "note": "L'année blanche vise aussi les prestations sociales : seule la partie retraites est chiffrée ici.",
+      "source": {
+        "titre": "franceinfo — « Zéro déficit en 2037 » : les mesures de Gabriel Attal (03/07/2026)",
+        "url": "https://www.franceinfo.fr/politique/gabriel-attal/zero-deficit-en-2037-gabriel-attal-devoile-une-serie-de-mesures-pour-retablir-les-finances-publiques-en-vue-de-la-presidentielle_8091860.html"
+      }
+    },
+    {
+      "uid": "attal27-fonctionnaires",
+      "template": "fonction-publique",
+      "label": "100 000 postes de fonctionnaires en moins (départs non remplacés)",
+      "enabled": true,
+      "params": {
+        "postes": -100,
+        "rampe": 5
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Gabriel Attal — lettre aux Français, plan de finances publiques (15/10/2026)",
+        "url": "https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques"
+      }
+    },
+    {
+      "uid": "attal27-cvae",
+      "template": "impots-production",
+      "label": "Suppression de la CVAE",
+      "enabled": true,
+      "params": {
+        "cvae": 100,
+        "rampe": 2
+      },
+      "fiabilite": "hypothese",
+      "note": "Produit 2025 de la CVAE : 3,7 Md€, dont une partie revient en impôt sur les sociétés.",
+      "parametres": "publies",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      }
+    },
+    {
+      "uid": "attal27-epargne-naissance",
+      "template": "capital-jeunes",
+      "label": "Compte épargne à la naissance (1 000 € versés par l'État)",
+      "enabled": true,
+      "params": {
+        "montant": 1000,
+        "beneficiaires": "naissances"
+      },
+      "fiabilite": "hypothese",
+      "note": "Calculé : 1 000 € × 643 905 naissances (Insee, 2025) = 0,64 Md€ par an.",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      },
+      "parametres": "publies",
+      "references": [
+        {
+          "titre": "Insee Focus n° 383 « Les naissances en 2025 » : 643 905 naissances en France",
+          "url": "https://www.insee.fr/fr/statistiques/9017867"
+        }
+      ]
+    },
+    {
+      "uid": "attal27-industrie",
+      "template": "depense-ciblee",
+      "label": "Fonds « Industrie dans nos territoires » (1 Md€/an pendant 10 ans)",
+      "enabled": true,
+      "params": {
+        "montant": 1,
+        "poste": "autres",
+        "duree": 10,
+        "instrument": "offre"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Renaissance / G. Attal — programme, via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "attal27-ingenierie",
+      "template": "depense-ciblee",
+      "label": "Dotation d'ingénierie territoriale pour les COP régionales",
+      "enabled": true,
+      "params": {
+        "montant": 0.5,
+        "poste": "autres"
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Renaissance / G. Attal — programme, via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Premier scénario annoncé : 500 M€/an.",
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "attal27-economies",
+      "template": "depense-ciblee",
+      "label": "150 Md€ d'économies sur le quinquennat (non ventilées)",
+      "enabled": false,
+      "params": {
+        "montant": -30,
+        "poste": "autres",
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "note": "Désactivée par défaut, comme tout objectif non ventilé. Lu ici comme un cumul de 150 Md€ sur 5 ans, soit environ 30 Md€/an en rythme de croisière. Si on le lit comme un niveau atteint en fin de mandat, régler −150.",
+      "source": {
+        "titre": "Gabriel Attal — lettre et plan de finances publiques (15/10/2026)",
+        "url": "https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques"
+      },
+      "enveloppe": true,
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-stabilite",
+      "template": "non-chiffree",
+      "label": "Loi de stabilité fiscale sur 10 ans (CIR et pacte Dutreil garantis)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "attalpresident.fr",
+        "url": "https://attalpresident.fr/programme/mesures/loi-de-stabilite-fiscale"
+      }
+    },
+    {
+      "uid": "attal27-capitalisation",
+      "template": "non-chiffree",
+      "label": "Une part de retraite par capitalisation",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
+      }
+    },
+    {
+      "uid": "attal27-france2050",
+      "template": "non-chiffree",
+      "label": "Plan « France 2050 » : 100 Md€ pour 10 priorités industrielles",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Renaissance / G. Attal — programme, via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Période et part publique non précisées."
+    },
+    {
+      "uid": "attal27-ia",
+      "template": "non-chiffree",
+      "label": "200 Md€ d'investissement dans l'IA et le quantique d'ici 2040",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Renaissance / G. Attal — programme, via Poligraph",
+        "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
+      },
+      "note": "Part publique et part privée non précisées."
+    },
+    {
+      "uid": "attal27-chomage",
+      "template": "assurance-chomage",
+      "label": "Réforme de l'assurance chômage (5 Md€)",
+      "enabled": true,
+      "params": {
+        "coefficient": 0.58,
+        "rampe": 3
+      },
+      "parametres": "reconstitues",
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — programme, finances publiques : « Réformer l'assurance chômage et réaliser cinq milliards d'économies »",
+        "url": "https://attalpresident.fr/programme/thematiques/finances-publiques"
+      },
+      "annonce": {
+        "montant": 5,
+        "source": {
+          "titre": "Gabriel Attal — programme, finances publiques : « Réformer l'assurance chômage et réaliser cinq milliards d'économies »",
+          "url": "https://attalpresident.fr/programme/thematiques/finances-publiques"
+        }
+      },
+      "note": "Leviers non précisés : reconstitué en durée des droits (coefficient 0,75 → 0,58). Fait partie des 150 Md€ (enveloppe désactivée)."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "lepen-2022",
+  "label": "M. Le Pen — 2022 (historique)",
+  "election": 2022,
+  "candidat": "Marine Le Pen",
+  "statut": "historique",
+  "description": "Programme 2022 appliqué à la situation de 2025.",
+  "chiffrageAnnonce": "Institut Montaigne (2022) : coût estimé à 101,8 Md€/an.",
+  "sources": [
+    {
+      "titre": "Institut Montaigne — 4 points du programme",
+      "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-de-marine-le-pen"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "mlp22-tva-energie",
+      "template": "tva-energie",
+      "label": "TVA à 5,5 % sur l'énergie",
+      "enabled": true,
+      "params": {
+        "taux": 5.5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — 4 points du programme",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-de-marine-le-pen"
+      }
+    },
+    {
+      "uid": "mlp22-retraite",
+      "template": "retraites",
+      "label": "Retraite à 62 ans",
+      "enabled": true,
+      "params": {
+        "age": 62
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — 4 points du programme",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-de-marine-le-pen"
+      }
+    },
+    {
+      "uid": "mlp22-carrieres-longues",
+      "template": "depense-ciblee",
+      "label": "Retraite à 60 ans pour les carrières commencées avant 20 ans",
+      "enabled": false,
+      "params": {
+        "montant": 4,
+        "poste": "retraites",
+        "rampe": 3
+      },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Institut Montaigne — 4 points du programme",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-de-marine-le-pen"
+      },
+      "note": "Désactivée par défaut : la ligne « Retraite à 62 ans » fait déjà partir les carrières longues deux ans avant l'âge légal, soit à 60 ans ; ajouter 4 Md€ compterait deux fois l'essentiel de la mesure. Reste non simulée la condition de 40 annuités au lieu de la durée de droit commun pour ces départs. Le chiffrage de 4 Md€ attribué à l'Institut Montaigne n'a pas pu être relu (site inaccessible aux outils).",
+      "chiffrage": "a-calculer"
+    },
+    {
+      "uid": "mlp22-tva-pn",
+      "template": "tva-produits",
+      "label": "TVA à 0 % sur un panier de produits de première nécessité",
+      "enabled": true,
+      "params": {
+        "classe": "alimentation",
+        "taux": 0,
+        "part": 74
+      },
+      "fiabilite": "tracker",
+      "source": {
+        "titre": "copeps.fr — ≈ 6 Md€",
+        "url": "https://copeps.fr/actualites/6-milliard-tva-produits-premiere-necessite/"
+      },
+      "annonce": {
+        "montant": -6,
+        "source": {
+          "titre": "copeps.fr — ≈ 6 Md€",
+          "url": "https://copeps.fr/actualites/6-milliard-tva-produits-premiere-necessite/"
+        }
+      },
+      "parametres": "reconstitues",
+      "note": "Reconstitué : ≈ 6 Md€ selon copeps.fr, liste non publiée. Sur l'assiette alimentaire de 2024 (147,5 Md€ HT au taux de 5,5 %, Insee ; taux nul sur tout : ≈ 8,1 Md€), cela correspond à 74 % de l'alimentation. En 2022, avec une consommation alimentaire plus faible (170 Md€ TTC contre 187,5), la part aurait été ≈ 81 %.",
+      "references": [
+        {
+          "titre": "Insee, comptes nationaux annuels base 2020 — Consommation des ménages en 2024, consommation effective par fonction (T_CONSO_EFF_FONCTION)",
+          "url": "https://www.insee.fr/fr/statistiques/8574673"
+        },
+        {
+          "titre": "Fipeco (14/12/2023), « Les nouvelles possibilités de baisse des taux de TVA », d'après le rapport 2023 du CPO : un taux nul sur l'alimentation coûterait 7 Md€ (2021)",
+          "url": "https://fipeco.fr/pdf/TauxReduitsTVA2023.pdf"
+        }
+      ]
+    },
+    {
+      "uid": "mlp22-ir-jeunes",
+      "template": "non-chiffree",
+      "label": "Exonération d'IR pour les moins de 30 ans",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — 4 points du programme",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-de-marine-le-pen"
+      }
+    },
+    {
+      "uid": "mlp22-audiovisuel",
+      "template": "non-chiffree",
+      "label": "Privatisation de l'audiovisuel public",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Institut Montaigne — 4 points du programme",
+        "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-de-marine-le-pen"
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "description": "Revenu disponible brut des ménages, prix de la consommation et pouvoir d'achat par unité de consommation (Insee, comptes nationaux annuels base 2020 ; 2024 semi-définitif, 2025 provisoire). Évolutions en % par an, montants en Md€ courants.",
+  "sources": [
+    {
+      "titre": "Insee, « Revenu disponible brut et pouvoir d'achat — données annuelles de 1960 à 2025 » (fichier econ-gen-revenu-dispo-pouv-achat-2.xlsx, figures 1 et 2)",
+      "url": "https://www.insee.fr/fr/statistiques/2830244"
+    },
+    {
+      "titre": "Insee, « Revenu et pouvoir d'achat des ménages en 2025 », comptes nationaux annuels base 2020",
+      "url": "https://www.insee.fr/fr/statistiques/8988851"
+    }
+  ],
+  "annees": [
+    {
+      "annee": 1999,
+      "rdb": 831.47,
+      "prixConso": -0.475,
+      "pouvoirAchatUc": 2.423,
+      "uc": 0.76,
+      "tauxEpargne": 13.3,
+      "cotisationsSalaries": 68,
+      "cotisationsNonSalaries": 15
+    },
+    {
+      "annee": 2000,
+      "rdb": 881.74,
+      "prixConso": 2.076,
+      "pouvoirAchatUc": 3.03,
+      "uc": 0.835,
+      "tauxEpargne": 13.33,
+      "cotisationsSalaries": 71.09,
+      "cotisationsNonSalaries": 15.91
+    },
+    {
+      "annee": 2001,
+      "rdb": 927.05,
+      "prixConso": 1.76,
+      "pouvoirAchatUc": 2.445,
+      "uc": 0.854,
+      "tauxEpargne": 14.01,
+      "cotisationsSalaries": 74.65,
+      "cotisationsNonSalaries": 17.42
+    },
+    {
+      "annee": 2002,
+      "rdb": 966.19,
+      "prixConso": 0.984,
+      "pouvoirAchatUc": 2.343,
+      "uc": 0.843,
+      "tauxEpargne": 15.1,
+      "cotisationsSalaries": 79.04,
+      "cotisationsNonSalaries": 17.87
+    },
+    {
+      "annee": 2003,
+      "rdb": 992.89,
+      "prixConso": 1.53,
+      "pouvoirAchatUc": 0.417,
+      "uc": 0.794,
+      "tauxEpargne": 14.6,
+      "cotisationsSalaries": 82.25,
+      "cotisationsNonSalaries": 19.37
+    },
+    {
+      "annee": 2004,
+      "rdb": 1035.68,
+      "prixConso": 2.087,
+      "pouvoirAchatUc": 1.415,
+      "uc": 0.75,
+      "tauxEpargne": 14.7,
+      "cotisationsSalaries": 85.44,
+      "cotisationsNonSalaries": 20.54
+    },
+    {
+      "annee": 2005,
+      "rdb": 1071.15,
+      "prixConso": 1.792,
+      "pouvoirAchatUc": 0.907,
+      "uc": 0.691,
+      "tauxEpargne": 13.98,
+      "cotisationsSalaries": 90.06,
+      "cotisationsNonSalaries": 21.81
+    },
+    {
+      "annee": 2006,
+      "rdb": 1128.43,
+      "prixConso": 2.076,
+      "pouvoirAchatUc": 2.42,
+      "uc": 0.767,
+      "tauxEpargne": 14.34,
+      "cotisationsSalaries": 96.02,
+      "cotisationsNonSalaries": 23.93
+    },
+    {
+      "annee": 2007,
+      "rdb": 1186.76,
+      "prixConso": 1.89,
+      "pouvoirAchatUc": 2.32,
+      "uc": 0.876,
+      "tauxEpargne": 14.77,
+      "cotisationsSalaries": 99.36,
+      "cotisationsNonSalaries": 24.64
+    },
+    {
+      "annee": 2008,
+      "rdb": 1225.52,
+      "prixConso": 2.837,
+      "pouvoirAchatUc": -0.41,
+      "uc": 0.831,
+      "tauxEpargne": 14.63,
+      "cotisationsSalaries": 101.11,
+      "cotisationsNonSalaries": 26.11
+    },
+    {
+      "annee": 2009,
+      "rdb": 1227.94,
+      "prixConso": -1.645,
+      "pouvoirAchatUc": 1.091,
+      "uc": 0.774,
+      "tauxEpargne": 16.11,
+      "cotisationsSalaries": 102.25,
+      "cotisationsNonSalaries": 27.35
+    },
+    {
+      "annee": 2010,
+      "rdb": 1260.98,
+      "prixConso": 1.218,
+      "pouvoirAchatUc": 0.7,
+      "uc": 0.749,
+      "tauxEpargne": 15.78,
+      "cotisationsSalaries": 104.24,
+      "cotisationsNonSalaries": 28.23
+    },
+    {
+      "annee": 2011,
+      "rdb": 1288.23,
+      "prixConso": 1.803,
+      "pouvoirAchatUc": -0.35,
+      "uc": 0.704,
+      "tauxEpargne": 15.43,
+      "cotisationsSalaries": 104.31,
+      "cotisationsNonSalaries": 27.84
+    },
+    {
+      "annee": 2012,
+      "rdb": 1301.81,
+      "prixConso": 1.306,
+      "pouvoirAchatUc": -0.932,
+      "uc": 0.69,
+      "tauxEpargne": 15.56,
+      "cotisationsSalaries": 107.13,
+      "cotisationsNonSalaries": 29.05
+    },
+    {
+      "annee": 2013,
+      "rdb": 1296.57,
+      "prixConso": 0.59,
+      "pouvoirAchatUc": -1.668,
+      "uc": 0.692,
+      "tauxEpargne": 14.21,
+      "cotisationsSalaries": 110.87,
+      "cotisationsNonSalaries": 30.2
+    },
+    {
+      "annee": 2014,
+      "rdb": 1315.37,
+      "prixConso": 0.122,
+      "pouvoirAchatUc": 0.68,
+      "uc": 0.643,
+      "tauxEpargne": 14.52,
+      "cotisationsSalaries": 113.16,
+      "cotisationsNonSalaries": 30.89
+    },
+    {
+      "annee": 2015,
+      "rdb": 1330.9,
+      "prixConso": 0.23,
+      "pouvoirAchatUc": 0.369,
+      "uc": 0.577,
+      "tauxEpargne": 13.98,
+      "cotisationsSalaries": 113.48,
+      "cotisationsNonSalaries": 30.15
+    },
+    {
+      "annee": 2016,
+      "rdb": 1353.53,
+      "prixConso": 0.198,
+      "pouvoirAchatUc": 0.971,
+      "uc": 0.523,
+      "tauxEpargne": 13.79,
+      "cotisationsSalaries": 116.25,
+      "cotisationsNonSalaries": 29.57
+    },
+    {
+      "annee": 2017,
+      "rdb": 1387.38,
+      "prixConso": 0.767,
+      "pouvoirAchatUc": 1.163,
+      "uc": 0.55,
+      "tauxEpargne": 14.01,
+      "cotisationsSalaries": 120.58,
+      "cotisationsNonSalaries": 29.55
+    },
+    {
+      "annee": 2018,
+      "rdb": 1427.12,
+      "prixConso": 1.928,
+      "pouvoirAchatUc": 0.329,
+      "uc": 0.587,
+      "tauxEpargne": 13.87,
+      "cotisationsSalaries": 108.74,
+      "cotisationsNonSalaries": 28.25
+    },
+    {
+      "annee": 2019,
+      "rdb": 1475.7,
+      "prixConso": 0.791,
+      "pouvoirAchatUc": 1.975,
+      "uc": 0.606,
+      "tauxEpargne": 14.62,
+      "cotisationsSalaries": 108.54,
+      "cotisationsNonSalaries": 30.15
+    },
+    {
+      "annee": 2020,
+      "rdb": 1490.32,
+      "prixConso": 0.757,
+      "pouvoirAchatUc": -0.334,
+      "uc": 0.568,
+      "tauxEpargne": 20.43,
+      "cotisationsSalaries": 104.33,
+      "cotisationsNonSalaries": 28.86
+    },
+    {
+      "annee": 2021,
+      "rdb": 1562.53,
+      "prixConso": 1.36,
+      "pouvoirAchatUc": 2.814,
+      "uc": 0.607,
+      "tauxEpargne": 19.07,
+      "cotisationsSalaries": 113.14,
+      "cotisationsNonSalaries": 30.6
+    },
+    {
+      "annee": 2022,
+      "rdb": 1646.1,
+      "prixConso": 4.925,
+      "pouvoirAchatUc": -0.281,
+      "uc": 0.685,
+      "tauxEpargne": 16.86,
+      "cotisationsSalaries": 122.06,
+      "cotisationsNonSalaries": 34.02
+    },
+    {
+      "annee": 2023,
+      "rdb": 1779.88,
+      "prixConso": 7.056,
+      "pouvoirAchatUc": 0.364,
+      "uc": 0.634,
+      "tauxEpargne": 17.01,
+      "cotisationsSalaries": 129.87,
+      "cotisationsNonSalaries": 34.28
+    },
+    {
+      "annee": 2024,
+      "rdb": 1868.04,
+      "prixConso": 2.177,
+      "pouvoirAchatUc": 2.196,
+      "uc": 0.51,
+      "tauxEpargne": 18.51,
+      "cotisationsSalaries": 135.44,
+      "cotisationsNonSalaries": 36.2
+    },
+    {
+      "annee": 2025,
+      "rdb": 1876.86,
+      "prixConso": 0.841,
+      "pouvoirAchatUc": -0.688,
+      "uc": 0.325,
+      "tauxEpargne": 17.91,
+      "cotisationsSalaries": 138.22,
+      "cotisationsNonSalaries": 37.35
+    }
+  ]
+}
