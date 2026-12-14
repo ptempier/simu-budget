@@ -17,6 +17,7 @@ import attal2027 from "./programmes/attal-2027.json";
 import retailleau2027 from "./programmes/retailleau-2027.json";
 import ps2027 from "./programmes/ps-2027.json";
 import philippe2027 from "./programmes/philippe-2027.json";
+import lisnard2027 from "./programmes/lisnard-2027.json";
 import macron2022 from "./programmes/macron-2022.json";
 import lepen2022 from "./programmes/lepen-2022.json";
 import melenchon2022 from "./programmes/melenchon-2022.json";
@@ -24,7 +25,7 @@ import pecresse2022 from "./programmes/pecresse-2022.json";
 
 /** Données brutes, avant validation : utilisées par les tests. */
 export const RAW_PROGRAMMES: unknown[] = [
-  reference, rn2027, lfi2027, attal2027, philippe2027, retailleau2027, ps2027,
+  reference, rn2027, lfi2027, attal2027, philippe2027, retailleau2027, lisnard2027, ps2027,
   macron2022, lepen2022, melenchon2022, pecresse2022,
 ];
 

@@ -12,6 +12,7 @@ const FAMILLE: Record<string, number> = {
   "retailleau-2027": 3, "pecresse-2022": 3,
   "ps-2027": 4,
   "philippe-2027": 5,
+  "lisnard-2027": 7,
 };
 export const SCENARIO_COLOR = SERIES[6]; // violet (slot 7) : réservé au scénario de l'utilisateur
 

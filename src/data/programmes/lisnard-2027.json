@@ -1,0 +1,244 @@
+{
+  "id": "lisnard-2027",
+  "label": "Nouvelle Énergie — 2027 (D. Lisnard)",
+  "election": 2027,
+  "candidat": "David Lisnard",
+  "statut": "provisoire",
+  "description": "Programme de Nouvelle Énergie et déclarations de David Lisnard (meetings, entretiens de 2026), relevés par Polradar et recoupés sur les vidéos des entretiens. Le candidat n'a pas publié de ventilation poste par poste de ses économies : il l'annonçait pour décembre 2026 (Europe 1, 28/10/2026).",
+  "chiffrageAnnonce": "200 Md€ de baisse de la dépense publique par an en fin de quinquennat (« documentés »), 80 Md€ dès la première année, 300 Md€ visés. Utilisation annoncée : 120 Md€ rendus aux actifs par la baisse des cotisations, 40 Md€ de baisse des impôts de production (C3S d'abord), 40 Md€ pour la dette. Le candidat ajoute qu'un point de PIB par an (≈ 30 Md€) des économies devra financer la transition vers une retraite en partie par capitalisation.",
+  "sources": [
+    {
+      "titre": "Nouvelle Énergie — « Le programme de Nouvelle Énergie est-il chiffré ? » (mis à jour le 27/11/2026)",
+      "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+    },
+    {
+      "titre": "Nouvelle Énergie — « Que ferait David Lisnard des 200 milliards d'économies annoncés ? » (mis à jour le 27/11/2026)",
+      "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+    },
+    {
+      "titre": "Europe 1 — « David Lisnard détaille son programme économique » (28/10/2026)",
+      "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw"
+    },
+    {
+      "titre": "BFMTV — Grand Oral 2027 avec David Lisnard (22/11/2026)",
+      "url": "https://www.youtube.com/watch?v=_AWWtgUQ2dA"
+    },
+    {
+      "titre": "franceinfo — « L'Heure de vérité » avec David Lisnard (10/12/2026)",
+      "url": "https://www.youtube.com/watch?v=STiJWAERCFo"
+    },
+    {
+      "titre": "Polradar — mesures de David Lisnard",
+      "url": "https://polradar.fr/candidats/lisnard/"
+    }
+  ],
+  "mesures": [
+    {
+      "uid": "ln27-retraites-age",
+      "template": "retraites",
+      "label": "Retraites : âge légal à 65 ans et 43,5 annuités",
+      "enabled": true,
+      "params": { "age": 65, "duree": 174 },
+      "fiabilite": "presse",
+      "source": {
+        "titre": "C à vous — David Lisnard : son programme, retraites… (26/11/2026), à 7 min 10 : « âge de départ à 65 ans, 43,5 »",
+        "url": "https://www.youtube.com/watch?v=9_xRdj3CymI&t=430s"
+      },
+      "references": [
+        { "titre": "Polradar — « Porter l'âge légal de départ à 65 ans avec 43 ans et demi de cotisation »", "url": "https://polradar.fr/candidats/lisnard/" }
+      ],
+      "note": "Calculé par génération (vitesses de hausse par défaut : 3 mois d'âge et 1 trimestre de durée par génération, non précisées par le candidat). La fin des régimes spéciaux, aussi annoncée, n'est pas modélisée."
+    },
+    {
+      "uid": "ln27-retraites-desindexation",
+      "template": "retraite-indexation",
+      "label": "Retraites : pensions au-dessus de 2 200 € revalorisées de la moitié de l'inflation",
+      "enabled": true,
+      "params": { "ecartPts": -0.45, "annees": 3 },
+      "fiabilite": "presse",
+      "parametres": "reconstitues",
+      "source": {
+        "titre": "BFMTV — Grand Oral 2027 (22/11/2026), vers 52 min : « si l'inflation est à 4 %, de la réajuster de 2 % et pas de 4 », au-dessus du revenu médian (2 200 €)",
+        "url": "https://www.youtube.com/watch?v=_AWWtgUQ2dA&t=3140s"
+      },
+      "references": [
+        { "titre": "franceinfo — L'Heure de vérité (10/12/2026), à 40 min : « une désindexation partielle et provisoire au-dessus de 2 200 € »", "url": "https://www.youtube.com/watch?v=STiJWAERCFo&t=2414s" }
+      ],
+      "note": "Reconstitué : les pensions de plus de 2 200 € par mois (environ 25 % des retraités et 45 % de la masse des pensions dans la population du précalcul, d'après la répartition DREES ; à vérifier) suivent la moitié de l'inflation, soit −1 point par an avec 2 % d'inflation, donc −0,45 point sur l'ensemble des pensions. Durée « provisoire » non chiffrée : 3 ans retenus (hypothèse). Le candidat la présente comme conditionnelle (« si on n'arrive pas à équilibrer une fois qu'on a augmenté l'âge »)."
+    },
+    {
+      "uid": "ln27-fonction-publique",
+      "template": "fonction-publique",
+      "label": "Fonction publique : 400 000 postes supprimés (sur 720 000 postes administratifs revus)",
+      "enabled": true,
+      "params": { "postes": -400, "rampe": 5 },
+      "fiabilite": "presse",
+      "parametres": "publies",
+      "source": {
+        "titre": "Europe 1 (28/10/2026), vers 5 à 7 min : 12 % des agents, environ 700 000 postes administratifs, « 300 000 sur le terrain et 400 000 suppressions »",
+        "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=283s"
+      },
+      "annonce": {
+        "montant": 30,
+        "source": {
+          "titre": "franceinfo — L'Heure de vérité (10/12/2026), à 56 min : 450 000 agents de moins, « presque un point de PIB d'économie, 30 milliards »",
+          "url": "https://www.youtube.com/watch?v=STiJWAERCFo&t=3353s"
+        },
+        "note": "Le candidat cite 450 000 agents pour 30 Md€ ; sur Europe 1, 400 000 suppressions."
+      },
+      "note": "Calculé : 400 000 postes × coût moyen d'un poste (réglable). Les 300 000 agents redéployés « sur le terrain » ne changent pas la dépense."
+    },
+    {
+      "uid": "ln27-etrangers-prestations",
+      "template": "depense-ciblee",
+      "label": "Allocations non contributives réservées aux étrangers résidant depuis 5 ans",
+      "enabled": true,
+      "params": { "montant": -8, "poste": "social", "anneeEuros": 2026 },
+      "fiabilite": "officiel",
+      "chiffrage": "non-calculable",
+      "source": {
+        "titre": "Nouvelle Énergie — « Le programme est-il chiffré ? » : 8 Md€ par an (discours de La Gagne, 29/08/2026)",
+        "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+      },
+      "note": "Non calculé : montant du candidat. Sur Europe 1 (28/10/2026), il parlait de 2 à 3 Md€ dès la première année. Le RN chiffre une mesure voisine à 7,5 Md€."
+    },
+    {
+      "uid": "ln27-ame",
+      "template": "depense-ciblee",
+      "label": "AME remplacée par une aide médicale d'urgence",
+      "enabled": true,
+      "params": { "montant": -0.7, "poste": "ame", "anneeEuros": 2026 },
+      "fiabilite": "officiel",
+      "chiffrage": "a-calculer",
+      "source": {
+        "titre": "Nouvelle Énergie — « Le programme est-il chiffré ? » : programme officiel, section immigration, 700 M€",
+        "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+      }
+    },
+    {
+      "uid": "ln27-economies-non-ventilees",
+      "template": "depense-ciblee",
+      "label": "Économies non ventilées (social, normes, agences, budget base zéro)",
+      "enabled": true,
+      "params": { "montant": -155, "poste": "autres", "rampe": 3, "anneeEuros": 2025 },
+      "fiabilite": "officiel",
+      "chiffrage": "non-calculable",
+      "source": {
+        "titre": "Nouvelle Énergie — « Le programme est-il chiffré ? » : 200 Md€ de baisse de dépense « documentés », 7 points de PIB",
+        "url": "https://www.unenouvelleenergie.fr/questions/le-programme-de-david-lisnard-est-il-chiffre/"
+      },
+      "references": [
+        { "titre": "Europe 1 (28/10/2026), vers 1 min 30 à 4 min : priorité au social, « 5 % d'économies de fonctionnement » sur 930 Md€ (plus de 45 Md€), non-indexation et suppression de prestations, gel des aides sociales, assurance chômage", "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=88s" },
+        { "titre": "Le Crayon (11/10/2026), vers 27 min : agences et entités de l'État, « 100 milliards » de fonctionnement", "url": "https://www.youtube.com/watch?v=SdILU6uwqTs&t=1641s" }
+      ],
+      "note": "Non calculé : solde des 200 Md€ annoncés une fois retirés les montants identifiés (fonction publique 30, prestations des étrangers 8, AME 0,7) et l'effet calculé des deux mesures de retraites (≈ 6,5 Md€ en fin de quinquennat). Pistes citées sans montant : 5 % d'économies sur les 930 Md€ de dépenses sociales, gel des aides sociales, réforme de l'assurance chômage, suppression d'agences, moratoire sur les normes. Montée en charge sur 3 ans (80 Md€ la première année, 200 Md€ en rythme de croisière). 200 Md€ ≈ 7 points de PIB actuels : euros de 2025."
+    },
+    {
+      "uid": "ln27-cotisations",
+      "template": "recette-ciblee",
+      "label": "Baisse des cotisations patronales et salariales (120 Md€ rendus en salaire net)",
+      "enabled": true,
+      "params": { "montant": -120, "poste": "cotisations", "rampe": 3, "anneeEuros": 2025 },
+      "fiabilite": "officiel",
+      "chiffrage": "montant-fixe",
+      "source": {
+        "titre": "Nouvelle Énergie — « David Lisnard veut-il baisser les impôts ? » : 120 Md€ sur 200 rendus en pouvoir d'achat, cotisations patronales et salariales",
+        "url": "https://www.unenouvelleenergie.fr/questions/david-lisnard-veut-il-baisser-les-impots/"
+      },
+      "note": "Montant fixé par le candidat (60 % des économies). Il suit la montée en charge des économies : le candidat pose la condition de « réduire d'abord la dépense ». Répartition entre cotisations patronales et salariales non publiée."
+    },
+    {
+      "uid": "ln27-production-c3s-cvae",
+      "template": "impots-production",
+      "label": "Suppression de la C3S et de la CVAE",
+      "enabled": true,
+      "params": { "c3s": 100, "cvae": 100, "rampe": 3 },
+      "fiabilite": "officiel",
+      "parametres": "publies",
+      "source": {
+        "titre": "Nouvelle Énergie — « Que ferait David Lisnard des 200 milliards ? » : suppression de la C3S et, le cas échéant, de la CVAE, 11,5 Md€",
+        "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+      },
+      "annonce": {
+        "montant": -11.5,
+        "source": {
+          "titre": "Nouvelle Énergie — programme : C3S et CVAE, 11,5 Md€",
+          "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+        }
+      },
+      "note": "Calculé. La CVAE n'est supprimée que « le cas échéant » dans le programme."
+    },
+    {
+      "uid": "ln27-production-reste",
+      "template": "recette-ciblee",
+      "label": "Autres baisses d'impôts de production (reste de l'enveloppe de 40 Md€)",
+      "enabled": true,
+      "params": { "montant": -28.5, "poste": "autresImpots", "rampe": 3, "anneeEuros": 2025, "instrument": "offre" },
+      "fiabilite": "officiel",
+      "chiffrage": "montant-fixe",
+      "source": {
+        "titre": "Nouvelle Énergie — « Que ferait David Lisnard des 200 milliards ? » : 40 Md€ (20 %) en baisse des impôts de production, « ce qui nous mettrait dans la moyenne européenne »",
+        "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+      },
+      "note": "Montant fixé : 40 Md€ moins les 11,5 Md€ de C3S et CVAE. Impôts visés non précisés."
+    },
+    {
+      "uid": "ln27-capitalisation",
+      "template": "depense-ciblee",
+      "label": "Retraites : financement de la transition vers la capitalisation (1 point de PIB par an)",
+      "enabled": true,
+      "params": { "montant": 30, "poste": "retraites", "rampe": 3, "anneeEuros": 2026 },
+      "fiabilite": "presse",
+      "chiffrage": "montant-fixe",
+      "source": {
+        "titre": "BFMTV — Grand Oral 2027 (22/11/2026), vers 52 min : 24 points de cotisation pour la répartition, 3 pour la capitalisation ; « il manque toujours dans le système 30 milliards […] il faudra affecter un point de PIB par an »",
+        "url": "https://www.youtube.com/watch?v=_AWWtgUQ2dA&t=3138s"
+      },
+      "references": [
+        { "titre": "Polradar — part capitalisée estimée par Nouvelle Énergie à 116 Md€ (≈ 40 % des retraites), en environ huit tranches", "url": "https://polradar.fr/candidats/lisnard/" }
+      ],
+      "note": "Montant fixé par le candidat : les cotisations détournées vers la capitalisation manquent au régime par répartition. Le candidat le place « dans les économies que l'on devra faire », sans dire sur quelle part : pris sur les 40 Md€ destinés à la dette, il ramène le gain pour le solde public à ≈ 10 Md€. Montée en charge alignée sur les économies (hypothèse)."
+    },
+    {
+      "uid": "ln27-enseignants",
+      "template": "non-chiffree",
+      "label": "Salaires des enseignants augmentés de 20 % (établissements autonomes, nouveaux enseignants contractuels)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "presse",
+      "source": {
+        "titre": "Europe 1 (28/10/2026), vers 8 min 45 : la journaliste cite « j'augmenterai de 20 % les enseignants », le candidat ne le dément pas",
+        "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=525s"
+      },
+      "note": "Coût non chiffré par le candidat."
+    },
+    {
+      "uid": "ln27-impot-residentiel",
+      "template": "non-chiffree",
+      "label": "Rétablir un impôt résidentiel universel",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "tracker",
+      "source": { "titre": "Polradar — mesures de David Lisnard (fiscalité)", "url": "https://polradar.fr/candidats/lisnard/" }
+    },
+    {
+      "uid": "ln27-successions",
+      "template": "non-chiffree",
+      "label": "Successions : taux marginal ramené à 20 %, transmission d'entreprise exonérée",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "tracker",
+      "source": { "titre": "Polradar — mesures de David Lisnard (fiscalité)", "url": "https://polradar.fr/candidats/lisnard/" },
+      "note": "Baisse de recettes non chiffrée par le candidat."
+    },
+    {
+      "uid": "ln27-travail",
+      "template": "non-chiffree",
+      "label": "Travail : emploi à domicile au SMIC sans charges patronales, heures supplémentaires majorées de 10 % par défaut, contrat de travail unique",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "tracker",
+      "source": { "titre": "Polradar — mesures de David Lisnard (travail)", "url": "https://polradar.fr/candidats/lisnard/" }
+    }
+  ]
+}

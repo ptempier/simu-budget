@@ -10,7 +10,7 @@ export const recetteCiblee: MeasureDef = {
     "Modèle générique : un montant annuel de recettes, en Md€ de l'année de base. Positif pour un impôt nouveau ou une hausse, négatif pour une baisse. Un montant positif est multiplié par la part des recettes nouvelles réellement perçue, fixée dans les hypothèses. Une baisse est supposée certaine.",
   sources: [],
   params: [
-    { id: "montant", label: "Montant annuel", unite: "Md€", min: -100, max: 100, pas: 0.5, defaut: 0, nature: "politique" },
+    { id: "montant", label: "Montant annuel", unite: "Md€", min: -250, max: 250, pas: 0.5, defaut: 0, nature: "politique" },
     { id: "poste", label: "Poste", defaut: "autresImpots", options: optionsRecettes(), nature: "politique" },
     { id: "anneeEuros", label: "Année des euros du montant", unite: "", min: 2025, max: 2035, pas: 1, defaut: 2025, nature: "hypothese", aide: "Un montant annoncé « en 2032 » est en euros de 2032 : il est ramené en euros de 2025 au rythme du PIB nominal, puis indexé comme les autres. 2025 = euros de l'année de base" },
     { id: "rampe", label: "Montée en charge", unite: "ans", min: 1, max: 10, pas: 1, defaut: 1, nature: "hypothese" },
