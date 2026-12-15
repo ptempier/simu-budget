@@ -1,0 +1,4153 @@
+{
+ "description": "Opérateurs de l'État (budgets initiaux 2026, PLF 2027), un par ligne ou par catégorie quand le PLF les regroupe, en Md€. « part_odac » : part des opérateurs de la ligne que l'Insee classe en ODAC (liste 2024) ; les autres sont classés ailleurs (sécurité sociale, administrations locales) ou hors des administrations publiques. Étude : pas encore utilisée par le moteur.",
+ "sources": [
+  {
+   "titre": "data.economie.gouv.fr, PLF 2027 : plf-2027-operateurs-budgets-initiaux-compte-resultat",
+   "url": "https://data.economie.gouv.fr/explore/dataset/plf-2027-operateurs-budgets-initiaux-compte-resultat/"
+  },
+  {
+   "titre": "data.economie.gouv.fr, PLF 2027 : plf-2027-liste-d-operateurs-par-programme-et-ministere",
+   "url": "https://data.economie.gouv.fr/explore/dataset/plf-2027-liste-d-operateurs-par-programme-et-ministere/"
+  },
+  {
+   "titre": "data.economie.gouv.fr, PLF 2027 : liste-op-odac-27",
+   "url": "https://data.economie.gouv.fr/explore/dataset/liste-op-odac-27/"
+  },
+  {
+   "titre": "data.economie.gouv.fr, PLF 2027 : plf-2027-operateurs-emplois-des-operateurs",
+   "url": "https://data.economie.gouv.fr/explore/dataset/plf-2027-operateurs-emplois-des-operateurs/"
+  }
+ ],
+ "totaux": {
+  "personnel": 37.01,
+  "fonctionnement": 28.14,
+  "intervention": 31.84,
+  "amortissements": 4.03,
+  "total": 96.99
+ },
+ "totaux_odac": {
+  "personnel": 31.21,
+  "fonctionnement": 23.28,
+  "intervention": 25.77,
+  "amortissements": 3.62,
+  "total": 80.25
+ },
+ "etpt_2026": 478059.0,
+ "recoupement": {
+  "insee_odac_2025": {
+   "non_consolide": 142.266,
+   "consolide": 124.035,
+   "remunerations_D1": 31.078,
+   "consommations_P2": 25.496,
+   "transferts_et_prestations": 47.11,
+   "investissement_P5L": 35.221
+  },
+  "operateurs_odac_2026": {
+   "personnel": 31.21,
+   "fonctionnement": 23.28,
+   "intervention": 25.77,
+   "amortissements": 3.62,
+   "total": 80.25
+  },
+  "ecarts": {
+   "personnel": 0.13,
+   "hors_amortissements_contre_hors_investissement": -30.41
+  }
+ },
+ "operateurs": [
+  {
+   "nom": "Universités et assimilés",
+   "nombre": 71,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 150.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 0.972,
+   "charges": {
+    "personnel": 13.962,
+    "fonctionnement": 4.5758,
+    "intervention": 0.0,
+    "amortissements": 1.1791,
+    "total": 18.5379
+   },
+   "subvention_etat": 13.0697,
+   "fiscalite_affectee": 0.1132,
+   "etpt_2026": {
+    "sous_plafond": 145288.0,
+    "hors_plafond": 31372.0
+   }
+  },
+  {
+   "nom": "France Compétences",
+   "nombre": 1,
+   "siren": "130024565",
+   "statut": "sui generis",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 103.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0102,
+    "fonctionnement": 0.045,
+    "intervention": 12.0224,
+    "amortissements": 0.0032,
+    "total": 12.0777
+   },
+   "subvention_etat": 0.5873,
+   "fiscalite_affectee": 12.0847,
+   "etpt_2026": {
+    "sous_plafond": 96.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives",
+   "nombre": 1,
+   "siren": "775685019",
+   "statut": "EPIC",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 1.7968,
+    "fonctionnement": 5.3716,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 7.1684
+   },
+   "subvention_etat": 3.2898,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 17319.0,
+    "hors_plafond": 3383.0
+   }
+  },
+  {
+   "nom": "France Travail",
+   "nombre": 1,
+   "siren": "130005481",
+   "statut": "EPA",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 102.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 3.8867,
+    "fonctionnement": 1.0301,
+    "intervention": 1.9724,
+    "amortissements": 0.0,
+    "total": 6.8892
+   },
+   "subvention_etat": 1.4386,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 48632.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "CNRS - Centre national de la recherche scientifique",
+   "nombre": 1,
+   "siren": "180089013",
+   "statut": "EPST",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 3.0356,
+    "fonctionnement": 1.1883,
+    "intervention": 0.088,
+    "amortissements": 0.295,
+    "total": 4.3119
+   },
+   "subvention_etat": 3.5577,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 26047.0,
+    "hors_plafond": 11700.0
+   }
+  },
+  {
+   "nom": "AFITF - Agence de financement des infrastructures de transport de France",
+   "nombre": 1,
+   "siren": "180092553",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 203.0,
+   "ministere": "Transports",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0001,
+    "fonctionnement": 0.0011,
+    "intervention": 3.756,
+    "amortissements": 0.0,
+    "total": 3.7572
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 2.9515,
+   "etpt_2026": {
+    "sous_plafond": 0.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ANAH - Agence nationale de l'habitat",
+   "nombre": 1,
+   "siren": "180067027",
+   "statut": "EPA",
+   "mission": "Cohésion des territoires",
+   "programme": 135.0,
+   "ministere": "Ville et logement",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.025,
+    "fonctionnement": 0.1759,
+    "intervention": 3.4507,
+    "amortissements": 0.0416,
+    "total": 3.6515
+   },
+   "subvention_etat": 1.4511,
+   "fiscalite_affectee": 0.7,
+   "etpt_2026": {
+    "sous_plafond": 287.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Agences de l'eau",
+   "nombre": 6,
+   "siren": null,
+   "statut": null,
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 113.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.1324,
+    "fonctionnement": 0.6388,
+    "intervention": 1.9351,
+    "amortissements": 0.022,
+    "total": 2.7062
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 2.4477,
+   "etpt_2026": {
+    "sous_plafond": 1539.0,
+    "hors_plafond": 23.0
+   }
+  },
+  {
+   "nom": "CNES - Centre national d'études spatiales",
+   "nombre": 1,
+   "siren": "775665912",
+   "statut": "EPIC",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 193.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.2814,
+    "fonctionnement": 1.4991,
+    "intervention": 0.0,
+    "amortissements": 0.1877,
+    "total": 1.7805
+   },
+   "subvention_etat": 0.7767,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 2394.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Ecoles et formations d'ingénieurs",
+   "nombre": 33,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 150.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 1.1151,
+    "fonctionnement": 0.5597,
+    "intervention": 0.0,
+    "amortissements": 0.1574,
+    "total": 1.6748
+   },
+   "subvention_etat": 0.9402,
+   "fiscalite_affectee": 0.0053,
+   "etpt_2026": {
+    "sous_plafond": 9964.0,
+    "hors_plafond": 3729.0
+   }
+  },
+  {
+   "nom": "Réseau des œuvres universitaires et scolaires",
+   "nombre": 27,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 231.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 0.037,
+   "charges": {
+    "personnel": 0.6211,
+    "fonctionnement": 1.0298,
+    "intervention": 0.0056,
+    "amortissements": 0.1747,
+    "total": 1.6565
+   },
+   "subvention_etat": 0.5903,
+   "fiscalite_affectee": 0.0239,
+   "etpt_2026": {
+    "sous_plafond": 12833.0,
+    "hors_plafond": 160.0
+   }
+  },
+  {
+   "nom": "Autres opérateurs d'enseignement supérieur et de recherche",
+   "nombre": 37,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 150.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 0.892,
+   "charges": {
+    "personnel": 0.9091,
+    "fonctionnement": 0.7397,
+    "intervention": 0.0,
+    "amortissements": 0.1222,
+    "total": 1.6488
+   },
+   "subvention_etat": 0.9561,
+   "fiscalite_affectee": 0.0028,
+   "etpt_2026": {
+    "sous_plafond": 11088.0,
+    "hors_plafond": 3756.0
+   }
+  },
+  {
+   "nom": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
+   "nombre": 1,
+   "siren": "385290309",
+   "statut": "EPIC",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 181.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1048,
+    "fonctionnement": 0.1759,
+    "intervention": 1.3229,
+    "amortissements": 0.0464,
+    "total": 1.6036
+   },
+   "subvention_etat": 1.1792,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1070.0,
+    "hors_plafond": 260.0
+   }
+  },
+  {
+   "nom": "ENIM - Etablissement national des invalides de la marine",
+   "nombre": 1,
+   "siren": "180065021",
+   "statut": "EPA",
+   "mission": "Régimes sociaux et de retraite",
+   "programme": 197.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0187,
+    "fonctionnement": 0.0109,
+    "intervention": 1.5292,
+    "amortissements": 0.0409,
+    "total": 1.5588
+   },
+   "subvention_etat": 0.9307,
+   "fiscalite_affectee": 0.045,
+   "etpt_2026": {
+    "sous_plafond": 283.0,
+    "hors_plafond": 7.0
+   }
+  },
+  {
+   "nom": "SGP - Société des grands projets",
+   "nombre": 1,
+   "siren": "525046017",
+   "statut": "EPIC",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 203.0,
+   "ministere": "Transports",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.1587,
+    "fonctionnement": 1.1156,
+    "intervention": 0.1767,
+    "amortissements": 0.0167,
+    "total": 1.451
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 0.9849,
+   "etpt_2026": {
+    "sous_plafond": 960.0,
+    "hors_plafond": 52.0
+   }
+  },
+  {
+   "nom": "INSERM - Institut national de la santé et de la recherche médicale",
+   "nombre": 1,
+   "siren": "180036048",
+   "statut": "EPST",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.705,
+    "fonctionnement": 0.7055,
+    "intervention": 0.0,
+    "amortissements": 0.06,
+    "total": 1.4104
+   },
+   "subvention_etat": 1.0395,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 6297.0,
+    "hors_plafond": 3450.0
+   }
+  },
+  {
+   "nom": "AEFE - Agence pour l'enseignement français à l'étranger",
+   "nombre": 1,
+   "siren": "180006082",
+   "statut": "EPA",
+   "mission": "Action extérieure de l'État",
+   "programme": 185.0,
+   "ministere": "Europe et affaires étrangères",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.9041,
+    "fonctionnement": 0.2223,
+    "intervention": 0.1011,
+    "amortissements": 0.0453,
+    "total": 1.2275
+   },
+   "subvention_etat": 0.488,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 5561.0,
+    "hors_plafond": 5161.0
+   }
+  },
+  {
+   "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement",
+   "nombre": 1,
+   "siren": "180070039",
+   "statut": "EPST",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.8477,
+    "fonctionnement": 0.3596,
+    "intervention": 0.0,
+    "amortissements": 0.065,
+    "total": 1.2073
+   },
+   "subvention_etat": 0.9732,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 9733.0,
+    "hors_plafond": 2613.0
+   }
+  },
+  {
+   "nom": "ANR - Agence nationale de la recherche",
+   "nombre": 1,
+   "siren": "130002504",
+   "statut": "EPA",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0345,
+    "fonctionnement": 0.0329,
+    "intervention": 1.0975,
+    "amortissements": 0.0049,
+    "total": 1.1649
+   },
+   "subvention_etat": 0.9445,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 355.0,
+    "hors_plafond": 43.0
+   }
+  },
+  {
+   "nom": "ONF - Office national des forêts",
+   "nombre": 1,
+   "siren": "662043116",
+   "statut": "EPIC",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 386.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.4863,
+    "fonctionnement": 0.5237,
+    "intervention": 0.0,
+    "amortissements": 0.0488,
+    "total": 1.01
+   },
+   "subvention_etat": 0.2514,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 7946.0,
+    "hors_plafond": 460.0
+   }
+  },
+  {
+   "nom": "CNC - Centre national du cinéma et de l'image animée",
+   "nombre": 1,
+   "siren": "180046039",
+   "statut": "EPA",
+   "mission": "Médias, livre et industries culturelles",
+   "programme": 334.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.036,
+    "fonctionnement": 0.093,
+    "intervention": 0.7472,
+    "amortissements": 0.0534,
+    "total": 0.8763
+   },
+   "subvention_etat": 0.0002,
+   "fiscalite_affectee": 0.8539,
+   "etpt_2026": {
+    "sous_plafond": 458.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ARS - Agences régionales de santé",
+   "nombre": 18,
+   "siren": null,
+   "statut": null,
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 155.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.6941,
+    "fonctionnement": 0.1316,
+    "intervention": 0.0007,
+    "amortissements": 0.0189,
+    "total": 0.8264
+   },
+   "subvention_etat": 0.6103,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 8114.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Opérateurs de soutien à l'enseignement supérieur et à la recherche",
+   "nombre": 12,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 150.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 0.833,
+   "charges": {
+    "personnel": 0.0505,
+    "fonctionnement": 0.7656,
+    "intervention": 0.0,
+    "amortissements": 0.0171,
+    "total": 0.8162
+   },
+   "subvention_etat": 0.081,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 286.0,
+    "hors_plafond": 242.0
+   }
+  },
+  {
+   "nom": "VNF - Voies navigables de France",
+   "nombre": 1,
+   "siren": "130017791",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 203.0,
+   "ministere": "Transports",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.2686,
+    "fonctionnement": 0.3985,
+    "intervention": 0.0,
+    "amortissements": 0.22,
+    "total": 0.6671
+   },
+   "subvention_etat": 0.2454,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 3968.0,
+    "hors_plafond": 76.0
+   }
+  },
+  {
+   "nom": "AFPA - Agence nationale pour la formation professionnelle des adultes",
+   "nombre": 1,
+   "siren": "824228142",
+   "statut": "EPIC",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 103.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.3491,
+    "fonctionnement": 0.2858,
+    "intervention": 0.0,
+    "amortissements": 0.0689,
+    "total": 0.6349
+   },
+   "subvention_etat": 0.1806,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 4824.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Business France",
+   "nombre": 1,
+   "siren": "451930051",
+   "statut": "EPIC",
+   "mission": "Économie",
+   "programme": 134.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1147,
+    "fonctionnement": 0.509,
+    "intervention": 0.0,
+    "amortissements": 0.01,
+    "total": 0.6237
+   },
+   "subvention_etat": 0.0874,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1392.0,
+    "hors_plafond": 84.0
+   }
+  },
+  {
+   "nom": "CGLLS - Caisse de garantie du logement locatif social",
+   "nombre": 1,
+   "siren": "180092272",
+   "statut": "EPA",
+   "mission": "Cohésion des territoires",
+   "programme": 135.0,
+   "ministere": "Ville et logement",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0033,
+    "fonctionnement": 0.0029,
+    "intervention": 0.614,
+    "amortissements": 0.0548,
+    "total": 0.6203
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 0.5687,
+   "etpt_2026": {
+    "sous_plafond": 29.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "OFB - Office français de la biodiversité",
+   "nombre": 1,
+   "siren": "130025919",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 113.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.221,
+    "fonctionnement": 0.0903,
+    "intervention": 0.2698,
+    "amortissements": 0.011,
+    "total": 0.5811
+   },
+   "subvention_etat": 0.5239,
+   "fiscalite_affectee": 0.0111,
+   "etpt_2026": {
+    "sous_plafond": 2736.0,
+    "hors_plafond": 277.0
+   }
+  },
+  {
+   "nom": "Groupe Mines Télécom",
+   "nombre": 2,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 192.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.3434,
+    "fonctionnement": 0.21,
+    "intervention": 0.0064,
+    "amortissements": 0.0743,
+    "total": 0.5597
+   },
+   "subvention_etat": 0.2791,
+   "fiscalite_affectee": 0.0007,
+   "etpt_2026": {
+    "sous_plafond": 2877.0,
+    "hors_plafond": 1556.0
+   }
+  },
+  {
+   "nom": "FranceAgriMer",
+   "nombre": 1,
+   "siren": "130006364",
+   "statut": "EPA",
+   "mission": "Agriculture et alimentation",
+   "programme": 149.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0792,
+    "fonctionnement": 0.0523,
+    "intervention": 0.39,
+    "amortissements": 0.0069,
+    "total": 0.5215
+   },
+   "subvention_etat": 0.4159,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 959.0,
+    "hors_plafond": 20.0
+   }
+  },
+  {
+   "nom": "ASC - Agence du service civique",
+   "nombre": 1,
+   "siren": "130011844",
+   "statut": "GIP",
+   "mission": "Sport, jeunesse et vie associative",
+   "programme": 163.0,
+   "ministere": "Sports, jeunesse et vie associative",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0105,
+    "fonctionnement": 0.0237,
+    "intervention": 0.4706,
+    "amortissements": 0.0013,
+    "total": 0.5048
+   },
+   "subvention_etat": 0.4349,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 69.0,
+    "hors_plafond": 62.0
+   }
+  },
+  {
+   "nom": "Météo-France",
+   "nombre": 1,
+   "siren": "180060030",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 159.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.2557,
+    "fonctionnement": 0.2237,
+    "intervention": 0.0,
+    "amortissements": 0.0288,
+    "total": 0.4795
+   },
+   "subvention_etat": 0.1979,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 2632.0,
+    "hors_plafond": 105.0
+   }
+  },
+  {
+   "nom": "ANS - Agence nationale du sport",
+   "nombre": 1,
+   "siren": "130025281",
+   "statut": "GIP",
+   "mission": "Sport, jeunesse et vie associative",
+   "programme": 219.0,
+   "ministere": "Sports, jeunesse et vie associative",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0072,
+    "fonctionnement": 0.0081,
+    "intervention": 0.4308,
+    "amortissements": 0.0008,
+    "total": 0.4461
+   },
+   "subvention_etat": 0.0133,
+   "fiscalite_affectee": 0.2172,
+   "etpt_2026": {
+    "sous_plafond": 67.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "FNAP - Fonds national des aides à la pierre",
+   "nombre": 1,
+   "siren": "130022551",
+   "statut": "EPA",
+   "mission": "Cohésion des territoires",
+   "programme": 135.0,
+   "ministere": "Ville et logement",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0,
+    "fonctionnement": 0.0,
+    "intervention": 0.4026,
+    "amortissements": 0.0,
+    "total": 0.4026
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 0.275,
+   "etpt_2026": {
+    "sous_plafond": 0.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ASP - Agence de services et de paiement",
+   "nombre": 1,
+   "siren": "130006372",
+   "statut": "EPA",
+   "mission": "Agriculture et alimentation",
+   "programme": 149.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1746,
+    "fonctionnement": 0.1806,
+    "intervention": 0.031,
+    "amortissements": 0.0619,
+    "total": 0.3863
+   },
+   "subvention_etat": 0.2058,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1773.0,
+    "hors_plafond": 290.0
+   }
+  },
+  {
+   "nom": "INRIA - Institut national de recherche en informatique et en automatique",
+   "nombre": 1,
+   "siren": "180089047",
+   "statut": "EPST",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.2589,
+    "fonctionnement": 0.1188,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.3777
+   },
+   "subvention_etat": 0.262,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1793.0,
+    "hors_plafond": 1625.0
+   }
+  },
+  {
+   "nom": "ANDRA - Agence nationale pour la gestion des déchets radioactifs",
+   "nombre": 1,
+   "siren": "390199669",
+   "statut": "EPIC",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 174.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.09,
+    "fonctionnement": 0.2684,
+    "intervention": 0.0,
+    "amortissements": 0.0323,
+    "total": 0.3584
+   },
+   "subvention_etat": 0.0031,
+   "fiscalite_affectee": 0.1871,
+   "etpt_2026": {
+    "sous_plafond": 260.0,
+    "hors_plafond": 611.0
+   }
+  },
+  {
+   "nom": "OFII - Office français de l'immigration et de l'intégration",
+   "nombre": 1,
+   "siren": "180034027",
+   "statut": "EPA",
+   "mission": "Immigration, asile et intégration",
+   "programme": 104.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0809,
+    "fonctionnement": 0.2222,
+    "intervention": 0.0123,
+    "amortissements": 0.0,
+    "total": 0.3154
+   },
+   "subvention_etat": 0.2528,
+   "fiscalite_affectee": 0.0012,
+   "etpt_2026": {
+    "sous_plafond": 1195.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ONERA - Office national d'études et de recherches aérospatiales",
+   "nombre": 1,
+   "siren": "775722879",
+   "statut": "EPIC",
+   "mission": "Défense",
+   "programme": 144.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.195,
+    "fonctionnement": 0.1184,
+    "intervention": 0.0,
+    "amortissements": 0.0222,
+    "total": 0.3135
+   },
+   "subvention_etat": 0.1158,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1815.0,
+    "hors_plafond": 295.0
+   }
+  },
+  {
+   "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",
+   "nombre": 1,
+   "siren": "130018310",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 159.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.2138,
+    "fonctionnement": 0.0907,
+    "intervention": 0.008,
+    "amortissements": 0.032,
+    "total": 0.3125
+   },
+   "subvention_etat": 0.1943,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 2470.0,
+    "hors_plafond": 140.0
+   }
+  },
+  {
+   "nom": "ANTS - Agence nationale des titres sécurisés",
+   "nombre": 1,
+   "siren": "130003262",
+   "statut": "EPA",
+   "mission": "Administration générale et territoriale de l'État",
+   "programme": 354.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0124,
+    "fonctionnement": 0.2953,
+    "intervention": 0.0042,
+    "amortissements": 0.02,
+    "total": 0.3119
+   },
+   "subvention_etat": 0.0295,
+   "fiscalite_affectee": 0.2867,
+   "etpt_2026": {
+    "sous_plafond": 163.0,
+    "hors_plafond": 8.0
+   }
+  },
+  {
+   "nom": "IRD - Institut de recherche pour le développement",
+   "nombre": 1,
+   "siren": "180006025",
+   "statut": "EPST",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.2094,
+    "fonctionnement": 0.1009,
+    "intervention": 0.0,
+    "amortissements": 0.0095,
+    "total": 0.3103
+   },
+   "subvention_etat": 0.2273,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 2120.0,
+    "hors_plafond": 452.0
+   }
+  },
+  {
+   "nom": "IFREMER - Institut français de recherche pour l'exploitation de la mer",
+   "nombre": 1,
+   "siren": "330715368",
+   "statut": "EPIC",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1303,
+    "fonctionnement": 0.1718,
+    "intervention": 0.0,
+    "amortissements": 0.0261,
+    "total": 0.3021
+   },
+   "subvention_etat": 0.1926,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1363.0,
+    "hors_plafond": 278.0
+   }
+  },
+  {
+   "nom": "IFPEN - IFP Energies Nouvelles",
+   "nombre": 1,
+   "siren": "775729155",
+   "statut": "EPIC",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 190.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1573,
+    "fonctionnement": 0.1403,
+    "intervention": 0.0,
+    "amortissements": 0.0304,
+    "total": 0.2976
+   },
+   "subvention_etat": 0.1182,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1666.0,
+    "hors_plafond": 100.0
+   }
+  },
+  {
+   "nom": "Musée du Louvre",
+   "nombre": 1,
+   "siren": "180046237",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1474,
+    "fonctionnement": 0.1336,
+    "intervention": 0.0,
+    "amortissements": 0.028,
+    "total": 0.281
+   },
+   "subvention_etat": 0.088,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1975.0,
+    "hors_plafond": 45.0
+   }
+  },
+  {
+   "nom": "BnF - Bibliothèque nationale de France",
+   "nombre": 1,
+   "siren": "180046252",
+   "statut": "EPA",
+   "mission": "Médias, livre et industries culturelles",
+   "programme": 334.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1678,
+    "fonctionnement": 0.1125,
+    "intervention": 0.0,
+    "amortissements": 0.0531,
+    "total": 0.2803
+   },
+   "subvention_etat": 0.2091,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 2195.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Opéra national de Paris",
+   "nombre": 1,
+   "siren": "784396079",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1752,
+    "fonctionnement": 0.0886,
+    "intervention": 0.0,
+    "amortissements": 0.021,
+    "total": 0.2639
+   },
+   "subvention_etat": 0.1028,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1476.0,
+    "hors_plafond": 68.0
+   }
+  },
+  {
+   "nom": "CIRAD - Centre de coopération internationale en recherche agronomique pour le développement",
+   "nombre": 1,
+   "siren": "331596270",
+   "statut": "EPIC",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1516,
+    "fonctionnement": 0.1027,
+    "intervention": 0.0,
+    "amortissements": 0.0105,
+    "total": 0.2543
+   },
+   "subvention_etat": 0.138,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1779.0,
+    "hors_plafond": 119.0
+   }
+  },
+  {
+   "nom": "Ecoles d'enseignement supérieur agricole et vétérinaire",
+   "nombre": 10,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 142.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 0.6,
+   "charges": {
+    "personnel": 0.0845,
+    "fonctionnement": 0.1533,
+    "intervention": 0.0,
+    "amortissements": 0.0315,
+    "total": 0.2379
+   },
+   "subvention_etat": 0.0705,
+   "fiscalite_affectee": 0.0013,
+   "etpt_2026": {
+    "sous_plafond": 1127.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Pass Culture",
+   "nombre": 1,
+   "siren": "853318459",
+   "statut": "SAS",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0156,
+    "fonctionnement": 0.0111,
+    "intervention": 0.1958,
+    "amortissements": 0.0,
+    "total": 0.2224
+   },
+   "subvention_etat": 0.1699,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 176.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ANGDM - Agence nationale pour la garantie des droits des mineurs",
+   "nombre": 1,
+   "siren": "180092538",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 174.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0091,
+    "fonctionnement": 0.0039,
+    "intervention": 0.2037,
+    "amortissements": 0.0022,
+    "total": 0.2167
+   },
+   "subvention_etat": 0.2068,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 110.0,
+    "hors_plafond": 2.0
+   }
+  },
+  {
+   "nom": "ONaCVG - Office nationale des combattants et victimes de guerre",
+   "nombre": 1,
+   "siren": "180007015",
+   "statut": "EPA",
+   "mission": "Monde combattant, mémoire et liens avec la Nation",
+   "programme": 169.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0507,
+    "fonctionnement": 0.0253,
+    "intervention": 0.1357,
+    "amortissements": 0.0013,
+    "total": 0.2117
+   },
+   "subvention_etat": 0.0596,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 779.0,
+    "hors_plafond": 26.0
+   }
+  },
+  {
+   "nom": "CMN - Centre des monuments nationaux",
+   "nombre": 1,
+   "siren": "180046013",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.098,
+    "fonctionnement": 0.1099,
+    "intervention": 0.0,
+    "amortissements": 0.025,
+    "total": 0.208
+   },
+   "subvention_etat": 0.0479,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1517.0,
+    "hors_plafond": 36.0
+   }
+  },
+  {
+   "nom": "Rmn-GP - Réunion des musées nationaux - Grand Palais",
+   "nombre": 1,
+   "siren": "692041585",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0703,
+    "fonctionnement": 0.1215,
+    "intervention": 0.0125,
+    "amortissements": 0.0125,
+    "total": 0.2043
+   },
+   "subvention_etat": 0.0264,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 903.0,
+    "hors_plafond": 105.0
+   }
+  },
+  {
+   "nom": "INRAP - Institut national de recherches archéologiques préventives",
+   "nombre": 1,
+   "siren": "180092264",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1272,
+    "fonctionnement": 0.0769,
+    "intervention": 0.0,
+    "amortissements": 0.0023,
+    "total": 0.2041
+   },
+   "subvention_etat": 0.0938,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 2003.0,
+    "hors_plafond": 40.0
+   }
+  },
+  {
+   "nom": "X - Ecole polytechnique",
+   "nombre": 1,
+   "siren": "199115684",
+   "statut": "EPSCP",
+   "mission": "Défense",
+   "programme": 144.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1288,
+    "fonctionnement": 0.0702,
+    "intervention": 0.0,
+    "amortissements": 0.0162,
+    "total": 0.199
+   },
+   "subvention_etat": 0.1096,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 2692.0,
+    "hors_plafond": 616.0
+   }
+  },
+  {
+   "nom": "BRGM - Bureau de recherches géologiques et minières",
+   "nombre": 1,
+   "siren": "582056149",
+   "statut": "EPIC",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0954,
+    "fonctionnement": 0.1024,
+    "intervention": 0.0,
+    "amortissements": 0.011,
+    "total": 0.1978
+   },
+   "subvention_etat": 0.1023,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 967.0,
+    "hors_plafond": 120.0
+   }
+  },
+  {
+   "nom": "IGN - Institut national de l'information géographique et forestière",
+   "nombre": 1,
+   "siren": "180067019",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 159.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1148,
+    "fonctionnement": 0.0777,
+    "intervention": 0.0,
+    "amortissements": 0.0163,
+    "total": 0.1925
+   },
+   "subvention_etat": 0.1105,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1388.0,
+    "hors_plafond": 63.0
+   }
+  },
+  {
+   "nom": "ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail",
+   "nombre": 1,
+   "siren": "130012024",
+   "statut": "EPA",
+   "mission": "Agriculture et alimentation",
+   "programme": 206.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.1121,
+    "fonctionnement": 0.0667,
+    "intervention": 0.0,
+    "amortissements": 0.0087,
+    "total": 0.1788
+   },
+   "subvention_etat": 0.1147,
+   "fiscalite_affectee": 0.0274,
+   "etpt_2026": {
+    "sous_plafond": 1317.0,
+    "hors_plafond": 141.0
+   }
+  },
+  {
+   "nom": "Universcience",
+   "nombre": 1,
+   "siren": "519587851",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0733,
+    "fonctionnement": 0.0835,
+    "intervention": 0.0,
+    "amortissements": 0.027,
+    "total": 0.1568
+   },
+   "subvention_etat": 0.1015,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1014.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "INPI - Institut national de la propriété industrielle",
+   "nombre": 1,
+   "siren": "180080012",
+   "statut": "EPA",
+   "mission": "Économie",
+   "programme": 134.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0591,
+    "fonctionnement": 0.0928,
+    "intervention": 0.0,
+    "amortissements": 0.0174,
+    "total": 0.1519
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 0.1165,
+   "etpt_2026": {
+    "sous_plafond": 761.0,
+    "hors_plafond": 7.0
+   }
+  },
+  {
+   "nom": "ENAC - Ecole nationale de l'aviation civile",
+   "nombre": 1,
+   "siren": "193112562",
+   "statut": "EPSCP",
+   "mission": "Contrôle et exploitation aériens",
+   "programme": 613.0,
+   "ministere": "Transports",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0939,
+    "fonctionnement": 0.0575,
+    "intervention": 0.0,
+    "amortissements": 0.011,
+    "total": 0.1514
+   },
+   "subvention_etat": 0.1057,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 782.0,
+    "hors_plafond": 140.0
+   }
+  },
+  {
+   "nom": "EPV - Etablissement public du musée et du domaine national de Versailles",
+   "nombre": 1,
+   "siren": "180046260",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0703,
+    "fonctionnement": 0.0804,
+    "intervention": 0.0,
+    "amortissements": 0.0195,
+    "total": 0.1506
+   },
+   "subvention_etat": 0.0359,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 948.0,
+    "hors_plafond": 81.0
+   }
+  },
+  {
+   "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi",
+   "nombre": 1,
+   "siren": "180092595",
+   "statut": "EPA",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 102.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0614,
+    "fonctionnement": 0.0725,
+    "intervention": 0.0162,
+    "amortissements": 0.0129,
+    "total": 0.1501
+   },
+   "subvention_etat": 0.121,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1142.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ANCT - Agence nationale de la cohésion des territoires",
+   "nombre": 1,
+   "siren": "130026032",
+   "statut": "EPA",
+   "mission": "Cohésion des territoires",
+   "programme": 112.0,
+   "ministere": "Aménagement du territoire et de la décentralisation",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0301,
+    "fonctionnement": 0.0649,
+    "intervention": 0.0497,
+    "amortissements": 0.0067,
+    "total": 0.1448
+   },
+   "subvention_etat": 0.0636,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 338.0,
+    "hors_plafond": 20.0
+   }
+  },
+  {
+   "nom": "CNAC-GP - Centre national d'art et de culture - Georges Pompidou",
+   "nombre": 1,
+   "siren": "180046021",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0702,
+    "fonctionnement": 0.0736,
+    "intervention": 0.0,
+    "amortissements": 0.0177,
+    "total": 0.1439
+   },
+   "subvention_etat": 0.076,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 945.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ANTAI - Agence nationale de traitement automatisé des infractions",
+   "nombre": 1,
+   "siren": "130014541",
+   "statut": "EPA",
+   "mission": "Contrôle de la circulation et du stationnement routiers",
+   "programme": 753.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0077,
+    "fonctionnement": 0.132,
+    "intervention": 0.0012,
+    "amortissements": 0.0156,
+    "total": 0.1409
+   },
+   "subvention_etat": 0.1085,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 61.0,
+    "hors_plafond": 15.0
+   }
+  },
+  {
+   "nom": "INCa - Institut National du Cancer",
+   "nombre": 1,
+   "siren": "187512777",
+   "statut": "GIP",
+   "mission": "Santé",
+   "programme": 204.0,
+   "ministere": "Santé, familles, autonomie et personnes handicapées",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0141,
+    "fonctionnement": 0.031,
+    "intervention": 0.0913,
+    "amortissements": 0.0007,
+    "total": 0.1364
+   },
+   "subvention_etat": 0.1076,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 132.0,
+    "hors_plafond": 30.0
+   }
+  },
+  {
+   "nom": "CNM - Centre national de la musique",
+   "nombre": 1,
+   "siren": "882539786",
+   "statut": "EPIC",
+   "mission": "Médias, livre et industries culturelles",
+   "programme": 334.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0104,
+    "fonctionnement": 0.0084,
+    "intervention": 0.1135,
+    "amortissements": 0.026,
+    "total": 0.1323
+   },
+   "subvention_etat": 0.0202,
+   "fiscalite_affectee": 0.076,
+   "etpt_2026": {
+    "sous_plafond": 121.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "EPCMPP - Etablissement public de la Cité de la musique - Philharmonie de Paris",
+   "nombre": 1,
+   "siren": "391718970",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0609,
+    "fonctionnement": 0.0655,
+    "intervention": 0.0,
+    "amortissements": 0.0131,
+    "total": 0.1264
+   },
+   "subvention_etat": 0.0496,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 496.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Communautés d'universités et d'établissements",
+   "nombre": 3,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 150.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0392,
+    "fonctionnement": 0.0854,
+    "intervention": 0.0,
+    "amortissements": 0.0111,
+    "total": 0.1246
+   },
+   "subvention_etat": 0.0399,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 978.0,
+    "hors_plafond": 551.0
+   }
+  },
+  {
+   "nom": "OFPRA - Office français de protection des réfugiés et apatrides",
+   "nombre": 1,
+   "siren": "180006033",
+   "statut": "EPA",
+   "mission": "Immigration, asile et intégration",
+   "programme": 303.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0716,
+    "fonctionnement": 0.0455,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.1172
+   },
+   "subvention_etat": 0.1076,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1113.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Réseau Canopé",
+   "nombre": 1,
+   "siren": "180043010",
+   "statut": "EPA",
+   "mission": "Enseignement scolaire",
+   "programme": 214.0,
+   "ministere": "Éducation nationale",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0881,
+    "fonctionnement": 0.029,
+    "intervention": 0.0,
+    "amortissements": 0.0085,
+    "total": 0.117
+   },
+   "subvention_etat": 0.0815,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 1137.0,
+    "hors_plafond": 53.0
+   }
+  },
+  {
+   "nom": "Parcs nationaux",
+   "nombre": 11,
+   "siren": null,
+   "statut": null,
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 113.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0663,
+    "fonctionnement": 0.0358,
+    "intervention": 0.0022,
+    "amortissements": 0.0163,
+    "total": 0.1044
+   },
+   "subvention_etat": 0.0792,
+   "fiscalite_affectee": 0.001,
+   "etpt_2026": {
+    "sous_plafond": 851.0,
+    "hors_plafond": 119.0
+   }
+  },
+  {
+   "nom": "CNED - Centre national d'enseignement à distance",
+   "nombre": 1,
+   "siren": "197529050",
+   "statut": "EPA",
+   "mission": "Enseignement scolaire",
+   "programme": 214.0,
+   "ministere": "Éducation nationale",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0614,
+    "fonctionnement": 0.0404,
+    "intervention": 0.0,
+    "amortissements": 0.0098,
+    "total": 0.1018
+   },
+   "subvention_etat": 0.0283,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 927.0,
+    "hors_plafond": 30.0
+   }
+  },
+  {
+   "nom": "Ecoles d'architecture - Ecoles nationales supérieures d'architecture",
+   "nombre": 21,
+   "siren": null,
+   "statut": null,
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0406,
+    "fonctionnement": 0.0562,
+    "intervention": 0.0,
+    "amortissements": 0.0137,
+    "total": 0.0968
+   },
+   "subvention_etat": 0.0573,
+   "fiscalite_affectee": 0.001,
+   "etpt_2026": {
+    "sous_plafond": 789.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Musée d'Orsay et musée de l'Orangerie",
+   "nombre": 1,
+   "siren": "180092447",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0485,
+    "fonctionnement": 0.047,
+    "intervention": 0.0,
+    "amortissements": 0.006,
+    "total": 0.0955
+   },
+   "subvention_etat": 0.0353,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 669.0,
+    "hors_plafond": 28.0
+   }
+  },
+  {
+   "nom": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
+   "nombre": 1,
+   "siren": "130030851",
+   "statut": "EPA",
+   "mission": "Administration générale et territoriale de l'État",
+   "programme": 216.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.008,
+    "fonctionnement": 0.0841,
+    "intervention": 0.0,
+    "amortissements": 0.0033,
+    "total": 0.0921
+   },
+   "subvention_etat": 0.0162,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 98.0,
+    "hors_plafond": 3.0
+   }
+  },
+  {
+   "nom": "LADOM - L'agence de l'Outre-mer pour la mobilité",
+   "nombre": 1,
+   "siren": "130021959",
+   "statut": "EPA",
+   "mission": "Outre-mer",
+   "programme": 138.0,
+   "ministere": "Outre-Mer",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0123,
+    "fonctionnement": 0.0058,
+    "intervention": 0.0653,
+    "amortissements": 0.0025,
+    "total": 0.0835
+   },
+   "subvention_etat": 0.0612,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 134.0,
+    "hors_plafond": 15.0
+   }
+  },
+  {
+   "nom": "INERIS - Institut national de l'environnement industriel et des risques",
+   "nombre": 1,
+   "siren": "381984921",
+   "statut": "EPIC",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 181.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0458,
+    "fonctionnement": 0.0363,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.082
+   },
+   "subvention_etat": 0.0421,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 489.0,
+    "hors_plafond": 55.0
+   }
+  },
+  {
+   "nom": "ISAE - Institut supérieur de l'aéronautique et de l'espace",
+   "nombre": 1,
+   "siren": "130004278",
+   "statut": "EPSCP",
+   "mission": "Défense",
+   "programme": 144.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0487,
+    "fonctionnement": 0.0315,
+    "intervention": 0.0,
+    "amortissements": 0.0102,
+    "total": 0.0802
+   },
+   "subvention_etat": 0.0492,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 412.0,
+    "hors_plafond": 225.0
+   }
+  },
+  {
+   "nom": "LNE - Laboratoire national de métrologie et d'essais",
+   "nombre": 1,
+   "siren": "313320244",
+   "statut": "EPIC",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 192.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0471,
+    "fonctionnement": 0.0299,
+    "intervention": 0.0,
+    "amortissements": 0.0063,
+    "total": 0.077
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 275.0,
+    "hors_plafond": 323.0
+   }
+  },
+  {
+   "nom": "SHOM - Service hydrographique et océanographique de la marine",
+   "nombre": 1,
+   "siren": "130003981",
+   "statut": "EPA",
+   "mission": "Défense",
+   "programme": 212.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0465,
+    "fonctionnement": 0.0282,
+    "intervention": 0.0,
+    "amortissements": 0.0082,
+    "total": 0.0747
+   },
+   "subvention_etat": 0.0468,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 505.0,
+    "hors_plafond": 70.0
+   }
+  },
+  {
+   "nom": "ENSTA - Ecole nationale supérieure de techniques avancées",
+   "nombre": 1,
+   "siren": "197500036",
+   "statut": "EPSCP",
+   "mission": "Défense",
+   "programme": 144.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0434,
+    "fonctionnement": 0.0265,
+    "intervention": 0.0,
+    "amortissements": 0.0087,
+    "total": 0.07
+   },
+   "subvention_etat": 0.0408,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 368.0,
+    "hors_plafond": 170.0
+   }
+  },
+  {
+   "nom": "EPMQB - Etablissement public du musée du quai Branly",
+   "nombre": 1,
+   "siren": "180092140",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0202,
+    "fonctionnement": 0.0475,
+    "intervention": 0.0,
+    "amortissements": 0.0127,
+    "total": 0.0677
+   },
+   "subvention_etat": 0.0448,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 246.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "G-ISP - Groupe des instituts du service public",
+   "nombre": 1,
+   "siren": "101134013",
+   "statut": "EPA",
+   "mission": "Transformation et fonction publiques",
+   "programme": 148.0,
+   "ministere": "Action et comptes publics",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0505,
+    "fonctionnement": 0.0126,
+    "intervention": 0.0,
+    "amortissements": 0.0021,
+    "total": 0.0631
+   },
+   "subvention_etat": 0.0525,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 749.0,
+    "hors_plafond": 3.0
+   }
+  },
+  {
+   "nom": "IFCE - Institut français du cheval et de l'équitation",
+   "nombre": 1,
+   "siren": "130010440",
+   "statut": "EPA",
+   "mission": "Agriculture et alimentation",
+   "programme": 149.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0411,
+    "fonctionnement": 0.0187,
+    "intervention": 0.0021,
+    "amortissements": 0.0036,
+    "total": 0.0619
+   },
+   "subvention_etat": 0.0385,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 590.0,
+    "hors_plafond": 11.0
+   }
+  },
+  {
+   "nom": "Manufactures nationales, Mobilier-Sèvres",
+   "nombre": 1,
+   "siren": "130008857",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0433,
+    "fonctionnement": 0.0183,
+    "intervention": 0.0,
+    "amortissements": 0.0009,
+    "total": 0.0616
+   },
+   "subvention_etat": 0.0516,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 591.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Atout-France",
+   "nombre": 1,
+   "siren": "340709211",
+   "statut": "GIE",
+   "mission": "Économie",
+   "programme": 134.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0177,
+    "fonctionnement": 0.0096,
+    "intervention": 0.0334,
+    "amortissements": 0.0009,
+    "total": 0.0607
+   },
+   "subvention_etat": 0.0221,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 215.0,
+    "hors_plafond": 15.0
+   }
+  },
+  {
+   "nom": "ENPC - Ecole nationale des Ponts et Chaussées",
+   "nombre": 1,
+   "siren": "197535016",
+   "statut": "EPSCP",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 217.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0447,
+    "fonctionnement": 0.0156,
+    "intervention": 0.0,
+    "amortissements": 0.0038,
+    "total": 0.0603
+   },
+   "subvention_etat": 0.0305,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 307.0,
+    "hors_plafond": 182.0
+   }
+  },
+  {
+   "nom": "EPPGHV - Etablissement public du parc et de la grande halle de la Villette",
+   "nombre": 1,
+   "siren": "391406956",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0214,
+    "fonctionnement": 0.0332,
+    "intervention": 0.0,
+    "amortissements": 0.0105,
+    "total": 0.0546
+   },
+   "subvention_etat": 0.024,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 215.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ENM - Ecole nationale de la magistrature",
+   "nombre": 1,
+   "siren": "193322393",
+   "statut": "EPA",
+   "mission": "Justice",
+   "programme": 166.0,
+   "ministere": "Justice",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0316,
+    "fonctionnement": 0.0183,
+    "intervention": 0.0002,
+    "amortissements": 0.0,
+    "total": 0.0501
+   },
+   "subvention_etat": 0.0479,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 283.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "INSP - Institut national du service public",
+   "nombre": 1,
+   "siren": "197534639",
+   "statut": "EPA",
+   "mission": "Direction de l'action du Gouvernement",
+   "programme": 129.0,
+   "ministere": "Services du Premier ministre",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0352,
+    "fonctionnement": 0.0144,
+    "intervention": 0.0,
+    "amortissements": 0.0022,
+    "total": 0.0497
+   },
+   "subvention_etat": 0.0388,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 442.0,
+    "hors_plafond": 15.0
+   }
+  },
+  {
+   "nom": "ANFr - Agence nationale des fréquences",
+   "nombre": 1,
+   "siren": "180053027",
+   "statut": "EPA",
+   "mission": "Économie",
+   "programme": 134.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.024,
+    "fonctionnement": 0.0247,
+    "intervention": 0.0,
+    "amortissements": 0.0047,
+    "total": 0.0487
+   },
+   "subvention_etat": 0.0382,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 287.0,
+    "hors_plafond": 5.0
+   }
+  },
+  {
+   "nom": "Comédie Française",
+   "nombre": 1,
+   "siren": "302977145",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0343,
+    "fonctionnement": 0.0142,
+    "intervention": 0.0,
+    "amortissements": 0.0024,
+    "total": 0.0485
+   },
+   "subvention_etat": 0.0316,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 397.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "INSEP - Institut national du sport, de l'expertise et de la performance",
+   "nombre": 1,
+   "siren": "130010804",
+   "statut": "EPSCP",
+   "mission": "Sport, jeunesse et vie associative",
+   "programme": 219.0,
+   "ministere": "Sports, jeunesse et vie associative",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0222,
+    "fonctionnement": 0.0243,
+    "intervention": 0.0,
+    "amortissements": 0.01,
+    "total": 0.0465
+   },
+   "subvention_etat": 0.0249,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 276.0,
+    "hors_plafond": 15.0
+   }
+  },
+  {
+   "nom": "CELRL - Conservatoire de l'espace littoral et des rivages lacustres",
+   "nombre": 1,
+   "siren": "180005019",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 113.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0154,
+    "fonctionnement": 0.0304,
+    "intervention": 0.0,
+    "amortissements": 0.0168,
+    "total": 0.0458
+   },
+   "subvention_etat": 0.0002,
+   "fiscalite_affectee": 0.0422,
+   "etpt_2026": {
+    "sous_plafond": 178.0,
+    "hors_plafond": 28.0
+   }
+  },
+  {
+   "nom": "SOLIDEO Alpes 2030",
+   "nombre": 1,
+   "siren": "941636342",
+   "statut": "EPIC",
+   "mission": "Sport, jeunesse et vie associative",
+   "programme": 385.0,
+   "ministere": "Sports, jeunesse et vie associative",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0065,
+    "fonctionnement": 0.0307,
+    "intervention": 0.0077,
+    "amortissements": 0.0,
+    "total": 0.0449
+   },
+   "subvention_etat": 0.022,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 62.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "CNPF - Centre national de la propriété forestière",
+   "nombre": 1,
+   "siren": "180092355",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 386.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0294,
+    "fonctionnement": 0.0132,
+    "intervention": 0.0,
+    "amortissements": 0.0028,
+    "total": 0.0426
+   },
+   "subvention_etat": 0.0203,
+   "fiscalite_affectee": 0.0114,
+   "etpt_2026": {
+    "sous_plafond": 374.0,
+    "hors_plafond": 97.0
+   }
+  },
+  {
+   "nom": "INI - Institution nationale des Invalides",
+   "nombre": 1,
+   "siren": "180007023",
+   "statut": "EPA",
+   "mission": "Monde combattant, mémoire et liens avec la Nation",
+   "programme": 169.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0287,
+    "fonctionnement": 0.0138,
+    "intervention": 0.0,
+    "amortissements": 0.0021,
+    "total": 0.0425
+   },
+   "subvention_etat": 0.0142,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 410.0,
+    "hors_plafond": 9.0
+   }
+  },
+  {
+   "nom": "Musée des arts décoratifs",
+   "nombre": 1,
+   "siren": "788105245",
+   "statut": "Association",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0239,
+    "fonctionnement": 0.0185,
+    "intervention": 0.0,
+    "amortissements": 0.002,
+    "total": 0.0424
+   },
+   "subvention_etat": 0.0147,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 262.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Ecole navale",
+   "nombre": 1,
+   "siren": "150000966",
+   "statut": "EPSCP",
+   "mission": "Défense",
+   "programme": 178.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0325,
+    "fonctionnement": 0.008,
+    "intervention": 0.0,
+    "amortissements": 0.0018,
+    "total": 0.0406
+   },
+   "subvention_etat": 0.0367,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 372.0,
+    "hors_plafond": 40.0
+   }
+  },
+  {
+   "nom": "FEI – France éducation international",
+   "nombre": 1,
+   "siren": "180043069",
+   "statut": "EPA",
+   "mission": "Enseignement scolaire",
+   "programme": 214.0,
+   "ministere": "Éducation nationale",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0239,
+    "fonctionnement": 0.0167,
+    "intervention": 0.0,
+    "amortissements": 0.0016,
+    "total": 0.0406
+   },
+   "subvention_etat": 0.0014,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 251.0,
+    "hors_plafond": 30.0
+   }
+  },
+  {
+   "nom": "ENAP - Ecole nationale de l'administration pénitentiaire",
+   "nombre": 1,
+   "siren": "180092199",
+   "statut": "EPA",
+   "mission": "Justice",
+   "programme": 107.0,
+   "ministere": "Justice",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0214,
+    "fonctionnement": 0.0176,
+    "intervention": 0.0,
+    "amortissements": 0.0025,
+    "total": 0.0391
+   },
+   "subvention_etat": 0.0349,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 275.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Groupe ENSAE-ENSAI - Groupe des écoles nationales d'économie et statistique",
+   "nombre": 1,
+   "siren": "130014228",
+   "statut": "EPSCP",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 192.0,
+   "ministere": "Économie, finances et souveraineté industrielle, énergétique et numérique",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0256,
+    "fonctionnement": 0.0132,
+    "intervention": 0.0,
+    "amortissements": 0.0024,
+    "total": 0.0388
+   },
+   "subvention_etat": 0.0235,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 195.0,
+    "hors_plafond": 62.0
+   }
+  },
+  {
+   "nom": "CNSMD Paris - Conservatoire national supérieur de musique et de danse de Paris",
+   "nombre": 1,
+   "siren": "197534951",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0249,
+    "fonctionnement": 0.0119,
+    "intervention": 0.0,
+    "amortissements": 0.0035,
+    "total": 0.0368
+   },
+   "subvention_etat": 0.028,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 349.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Grande Chancellerie de la Légion d'Honneur",
+   "nombre": 1,
+   "siren": "180000010",
+   "statut": "sui generis",
+   "mission": "Direction de l'action du Gouvernement",
+   "programme": 129.0,
+   "ministere": "Services du Premier ministre",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0257,
+    "fonctionnement": 0.0092,
+    "intervention": 0.0008,
+    "amortissements": 0.0035,
+    "total": 0.0357
+   },
+   "subvention_etat": 0.0276,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 360.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "IPP - Institut Polytechnique de Paris",
+   "nombre": 1,
+   "siren": "130025620",
+   "statut": "EPSCP",
+   "mission": "Défense",
+   "programme": 144.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0087,
+    "fonctionnement": 0.0265,
+    "intervention": 0.0,
+    "amortissements": 0.0002,
+    "total": 0.0352
+   },
+   "subvention_etat": 0.0073,
+   "fiscalite_affectee": 0.0002,
+   "etpt_2026": {
+    "sous_plafond": 34.0,
+    "hors_plafond": 71.0
+   }
+  },
+  {
+   "nom": "MuCEM - Musée des civilisations de l'Europe et de la Méditerranée",
+   "nombre": 1,
+   "siren": "130017890",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0056,
+    "fonctionnement": 0.0286,
+    "intervention": 0.0,
+    "amortissements": 0.01,
+    "total": 0.0342
+   },
+   "subvention_etat": 0.0184,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 63.0,
+    "hors_plafond": 20.0
+   }
+  },
+  {
+   "nom": "ENSPolice - Ecole nationale supérieure de la police",
+   "nombre": 1,
+   "siren": "196901896",
+   "statut": "EPA",
+   "mission": "Sécurités",
+   "programme": 176.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0221,
+    "fonctionnement": 0.012,
+    "intervention": 0.0,
+    "amortissements": 0.0014,
+    "total": 0.0341
+   },
+   "subvention_etat": 0.0317,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 290.0,
+    "hors_plafond": 8.0
+   }
+  },
+  {
+   "nom": "ANACT - Agence nationale pour l'amélioration des conditions de travail",
+   "nombre": 1,
+   "siren": "180037012",
+   "statut": "EPA",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 111.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0203,
+    "fonctionnement": 0.0084,
+    "intervention": 0.0046,
+    "amortissements": 0.0,
+    "total": 0.0332
+   },
+   "subvention_etat": 0.0171,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 265.0,
+    "hors_plafond": 25.0
+   }
+  },
+  {
+   "nom": "ONISEP - Office national d'information sur les enseignements et les professions",
+   "nombre": 1,
+   "siren": "180043028",
+   "statut": "EPA",
+   "mission": "Enseignement scolaire",
+   "programme": 214.0,
+   "ministere": "Éducation nationale",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0247,
+    "fonctionnement": 0.0083,
+    "intervention": 0.0,
+    "amortissements": 0.0031,
+    "total": 0.033
+   },
+   "subvention_etat": 0.0209,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 296.0,
+    "hors_plafond": 30.0
+   }
+  },
+  {
+   "nom": "Ecole de l'air et de l'espace",
+   "nombre": 1,
+   "siren": "130024540",
+   "statut": "EPSCP",
+   "mission": "Défense",
+   "programme": 178.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0265,
+    "fonctionnement": 0.0059,
+    "intervention": 0.0,
+    "amortissements": 0.0011,
+    "total": 0.0324
+   },
+   "subvention_etat": 0.0288,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 300.0,
+    "hors_plafond": 19.0
+   }
+  },
+  {
+   "nom": "ENSM - Ecole nationale supérieure maritime",
+   "nombre": 1,
+   "siren": "130013097",
+   "statut": "EPSCP",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 205.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.021,
+    "fonctionnement": 0.0103,
+    "intervention": 0.0007,
+    "amortissements": 0.0031,
+    "total": 0.0319
+   },
+   "subvention_etat": 0.0222,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 239.0,
+    "hors_plafond": 10.0
+   }
+  },
+  {
+   "nom": "Cinémathèque française",
+   "nombre": 1,
+   "siren": "775671464",
+   "statut": "Association",
+   "mission": "Médias, livre et industries culturelles",
+   "programme": 334.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0161,
+    "fonctionnement": 0.0155,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.0316
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 212.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Musée de l'armée",
+   "nombre": 1,
+   "siren": "180090011",
+   "statut": "EPA",
+   "mission": "Défense",
+   "programme": 212.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0147,
+    "fonctionnement": 0.0155,
+    "intervention": 0.0,
+    "amortissements": 0.0041,
+    "total": 0.0302
+   },
+   "subvention_etat": 0.0101,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 168.0,
+    "hors_plafond": 10.0
+   }
+  },
+  {
+   "nom": "ENTPE - Ecole nationale des travaux publics de l'Etat",
+   "nombre": 1,
+   "siren": "130002884",
+   "statut": "EPSCP",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 217.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0199,
+    "fonctionnement": 0.0103,
+    "intervention": 0.0,
+    "amortissements": 0.0027,
+    "total": 0.0302
+   },
+   "subvention_etat": 0.0242,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 181.0,
+    "hors_plafond": 42.0
+   }
+  },
+  {
+   "nom": "Institut Français",
+   "nombre": 1,
+   "siren": "529715922",
+   "statut": "EPIC",
+   "mission": "Action extérieure de l'État",
+   "programme": 185.0,
+   "ministere": "Europe et affaires étrangères",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0137,
+    "fonctionnement": 0.0158,
+    "intervention": 0.0,
+    "amortissements": 0.0009,
+    "total": 0.0295
+   },
+   "subvention_etat": 0.0268,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 153.0,
+    "hors_plafond": 19.0
+   }
+  },
+  {
+   "nom": "CNL - Centre national du livre",
+   "nombre": 1,
+   "siren": "180046047",
+   "statut": "EPA",
+   "mission": "Médias, livre et industries culturelles",
+   "programme": 334.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.005,
+    "fonctionnement": 0.0047,
+    "intervention": 0.0192,
+    "amortissements": 0.0003,
+    "total": 0.029
+   },
+   "subvention_etat": 0.0224,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 63.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
+   "nombre": 1,
+   "siren": "130014442",
+   "statut": "EPA",
+   "mission": "Justice",
+   "programme": 310.0,
+   "ministere": "Justice",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0064,
+    "fonctionnement": 0.01,
+    "intervention": 0.0122,
+    "amortissements": 0.0005,
+    "total": 0.0287
+   },
+   "subvention_etat": 0.0121,
+   "fiscalite_affectee": 0.0099,
+   "etpt_2026": {
+    "sous_plafond": 69.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "INED - Institut national d'études démographiques",
+   "nombre": 1,
+   "siren": "180037020",
+   "statut": "EPST",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0204,
+    "fonctionnement": 0.0082,
+    "intervention": 0.0,
+    "amortissements": 0.0015,
+    "total": 0.0286
+   },
+   "subvention_etat": 0.0201,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 201.0,
+    "hors_plafond": 66.0
+   }
+  },
+  {
+   "nom": "ECPAD - Etablissement de communication et de production audiovisuelle de la défense",
+   "nombre": 1,
+   "siren": "180092231",
+   "statut": "EPA",
+   "mission": "Défense",
+   "programme": 212.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0192,
+    "fonctionnement": 0.0089,
+    "intervention": 0.0,
+    "amortissements": 0.0028,
+    "total": 0.0281
+   },
+   "subvention_etat": 0.0229,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 257.0,
+    "hors_plafond": 6.0
+   }
+  },
+  {
+   "nom": "Ecoles nationales des sports",
+   "nombre": 2,
+   "siren": null,
+   "statut": null,
+   "mission": "Sport, jeunesse et vie associative",
+   "programme": 219.0,
+   "ministere": "Sports, jeunesse et vie associative",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0132,
+    "fonctionnement": 0.0147,
+    "intervention": 0.0,
+    "amortissements": 0.0022,
+    "total": 0.0279
+   },
+   "subvention_etat": 0.0126,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 193.0,
+    "hors_plafond": 6.0
+   }
+  },
+  {
+   "nom": "CAPA - Cité de l'architecture et du patrimoine",
+   "nombre": 1,
+   "siren": "478184906",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0114,
+    "fonctionnement": 0.0147,
+    "intervention": 0.0,
+    "amortissements": 0.0008,
+    "total": 0.0262
+   },
+   "subvention_etat": 0.0181,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 135.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Musée national de la marine",
+   "nombre": 1,
+   "siren": "180090029",
+   "statut": "EPA",
+   "mission": "Défense",
+   "programme": 212.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0089,
+    "fonctionnement": 0.0173,
+    "intervention": 0.0,
+    "amortissements": 0.0067,
+    "total": 0.0262
+   },
+   "subvention_etat": 0.0111,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 120.0,
+    "hors_plafond": 12.0
+   }
+  },
+  {
+   "nom": "INAO - Institut national de l'origine et de la qualité",
+   "nombre": 1,
+   "siren": "130002702",
+   "statut": "EPA",
+   "mission": "Agriculture et alimentation",
+   "programme": 149.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0204,
+    "fonctionnement": 0.0056,
+    "intervention": 0.0,
+    "amortissements": 0.0005,
+    "total": 0.026
+   },
+   "subvention_etat": 0.0166,
+   "fiscalite_affectee": 0.0064,
+   "etpt_2026": {
+    "sous_plafond": 228.0,
+    "hors_plafond": 7.0
+   }
+  },
+  {
+   "nom": "CAMPUS France",
+   "nombre": 1,
+   "siren": "752195438",
+   "statut": "EPIC",
+   "mission": "Action extérieure de l'État",
+   "programme": 185.0,
+   "ministere": "Europe et affaires étrangères",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0146,
+    "fonctionnement": 0.0112,
+    "intervention": 0.0,
+    "amortissements": 0.0012,
+    "total": 0.0258
+   },
+   "subvention_etat": 0.0051,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 233.0,
+    "hors_plafond": 25.0
+   }
+  },
+  {
+   "nom": "EPMSM - Etablissement public du Mont-Saint-Michel",
+   "nombre": 1,
+   "siren": "884439035",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0016,
+    "fonctionnement": 0.0239,
+    "intervention": 0.0,
+    "amortissements": 0.0091,
+    "total": 0.0255
+   },
+   "subvention_etat": 0.0009,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 16.0,
+    "hors_plafond": 3.0
+   }
+  },
+  {
+   "nom": "IPEV - Institut polaire français Paul-Emile Victor",
+   "nombre": 1,
+   "siren": "180089369",
+   "statut": "GIP",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0063,
+    "fonctionnement": 0.0162,
+    "intervention": 0.0,
+    "amortissements": 0.0023,
+    "total": 0.0225
+   },
+   "subvention_etat": 0.0165,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 53.0,
+    "hors_plafond": 15.0
+   }
+  },
+  {
+   "nom": "Opéra comique",
+   "nombre": 1,
+   "siren": "480179258",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0138,
+    "fonctionnement": 0.008,
+    "intervention": 0.0,
+    "amortissements": 0.0008,
+    "total": 0.0218
+   },
+   "subvention_etat": 0.0127,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 93.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "GIP - BIO - Agence française pour le développement et la promotion de l'agriculture biologique",
+   "nombre": 1,
+   "siren": "187512553",
+   "statut": "GIP",
+   "mission": "Agriculture et alimentation",
+   "programme": 149.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0019,
+    "fonctionnement": 0.0049,
+    "intervention": 0.0144,
+    "amortissements": 0.0004,
+    "total": 0.0212
+   },
+   "subvention_etat": 0.0123,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 19.0,
+    "hors_plafond": 4.0
+   }
+  },
+  {
+   "nom": "ENSAD - Ecole nationale supérieure des arts décoratifs",
+   "nombre": 1,
+   "siren": "197534704",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0114,
+    "fonctionnement": 0.0093,
+    "intervention": 0.0,
+    "amortissements": 0.0022,
+    "total": 0.0207
+   },
+   "subvention_etat": 0.0121,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 152.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ANCOLS - Agence nationale de contrôle du logement social",
+   "nombre": 1,
+   "siren": "130020464",
+   "statut": "EPA",
+   "mission": "Cohésion des territoires",
+   "programme": 135.0,
+   "ministere": "Ville et logement",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0146,
+    "fonctionnement": 0.0056,
+    "intervention": 0.0,
+    "amortissements": 0.0004,
+    "total": 0.0202
+   },
+   "subvention_etat": 0.0,
+   "fiscalite_affectee": 0.0178,
+   "etpt_2026": {
+    "sous_plafond": 133.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "CNAPS - Conseil national des activités privées de sécurité",
+   "nombre": 1,
+   "siren": "130015712",
+   "statut": "EPA",
+   "mission": "Administration générale et territoriale de l'État",
+   "programme": 216.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0133,
+    "fonctionnement": 0.0068,
+    "intervention": 0.0,
+    "amortissements": 0.0004,
+    "total": 0.0201
+   },
+   "subvention_etat": 0.0178,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 217.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Chaillot – Théâtre national de la Danse",
+   "nombre": 1,
+   "siren": "692039514",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0113,
+    "fonctionnement": 0.0088,
+    "intervention": 0.0,
+    "amortissements": 0.0008,
+    "total": 0.0201
+   },
+   "subvention_etat": 0.0136,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 136.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ANSC - Agence nationale du numérique de la sécurité civile",
+   "nombre": 1,
+   "siren": "130024417",
+   "statut": "EPA",
+   "mission": "Sécurités",
+   "programme": 161.0,
+   "ministere": "Intérieur",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0024,
+    "fonctionnement": 0.0176,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.02
+   },
+   "subvention_etat": 0.0105,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 23.0,
+    "hors_plafond": 5.0
+   }
+  },
+  {
+   "nom": "Ecoles d'art en Région",
+   "nombre": 7,
+   "siren": null,
+   "statut": null,
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0075,
+    "fonctionnement": 0.0121,
+    "intervention": 0.0,
+    "amortissements": 0.004,
+    "total": 0.0196
+   },
+   "subvention_etat": 0.0119,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 105.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "APIJ - Agence publique pour l'immobilier de la Justice",
+   "nombre": 1,
+   "siren": "180092256",
+   "statut": "EPA",
+   "mission": "Justice",
+   "programme": 310.0,
+   "ministere": "Justice",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0148,
+    "fonctionnement": 0.0046,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.0193
+   },
+   "subvention_etat": 0.0174,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 164.0,
+    "hors_plafond": 5.0
+   }
+  },
+  {
+   "nom": "TNO - Théâtre national de l'Odéon",
+   "nombre": 1,
+   "siren": "784276180",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0123,
+    "fonctionnement": 0.0067,
+    "intervention": 0.0,
+    "amortissements": 0.0014,
+    "total": 0.019
+   },
+   "subvention_etat": 0.0132,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 130.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Musée de l'air et de l'espace",
+   "nombre": 1,
+   "siren": "180090052",
+   "statut": "EPA",
+   "mission": "Défense",
+   "programme": 212.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.007,
+    "fonctionnement": 0.0116,
+    "intervention": 0.0,
+    "amortissements": 0.004,
+    "total": 0.0186
+   },
+   "subvention_etat": 0.0111,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 104.0,
+    "hors_plafond": 7.0
+   }
+  },
+  {
+   "nom": "CNSMD Lyon - Conservatoire national supérieur de musique et de danse de Lyon",
+   "nombre": 1,
+   "siren": "196931331",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0134,
+    "fonctionnement": 0.0049,
+    "intervention": 0.0,
+    "amortissements": 0.0015,
+    "total": 0.0182
+   },
+   "subvention_etat": 0.015,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 206.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Musée Picasso",
+   "nombre": 1,
+   "siren": "130012172",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0044,
+    "fonctionnement": 0.0134,
+    "intervention": 0.0,
+    "amortissements": 0.0029,
+    "total": 0.0178
+   },
+   "subvention_etat": 0.0046,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 45.0,
+    "hors_plafond": 22.0
+   }
+  },
+  {
+   "nom": "EPSF - Etablissement public de sécurité ferroviaire",
+   "nombre": 1,
+   "siren": "130001316",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 203.0,
+   "ministere": "Transports",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0126,
+    "fonctionnement": 0.0042,
+    "intervention": 0.0,
+    "amortissements": 0.0005,
+    "total": 0.0167
+   },
+   "subvention_etat": 0.0134,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 106.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ENSCI - Ecole nationale supérieure de création industrielle",
+   "nombre": 1,
+   "siren": "331118760",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.006,
+    "fonctionnement": 0.0103,
+    "intervention": 0.0002,
+    "amortissements": 0.0085,
+    "total": 0.0165
+   },
+   "subvention_etat": 0.0059,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 68.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "EPPD - Etablissement public du palais de la porte Dorée",
+   "nombre": 1,
+   "siren": "130002728",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0058,
+    "fonctionnement": 0.0105,
+    "intervention": 0.0,
+    "amortissements": 0.0015,
+    "total": 0.0163
+   },
+   "subvention_etat": 0.0105,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 75.0,
+    "hors_plafond": 4.0
+   }
+  },
+  {
+   "nom": "ENSMIS - Ecole nationale supérieure des métiers de l'image et du son",
+   "nombre": 1,
+   "siren": "421506445",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.009,
+    "fonctionnement": 0.0069,
+    "intervention": 0.0,
+    "amortissements": 0.0007,
+    "total": 0.0159
+   },
+   "subvention_etat": 0.0112,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 69.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "TNS - Théâtre national de Strasbourg",
+   "nombre": 1,
+   "siren": "588502310",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0092,
+    "fonctionnement": 0.006,
+    "intervention": 0.0001,
+    "amortissements": 0.0013,
+    "total": 0.0152
+   },
+   "subvention_etat": 0.0105,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 98.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Génopole",
+   "nombre": 1,
+   "siren": "189100142",
+   "statut": "GIP",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.005,
+    "fonctionnement": 0.0102,
+    "intervention": 0.0,
+    "amortissements": 0.0036,
+    "total": 0.0152
+   },
+   "subvention_etat": 0.0026,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 50.0,
+    "hors_plafond": 6.0
+   }
+  },
+  {
+   "nom": "INTEFP - Institut national du travail, de l'emploi et de la formation professionnelle",
+   "nombre": 1,
+   "siren": "130000136",
+   "statut": "EPA",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 155.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0085,
+    "fonctionnement": 0.0067,
+    "intervention": 0.0,
+    "amortissements": 0.001,
+    "total": 0.0152
+   },
+   "subvention_etat": 0.014,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 91.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "CNAP - Centre national des arts plastiques",
+   "nombre": 1,
+   "siren": "180046054",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0015,
+    "fonctionnement": 0.0099,
+    "intervention": 0.0036,
+    "amortissements": 0.0006,
+    "total": 0.015
+   },
+   "subvention_etat": 0.0095,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 21.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture",
+   "nombre": 1,
+   "siren": "180092082",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 224.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0114,
+    "fonctionnement": 0.0034,
+    "intervention": 0.0,
+    "amortissements": 0.0001,
+    "total": 0.0148
+   },
+   "subvention_etat": 0.0124,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 136.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "BPI - Bibliothèque publique d'information",
+   "nombre": 1,
+   "siren": "180043093",
+   "statut": "EPA",
+   "mission": "Médias, livre et industries culturelles",
+   "programme": 334.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0031,
+    "fonctionnement": 0.0113,
+    "intervention": 0.0,
+    "amortissements": 0.0008,
+    "total": 0.0145
+   },
+   "subvention_etat": 0.0122,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 60.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ENSBA - Ecole nationale supérieure des beaux-arts",
+   "nombre": 1,
+   "siren": "197536675",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0074,
+    "fonctionnement": 0.0067,
+    "intervention": 0.0,
+    "amortissements": 0.0011,
+    "total": 0.0141
+   },
+   "subvention_etat": 0.0093,
+   "fiscalite_affectee": 0.0001,
+   "etpt_2026": {
+    "sous_plafond": 111.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "TNC - Théâtre national de la Colline",
+   "nombre": 1,
+   "siren": "784804593",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0083,
+    "fonctionnement": 0.0051,
+    "intervention": 0.0,
+    "amortissements": 0.0013,
+    "total": 0.0134
+   },
+   "subvention_etat": 0.0101,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 95.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Musée Guimet",
+   "nombre": 1,
+   "siren": "180092454",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0031,
+    "fonctionnement": 0.0103,
+    "intervention": 0.0,
+    "amortissements": 0.001,
+    "total": 0.0134
+   },
+   "subvention_etat": 0.0044,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 50.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "ODEADOM - Office de développement de l'économie agricole d'Outre-mer",
+   "nombre": 1,
+   "siren": "130006547",
+   "statut": "EPA",
+   "mission": "Agriculture et alimentation",
+   "programme": 149.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0037,
+    "fonctionnement": 0.0019,
+    "intervention": 0.0069,
+    "amortissements": 0.0,
+    "total": 0.0126
+   },
+   "subvention_etat": 0.005,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 40.0,
+    "hors_plafond": 1.0
+   }
+  },
+  {
+   "nom": "CND - Centre national de la danse",
+   "nombre": 1,
+   "siren": "417822632",
+   "statut": "EPIC",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0068,
+    "fonctionnement": 0.0057,
+    "intervention": 0.0,
+    "amortissements": 0.0012,
+    "total": 0.0125
+   },
+   "subvention_etat": 0.0098,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 98.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "IHEDN - Institut des hautes études de Défense nationale",
+   "nombre": 1,
+   "siren": "197546864",
+   "statut": "EPA",
+   "mission": "Direction de l'action du Gouvernement",
+   "programme": 129.0,
+   "ministere": "Services du Premier ministre",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0053,
+    "fonctionnement": 0.007,
+    "intervention": 0.0,
+    "amortissements": 0.0002,
+    "total": 0.0123
+   },
+   "subvention_etat": 0.0065,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 66.0,
+    "hors_plafond": 8.0
+   }
+  },
+  {
+   "nom": "INP - Institut national du patrimoine",
+   "nombre": 1,
+   "siren": "197512346",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0069,
+    "fonctionnement": 0.0051,
+    "intervention": 0.0,
+    "amortissements": 0.0004,
+    "total": 0.0119
+   },
+   "subvention_etat": 0.0085,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 76.0,
+    "hors_plafond": 1.0
+   }
+  },
+  {
+   "nom": "EPRNDP - Etablissement public chargé de la conservation et de la restauration de la cathédrale Notre-Dame de Paris",
+   "nombre": 1,
+   "siren": "200090777",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0032,
+    "fonctionnement": 0.0085,
+    "intervention": 0.0,
+    "amortissements": 0.001,
+    "total": 0.0117
+   },
+   "subvention_etat": 0.008,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 31.0,
+    "hors_plafond": 3.0
+   }
+  },
+  {
+   "nom": "Etablissement public du château de Fontainebleau",
+   "nombre": 1,
+   "siren": "130006513",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0008,
+    "fonctionnement": 0.0105,
+    "intervention": 0.0,
+    "amortissements": 0.0018,
+    "total": 0.0113
+   },
+   "subvention_etat": 0.0033,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 8.0,
+    "hors_plafond": 4.0
+   }
+  },
+  {
+   "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
+   "nombre": 1,
+   "siren": "180043036",
+   "statut": "EPA",
+   "mission": "Enseignement scolaire",
+   "programme": 214.0,
+   "ministere": "Éducation nationale",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0085,
+    "fonctionnement": 0.0017,
+    "intervention": 0.0,
+    "amortissements": 0.0006,
+    "total": 0.0103
+   },
+   "subvention_etat": 0.0081,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 96.0,
+    "hors_plafond": 6.0
+   }
+  },
+  {
+   "nom": "AFR - Académie de France à Rome",
+   "nombre": 1,
+   "siren": "180046187",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 131.0,
+   "ministere": "Culture",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.003,
+    "fonctionnement": 0.0073,
+    "intervention": 0.0,
+    "amortissements": 0.0011,
+    "total": 0.0102
+   },
+   "subvention_etat": 0.0048,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 47.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Ecole du Louvre",
+   "nombre": 1,
+   "siren": "197546872",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0049,
+    "fonctionnement": 0.005,
+    "intervention": 0.0,
+    "amortissements": 0.0009,
+    "total": 0.0099
+   },
+   "subvention_etat": 0.002,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 32.0,
+    "hors_plafond": 9.0
+   }
+  },
+  {
+   "nom": "Associations de coordination technique agricole et des industries agroalimentaires",
+   "nombre": 2,
+   "siren": null,
+   "statut": null,
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 142.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0047,
+    "fonctionnement": 0.003,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.0077
+   },
+   "subvention_etat": 0.0057,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 0.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
+   "nombre": 1,
+   "siren": "180036105",
+   "statut": "GIP",
+   "mission": "Direction de l'action du Gouvernement",
+   "programme": 129.0,
+   "ministere": "Services du Premier ministre",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0029,
+    "fonctionnement": 0.0047,
+    "intervention": 0.0,
+    "amortissements": 0.0001,
+    "total": 0.0076
+   },
+   "subvention_etat": 0.0027,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 30.0,
+    "hors_plafond": 5.0
+   }
+  },
+  {
+   "nom": "CNSAD - Conservatoire national supérieur d'art dramatique",
+   "nombre": 1,
+   "siren": "197534696",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0032,
+    "fonctionnement": 0.0033,
+    "intervention": 0.0002,
+    "amortissements": 0.0002,
+    "total": 0.0067
+   },
+   "subvention_etat": 0.0051,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 41.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "GEODERIS",
+   "nombre": 1,
+   "siren": "185722949",
+   "statut": "GIP",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 181.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0,
+    "fonctionnement": 0.006,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.006
+   },
+   "subvention_etat": 0.0061,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 0.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "GIP Les entreprises s’engagent",
+   "nombre": 1,
+   "siren": "130030190",
+   "statut": "GIP",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 103.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0013,
+    "fonctionnement": 0.0043,
+    "intervention": 0.0,
+    "amortissements": 0.0,
+    "total": 0.0056
+   },
+   "subvention_etat": 0.0013,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 11.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "GIP Plateforme de l’inclusion",
+   "nombre": 1,
+   "siren": "130030133",
+   "statut": "GIP",
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "programme": 102.0,
+   "ministere": "Travail et solidarités",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.004,
+    "fonctionnement": 0.0011,
+    "intervention": 0.0,
+    "amortissements": 0.0045,
+    "total": 0.0051
+   },
+   "subvention_etat": 0.0018,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 35.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "MNS - Musée national du sport",
+   "nombre": 1,
+   "siren": "130002645",
+   "statut": "EPA",
+   "mission": "Sport, jeunesse et vie associative",
+   "programme": 219.0,
+   "ministere": "Sports, jeunesse et vie associative",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0014,
+    "fonctionnement": 0.0034,
+    "intervention": 0.0,
+    "amortissements": 0.0011,
+    "total": 0.0048
+   },
+   "subvention_etat": 0.0031,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 23.0,
+    "hors_plafond": 6.0
+   }
+  },
+  {
+   "nom": "CNAC - Centre national des arts du cirque",
+   "nombre": 1,
+   "siren": "341372522",
+   "statut": "Association",
+   "mission": "Culture",
+   "programme": 361.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0027,
+    "fonctionnement": 0.002,
+    "intervention": 0.0,
+    "amortissements": 0.0003,
+    "total": 0.0047
+   },
+   "subvention_etat": 0.0034,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 37.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Ordre de la Libération - Conseil National des communes « Compagnons de la libération »",
+   "nombre": 1,
+   "siren": "180000028",
+   "statut": "EPA",
+   "mission": "Monde combattant, mémoire et liens avec la Nation",
+   "programme": 169.0,
+   "ministere": "Armées et anciens combattants",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0011,
+    "fonctionnement": 0.0019,
+    "intervention": 0.0,
+    "amortissements": 0.0009,
+    "total": 0.003
+   },
+   "subvention_etat": 0.0017,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 16.0,
+    "hors_plafond": 1.0
+   }
+  },
+  {
+   "nom": "INFOMA - Institut national de formation des personnels du ministère de l'agriculture",
+   "nombre": 1,
+   "siren": "180092033",
+   "statut": "EPA",
+   "mission": "Agriculture et alimentation",
+   "programme": 215.0,
+   "ministere": "Agriculture, agro-alimentaire et souveraineté alimentaire",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0003,
+    "fonctionnement": 0.0023,
+    "intervention": 0.0,
+    "amortissements": 0.0004,
+    "total": 0.0026
+   },
+   "subvention_etat": 0.0009,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 5.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Etablissement public du Marais poitevin",
+   "nombre": 1,
+   "siren": "130015001",
+   "statut": "EPA",
+   "mission": "Écologie, développement et mobilité durables",
+   "programme": 113.0,
+   "ministere": "Transition écologique, biodiversité et négociations internationales sur le climat et la nature",
+   "part_odac": 0.0,
+   "charges": {
+    "personnel": 0.0006,
+    "fonctionnement": 0.0016,
+    "intervention": 0.0001,
+    "amortissements": 0.0001,
+    "total": 0.0023
+   },
+   "subvention_etat": 0.0006,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 8.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Académie des technologies",
+   "nombre": 1,
+   "siren": "130003320",
+   "statut": "EPA",
+   "mission": "Recherche et enseignement supérieur",
+   "programme": 172.0,
+   "ministere": "Enseignement supérieur, recherche et espace",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0007,
+    "fonctionnement": 0.0014,
+    "intervention": 0.0,
+    "amortissements": 0.0001,
+    "total": 0.0021
+   },
+   "subvention_etat": 0.0013,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 9.0,
+    "hors_plafond": 0.0
+   }
+  },
+  {
+   "nom": "Musée Henner-Moreau",
+   "nombre": 1,
+   "siren": "130023088",
+   "statut": "EPA",
+   "mission": "Culture",
+   "programme": 175.0,
+   "ministere": "Culture",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0004,
+    "fonctionnement": 0.0012,
+    "intervention": 0.0,
+    "amortissements": 0.0003,
+    "total": 0.0017
+   },
+   "subvention_etat": 0.001,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 7.0,
+    "hors_plafond": 2.0
+   }
+  },
+  {
+   "nom": "IRB – Institut Robert Badinter",
+   "nombre": 1,
+   "siren": "180089500",
+   "statut": "GIP",
+   "mission": "Justice",
+   "programme": 310.0,
+   "ministere": "Justice",
+   "part_odac": 1.0,
+   "charges": {
+    "personnel": 0.0009,
+    "fonctionnement": 0.0003,
+    "intervention": 0.0004,
+    "amortissements": 0.0,
+    "total": 0.0016
+   },
+   "subvention_etat": 0.0012,
+   "fiscalite_affectee": 0.0,
+   "etpt_2026": {
+    "sous_plafond": 5.0,
+    "hors_plafond": 5.0
+   }
+  }
+ ]
+}

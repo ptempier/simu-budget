@@ -1,4 +1,28 @@
 {
+ "data.economie.gouv.fr/liste-op-odac-27": {
+  "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/liste-op-odac-27/exports/json",
+  "date": "2026-12-15",
+  "octets": 65054,
+  "sha256": "c13c2e1068b5be9c8edeced22e49dc4e3f170806c23e3359670818743f90d7ea"
+ },
+ "data.economie.gouv.fr/plf-2027-liste-d-operateurs-par-programme-et-ministere": {
+  "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-liste-d-operateurs-par-programme-et-ministere/exports/json",
+  "date": "2026-12-15",
+  "octets": 262003,
+  "sha256": "953a9c95e71f4f12851811318321a34ad59da215629431b31404f2b34805d018"
+ },
+ "data.economie.gouv.fr/plf-2027-operateurs-budgets-initiaux-compte-resultat": {
+  "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-operateurs-budgets-initiaux-compte-resultat/exports/json",
+  "date": "2026-12-15",
+  "octets": 327469,
+  "sha256": "f826ac332fed5607bed8707f6c1b7b1b07606ea647f3f1f8fcc4f4ef65719772"
+ },
+ "data.economie.gouv.fr/plf-2027-operateurs-emplois-des-operateurs": {
+  "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/plf-2027-operateurs-emplois-des-operateurs/exports/json",
+  "date": "2026-12-15",
+  "octets": 708845,
+  "sha256": "226305b6b42ae81256a1fe898d77f2b8e874324e9578a557b983527b4e27bde5"
+ },
  "entreprises/inpi/stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip": {
   "url": "https://data.inpi.fr (Mes accès SFTP RNE, compte personnel, téléchargement manuel)",
   "date": "2026-12-15",
@@ -75,6 +99,48 @@
   "octets": 29263,
   "sha256": "ae6d7f6a50e2ce8ba1caa2ce74f9ede9f58a3b95e2fbecdba0afc9b8409ba523",
   "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "insee/depenses-fonction-2025/T_3301_fr.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx",
+  "date": "2026-12-15",
+  "octets": 138142,
+  "sha256": "85d7904d60819cc582ec7bae8c78c84a7a2047ab640401e799b40734077a6fcd"
+ },
+ "insee/depenses-fonction-2025/T_3302_fr.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3302_fr.xlsx",
+  "date": "2026-12-15",
+  "octets": 129089,
+  "sha256": "67a9a0be17b8cb8b7457ed9bfa4bed99071665a0822754fad4edd15fac4dc0b7"
+ },
+ "insee/depenses-fonction-2025/T_3303_fr.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3303_fr.xlsx",
+  "date": "2026-12-15",
+  "octets": 79253,
+  "sha256": "71f1366fa6147839eedacf6117fec111a8416eed16a62b52cc78b5f3d7373cfd"
+ },
+ "insee/depenses-fonction-2025/T_3304_fr.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3304_fr.xlsx",
+  "date": "2026-12-15",
+  "octets": 73439,
+  "sha256": "35c7a8d1bd7532e719746cdb7a35db33cebfaae873e4b7b9a6112a3866623cea"
+ },
+ "insee/depenses-fonction-2025/T_3305_fr.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3305_fr.xlsx",
+  "date": "2026-12-15",
+  "octets": 124438,
+  "sha256": "0250ef8342b0c105f3c1761c0b16e6832f8d9f36acfdd56b4d0da8b4f383bc69"
+ },
+ "insee/depenses-fonction-2025/T_3306_fr.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3306_fr.xlsx",
+  "date": "2026-12-15",
+  "octets": 99839,
+  "sha256": "34d01453f454f917adcb919c1c084c256a275f3d1c4b8ace263be0d24015c759"
+ },
+ "insee/depenses-fonction-2025/T_3307_fr.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3307_fr.xlsx",
+  "date": "2026-12-15",
+  "octets": 55052,
+  "sha256": "61c0877784e15906f44df49a99c8ba90bea9744da8b00a49cabbb61cdc63b912"
  },
  "ircom/ircom-2025-revenus-2024.zip": {
   "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip",

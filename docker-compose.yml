@@ -129,13 +129,26 @@ services:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
     image: simu-budget-donnees:latest
     profiles: [tools]
-    mem_limit: 64m       # pic ≈ 33 Mo mesuré
+    mem_limit: 320m      # pic ≈ 137 Mo mesuré (7 tableaux Excel)
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ./scripts:/scripts:ro
       - ./src/data:/out
       - ./sources:/sources
-    entrypoint: ["python", "-I", "/scripts/depenses_publiques.py"]
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/depenses_publiques.py"]
+
+  # ── Opérateurs de l'État (PLF 2027, data.economie.gouv.fr) : src/data/depenses/operateurs-2026.json ──
+  operateurs-etat:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 320m      # pic ≈ 130 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/operateurs_etat.py"]
 
   # ── Tableaux publiés (DGFiP IR par dixième, Insee pouvoir d'achat et consommation par quintile) ──
   # Entrées : donnees-brutes/imports (telecharger imports).

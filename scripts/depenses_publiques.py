@@ -1,112 +1,143 @@
-"""Dépenses des administrations publiques par fonction (COFOG), qui dépense et nature de dépense : arbre et contrôles.
+"""Dépenses des administrations publiques par sous-secteur, fonction (COFOG) et nature : arbre 2019-2025 et contrôles.
 
-Source : Eurostat gov_10a_exp (France, millions d'euros), téléchargé par l'API et inscrit au manifeste des sources.
-Dimensions : sous-secteur (S13 ensemble consolidé ; S1311 État et organismes divers d'administration centrale, que
-Eurostat ne sépare pas ; S1313 collectivités et organismes locaux ; S1314 sécurité sociale), fonction (10 fonctions,
-70 sous-fonctions), nature (rémunérations D1, consommations intermédiaires P2, prestations D62 et D632, subventions
-D3, revenus de la propriété D4, transferts D7 et D9, investissement P5 et NP, autres impôts D29_D5_D8).
+Source : Insee, comptes nationaux annuels (base 2020), « Dépenses des administrations publiques ventilées par fonction »
+(https://www.insee.fr/fr/statistiques/8988847), tableaux téléchargés et inscrits au manifeste :
+  3.307  dépense consolidée (hors flux internes aux sous-secteurs et entre sous-secteurs) par sous-secteur et fonction :
+         S13 ensemble = S1311 administration centrale (S13111 État + S13112 organismes divers, ODAC)
+         + S1313 administrations locales + S1314 sécurité sociale. C'est le tronc de l'arbre.
+  3.301 à 3.306  dépense de chaque sous-secteur par fonction et par nature (rémunérations D1, consommations
+         intermédiaires P2, autres impôts OED, subventions D3, revenus de la propriété D4, prestations D62 et D632,
+         transferts D7 et D9, acquisitions d'actifs non financiers P5L), hors flux internes au sous-secteur mais
+         avec les versements aux autres sous-secteurs.
 
-Contrôles (à l'écart près, en Md€) :
-  1. total = somme des natures, pour chaque sous-secteur et chaque fonction ;
-  2. total = somme des 10 fonctions ; fonction = somme de ses sous-fonctions ;
-  3. ensemble consolidé = somme des sous-secteurs − transferts entre sous-secteurs (D4, D7, D9 « versés à »).
+Contrôles, chaque année (écart toléré : 0,02 Md€, les montants publiés étant arrondis au million) :
+  1. total = somme des natures, pour chaque tableau et chaque fonction ;
+  2. total = somme des fonctions ; fonction = somme des sous-fonctions ;
+  3. tronc : S1311 = État + ODAC ; S13 = S1311 + S1313 + S1314, fonction par fonction ; S13 = tableau 3.301 ;
+  4. consolidation : dépense d'un sous-secteur (3.30x) − sa part consolidée (3.307) = versements aux autres
+     administrations, positifs et au plus égaux à ses transferts (D4 + D7 + D9).
+Recoupements : Eurostat gov_10a_exp 2024 (1 671,8 Md€) ; référence du moteur 2025 (1 714,1 Md€, gov_10a_main).
 
 Sortie : src/data/depenses/apu-cofog.json (étude, pas encore utilisée par le moteur).
 Usage : docker compose --profile tools run --rm depenses-publiques
 """
 from __future__ import annotations
-import itertools
+import io
 import json
 import os
 import sys
 
+import numpy as np
+import pandas as pd
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sources_commun import lire_url  # noqa: E402
 
-URL = ("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp"
-       "?geo=FR&unit=MIO_EUR&sinceTimePeriod=2022")
-SORTIE = "/out/depenses/apu-cofog.json"
-SOUS_SECTEURS = ["S1311", "S1313", "S1314"]
-NATURES = ["D1", "P2", "D62", "D632", "D3", "D4", "D7", "D9", "P5", "NP", "D29_D5_D8"]
-LIB_SECTEURS = {"S13": "Ensemble des administrations publiques (consolidé)",
-                "S1311": "État et organismes divers d'administration centrale (opérateurs)",
-                "S1313": "Collectivités et organismes locaux", "S1314": "Sécurité sociale"}
-LIB_NATURES = {"D1": "Rémunérations (cotisations imputées comprises)", "P2": "Consommations intermédiaires",
-               "D62": "Prestations sociales en espèces", "D632": "Prestations en nature achetées (soins, logement…)",
-               "D3": "Subventions", "D4": "Revenus de la propriété (intérêts)", "D7": "Autres transferts courants",
-               "D9": "Transferts en capital", "P5": "Investissement (formation brute de capital)",
-               "NP": "Acquisitions nettes de terrains et actifs non produits", "D29_D5_D8": "Impôts payés et divers"}
+PAGE = "https://www.insee.fr/fr/statistiques/8988847"
+FICHIER = "https://www.insee.fr/fr/statistiques/fichier/8988847/T_{}_fr.xlsx"
+TABLEAUX = {"S13": "3301", "S1311": "3302", "S13111": "3303", "S13112": "3304", "S1313": "3305", "S1314": "3306"}
+SECTEURS = {"S13": "Ensemble des administrations publiques", "S1311": "Administration centrale",
+            "S13111": "État", "S13112": "Organismes divers d'administration centrale (opérateurs et agences)",
+            "S1313": "Administrations locales", "S1314": "Sécurité sociale"}
+NATURES = {"D1": "Rémunérations", "P2": "Consommations intermédiaires", "OED": "Autres impôts payés",
+           "D3": "Subventions", "D4": "Revenus de la propriété (intérêts)", "D62": "Prestations sociales en espèces",
+           "D632": "Prestations en nature achetées (soins, logement…)", "D7": "Autres transferts courants",
+           "D9": "Transferts en capital", "P5L": "Investissement et acquisitions d'actifs non financiers"}
+TRANSFERTS = ["D4", "D7", "D9"]
+ANNEES = list(range(2019, 2026))
+TOL = 0.02
+REF_EUROSTAT_2024 = 1671.8   # gov_10a_exp, S13, TE (depuis scripts/depenses_publiques.py précédent, 21/10/2026)
+REF_MOTEUR_2025 = 1714.1     # src/data/baseline-2025.json, gov_10a_main
 
 
-def lire():
-    d = json.loads(lire_url("eurostat/gov_10a_exp_FR", URL, timeout=300))
-    dims, taille = d["id"], d["size"]
-    cats = [list(d["dimension"][k]["category"]["index"]) for k in dims]
-    x = {}
-    for flat, v in d["value"].items():
-        i, idx = int(flat), []
-        for n in reversed(taille):
-            idx.append(i % n)
-            i //= n
-        c = {k: cats[j][j_] for j, (k, j_) in enumerate(zip(dims, reversed(idx)))}
-        x[(c["time"], c["sector"], c["cofog99"], c["na_item"])] = float(v) / 1e3   # Md€
-    lib = d["dimension"]["cofog99"]["category"]["label"]
-    return x, lib, d.get("updated")
+def lire(num):
+    brut = lire_url(f"insee/depenses-fonction-2025/T_{num}_fr.xlsx", FICHIER.format(num), timeout=120)
+    f = pd.read_excel(io.BytesIO(brut), sheet_name=f"T_{num}", header=None)
+    annees = [int(a) if pd.notna(a) else None for a in f.iloc[3, 4:]]
+    corps = f.iloc[5:]
+    corps = corps[corps[2].astype(str).str.match(r"^(_Z|GF\d+)$")]
+    lignes = {}
+    for _, r in corps.iterrows():
+        cle = (str(r[0]), "TOTAL" if r[2] == "_Z" else str(r[2]))
+        vals = pd.to_numeric(pd.Series(r.iloc[4:].values), errors="coerce").values
+        lignes[cle] = {a: (None if np.isnan(v) else float(v)) for a, v in zip(annees, vals) if a in ANNEES}
+    libelles = {("TOTAL" if r[2] == "_Z" else str(r[2])): str(r[3]) for _, r in corps.iterrows()}
+    return lignes, libelles
 
 
 def main():
-    x, lib, maj = lire()
-    annees = sorted({k[0] for k in x})
-    fonctions = sorted({k[2] for k in x if len(k[2]) == 4})
-    sous = sorted({k[2] for k in x if len(k[2]) == 6})
-    g = lambda a, s, c, n: x.get((a, s, c, n), 0.0)   # noqa: E731
+    tab, lib = {}, {}
+    for s, num in TABLEAUX.items():
+        tab[s], l = lire(num)
+        lib |= l
+    tronc, _ = lire("3307")
+    fonctions = sorted({c for (_, c) in tronc if len(c) == 4})
+    sous = sorted({c for (_, c) in tronc if len(c) == 6})
+    v = lambda d, k, a: (d.get(k) or {}).get(a) or 0.0   # noqa: E731
+
     controles, pire = {}, 0.0
-    for a in annees:
-        e1 = max(abs(sum(g(a, s, c, n) for n in NATURES) - g(a, s, c, "TE"))
-                 for s in ["S13", *SOUS_SECTEURS] for c in ["TOTAL", *fonctions, *sous] if (a, s, c, "TE") in x)
-        e2 = max(abs(sum(g(a, s, f, "TE") for f in fonctions) - g(a, s, "TOTAL", "TE")) for s in ["S13", *SOUS_SECTEURS])
-        e2b = max(abs(sum(g(a, s, c, "TE") for c in sous if c.startswith(f)) - g(a, s, f, "TE"))
-                  for s in ["S13", *SOUS_SECTEURS] for f in fonctions if any(c.startswith(f) for c in sous))
-        somme = sum(g(a, s, "TOTAL", "TE") for s in SOUS_SECTEURS)
-        interne = sum(g(a, s, "TOTAL", f"{it}_{r}") for s, r in itertools.product(SOUS_SECTEURS, SOUS_SECTEURS) if s != r
-                      for it in ["D4", "D7", "D9"])
-        e3 = somme - interne - g(a, "S13", "TOTAL", "TE")
+    for a in ANNEES:
+        e1 = max(abs(sum(v(tab[s], (n, c), a) for n in NATURES) - v(tab[s], ("OTE", c), a))
+                 for s in tab for c in ["TOTAL", *fonctions, *sous] if ("OTE", c) in tab[s])
+        e2 = max(abs(sum(v(d, (k, f), a) for f in fonctions) - v(d, (k, "TOTAL"), a))
+                 for d, k in [*((tab[s], "OTE") for s in tab), *((tronc, s) for s in SECTEURS)])
+        e2b = max(abs(sum(v(d, (k, c), a) for c in sous if c.startswith(f)) - v(d, (k, f), a))
+                  for d, k in [*((tab[s], "OTE") for s in tab), *((tronc, s) for s in SECTEURS)] for f in fonctions)
+        e3 = max(max(abs(v(tronc, ("S13111", c), a) + v(tronc, ("S13112", c), a) - v(tronc, ("S1311", c), a)),
+                     abs(v(tronc, ("S1311", c), a) + v(tronc, ("S1313", c), a) + v(tronc, ("S1314", c), a) - v(tronc, ("S13", c), a)),
+                     abs(v(tronc, ("S13", c), a) - v(tab["S13"], ("OTE", c), a)))
+                 for c in ["TOTAL", *fonctions, *sous])
+        versements, e4 = {}, 0.0
+        for s in ["S13111", "S13112", "S1311", "S1313", "S1314"]:
+            ecart = v(tab[s], ("OTE", "TOTAL"), a) - v(tronc, (s, "TOTAL"), a)
+            plafond = sum(v(tab[s], (n, "TOTAL"), a) for n in TRANSFERTS)
+            versements[s] = round(ecart, 2)
+            e4 = max(e4, max(0.0, -ecart - TOL), max(0.0, ecart - plafond - TOL))
         controles[a] = {"natures": round(e1, 3), "fonctions": round(e2, 3), "sous_fonctions": round(e2b, 3),
-                        "consolidation": round(e3, 3), "somme_sous_secteurs": round(somme, 1),
-                        "transferts_internes": round(interne, 1), "total_consolide": round(g(a, "S13", "TOTAL", "TE"), 1)}
-        pire = max(pire, e1, e2, e2b, abs(e3))
-        print(f"{a} : total {g(a, 'S13', 'TOTAL', 'TE'):.1f} Md€ ; écarts natures {e1:.3f}, fonctions {e2:.3f}, "
-              f"sous-fonctions {e2b:.3f}, consolidation {e3:+.3f} (Σ sous-secteurs {somme:.1f} − transferts internes {interne:.1f})")
-    if pire > 0.05:
+                        "tronc": round(e3, 3), "consolidation_hors_bornes": round(e4, 3),
+                        "versements_aux_autres_administrations": versements, "total": round(v(tronc, ("S13", "TOTAL"), a), 1)}
+        pire = max(pire, e1, e2, e2b, e3, e4)
+        print(f"{a} : total {v(tronc, ('S13', 'TOTAL'), a):7.1f} Md€ ; écarts natures {e1:.3f}, fonctions {e2:.3f}, "
+              f"sous-fonctions {e2b:.3f}, tronc {e3:.3f}, consolidation {e4:.3f}")
+    if pire > TOL:
         sys.exit(f"Contrôles en échec : écart maximal {pire:.3f} Md€")
 
-    def bloc(a, s, c):
-        return {n: round(g(a, s, c, n), 2) for n in ["TE", *NATURES] if (a, s, c, n) in x}
+    t24, t25 = v(tronc, ("S13", "TOTAL"), 2024), v(tronc, ("S13", "TOTAL"), 2025)
+    print(f"Recoupements : 2024 {t24:.1f} contre {REF_EUROSTAT_2024} (Eurostat) ; 2025 {t25:.1f} contre {REF_MOTEUR_2025} (moteur)")
+    a = 2025
+    print("Tronc consolidé 2025 (Md€) : " + ", ".join(f"{SECTEURS[s]} {v(tronc, (s, 'TOTAL'), a):.1f}"
+                                                     for s in ["S13111", "S13112", "S1313", "S1314"]))
+    print("Versements aux autres administrations 2025 :", controles[a]["versements_aux_autres_administrations"])
+
+    def noeud(s, c, a):
+        n = {"consolide": round(v(tronc, (s, c), a), 3), "non_consolide": round(v(tab[s], ("OTE", c), a), 3)}
+        n["natures"] = {k: round(v(tab[s], (k, c), a), 3) for k in NATURES if (tab[s].get((k, c)) or {}).get(a) is not None}
+        return n
 
     arbre = {}
-    for a in annees:
+    for a in ANNEES:
         arbre[a] = {}
-        for s in ["S13", *SOUS_SECTEURS]:
-            arbre[a][s] = {"TOTAL": bloc(a, s, "TOTAL")}
+        for s in SECTEURS:
+            arbre[a][s] = {"TOTAL": noeud(s, "TOTAL", a)}
             for f in fonctions:
-                arbre[a][s][f] = bloc(a, s, f) | {"sous": {c: bloc(a, s, c) for c in sous if c.startswith(f) and (a, s, c, "TE") in x}}
-            arbre[a][s]["versements"] = {r: round(sum(g(a, s, "TOTAL", f"{it}_{r}") for it in ["D4", "D7", "D9"]), 2)
-                                         for r in SOUS_SECTEURS if r != s} if s != "S13" else {}
+                arbre[a][s][f] = noeud(s, f, a) | {"sous": {c: noeud(s, c, a) for c in sous if c.startswith(f)}}
     sortie = {
-        "description": "Dépenses des administrations publiques par sous-secteur, fonction (COFOG) et nature, en Md€ courants. "
+        "description": "Dépenses des administrations publiques par sous-secteur, fonction (COFOG) et nature, Md€ courants, "
+                       "2019-2025. « consolide » : hors flux entre administrations (le tronc, dont la somme fait la dépense "
+                       "publique) ; « non_consolide » et « natures » : y compris les versements aux autres sous-secteurs. "
                        "Étude : pas encore utilisée par le moteur.",
-        "source": {"titre": f"Eurostat gov_10a_exp, France (mise à jour {maj[:10] if maj else '?'})", "url": URL},
-        "note": "Les années publiées s'arrêtent à 2024 (2025 annoncée dans les dimensions, sans valeurs à cette date). "
-                "S1311 réunit l'État et ses opérateurs. « versements » : transferts versés aux autres sous-secteurs, "
-                "retirés lors de la consolidation (S13).",
-        "secteurs": LIB_SECTEURS, "natures": LIB_NATURES, "fonctions": {k: lib[k] for k in ["TOTAL", *fonctions, *sous]},
+        "source": {"titre": "Insee, comptes nationaux annuels base 2020, dépenses des administrations publiques ventilées "
+                            "par fonction en 2025, tableaux 3.301 à 3.307 (créés le 30/11/2026)", "url": PAGE},
+        "secteurs": SECTEURS, "natures": NATURES, "fonctions": {k: lib[k] for k in ["TOTAL", *fonctions, *sous] if k in lib},
+        "recoupements": {"eurostat_2024": {"insee": round(t24, 1), "eurostat_gov_10a_exp": REF_EUROSTAT_2024},
+                         "moteur_2025": {"insee": round(t25, 1), "baseline": REF_MOTEUR_2025}},
         "controles": controles, "arbre": arbre,
     }
-    os.makedirs(os.path.dirname(SORTIE), exist_ok=True)
-    with open(SORTIE, "w") as f:
+    os.makedirs("/out/depenses", exist_ok=True)
+    with open("/out/depenses/apu-cofog.json", "w") as f:
         json.dump(sortie, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    print(f"Écrit : {SORTIE} ({len(annees)} années, {len(fonctions)} fonctions, {len(sous)} sous-fonctions)")
+    print(f"Écrit : /out/depenses/apu-cofog.json ({len(ANNEES)} années, {len(fonctions)} fonctions, {len(sous)} sous-fonctions)")
 
 
 if __name__ == "__main__":
