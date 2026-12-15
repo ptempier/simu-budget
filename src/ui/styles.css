@@ -299,3 +299,16 @@ th.triable[aria-sort="ascending"] .fleche, th.triable[aria-sort="descending"] .f
 .fiche-menage tr.total td { font-weight: 600; border-top: 1px solid var(--texte-2); }
 .fiche-menage { overflow-x: auto; }
 @media (max-width: 900px) { .fiche-menage { position: static; } }
+
+/* Onglet « Dépenses publiques » */
+.grille-depenses th[scope="row"] { text-align: left; }
+.case-dep { width: 76px; font-variant-numeric: tabular-nums; }
+.liste-natures { list-style: none; padding: 0; margin: 4px 0; font-size: 0.85rem; }
+.liste-natures li { display: grid; grid-template-columns: minmax(0, 15em) 1fr 4em; gap: 8px; align-items: center; margin: 3px 0; }
+.liste-natures .barre-poids { display: block; height: 8px; }
+.liste-natures .nature-val { text-align: right; font-variant-numeric: tabular-nums; }
+.liste-hors { font-size: 0.85rem; padding-left: 1.2em; margin: 4px 0; }
+.fiche-depenses { position: static; }
+.fiche-depenses .tableau-compact { width: 100%; }
+.fiche-depenses .tableau-compact td, .fiche-depenses .tableau-compact th { padding: 2px 6px; vertical-align: top; }
+.fiche-depenses .tableau-compact td:first-child { white-space: normal; }
