@@ -14,8 +14,10 @@ Codes de la liasse (documentation INPI « Accéder aux comptes annuels », v5, j
   comptes simplifiés (S) : ventes de marchandises 210, production vendue de biens 214 et de services 218
     (le chiffre d'affaires est leur somme), résultat d'exploitation 270, impôt sur les bénéfices 306, résultat 310,
     effectif 376 (N = m1).
-  Les comptes de banques (B), d'assurances (A) et agricoles ne sont pas lus : la documentation ne leur donne pas
-  de ligne d'impôt sur les bénéfices.
+  liasse A : les comptes d'assurances n'y sont qu'un résumé (A1-A2, P1-P3, R1-R4 : primes, sinistres, résultat
+    technique, résultat), sans impôt ; les rares dépôts A au format des comptes complets sont lus avec les mêmes codes.
+  Les comptes de banques (B) ne sont pas lus : 15 postes résumés seulement (A1-A3, P1-P9, R1-R3), sans impôt.
+  Les comptes agricoles non plus.
 Un même exercice déposé plusieurs fois (rectificatif) : on garde la version mise à jour en dernier. Les dépôts
 marqués supprimés sont écartés.
 
@@ -42,6 +44,11 @@ TRAVAILLEURS = int(os.environ.get("TRAVAILLEURS", "4"))
 # (page, code, colonne) par type de bilan ; None si absent.
 POSTES = {
     "C": {"ca": [(3, "FJ", "m3")], "rex": [(3, "GG", "m3")], "rcai": [(3, "GW", "m3")],
+          "participation": [(4, "HJ", "m1")], "impot": [(4, "HK", "m1")], "resultat": [(4, "HN", "m1")],
+          "effectif": [(None, "YP", "m1")]},
+    # Liasse A : les assureurs n'y déposent qu'un résumé sans impôt (R3 résultat technique, R4 résultat) ; quelques
+    # dépôts A suivent pourtant le format des comptes complets (pages 3 et 4, dont HK), lus comme tels.
+    "A": {"ca": [(3, "FJ", "m3")], "rex": [(3, "GG", "m3")], "rcai": [(3, "GW", "m3")],
           "participation": [(4, "HJ", "m1")], "impot": [(4, "HK", "m1")], "resultat": [(4, "HN", "m1")],
           "effectif": [(None, "YP", "m1")]},
     "K": {"ca": [(3, "FJ", "m3")], "rex": [(3, "GG", "m3")], "rcai": [(3, "GW", "m3")],
@@ -166,7 +173,7 @@ def main():
     for c in ["duree_mois", *COLONNES]:
         d[c] = d[c].astype("Int64")
     d.reset_index(drop=True).to_parquet(SORTIE, index=False)
-    print(f"{n} dépôts dans le stock, {lus} retenus (C, S, K), {len(d)} après doublons → {SORTIE} ({time.time() - t0:.0f} s)")
+    print(f"{n} dépôts dans le stock, {lus} retenus (C, S, A, K), {len(d)} après doublons → {SORTIE} ({time.time() - t0:.0f} s)")
     print(d.groupby(["annee", "type_bilan"]).size().unstack(fill_value=0).loc[2019:].to_string())
 
 

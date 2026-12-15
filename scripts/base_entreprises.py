@@ -278,37 +278,46 @@ def controles(e, dix, sec):
         lignes.append({"dixieme": k + 1, "base": v, "dgfip": dix.is_brut[k] / 1e3})
         print(f"  dixième {k + 1:2d} : {v:6.1f} Md€  vs {dix.is_brut[k] / 1e3:5.1f}")
     r["is_par_dixieme"] = lignes
-    # 3 bis. IS déclaré (ligne HK ou 306 des comptes saisis INPI) ; bilans sans saisie : IS théorique × rapport
-    #       déclaré / théorique observé dans le même dixième (pondéré).
+    # 3 bis. IS déclaré (ligne HK ou 306 des comptes saisis INPI), net des crédits d'impôt comptabilisés en impôt (CIR) :
+    #       comparé à l'IS net DGFiP. Bilans sans saisie : IS théorique × rapport déclaré / théorique du même dixième.
     sa = e.saisi.values.astype(bool)
     decl = e.is_declare.fillna(0).values.astype(float)
     is_est = np.where(sa, decl, 0.0)
-    print("IS déclaré (comptes saisis INPI, imputé sans saisie) par dixième : base vs IS brut et net DGFiP")
-    r["is_declare_par_dixieme"] = []
     for k in range(10):
         m = e.dixieme.values == k
         th = (w * is_th)[m & sa].sum()
         f = (w * decl)[m & sa].sum() / th if th > 0 else 1.0
         is_est[m & ~sa] = f * is_th[m & ~sa]
+    print("IS déclaré (comptes saisis INPI) par dixième : base vs IS net DGFiP")
+    r["is_declare_par_dixieme"] = []
+    for k in range(10):
+        m = e.dixieme.values == k
         v = (w * is_est)[m].sum() / 1e9
         cap = np.clip(ca, 0, None)
         cov = (w * cap)[m & sa].sum() / max((w * cap)[m].sum(), 1)
-        r["is_declare_par_dixieme"].append({"dixieme": k + 1, "base": v, "rapport_declare_theorique": f,
-                                            "part_ca_saisie": cov, "dgfip_brut": dix.is_brut[k] / 1e3, "dgfip_net": dix.is_net[k] / 1e3})
-        print(f"  dixième {k + 1:2d} : {v:6.1f} Md€  vs brut {dix.is_brut[k] / 1e3:5.1f}, net {dix.is_net[k] / 1e3:5.1f}"
-              f"  (CA saisi {100 * cov:3.0f} %, déclaré/théorique {f:4.2f})")
+        r["is_declare_par_dixieme"].append({"dixieme": k + 1, "base": v, "part_ca_saisie": cov,
+                                            "dgfip_brut": dix.is_brut[k] / 1e3, "dgfip_net": dix.is_net[k] / 1e3})
+        print(f"  dixième {k + 1:2d} : {v:6.1f} Md€  vs net {dix.is_net[k] / 1e3:5.1f}  ({100 * (v / (dix.is_net[k] / 1e3) - 1):+4.0f} % ; CA saisi {100 * cov:3.0f} %)")
     e["is_estime"] = is_est
     tot = (w * is_est).sum() / 1e9
-    r["is_declare_total"] = {"base": tot, "dgfip_brut": dix.is_brut.sum() / 1e3, "dgfip_net": dix.is_net.sum() / 1e3}
-    print(f"  total : {tot:.1f} Md€ vs brut {dix.is_brut.sum() / 1e3:.1f}, net {dix.is_net.sum() / 1e3:.1f}")
-    print("Par secteur : IS théorique, IS déclaré, DGFiP brut")
+    print("Par secteur : IS déclaré vs IS net DGFiP")
     r["is_par_secteur"] = []
     for code in sec.index:
         m = e.secteur.values == code
         v = (w * is_th)[m].sum() / 1e9
         vd = (w * is_est)[m].sum() / 1e9
-        r["is_par_secteur"].append({"secteur": code, "base": v, "declare": vd, "dgfip": sec.is_brut[code] / 1e3})
-        print(f"  {code} : {v:6.1f}  {vd:6.1f} Md€  vs {sec.is_brut[code] / 1e3:5.1f}")
+        net = sec.is_net[code] / 1e3
+        r["is_par_secteur"].append({"secteur": code, "theorique": v, "declare": vd,
+                                    "dgfip_brut": sec.is_brut[code] / 1e3, "dgfip_net": net})
+        print(f"  {code} : {vd:6.1f} Md€  vs {net:5.1f}  ({100 * (vd / net - 1):+4.0f} %)")
+    # Banques et assurances (liasses B et A résumées, sans impôt) : le reste de la finance est pris à la DGFiP,
+    # sans modèle par société.
+    kz = next(x for x in r["is_par_secteur"] if x["secteur"] == "KZ")
+    complement = max(kz["dgfip_net"] - kz["declare"], 0.0)
+    r["is_declare_total"] = {"base": tot, "complement_banques_dgfip": complement, "base_avec_complement": tot + complement,
+                             "dgfip_brut": dix.is_brut.sum() / 1e3, "dgfip_net": dix.is_net.sum() / 1e3}
+    print(f"  total : {tot:.1f} Md€ ; + banques et reste de la finance (DGFiP, non modélisé) {complement:.1f} = "
+          f"{tot + complement:.1f}  vs net {dix.is_net.sum() / 1e3:.1f}")
 
     # 4. Groupes (GLEIF) : CA cumulé des sociétés françaises d'un même groupe, comme l'assiette de la surtaxe
     #    (rapport AN n° 3189, exercice 2025 : 135 redevables ≥ 3 Md€, 239 entre 1 et 3 Md€, 19 sous 1 Md€).
