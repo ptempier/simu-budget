@@ -160,6 +160,7 @@
         "poste": "autres",
         "rampe": 6
       },
+      "fonction": "S13111",
       "fiabilite": "officiel",
       "source": {
         "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
@@ -177,6 +178,7 @@
         "poste": "autres",
         "rampe": 6
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "Acteurs publics — ventilation des 56 Md€ « fonctionnement de l'État » (tableau du candidat)",
@@ -218,6 +220,7 @@
         "poste": "autres",
         "rampe": 6
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — mesure 09.05 : périmètre revu (privé 5, trois politiques au tamis 13, dispositifs supprimés 14 Md€)",
@@ -236,6 +239,7 @@
         "rampe": 6,
         "anneeEuros": 2032
       },
+      "fonction": "GF0401",
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
@@ -296,6 +300,7 @@
         "rampe": 6,
         "anneeEuros": 2032
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
@@ -356,6 +361,7 @@
         "rampe": 6,
         "anneeEuros": 2032
       },
+      "fonction": "GF08",
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
@@ -381,6 +387,7 @@
         "rampe": 6,
         "anneeEuros": 2032
       },
+      "fonction": "GF06",
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
@@ -410,6 +417,7 @@
         "rampe": 6,
         "anneeEuros": 2032
       },
+      "fonction": "GF0401",
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
@@ -435,6 +443,7 @@
         "rampe": 6,
         "anneeEuros": 2032
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), fiche 4, tableau « Combien, et d'où vient le chiffre »",
@@ -460,6 +469,7 @@
         "rampe": 6,
         "anneeEuros": 2032
       },
+      "fonction": null,
       "fiabilite": "presse",
       "source": {
         "titre": "Metahodos, d'après L'Opinion — économiser 197 Md€ d'ici 2032 : ventilation LR (18/11/2026)",
@@ -1055,6 +1065,7 @@
         "duree": 5,
         "instrument": "investissement"
       },
+      "fonction": "GF01",
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — mesure 102, services publics et IA",
@@ -1071,6 +1082,7 @@
         "montant": 2.4,
         "poste": "autres"
       },
+      "fonction": "GF03",
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — programme de candidature, via Poligraph",
@@ -1087,6 +1099,7 @@
         "montant": 1,
         "poste": "autres"
       },
+      "fonction": "GF0401",
       "fiabilite": "officiel",
       "source": {
         "titre": "Bruno Retailleau — programme de candidature, via Poligraph",

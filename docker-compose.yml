@@ -190,6 +190,19 @@ services:
       - ./sources:/sources
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/secu_ondam.py"]
 
+  # ── Europe : dépense publique par fonction en % du PIB (Eurostat gov_10a_exp) : src/data/depenses/europe-cofog.json ──
+  europe-cofog:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 64m       # pic ≈ 24 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/europe_cofog.py"]
+
   # ── Tableaux publiés (DGFiP IR par dixième, Insee pouvoir d'achat et consommation par quintile) ──
   # Entrées : donnees-brutes/imports (telecharger imports).
   import-publications:

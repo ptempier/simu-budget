@@ -5,6 +5,8 @@ import baseline from "../src/data/baseline-2025.json";
 import etat from "../src/data/depenses/etat-missions-2025.json";
 import coll from "../src/data/depenses/collectivites-ofgl.json";
 import secu from "../src/data/depenses/secu-2025.json";
+import { BASELINE, PROGRAMMES } from "../src/data";
+import { controlerVraisemblance, fonctionDe, montantAssiette } from "../src/engine";
 
 /** Données de l'onglet « Dépenses publiques » : la grille doit s'additionner et rejoindre le moteur. */
 type Noeud = { consolide: number; non_consolide: number; natures: Record<string, number> };
@@ -50,6 +52,31 @@ describe("dépenses publiques (Insee)", () => {
     for (const o of Object.values(secu.ondam)) {
       const s = Object.values(o.sous_objectifs).reduce((a, b) => a + b, 0);
       expect(Math.abs(s - o.total)).toBeLessThanOrEqual(0.3);
+    }
+  });
+
+  it("programmes : chaque dépense du poste « autres » est rattachée (case ou non ventilée), et chaque case existe", () => {
+    const A = BASELINE.assiettesInsee!;
+    for (const p of PROGRAMMES) {
+      for (const m of p.mesures) {
+        if (m.template === "depense-ciblee" && m.params.poste === "autres") expect(m.fonction, `${p.id} ${m.label}`).not.toBeUndefined();
+        const c = fonctionDe(m);
+        if (c) expect(montantAssiette(A, c), `${p.id} ${m.label} : ${c}`).not.toBeNull();
+      }
+    }
+  });
+});
+
+describe("vraisemblance par case Insee", () => {
+  it("un cumul ne mélange jamais enveloppes et mesures actives", () => {
+    for (const p of PROGRAMMES) {
+      const { parAssiette } = controlerVraisemblance(BASELINE, p.mesures);
+      for (const a of parAssiette) {
+        const ms = a.uids.map((u) => p.mesures.find((m) => m.uid === u)!);
+        const env = ms.map((m) => !m.enabled && !!m.enveloppe);
+        expect(new Set(env).size, `${p.id} ${a.assiette}`).toBe(1);
+        expect(a.assiette.endsWith("|enveloppes")).toBe(env[0]);
+      }
     }
   });
 });

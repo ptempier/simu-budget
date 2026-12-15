@@ -1,4 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
+import { BASELINE, PROGRAMMES } from "../../data";
+import { GRANDES_FONCTIONS, TRANSVERSALES, libelleGrandeFonction, repartitionParFonction } from "../../engine";
 
 /**
  * Onglet « Dépenses publiques » : la dépense des administrations publiques (Insee, comptes nationaux 2019-2025) en
@@ -65,7 +67,15 @@ type Secu = {
   objectifs_branches_2027: Record<string, number>;
   recoupement: { insee_secu_2025: { non_consolide: number; sante_GF07: number }; regimes_de_base_2025: number; note: string };
 };
-type Donnees = { apu: Apu; ops: Operateurs; etat: Etat; coll: Collectivites; secu: Secu };
+type Europe = {
+  source: { titre: string; url: string };
+  pays: Record<string, string>;
+  annee_reference: number;
+  pib_france: number;
+  libelles: Record<string, string>;
+  valeurs: Record<string, Record<string, Record<string, number>>>;
+};
+type Donnees = { apu: Apu; ops: Operateurs; etat: Etat; coll: Collectivites; secu: Secu; europe: Europe };
 
 const SECTEURS = [
   { id: "S13111", court: "État" },
@@ -89,10 +99,10 @@ export function DepensesPanel() {
   useEffect(() => {
     Promise.all([import("../../data/depenses/apu-cofog.json"), import("../../data/depenses/operateurs-2026.json"),
       import("../../data/depenses/etat-missions-2025.json"), import("../../data/depenses/collectivites-ofgl.json"),
-      import("../../data/depenses/secu-2025.json")])
-      .then(([a, o, e, c, s]) => setD({
+      import("../../data/depenses/secu-2025.json"), import("../../data/depenses/europe-cofog.json")])
+      .then(([a, o, e, c, s, eu]) => setD({
         apu: a.default as unknown as Apu, ops: o.default as unknown as Operateurs, etat: e.default as unknown as Etat,
-        coll: c.default as unknown as Collectivites, secu: s.default as unknown as Secu,
+        coll: c.default as unknown as Collectivites, secu: s.default as unknown as Secu, europe: eu.default as unknown as Europe,
       }))
       .catch((e) => setErreur(String(e)));
   }, []);
@@ -178,6 +188,10 @@ export function DepensesPanel() {
       </section>
 
       {choix && <Detail d={d} noeud={arbre[choix.s][choix.f]} secteur={choix.s} fonction={choix.f} annee={annee} />}
+
+      <ProgrammesParFonction />
+
+      <ComparaisonEurope eu={d.europe} />
 
       <Recoupement ops={d.ops} />
       <RecoupementAutres d={d} />
@@ -476,6 +490,109 @@ function Recoupement({ ops }: { ops: Operateurs }) {
       <p className="muted petit">
         Sources : {ops.sources.map((s, i) => <span key={s.url}>{i > 0 && " ; "}<a href={s.url}>{s.titre}</a></span>)}.
       </p>
+    </section>
+  );
+}
+
+const signe = (x: number) => (x > 0 ? "+" : x < 0 ? "−" : "") + nf1(Math.abs(x));
+
+/** Dépenses annoncées par chaque programme 2027, rangées par fonction de l'Insee (chiffres publiés, Md€/an). */
+function ProgrammesParFonction() {
+  const A = BASELINE.assiettesInsee;
+  const progs = PROGRAMMES.filter((p) => p.election === 2027 && p.id !== "reference")
+    .map((p) => ({ p, r: repartitionParFonction(p.mesures) }))
+    .filter((x) => x.r.total !== 0 || Object.keys(x.r.parFonction).length);
+  if (!A || !progs.length) return null;
+  const lignes: [string, string][] = [
+    ...GRANDES_FONCTIONS.map((f) => [f, libelleGrandeFonction(A, f)] as [string, string]),
+    ...TRANSVERSALES.map((f) => [f, `Transversal : ${libelleGrandeFonction(A, f)}`] as [string, string]),
+  ];
+  const valeur = (r: ReturnType<typeof repartitionParFonction>, f: string) => (f === "nonVentile" ? r.nonVentile : r.parFonction[f] ?? 0);
+  const titre = (r: ReturnType<typeof repartitionParFonction>, f: string) =>
+    (r.detail[f] ?? []).map((m) => `${signe(m.montant)} : ${m.label}`).join("\n");
+  return (
+    <section>
+      <h2>Les programmes 2027 par fonction</h2>
+      <p className="muted petit">
+        Variation de dépense annoncée par chaque programme (Md€ par an, chiffres publiés ; « − » : économie, « + » : dépense nouvelle),
+        rangée selon la fonction de l'Insee que touche chaque mesure. Le rattachement des mesures est fait à la main quand le modèle de
+        la mesure ne suffit pas : il est indicatif. Les lignes « transversal » regroupent les mesures qui touchent un employeur ou un
+        sous-secteur entier (salaires de tous les agents publics, opérateurs, collectivités, État). Survolez une case pour voir ses
+        mesures. Les recettes (impôts, cotisations) ne figurent pas ici.
+      </p>
+      <div className="grille-population-cadre">
+        <table className="tableau-compact tableau-programmes">
+          <thead>
+            <tr><th>Fonction</th><th>Dépense {A.annee}</th>{progs.map(({ p }) => <th key={p.id} title={p.label}>{p.candidat || p.label}</th>)}</tr>
+          </thead>
+          <tbody>
+            {[...lignes, ["nonVentile", "Non ventilé"] as [string, string]].map(([f, lib]) => (
+              <tr key={f}>
+                <td>{lib}</td>
+                <td className="muted">{f === "nonVentile" ? "" : nf1(A.assiettes[f] ?? 0)}</td>
+                {progs.map(({ p, r }) => {
+                  const v = valeur(r, f);
+                  return <td key={p.id} title={titre(r, f) || undefined}>{Math.abs(v) >= 0.05 ? signe(v) : ""}</td>;
+                })}
+              </tr>
+            ))}
+            <tr className="total">
+              <td>Total des dépenses annoncées</td><td></td>
+              {progs.map(({ p, r }) => <td key={p.id}>{signe(r.total)}</td>)}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="muted petit">
+        Seules les mesures dont le programme publie un chiffrage figurent ici ; les objectifs globaux désactivés par défaut (enveloppes) sont
+        exclus. Dépense {A.annee} : dépense publique consolidée de la fonction, pour l'ordre de grandeur.
+      </p>
+    </section>
+  );
+}
+
+/** La France face à la zone euro et à quelques voisins, fonction par fonction (Eurostat, % du PIB). */
+function ComparaisonEurope({ eu }: { eu: Europe }) {
+  const [ouverte, setOuverte] = useState<string | null>(null);
+  const an = String(eu.annee_reference);
+  const v = eu.valeurs[an];
+  const geos = Object.keys(eu.pays).filter((g) => v[g]);
+  const lib = (c: string) => eu.libelles[c] ?? c;
+  const pt = (x: number | undefined) => (x === undefined ? "—" : x.toLocaleString("fr-FR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }));
+  const ecart = (c: string) => (v.FR?.[c] ?? NaN) - (v.EA20?.[c] ?? NaN);
+  const ligne = (c: string, sous = false) => {
+    const e = ecart(c);
+    return (
+      <tr key={c} className={sous ? "sous-ligne" : c === "TOTAL" ? "total" : "cliquable"} onClick={sous || c === "TOTAL" ? undefined : () => setOuverte(ouverte === c ? null : c)}>
+        <td>{!sous && c !== "TOTAL" && (ouverte === c ? "▾ " : "▸ ")}{c === "TOTAL" ? "Total" : lib(c)}</td>
+        {geos.map((g) => <td key={g} className={g === "FR" ? "fort" : undefined}>{pt(v[g]?.[c])}</td>)}
+        <td>{Number.isFinite(e) ? `${e > 0 ? "+" : e < 0 ? "−" : ""}${pt(Math.abs(e))}` : "—"}</td>
+        <td>{Number.isFinite(e) ? signe((e * eu.pib_france) / 100) : "—"}</td>
+      </tr>
+    );
+  };
+  const grandes = Array.from({ length: 10 }, (_, i) => `GF${String(i + 1).padStart(2, "0")}`);
+  return (
+    <section>
+      <h2>La France et ses voisins ({an})</h2>
+      <p className="muted petit">
+        Dépense publique par fonction, en % du PIB de chaque pays, même nomenclature que la grille ci-dessus (Eurostat, ensemble des
+        administrations). L'écart à la zone euro est converti en Md€ avec le PIB français de {an} ({nf1(eu.pib_france)} Md€) : c'est ce que la
+        France dépenserait de plus ou de moins si elle consacrait à la fonction la même part du PIB que la moyenne de la zone euro. Eurostat
+        arrondit au dixième de point : à ±1,5 Md€ près. Un clic sur une fonction montre ses sous-fonctions.
+      </p>
+      <div className="grille-population-cadre">
+        <table className="tableau-compact tableau-europe">
+          <thead>
+            <tr><th>Fonction</th>{geos.map((g) => <th key={g} title={eu.pays[g]}>{g === "EU27_2020" ? "UE" : g === "EA20" ? "Zone euro" : eu.pays[g]}</th>)}<th>Écart France − zone euro (pt)</th><th>en Md€</th></tr>
+          </thead>
+          <tbody>
+            {grandes.flatMap((c) => [ligne(c), ...(ouverte === c ? Object.keys(v.FR ?? {}).filter((k) => k.length === 6 && k.startsWith(c)).map((k) => ligne(k, true)) : [])])}
+            {ligne("TOTAL")}
+          </tbody>
+        </table>
+      </div>
+      <p className="muted petit">Source : <a href={eu.source.url}>{eu.source.titre}</a>.</p>
     </section>
   );
 }

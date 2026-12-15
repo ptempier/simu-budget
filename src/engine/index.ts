@@ -8,6 +8,7 @@ export { reformeIR } from "./measures/ir-bareme";
 export { partPensions } from "./measures/csg-taux";
 export { CacheLRU } from "./cache";
 export * from "./annonces";
+export * from "./fonctions";
 export * from "./multiplicateurs";
 export * from "./perimetre";
 export * from "./vraisemblance";

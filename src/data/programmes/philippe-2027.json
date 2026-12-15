@@ -127,6 +127,7 @@
         "poste": "autres",
         "rampe": 5
       },
+      "fonction": "GF10",
       "fiabilite": "officiel",
       "source": {
         "titre": "Édouard Philippe — programme, comptes publics",
@@ -146,6 +147,7 @@
         "poste": "autres",
         "rampe": 5
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "Édouard Philippe — programme, comptes publics",

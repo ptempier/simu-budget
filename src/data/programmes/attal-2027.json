@@ -113,6 +113,7 @@
         "duree": 10,
         "instrument": "offre"
       },
+      "fonction": "GF04",
       "fiabilite": "officiel",
       "source": {
         "titre": "Renaissance / G. Attal — programme, via Poligraph",
@@ -129,6 +130,7 @@
         "montant": 0.5,
         "poste": "autres"
       },
+      "fonction": "S1313",
       "fiabilite": "officiel",
       "source": {
         "titre": "Renaissance / G. Attal — programme, via Poligraph",
@@ -147,6 +149,7 @@
         "poste": "autres",
         "rampe": 5
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "note": "Désactivée par défaut, comme tout objectif non ventilé. Lu ici comme un cumul de 150 Md€ sur 5 ans, soit environ 30 Md€/an en rythme de croisière. Si on le lit comme un niveau atteint en fin de mandat, régler −150.",
       "source": {

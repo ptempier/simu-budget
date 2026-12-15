@@ -83,6 +83,7 @@
         "duree": 5,
         "instrument": "investissement"
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
@@ -107,6 +108,7 @@
         "poste": "autres",
         "duree": 1
       },
+      "fonction": "GF03",
       "fiabilite": "officiel",
       "source": {
         "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
@@ -223,6 +225,7 @@
         "montant": 1,
         "poste": "autres"
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "Glucksmann — programme de candidature (09/11/2026), via Poligraph",

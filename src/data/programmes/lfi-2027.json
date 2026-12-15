@@ -288,6 +288,7 @@
         "montant": 7,
         "poste": "autres"
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
@@ -304,6 +305,7 @@
         "montant": 3,
         "poste": "autres"
       },
+      "fonction": "GF1006",
       "fiabilite": "officiel",
       "source": {
         "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
@@ -393,6 +395,7 @@
         "poste": "autres",
         "instrument": "investissement"
       },
+      "fonction": "GF06",
       "fiabilite": "officiel",
       "source": {
         "titre": "Mélenchon 2027 — plan BTP et logement",
@@ -417,6 +420,7 @@
         "poste": "autres",
         "instrument": "offre"
       },
+      "fonction": "GF04",
       "fiabilite": "officiel",
       "source": {
         "titre": "Mélenchon 2027 — plan automobile",
@@ -441,6 +445,7 @@
         "poste": "autres",
         "instrument": "offre"
       },
+      "fonction": "GF04",
       "fiabilite": "officiel",
       "source": {
         "titre": "Mélenchon 2027 — plan textile",
@@ -465,6 +470,7 @@
         "poste": "autres",
         "instrument": "investissement"
       },
+      "fonction": "GF05",
       "fiabilite": "officiel",
       "source": {
         "titre": "Mélenchon 2027 — plan d'investissement « restauration de la nature »",
@@ -537,6 +543,7 @@
         "montant": 3.6,
         "poste": "autres"
       },
+      "fonction": "GF09",
       "fiabilite": "officiel",
       "source": {
         "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
@@ -585,6 +592,7 @@
         "montant": 3.5,
         "poste": "autres"
       },
+      "fonction": "GF09",
       "fiabilite": "officiel",
       "source": {
         "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
@@ -609,6 +617,7 @@
         "montant": 4.6,
         "poste": "autres"
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "source": {
         "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",

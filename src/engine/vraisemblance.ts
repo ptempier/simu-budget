@@ -3,6 +3,7 @@ import { annonceMesure } from "./annonces";
 import { PRESETS } from "./hypotheses";
 import { echelleNominale } from "./projection";
 import { LABELS_DEPENSES, LABELS_RECETTES } from "./measures/_util";
+import { fonctionDe, libelleAssiette, montantAssiette } from "./fonctions";
 import { AIDES_ENTREPRISES, ARRETS_MALADIE, ASSURANCE_CHOMAGE, COLLECTIVITES, OPERATEURS, ANAH } from "./measures/_assiettes";
 
 /**
@@ -42,12 +43,21 @@ export interface VraisemblanceAgregee extends Vraisemblance { annonce: number; u
 const niveau = (part: number): Niveau =>
   part > SEUILS.impossible ? "impossible" : part > SEUILS.peuPlausible ? "peu-plausible" : part > SEUILS.aVerifier ? "a-verifier" : "ok";
 
-/** Assiette pertinente d'une mesure : d'abord par son intitulé, sinon le poste de dépense ou de recette qu'elle vise. */
+/**
+ * Assiette pertinente d'une mesure : d'abord une assiette précise reconnue à son intitulé, sinon la case de la dépense
+ * publique (Insee) que touche une mesure de dépense, sinon le poste de recette qu'elle vise.
+ */
 export function assietteDe(m: MeasureInstance, baseline: Baseline): Omit<Vraisemblance, "part" | "niveau"> | null {
   // Une économie « non ventilée » n'a pas d'assiette identifiable : les mots de son intitulé (« agences », « collectivités »…) ne sont que des pistes.
   if (/non[- ]ventil/i.test(m.label)) return null;
   const ref = ASSIETTES_REFERENCE.find((a) => a.motif.test(m.label) && !a.exclure?.test(m.label));
   if (ref) return { assiette: ref.id, label: ref.label, montantAssiette: ref.montant, source: ref.source };
+  const A = baseline.assiettesInsee;
+  const code = A ? fonctionDe(m) : null;
+  const montant = A && code ? montantAssiette(A, code) : null;
+  if (A && code && montant && montant > 0) {
+    return { assiette: `insee:${code}`, label: `${libelleAssiette(A, code)} (dépense publique ${A.annee})`, montantAssiette: montant, source: A.source };
+  }
   const poste = m.params.poste;
   if (typeof poste !== "string" || POSTES_TROP_LARGES.has(poste)) return null;
   if (m.template === "depense-ciblee" && poste in baseline.depenses) {
@@ -62,7 +72,7 @@ export function assietteDe(m: MeasureInstance, baseline: Baseline): Omit<Vraisem
 
 /**
  * Contrôle des économies annoncées (effet positif sur le solde) : mesure par mesure, puis en cumulant
- * toutes les mesures d'un programme qui touchent la même assiette (actives ou enveloppes).
+ * les mesures actives d'un programme qui touchent la même assiette, et séparément ses enveloppes.
  */
 export function controlerVraisemblance(baseline: Baseline, mesures: MeasureInstance[]): { parMesure: Record<string, Vraisemblance>; parAssiette: VraisemblanceAgregee[] } {
   const parMesure: Record<string, Vraisemblance> = {};
@@ -75,12 +85,16 @@ export function controlerVraisemblance(baseline: Baseline, mesures: MeasureInsta
     const part = a.montant / ass.montantAssiette;
     parMesure[m.uid] = { ...ass, part, niveau: niveau(part) };
     if (!m.enabled && !m.enveloppe) continue;
-    const c = cumul.get(ass.assiette) ?? { ...ass, part: 0, niveau: "ok" as Niveau, annonce: 0, uids: [] };
+    // Les enveloppes (objectifs globaux, désactivés par défaut) recouvrent souvent les mesures détaillées :
+    // elles sont cumulées à part pour ne pas compter deux fois la même économie.
+    const env = !m.enabled && m.enveloppe;
+    const cle = env ? `${ass.assiette}|enveloppes` : ass.assiette;
+    const c = cumul.get(cle) ?? { ...ass, assiette: cle, label: env ? `${ass.label} — enveloppes` : ass.label, part: 0, niveau: "ok" as Niveau, annonce: 0, uids: [] };
     c.annonce += a.montant;
     c.uids.push(m.uid);
     c.part = c.annonce / c.montantAssiette;
     c.niveau = niveau(c.part);
-    cumul.set(ass.assiette, c);
+    cumul.set(cle, c);
   }
   return { parMesure, parAssiette: [...cumul.values()].sort((x, y) => y.part - x.part) };
 }

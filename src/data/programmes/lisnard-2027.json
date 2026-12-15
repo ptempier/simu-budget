@@ -132,6 +132,7 @@
         "rampe": 3,
         "anneeEuros": 2026
       },
+      "fonction": "S13112",
       "fiabilite": "presse",
       "parametres": "reconstitues",
       "chiffrage": "non-calculable",
@@ -207,6 +208,7 @@
         "rampe": 3,
         "anneeEuros": 2025
       },
+      "fonction": null,
       "fiabilite": "officiel",
       "chiffrage": "non-calculable",
       "source": {

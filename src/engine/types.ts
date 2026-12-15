@@ -35,7 +35,18 @@ export interface Source {
 }
 
 /** Situation de référence (année de base), montants en Md€ courants. */
+/** Assiettes de la dépense publique (Insee), Md€ : fonctions, sous-fonctions, sous-secteurs, rémunérations. */
+export interface AssiettesInsee {
+  annee: number;
+  total: number;
+  source: Source;
+  libelles: Record<string, string>;
+  assiettes: Record<string, number>;
+}
+
 export interface Baseline {
+  /** Absent dans les tests qui construisent une référence à la main : pas de contrôle par case Insee. */
+  assiettesInsee?: AssiettesInsee;
   annee: number;
   pib: number;
   dette: number;
@@ -317,6 +328,12 @@ export interface MeasureInstance {
   chiffrage?: FamilleNonCalcule;
   /** Objectif global non ventilé par le candidat (désactivé par défaut, activable en bloc pour comparer). */
   enveloppe?: boolean;
+  /**
+   * Case de la dépense publique (nomenclature Insee) que touche la mesure, quand ni son modèle ni son poste ne suffisent :
+   * fonction ou sous-fonction (« GF09 », « GF0405 »), sous-secteur (« S1313 » collectivités, « S13112 » organismes
+   * nationaux), masse salariale (« D1 »). Rattachement fait à la main, indicatif. null : non ventilée.
+   */
+  fonction?: string | null;
 }
 
 export interface Programme {

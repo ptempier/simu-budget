@@ -139,6 +139,27 @@ def main():
         f.write("\n")
     print(f"Écrit : /out/depenses/apu-cofog.json ({len(ANNEES)} années, {len(fonctions)} fonctions, {len(sous)} sous-fonctions)")
 
+    # Assiettes compactes pour le moteur (contrôles de vraisemblance, répartition des programmes par fonction) :
+    # dépense consolidée 2025 de chaque fonction et sous-fonction, de chaque sous-secteur, et rémunérations (D1).
+    an = ANNEES[-1]
+    t = arbre[an]["S13"]
+    assiettes = {f: round(t[f]["consolide"], 2) for f in fonctions}
+    assiettes |= {c: round(t[c[:4]]["sous"][c]["consolide"], 2) for c in sous if c in t[c[:4]]["sous"]}
+    assiettes |= {s_: round(arbre[an][s_]["TOTAL"]["consolide"], 2) for s_ in ["S13111", "S13112", "S1313", "S1314"]}
+    assiettes["D1"] = round(t["TOTAL"]["natures"].get("D1", 0), 2)
+    assiettes |= {f"D1:{s_}": round(arbre[an][s_]["TOTAL"]["natures"].get("D1", 0), 2) for s_ in ["S13111", "S13112", "S1313", "S1314"]}
+    compact = {
+        "description": f"Assiettes de dépense publique {an} (Insee), Md€ : fonctions et sous-fonctions (dépense consolidée de "
+                       "l'ensemble des administrations), sous-secteurs (consolidés), rémunérations D1 (ensemble et par "
+                       "sous-secteur). Extrait de apu-cofog.json pour le moteur.",
+        "annee": int(an), "source": sortie["source"], "total": round(t["TOTAL"]["consolide"], 2),
+        "libelles": {k: lib[k].strip() for k in assiettes if k in lib}, "assiettes": assiettes,
+    }
+    with open("/out/depenses/assiettes-insee.json", "w") as f:
+        json.dump(compact, f, ensure_ascii=False, indent=1)
+        f.write("\n")
+    print(f"Écrit : /out/depenses/assiettes-insee.json ({len(assiettes)} assiettes {an})")
+
 
 if __name__ == "__main__":
     main()

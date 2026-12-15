@@ -96,6 +96,12 @@
   "octets": 569767,
   "sha256": "76c25b685312a428ee3e69d6b548e50500d3ce11607329591ce964be943e91a6"
  },
+ "eurostat/gov_10a_exp_europe_pc_pib": {
+  "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?format=JSON&lang=FR&unit=PC_GDP&sector=S13&na_item=TE&sinceTimePeriod=2019&geo=FR&geo=EA20&geo=EU27_2020&geo=DE&geo=IT&geo=ES&geo=NL&geo=BE&geo=SE",
+  "date": "2026-12-15",
+  "octets": 60448,
+  "sha256": "108a41abe7d398e867919966e74365c8db1ed2e81e747bc4a4bdc55208bf1f64"
+ },
  "eurostat/gov_10a_main": {
   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?geo=FR&sector=S13&unit=MIO_EUR&unit=PC_GDP&na_item=TE&na_item=TR&sinceTimePeriod=1999",
   "date": "2026-12-14",

@@ -317,3 +317,11 @@ th.triable[aria-sort="ascending"] .fleche, th.triable[aria-sort="descending"] .f
 .fiche-depenses tr.sous-ligne td { color: var(--texte-2); font-size: 0.92em; padding-left: 1.4em; }
 .tableau-controle td:nth-child(2), .tableau-controle td:nth-child(5), .tableau-controle th:nth-child(2), .tableau-controle th:nth-child(5) { text-align: left; white-space: normal; }
 .tableau-controle td:nth-child(2) { max-width: 28em; }
+.tableau-programmes td:first-child { white-space: normal; min-width: 14em; max-width: 22em; }
+.tableau-programmes td[title] { cursor: help; text-decoration: underline dotted var(--texte-2); text-underline-offset: 3px; }
+.tableau-europe td.fort { font-weight: 600; }
+.tableau-europe tr.cliquable { cursor: pointer; }
+.tableau-europe tr.cliquable:hover td { background: var(--fond); }
+.tableau-europe tr.sous-ligne td { color: var(--texte-2); font-size: 0.92em; }
+.tableau-europe tr.sous-ligne td:first-child { padding-left: 1.6em; }
+.tableau-europe td:first-child { white-space: normal; max-width: 20em; }

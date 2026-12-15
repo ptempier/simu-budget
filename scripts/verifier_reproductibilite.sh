@@ -30,6 +30,7 @@ $DC --profile tools run --rm operateurs-etat
 $DC --profile tools run --rm collectivites-ofgl
 $DC --profile tools run --rm etat-missions
 $DC --profile tools run --rm secu-ondam
+$DC --profile tools run --rm europe-cofog
 
 etape "IRCOM"
 $DC --profile tools run --rm import-ircom

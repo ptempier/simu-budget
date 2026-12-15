@@ -49,6 +49,8 @@ export const measureInstanceSchema = z.object({
   parametres: z.enum(["publies", "reconstitues"]).optional(),
   chiffrage: z.enum(["a-calculer", "montant-fixe", "non-calculable"]).optional(),
   enveloppe: z.boolean().optional(),
+  /** Case de la dépense publique (Insee) : fonction « GF09 », sous-fonction « GF0405 », sous-secteur « S1313 », masse salariale « D1 ». */
+  fonction: z.string().regex(/^(GF\d{2}(\d{2})?|S13\d{1,3}|D1)(\+(GF\d{2}(\d{2})?))*$/).nullable().optional(),
 });
 
 export const programmeSchema = z.object({

@@ -1,4 +1,4 @@
-import type { Baseline, MeasureInstance, Programme, Services } from "../engine/types";
+import type { AssiettesInsee, Baseline, MeasureInstance, Programme, Services } from "../engine/types";
 import type { Historique } from "../engine/historique";
 import { MICROSIM_IR } from "./microsim";
 import { PRECALC } from "./precalc";
@@ -9,6 +9,7 @@ import consoQuintilesJson from "./menages/conso-quintiles.json";
 import menagesJson from "./menages-insee.json";
 import historiqueJson from "./historique.json";
 import baselineJson from "./baseline-2025.json";
+import assiettesInseeJson from "./depenses/assiettes-insee.json";
 import catalogueJson from "./catalogue.json";
 import reference from "./programmes/reference.json";
 import rn2027 from "./programmes/rn-2027.json";
@@ -29,7 +30,8 @@ export const RAW_PROGRAMMES: unknown[] = [
   macron2022, lepen2022, melenchon2022, pecresse2022,
 ];
 
-export const BASELINE: Baseline = baselineSchema.parse(baselineJson);
+/** Référence 2025, avec les assiettes de la dépense publique de l'Insee (contrôles de vraisemblance par case). */
+export const BASELINE: Baseline = { ...baselineSchema.parse(baselineJson), assiettesInsee: assiettesInseeJson as AssiettesInsee };
 export const PROGRAMMES: Programme[] = RAW_PROGRAMMES.map((p) => programmeSchema.parse(p));
 /** Comptes publics observés depuis 1999 (Eurostat) : courbes passées et contrôle du moteur. */
 export const HISTORIQUE: Historique = historiqueSchema.parse(historiqueJson);
