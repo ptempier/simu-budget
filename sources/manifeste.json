@@ -1,4 +1,10 @@
 {
+ "assemblee-nationale.fr/placss2025-annexe3": {
+  "url": "https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1112982/file/PLACSS2025-Annexe%203.pdf",
+  "date": "2026-12-15",
+  "octets": 659458,
+  "sha256": "4e8bc4462b5253ddd45762d1d17637ef8b60c2b66b93a1b53ad2e2674f5c209f"
+ },
  "data.economie.gouv.fr/liste-op-odac-27": {
   "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/liste-op-odac-27/exports/json",
   "date": "2026-12-15",

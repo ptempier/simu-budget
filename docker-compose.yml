@@ -182,7 +182,7 @@ services:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
     image: simu-budget-donnees:latest
     profiles: [tools]
-    mem_limit: 96m       # pic ≈ 37 Mo mesuré
+    mem_limit: 128m      # pic ≈ 52 Mo mesuré (avec le PDF de l annexe 3)
     user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - ./scripts:/scripts:ro

@@ -364,8 +364,8 @@ function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
         <>
           <h3>Objectif de dépenses d'assurance maladie (ONDAM)</h3>
           <p className="muted petit">
-            Constaté en 2025 : {md(secu.ondam_2025)}. Par sous-objectif, 2026 rectifié et 2027, d'après le projet de loi de financement
-            transmis au Sénat (les montants votés peuvent différer légèrement). L'ONDAM inclut le médico-social, que l'Insee range en
+            2025 : constat (comptes arrêtés en mars 2026, annexe 3 de la loi d'approbation des comptes) ; 2026 rectifié et 2027 : projet de
+            loi de financement transmis au Sénat (les montants votés peuvent différer légèrement). L'ONDAM inclut le médico-social, que l'Insee range en
             protection sociale, et le fonds d'intervention régional versé par les agences régionales de santé.
           </p>
           <table className="tableau-compact">

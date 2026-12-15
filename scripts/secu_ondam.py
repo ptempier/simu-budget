@@ -15,6 +15,7 @@ Sortie : src/data/depenses/secu-2025.json. Usage : docker compose --profile tool
 """
 from __future__ import annotations
 import html
+import io
 import json
 import os
 import re
@@ -22,9 +23,17 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sources_commun import lire_url  # noqa: E402
+from pypdf import PdfReader  # noqa: E402
 
 URL_LACSS = "https://www.senat.fr/leg/pjl25-727.html"
 URL_PLFSS = "https://www.senat.fr/leg/pjl26-138.html"
+# Annexe 3 du projet de loi d'approbation des comptes 2025 (« L'ONDAM en 2025 »), tableau 5 : constat par sous-objectif.
+URL_ANNEXE3 = "https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1112982/file/PLACSS2025-Annexe%203.pdf"
+MOTS_2025 = [("Soins de ville", "Soins de ville"), ("Etablissements de santé", "Établissements de santé"),
+             ("personnes âgées", "Personnes âgées (établissements et services)"),
+             ("personnes handicapées", "Personnes handicapées (établissements et services)"),
+             ("Fonds d'intervention régional", "Fonds d'intervention régional et investissement"),
+             ("Autres prises en charge", "Autres prises en charge")]
 COURT = {"Dépenses de soins de ville": "Soins de ville", "Dépenses relatives aux établissements de santé": "Établissements de santé",
          "Dépenses relatives aux établissements et services pour personnes âgées": "Personnes âgées (établissements et services)",
          "Dépenses relatives aux établissements et services pour personnes handicapées": "Personnes handicapées (établissements et services)",
@@ -67,6 +76,30 @@ def main():
     if not branches or ondam_2025 is None:
         erreurs.append("approbation des comptes 2025 : tableau par branche ou ONDAM introuvable")
 
+    # ── ONDAM 2025 constaté par sous-objectif (annexe 3, tableau 5 : objectif initial, rectifié, constat, …) ──
+    pdf = PdfReader(io.BytesIO(lire_url("assemblee-nationale.fr/placss2025-annexe3", URL_ANNEXE3, timeout=120)))
+    txt = "\n".join(pg.extract_text() for pg in pdf.pages)
+    bloc = txt[txt.find("Tableau 5"):txt.find("Tableau 6")]
+    so25, total25, lib = {}, None, ""
+    for ligne in bloc.splitlines():
+        m = re.search(r"^(.*?)\s*(\d+,\d) (\d+,\d) (\d+,\d) -?\d+,\d ?% -?\d+,\d -?\d+,\d\s*$", ligne)
+        if not m:
+            lib += " " + ligne.strip()
+            continue
+        lib = (lib + " " + m.group(1)).strip().replace("’", "'")
+        constat = nombre(m.group(4))
+        if "ONDAM TOTAL" in lib:
+            total25 = constat
+        else:
+            cle = next((c for mot, c in MOTS_2025 if mot.lower() in lib.lower()), None)
+            if cle:
+                so25[cle] = constat
+        lib = ""
+    if total25 is None or len(so25) != 6 or abs(sum(so25.values()) - total25) > 0.3:
+        erreurs.append(f"ONDAM 2025 (annexe 3) : {so25} total {total25}")
+    elif ondam_2025 is not None and abs(total25 - ondam_2025) > 0.05:
+        erreurs.append(f"ONDAM 2025 : annexe 3 {total25} ≠ loi d'approbation {ondam_2025}")
+
     # ── ONDAM 2026 rectifié et 2027 ──
     t = texte("senat.fr/pjl26-138", URL_PLFSS)
     ondam = {}
@@ -87,7 +120,11 @@ def main():
         if total is None or abs(sum(so.values()) - total) > 0.3:  # six lignes arrondies au dixième
             erreurs.append(f"ONDAM {an} : somme {sum(so.values()):.1f} ≠ total {total}")
         ondam[an] = {"total": total, "sous_objectifs": so}
-    if set(ondam) != {"2026", "2027"}:
+    ondam["2025"] = {"total": total25, "sous_objectifs": so25, "statut": "constaté (comptes arrêtés en mars 2026)"}
+    for an in ("2026", "2027"):
+        if an in ondam:
+            ondam[an]["statut"] = "rectifié (PLFSS 2027)" if an == "2026" else "objectif (PLFSS 2027)"
+    if set(ondam) != {"2025", "2026", "2027"}:
         erreurs.append(f"ONDAM : années trouvées {sorted(ondam)}")
     plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t))
     obj_2027 = {b: nombre(v) for b, v in re.findall(
@@ -124,7 +161,8 @@ def main():
                        "constaté, ONDAM 2026 rectifié et 2027 par sous-objectif (PLFSS transmis au Sénat), objectifs de "
                        "dépenses 2027 par branche, Md€. Étude : pas encore utilisée par le moteur.",
         "sources": [{"titre": "Sénat, projet de loi d'approbation des comptes de la sécurité sociale de l'année 2025 (n° 727, 2025-2026)", "url": URL_LACSS},
-                    {"titre": "Sénat, projet de loi de financement de la sécurité sociale pour 2027 transmis au Sénat (n° 138, 2026-2027)", "url": URL_PLFSS}],
+                    {"titre": "Sénat, projet de loi de financement de la sécurité sociale pour 2027 transmis au Sénat (n° 138, 2026-2027)", "url": URL_PLFSS},
+                    {"titre": "Assemblée nationale, projet de loi d'approbation des comptes de la sécurité sociale 2025, annexe 3 « L'ONDAM en 2025 », tableau 5", "url": URL_ANNEXE3}],
         "branches_2025": branches, "ondam_2025": ondam_2025, "ondam": ondam, "objectifs_branches_2027": obj_2027,
         "recoupement": recoupement,
     }

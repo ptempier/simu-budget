@@ -8,6 +8,10 @@
   {
    "titre": "Sénat, projet de loi de financement de la sécurité sociale pour 2027 transmis au Sénat (n° 138, 2026-2027)",
    "url": "https://www.senat.fr/leg/pjl26-138.html"
+  },
+  {
+   "titre": "Assemblée nationale, projet de loi d'approbation des comptes de la sécurité sociale 2025, annexe 3 « L'ONDAM en 2025 », tableau 5",
+   "url": "https://www.assemblee-nationale.fr/dyn/dyn/contenu/visualisation/1112982/file/PLACSS2025-Annexe%203.pdf"
   }
  ],
  "branches_2025": {
@@ -58,7 +62,8 @@
     "Personnes handicapées (établissements et services)": 16.0,
     "Fonds d'intervention régional et investissement": 6.0,
     "Autres prises en charge": 3.3
-   }
+   },
+   "statut": "rectifié (PLFSS 2027)"
   },
   "2027": {
    "total": 278.7,
@@ -69,7 +74,20 @@
     "Personnes handicapées (établissements et services)": 16.3,
     "Fonds d'intervention régional et investissement": 5.9,
     "Autres prises en charge": 3.4
-   }
+   },
+   "statut": "objectif (PLFSS 2027)"
+  },
+  "2025": {
+   "total": 265.4,
+   "sous_objectifs": {
+    "Soins de ville": 113.7,
+    "Établissements de santé": 109.4,
+    "Personnes âgées (établissements et services)": 17.3,
+    "Personnes handicapées (établissements et services)": 15.6,
+    "Fonds d'intervention régional et investissement": 6.1,
+    "Autres prises en charge": 3.3
+   },
+   "statut": "constaté (comptes arrêtés en mars 2026)"
   }
  },
  "objectifs_branches_2027": {
