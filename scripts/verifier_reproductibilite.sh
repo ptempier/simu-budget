@@ -25,6 +25,7 @@ $DC --profile tools run --rm import-publications
 
 etape "Séries Eurostat"
 $DC --profile tools run --rm import-historique
+$DC --profile tools run --rm depenses-publiques
 
 etape "IRCOM"
 $DC --profile tools run --rm import-ircom

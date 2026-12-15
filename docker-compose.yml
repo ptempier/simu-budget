@@ -124,6 +124,19 @@ services:
       - ./sources:/sources
     entrypoint: ["python", "-I", "/scripts/import-historique.py"]
 
+  # ── Dépenses publiques par fonction, sous-secteur et nature (Eurostat gov_10a_exp) : src/data/depenses/apu-cofog.json ──
+  depenses-publiques:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 64m       # pic ≈ 33 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "/scripts/depenses_publiques.py"]
+
   # ── Tableaux publiés (DGFiP IR par dixième, Insee pouvoir d'achat et consommation par quintile) ──
   # Entrées : donnees-brutes/imports (telecharger imports).
   import-publications:

@@ -443,3 +443,22 @@ Scripts : `scripts/telecharger.py entreprises` (manifeste daté `sources/manifes
 4. Groupes : GLEIF ne rattache que 11 227 sociétés françaises à une mère ; les petits groupes restent éclatés.
 5. Masse salariale : absente de l'extrait INPI (comptes complets), d'où pas de calage sur l'Urssaf. Les exonérations Urssaf par tranche de taille (77,4 Md€ d'allègements généraux en 2024) servent dès maintenant à répartir les allègements par taille.
 6. Moteur : rendement d'un point d'IS à 2,57 Md€ (bénéfice taxé à 25 % : 256,8 Md€ en 2025, DGFiP) au lieu de 2,8 (proposé, non appliqué).
+
+## 7. Dépenses publiques par fonction (étude du 15/12/2026, non branchée sur le moteur)
+Script `scripts/depenses_publiques.py`, service `depenses-publiques` : Eurostat gov_10a_exp (France), inscrit au manifeste. Sortie `src/data/depenses/apu-cofog.json` : 2022-2024, ensemble consolidé et trois sous-secteurs (État et opérateurs réunis, collectivités, sécurité sociale), 10 fonctions et 69 sous-fonctions, 11 natures (rémunérations, consommations intermédiaires, prestations, subventions, intérêts, transferts, investissement…), et les transferts versés entre sous-secteurs. Contrairement aux ménages et aux entreprises, ce n'est pas un échantillon pondéré : les comptes sont exhaustifs, rien n'est calé.
+
+**Cohérence interne (2022 à 2024)** : exacte. Natures = total, fonctions = total, sous-fonctions = fonction, sous-secteurs − transferts internes = total consolidé, à 0,000 Md€ près (2024 : 1 778,5 − 106,7 = 1 671,8).
+
+**Recoupement avec le moteur** (référence 2025, comptes 2024) :
+| Élément | Moteur | COFOG 2024 | Lecture |
+|---|---|---|---|
+| Dépense totale | 1 714,1 (2025) | 1 671,8 | +2,5 % en un an |
+| Intérêts | 65,7 (D41, 2025) | 60,2 (D4) | cohérent |
+| Retraites | 422 (COR 2025) | pensions vieillesse 362,2 + survie 40,3 = 402,5 | ≈ +5 % : un an et un périmètre COR un peu plus large |
+| Santé | 265 (ONDAM 2025) | 261,2 | périmètres différents (indemnités journalières en « maladie et invalidité » GF1001) |
+| Chômage | 45,3 (Unédic) ; 37 d'allocations (`ASSURANCE_CHOMAGE`) | 48,5 (dont prestations 40,7) | la COFOG ajoute ASS et frais de gestion |
+| Défense | 50,5 (budget des armées) | 54,2 | cotisations de retraite imputées des militaires |
+| Emploi public | 5,85 M × 2 742 € nets ≈ 192 Md€ nets | rémunérations 362,1 (coût employeur) | cohérent |
+| Collectivités | personnel 81,3 ; fonctionnement 221,2 (DGCL 2025) | 95,2 ; ≈ 235,7 | les comptes nationaux incluent les organismes locaux (SDIS, CCAS, EPLE) |
+
+**Suite possible** : 2025 dès publication par Eurostat (absente au 21/10/2026) ; séparer l'État de ses opérateurs (Insee, comptes des administrations par sous-secteur, à trouver) ; feuilles détaillées pour les grosses entités (missions de la loi de finances, jaune « Opérateurs », sous-objectifs de l'ONDAM, Unédic) avec un poste d'écart budget / comptabilité nationale ; enfin remplacer le poste « autres » (849 Md€) par l'arbre et rattacher les assiettes des mesures (emploi public, opérateurs, collectivités) à ses nœuds.
