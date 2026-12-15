@@ -16,6 +16,10 @@
   {
    "titre": "data.economie.gouv.fr, PLF 2027 : plf-2027-operateurs-emplois-des-operateurs",
    "url": "https://data.economie.gouv.fr/explore/dataset/plf-2027-operateurs-emplois-des-operateurs/"
+  },
+  {
+   "titre": "Insee, liste des ODAC relative à 2024 (mai 2026)",
+   "url": "https://www.insee.fr/fr/statistiques/fichier/8988934/Liste_ODAC_SD2024.pdf"
   }
  ],
  "totaux": {
@@ -52,8 +56,1114 @@
   "ecarts": {
    "personnel": 0.13,
    "hors_amortissements_contre_hors_investissement": -30.41
-  }
+  },
+  "par_fonction": [
+   {
+    "fonction": 1,
+    "libelle": "Services généraux",
+    "insee_hors_investissement": 13.11,
+    "operateurs_hors_amortissements": 6.63,
+    "ecart": 6.48
+   },
+   {
+    "fonction": 2,
+    "libelle": "Défense",
+    "insee_hors_investissement": 0.16,
+    "operateurs_hors_amortissements": 0.1,
+    "ecart": 0.06
+   },
+   {
+    "fonction": 3,
+    "libelle": "Ordre et sécurité",
+    "insee_hors_investissement": 1.13,
+    "operateurs_hors_amortissements": 0.28,
+    "ecart": 0.85
+   },
+   {
+    "fonction": 4,
+    "libelle": "Affaires économiques",
+    "insee_hors_investissement": 48.0,
+    "operateurs_hors_amortissements": 33.25,
+    "ecart": 14.75
+   },
+   {
+    "fonction": 5,
+    "libelle": "Environnement",
+    "insee_hors_investissement": 0.91,
+    "operateurs_hors_amortissements": 1.05,
+    "ecart": -0.14
+   },
+   {
+    "fonction": 6,
+    "libelle": "Logement",
+    "insee_hors_investissement": 5.01,
+    "operateurs_hors_amortissements": 4.58,
+    "ecart": 0.43
+   },
+   {
+    "fonction": 7,
+    "libelle": "Santé",
+    "insee_hors_investissement": 10.09,
+    "operateurs_hors_amortissements": 2.47,
+    "ecart": 7.62
+   },
+   {
+    "fonction": 8,
+    "libelle": "Loisirs, culture, médias",
+    "insee_hors_investissement": 8.09,
+    "operateurs_hors_amortissements": 3.88,
+    "ecart": 4.21
+   },
+   {
+    "fonction": 9,
+    "libelle": "Enseignement",
+    "insee_hors_investissement": 17.04,
+    "operateurs_hors_amortissements": 23.88,
+    "ecart": -6.84
+   },
+   {
+    "fonction": 10,
+    "libelle": "Protection sociale",
+    "insee_hors_investissement": 3.5,
+    "operateurs_hors_amortissements": 0.51,
+    "ecart": 2.99
+   }
+  ],
+  "note_par_fonction": "L'Insee classe la recherche des universités en services généraux (recherche fondamentale) : comparer les fonctions 1 et 9 ensemble. Les opérateurs ne sont pas consolidés entre eux (France Compétences vers OPCO, AFITF vers SNCF Réseau, ANR vers universités), l'Insee l'est : l'écart réel est un peu plus grand."
  },
+ "odac_hors_operateurs": [
+  {
+   "fonction": 1,
+   "code": "AFA",
+   "nombre": 1,
+   "noms": [
+    "Groupement d'intérêt public Agence française de l'adoption"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "BPI_FSIPME",
+   "nombre": 1,
+   "noms": [
+    "FSI PME Portefeuille"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "BPI_IC",
+   "nombre": 1,
+   "noms": [
+    "Bpifrance international capital"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "BPI_PARTICIP",
+   "nombre": 1,
+   "noms": [
+    "Bpifrance Participations"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "CDAD",
+   "nombre": 85,
+   "noms": [
+    "GIP Conseil départemental de laccès au droit de la Lozère",
+    "GIP Conseil départemental de l'accès au droit de la Réunion",
+    "GIP Conseil départemental de l'accès au droit de l'Hérault"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "CDP",
+   "nombre": 1,
+   "noms": [
+    "Caisse de la dette publique"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "CNG",
+   "nombre": 1,
+   "noms": [
+    "Centre national de gestion des praticiens hospitaliers et des personnels de direction de la fonction publique hospitaliè"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "CSA",
+   "nombre": 1,
+   "noms": [
+    "Conseil supérieur de l'audiovisuel"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "CYCERON",
+   "nombre": 1,
+   "noms": [
+    "centre d'imagerie cérébrale et de recherches en neuroscience"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "FGAO",
+   "nombre": 1,
+   "noms": [
+    "fonds de garantie des assurances obligatoires de dommage"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "FGTI",
+   "nombre": 1,
+   "noms": [
+    "fonds de garantie des victimes des actes de terrorisme et d'autres infractions"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "FSD",
+   "nombre": 1,
+   "noms": [
+    "Fonds de solidarité pour le développement"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "IHESBY",
+   "nombre": 1,
+   "noms": [
+    "institut des hautes études scientifiques de Bures-sur-Yvette"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 1,
+   "code": "SPPE",
+   "nombre": 1,
+   "noms": [
+    "Société de prise de participations de l'Etat"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 2,
+   "code": "ENSOSP",
+   "nombre": 1,
+   "noms": [
+    "Ecole nationale supérieure des officiers de Sapeurs-Pompiers"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 2,
+   "code": "ISL",
+   "nombre": 1,
+   "noms": [
+    "institut franco allemand de recherches de Saint-Louis"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "AMF",
+   "nombre": 1,
+   "noms": [
+    "Autorité des marchés financiers"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "ARAF",
+   "nombre": 1,
+   "noms": [
+    "Autorité de régulation des transports"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "ARPE",
+   "nombre": 1,
+   "noms": [
+    "Autorité des Relations sociales des Plateformes d’Emploi"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "ASIP",
+   "nombre": 1,
+   "noms": [
+    "Groupement dintérêt public Agence du numérique en santé (ANS)"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "BPI_AE",
+   "nombre": 1,
+   "noms": [
+    "Bpifrance Assurance Export"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "BPI_EPIC",
+   "nombre": 1,
+   "noms": [
+    "EPIC BPIFRANCE"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "BPI_INVEST",
+   "nombre": 1,
+   "noms": [
+    "Bpifrance Investissement"
+   ],
+   "inpi": {
+    "nom": "Bpifrance Investissement",
+    "siren": "433975224",
+    "exercice": "2024-12-31",
+    "comptes": "C",
+    "charges_exploitation_approx": 0.28
+   }
+  },
+  {
+   "fonction": 4,
+   "code": "CDGX",
+   "nombre": 1,
+   "noms": [
+    "Gestionnaire d'infrastructures CDG-Express"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "CDR",
+   "nombre": 1,
+   "noms": [
+    "consortium de réalisation"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "CEPREMAP",
+   "nombre": 1,
+   "noms": [
+    "centre pour la recherche économique et ses applications"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "CNA",
+   "nombre": 1,
+   "noms": [
+    "Caisse nationale des autoroutes"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "CPSSP",
+   "nombre": 1,
+   "noms": [
+    "Comité professionnel des stocks stratégiques pétroliers"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "FGDR",
+   "nombre": 1,
+   "noms": [
+    "Fonds de garantie des dépôts et de résolution"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "H3C",
+   "nombre": 1,
+   "noms": [
+    "Haut-Conseil du commissariat aux comptes"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "HCERES",
+   "nombre": 1,
+   "noms": [
+    "Haut Conseil de l'évaluation de la recherche et de l'enseignement supérieur"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "INFFO",
+   "nombre": 1,
+   "noms": [
+    "centre pour le développement de l'information sur la formation permanente"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "MNE",
+   "nombre": 1,
+   "noms": [
+    "Médiateur national de l'énergie"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "OPCO",
+   "nombre": 11,
+   "noms": [
+    "Afdas",
+    "Akto",
+    "Atlas"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "PPLE",
+   "nombre": 1,
+   "noms": [
+    "Groupement d'intérêt public Portail d'accès à la publicité légale des entreprises (www.pple.fr)"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "SAGESS",
+   "nombre": 1,
+   "noms": [
+    "Société anonyme de gestion de stocks de sécurité"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "SGFGAS",
+   "nombre": 1,
+   "noms": [
+    "Société de Gestion du Fonds de Garantie de l'Accession Sociale à la propriété"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 4,
+   "code": "SNCFR",
+   "nombre": 1,
+   "noms": [
+    "SNCF RÉSEAU"
+   ],
+   "inpi": {
+    "nom": "SNCF Réseau",
+    "siren": "412280737",
+    "exercice": "2024-12-31",
+    "comptes": "C",
+    "charges_exploitation_approx": 7.31
+   }
+  },
+  {
+   "fonction": 4,
+   "code": "TELT",
+   "nombre": 1,
+   "noms": [
+    "Tunnel euroalpin Lyon Turin SAS"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 5,
+   "code": "ECOFOR",
+   "nombre": 1,
+   "noms": [
+    "Groupement d'intérêt public Ecosystèmes forestiers"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 6,
+   "code": "ALS",
+   "nombre": 1,
+   "noms": [
+    "Action logement services"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 6,
+   "code": "ANRU",
+   "nombre": 1,
+   "noms": [
+    "Agence nationale pour la rénovation urbaine"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 6,
+   "code": "FNAVDL",
+   "nombre": 1,
+   "noms": [
+    "Fonds national d'accompagnement vers et dans le logement"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "AASPEG",
+   "nombre": 1,
+   "noms": [
+    "Groupement d'intérêt public Réseau addictions Guadeloupe"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "ABM",
+   "nombre": 1,
+   "noms": [
+    "Agence de la Biomédecine"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "AFLD",
+   "nombre": 1,
+   "noms": [
+    "Agence française de lutte contre le dopage"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "AFSSPS",
+   "nombre": 1,
+   "noms": [
+    "Agence nationale de sécurité du médicament et des produits de santé"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "ANAP",
+   "nombre": 1,
+   "noms": [
+    "GIP Agence nationale d'appui à la performance des établissements de santé et médico- sociaux"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "CEDERNU_LYON",
+   "nombre": 1,
+   "noms": [
+    "Groupement dintérêt public Centre de recherches en nutrition humaine Rhône-Alpes"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "CNMPF",
+   "nombre": 1,
+   "noms": [
+    "conféderation nationale du mouvement pour le planing familial"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "CPP",
+   "nombre": 39,
+   "noms": [
+    "Comité de protection des personnes Est I",
+    "Comité de protection des personnes Est II",
+    "Comité de protection des personnes Est III"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "EFS",
+   "nombre": 1,
+   "noms": [
+    "Etablissement français du sang"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "FEP",
+   "nombre": 1,
+   "noms": [
+    "GIP France enfance protégée"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "HAS",
+   "nombre": 1,
+   "noms": [
+    "Haute autorité de santé"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "IRSN",
+   "nombre": 1,
+   "noms": [
+    "Institut de radioprotection et de sûreté nucléaire"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "MDA",
+   "nombre": 9,
+   "noms": [
+    "Groupement d'intérêt public Maison départementale des adolescents de la Vendée",
+    "Groupement d'intérêt public Maison départementale des adolescents de Loire-Atlantique",
+    "Groupement dintérêt public Maison des adolescents"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 7,
+   "code": "SANTE",
+   "nombre": 1,
+   "noms": [
+    "Agence nationale de santé publique"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "ACADE",
+   "nombre": 10,
+   "noms": [
+    "académie agriculture de France",
+    "académie de chirurgie",
+    "Académie de Marine"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "ACMISA",
+   "nombre": 1,
+   "noms": [
+    "GIP Action Culturelle en Milieu Scolaire d'Alsace"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "AFIF",
+   "nombre": 1,
+   "noms": [
+    "association française du festival international du film"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "ARTE",
+   "nombre": 1,
+   "noms": [
+    "ARTE France"
+   ],
+   "inpi": {
+    "nom": "ARTE France",
+    "siren": "334689122",
+    "exercice": "2024-12-31",
+    "comptes": "K",
+    "charges_exploitation_approx": 0.23
+   }
+  },
+  {
+   "fonction": 8,
+   "code": "ASTP",
+   "nombre": 1,
+   "noms": [
+    "association pour le soutien du théâtre privé"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "CIDJ",
+   "nombre": 18,
+   "noms": [
+    "centre régional d'information et de documentation jeunesse de Bourgogne Franche Comté",
+    "centre régional d'information et de documentation jeunesse de Bretagne",
+    "centre régional d'information et de documentation jeunesse de Champagne-Ardenne"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "COTRAVA",
+   "nombre": 1,
+   "noms": [
+    "cotravaux"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "EMN",
+   "nombre": 1,
+   "noms": [
+    "Établissement Public du Mobilier National"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "FDML",
+   "nombre": 1,
+   "noms": [
+    "Fonds de dotation du Musée du Louvre"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "FONJEP",
+   "nombre": 1,
+   "noms": [
+    "fonds de coopération de la jeunesse et de l'éducation populaire"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "FRANCETELE",
+   "nombre": 17,
+   "noms": [
+    "France 2 cinéma",
+    "France 3 cinéma",
+    "France Télévision"
+   ],
+   "inpi": {
+    "nom": "France Télévisions",
+    "siren": "432766947",
+    "exercice": "2024-12-31",
+    "comptes": "C",
+    "charges_exploitation_approx": 3.19
+   }
+  },
+  {
+   "fonction": 8,
+   "code": "FRMEDIA_MONDE",
+   "nombre": 1,
+   "noms": [
+    "France média Monde"
+   ],
+   "inpi": {
+    "nom": "France Médias Monde",
+    "siren": "501524029",
+    "exercice": "2024-12-31",
+    "comptes": "C",
+    "charges_exploitation_approx": 0.33
+   }
+  },
+  {
+   "fonction": 8,
+   "code": "ICS",
+   "nombre": 1,
+   "noms": [
+    "institut de la cinématographie scientifique"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "IMA",
+   "nombre": 1,
+   "noms": [
+    "institut du monde arabe"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "INA",
+   "nombre": 1,
+   "noms": [
+    "institut national de l'audiovisuel"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "ONAIRAC",
+   "nombre": 1,
+   "noms": [
+    "Groupement d'intérêt public d'Onairac : Terre de vie, terres de vignes"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "ORCHESTR",
+   "nombre": 6,
+   "noms": [
+    "ensemble orchestral de Paris",
+    "orchestre de Lille",
+    "orchestre de Montpellier Languedoc-Roussillon"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "RADIOFR",
+   "nombre": 1,
+   "noms": [
+    "Radio France"
+   ],
+   "inpi": {
+    "nom": "Radio France",
+    "siren": "326094471",
+    "exercice": "2024-12-31",
+    "comptes": "C",
+    "charges_exploitation_approx": 0.74
+   }
+  },
+  {
+   "fonction": 8,
+   "code": "SEVRES_LIMOGES",
+   "nombre": 1,
+   "noms": [
+    "Etablissement public Cité de la céramique Sèvres et Limoges"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "TOKYO",
+   "nombre": 1,
+   "noms": [
+    "Association Palais de Tokyo"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "TV5MONDE",
+   "nombre": 1,
+   "noms": [
+    "TV 5 Monde"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "UCAD",
+   "nombre": 1,
+   "noms": [
+    "union centrale des arts décoratifs"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 8,
+   "code": "UNIF",
+   "nombre": 1,
+   "noms": [
+    "unifrance films"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "AFDET",
+   "nombre": 1,
+   "noms": [
+    "association française pour le développement de l'enseignement technique"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "AMUEPE",
+   "nombre": 1,
+   "noms": [
+    "GIP Ag. de mutualisation des univers. et des étab. d'enseig sup. ou de rech. et de support à l'enseign. sup. ou à la re"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "C2RP",
+   "nombre": 1,
+   "noms": [
+    "GIP Centre régional de ressources pédagogiques et de développement de la qualité de la formation"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "CHAPTAL",
+   "nombre": 1,
+   "noms": [
+    "fondation Léonie Chaptal"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "CIEP",
+   "nombre": 1,
+   "noms": [
+    "Centre international d'études pédagogiques"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "COMUE",
+   "nombre": 8,
+   "noms": [
+    "COMUE Angers - Le Mans",
+    "COMUE HESAM Université",
+    "COMUE Normandie Université"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "CUFR_MAYOTTE",
+   "nombre": 1,
+   "noms": [
+    "Centre universitaire de formation et de recherche de Mayotte"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "EHESP",
+   "nombre": 1,
+   "noms": [
+    "Ecole des hautes études en santé publique"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "ENA",
+   "nombre": 5,
+   "noms": [
+    "Institut régional d'administration de Bastia",
+    "Institut régional dadministration de Lille",
+    "Institut régional dadministration de Lyon"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "ENSO",
+   "nombre": 1,
+   "noms": [
+    "école normale sociale de l'ouest d'Angers"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "ENSSPORT",
+   "nombre": 17,
+   "noms": [
+    "Centre de ressources, dexpertise et de performance sportives de Bordeaux",
+    "Centre de ressources, d'expertise et de performance sportives de Dijon",
+    "Centre de ressources, dexpertise et de performance sportives de la Réunion"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "ENSSS",
+   "nombre": 1,
+   "noms": [
+    "Ecole nationale supérieure de sécurité sociale"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "ESAG",
+   "nombre": 2,
+   "noms": [
+    "Centre denseignement zootechnique",
+    "institut supérieur de l'agriculture de Rhône-Alpes"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "FCIP",
+   "nombre": 30,
+   "noms": [
+    "GIP académique pour la promotion de la formation des adultes, l'insertion professio nnelle et la validation",
+    "GIP Dispositif académique d'insertion, de formation et d'ingénierie FCIP Guadeloupe",
+    "GIP Formation continue et insertion professionnelle de Bourgogne"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "FCS_PSCC",
+   "nombre": 1,
+   "noms": [
+    "FCS Paris Saclay Cancer Cluster"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "FIPHFP",
+   "nombre": 1,
+   "noms": [
+    "Fonds pour l'insertion des personnes handicapées dans la Fonction Publique"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "FPE",
+   "nombre": 5,
+   "noms": [
+    "Institut national des jeunes aveugles",
+    "Institut national des jeunes sourds de Bordeaux",
+    "Institut national des jeunes sourds de Chambéry"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "GEES",
+   "nombre": 1,
+   "noms": [
+    "institut supérieur de gestion"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "GEEST",
+   "nombre": 3,
+   "noms": [
+    "Ecole nationale dingénieurs de Brest",
+    "Ecole nationale dingénieurs de Tarbes",
+    "école supérieure du bois"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "GEN",
+   "nombre": 1,
+   "noms": [
+    "Groupement d'intérêt public La Grande Ecole du Numérique"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "IHEST",
+   "nombre": 1,
+   "noms": [
+    "Institut des hautes études pour la science et la technologie"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "UNIVERS",
+   "nombre": 3,
+   "noms": [
+    "Université Côte d'Azur",
+    "Université de Saint-Etienne",
+    "Université Paris Nanterre (Paris X)"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 9,
+   "code": "UNIVFSSP",
+   "nombre": 1,
+   "noms": [
+    "Université numérique en santé et sport.fr (UNESS.fr)"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 10,
+   "code": "AGS",
+   "nombre": 1,
+   "noms": [
+    "association pour la gestion du régime d'assurance des créances des salariés"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 10,
+   "code": "CLEISS",
+   "nombre": 1,
+   "noms": [
+    "Centre des liaisons européennes et internationales de sécurité sociale"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 10,
+   "code": "EPIDE",
+   "nombre": 1,
+   "noms": [
+    "Etablissement public d'insertion de la défense"
+   ],
+   "inpi": null
+  },
+  {
+   "fonction": 10,
+   "code": "SNE",
+   "nombre": 1,
+   "noms": [
+    "Groupement d'intérêt public système national d'enregistrement"
+   ],
+   "inpi": null
+  }
+ ],
+ "note_inpi": "Montants « inpi » : INPI, comptes annuels du RNE (stock du 20/03/2026), ordre de grandeur (chiffre d'affaires − résultat d'exploitation).",
  "operateurs": [
   {
    "nom": "Universités et assimilés",
@@ -76,7 +1186,9 @@
    "etpt_2026": {
     "sous_plafond": 145288.0,
     "hors_plafond": 31372.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "France Compétences",
@@ -99,7 +1211,9 @@
    "etpt_2026": {
     "sous_plafond": 96.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CEA - Commissariat à l'énergie atomique et aux énergies alternatives",
@@ -122,7 +1236,9 @@
    "etpt_2026": {
     "sous_plafond": 17319.0,
     "hors_plafond": 3383.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "France Travail",
@@ -145,7 +1261,9 @@
    "etpt_2026": {
     "sous_plafond": 48632.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "CNRS - Centre national de la recherche scientifique",
@@ -168,7 +1286,9 @@
    "etpt_2026": {
     "sous_plafond": 26047.0,
     "hors_plafond": 11700.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "AFITF - Agence de financement des infrastructures de transport de France",
@@ -191,7 +1311,9 @@
    "etpt_2026": {
     "sous_plafond": 0.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANAH - Agence nationale de l'habitat",
@@ -214,7 +1336,9 @@
    "etpt_2026": {
     "sous_plafond": 287.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 6,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Agences de l'eau",
@@ -237,7 +1361,9 @@
    "etpt_2026": {
     "sous_plafond": 1539.0,
     "hors_plafond": 23.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "CNES - Centre national d'études spatiales",
@@ -260,7 +1386,9 @@
    "etpt_2026": {
     "sous_plafond": 2394.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Ecoles et formations d'ingénieurs",
@@ -283,7 +1411,9 @@
    "etpt_2026": {
     "sous_plafond": 9964.0,
     "hors_plafond": 3729.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Réseau des œuvres universitaires et scolaires",
@@ -306,7 +1436,9 @@
    "etpt_2026": {
     "sous_plafond": 12833.0,
     "hors_plafond": 160.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "Autres opérateurs d'enseignement supérieur et de recherche",
@@ -329,7 +1461,9 @@
    "etpt_2026": {
     "sous_plafond": 11088.0,
     "hors_plafond": 3756.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ADEME - Agence de l'environnement et de la maîtrise de l'énergie",
@@ -352,7 +1486,9 @@
    "etpt_2026": {
     "sous_plafond": 1070.0,
     "hors_plafond": 260.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENIM - Etablissement national des invalides de la marine",
@@ -375,7 +1511,9 @@
    "etpt_2026": {
     "sous_plafond": 283.0,
     "hors_plafond": 7.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "SGP - Société des grands projets",
@@ -398,7 +1536,9 @@
    "etpt_2026": {
     "sous_plafond": 960.0,
     "hors_plafond": 52.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "INSERM - Institut national de la santé et de la recherche médicale",
@@ -421,7 +1561,9 @@
    "etpt_2026": {
     "sous_plafond": 6297.0,
     "hors_plafond": 3450.0
-   }
+   },
+   "fonction": 7,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "AEFE - Agence pour l'enseignement français à l'étranger",
@@ -444,7 +1586,9 @@
    "etpt_2026": {
     "sous_plafond": 5561.0,
     "hors_plafond": 5161.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INRAE - Institut national pour la recherche en agriculture, alimentation et environnement",
@@ -467,7 +1611,9 @@
    "etpt_2026": {
     "sous_plafond": 9733.0,
     "hors_plafond": 2613.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANR - Agence nationale de la recherche",
@@ -490,7 +1636,9 @@
    "etpt_2026": {
     "sous_plafond": 355.0,
     "hors_plafond": 43.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ONF - Office national des forêts",
@@ -513,7 +1661,9 @@
    "etpt_2026": {
     "sous_plafond": 7946.0,
     "hors_plafond": 460.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "CNC - Centre national du cinéma et de l'image animée",
@@ -536,7 +1686,9 @@
    "etpt_2026": {
     "sous_plafond": 458.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ARS - Agences régionales de santé",
@@ -559,7 +1711,9 @@
    "etpt_2026": {
     "sous_plafond": 8114.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 7,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Opérateurs de soutien à l'enseignement supérieur et à la recherche",
@@ -582,7 +1736,9 @@
    "etpt_2026": {
     "sous_plafond": 286.0,
     "hors_plafond": 242.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "VNF - Voies navigables de France",
@@ -605,7 +1761,9 @@
    "etpt_2026": {
     "sous_plafond": 3968.0,
     "hors_plafond": 76.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "AFPA - Agence nationale pour la formation professionnelle des adultes",
@@ -628,7 +1786,9 @@
    "etpt_2026": {
     "sous_plafond": 4824.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Business France",
@@ -651,7 +1811,9 @@
    "etpt_2026": {
     "sous_plafond": 1392.0,
     "hors_plafond": 84.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CGLLS - Caisse de garantie du logement locatif social",
@@ -674,7 +1836,9 @@
    "etpt_2026": {
     "sous_plafond": 29.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 6,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "OFB - Office français de la biodiversité",
@@ -697,7 +1861,9 @@
    "etpt_2026": {
     "sous_plafond": 2736.0,
     "hors_plafond": 277.0
-   }
+   },
+   "fonction": 5,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Groupe Mines Télécom",
@@ -720,7 +1886,9 @@
    "etpt_2026": {
     "sous_plafond": 2877.0,
     "hors_plafond": 1556.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "FranceAgriMer",
@@ -743,7 +1911,9 @@
    "etpt_2026": {
     "sous_plafond": 959.0,
     "hors_plafond": 20.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ASC - Agence du service civique",
@@ -766,7 +1936,9 @@
    "etpt_2026": {
     "sous_plafond": 69.0,
     "hors_plafond": 62.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Météo-France",
@@ -789,7 +1961,9 @@
    "etpt_2026": {
     "sous_plafond": 2632.0,
     "hors_plafond": 105.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANS - Agence nationale du sport",
@@ -812,7 +1986,9 @@
    "etpt_2026": {
     "sous_plafond": 67.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "FNAP - Fonds national des aides à la pierre",
@@ -835,7 +2011,9 @@
    "etpt_2026": {
     "sous_plafond": 0.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 6,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ASP - Agence de services et de paiement",
@@ -858,7 +2036,9 @@
    "etpt_2026": {
     "sous_plafond": 1773.0,
     "hors_plafond": 290.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INRIA - Institut national de recherche en informatique et en automatique",
@@ -881,7 +2061,9 @@
    "etpt_2026": {
     "sous_plafond": 1793.0,
     "hors_plafond": 1625.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANDRA - Agence nationale pour la gestion des déchets radioactifs",
@@ -904,7 +2086,9 @@
    "etpt_2026": {
     "sous_plafond": 260.0,
     "hors_plafond": 611.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "OFII - Office français de l'immigration et de l'intégration",
@@ -927,7 +2111,9 @@
    "etpt_2026": {
     "sous_plafond": 1195.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ONERA - Office national d'études et de recherches aérospatiales",
@@ -950,7 +2136,9 @@
    "etpt_2026": {
     "sous_plafond": 1815.0,
     "hors_plafond": 295.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CEREMA - Centre d'études et d'expertise sur les risques, l'environnement, la mobilité et l'aménagement",
@@ -973,7 +2161,9 @@
    "etpt_2026": {
     "sous_plafond": 2470.0,
     "hors_plafond": 140.0
-   }
+   },
+   "fonction": 5,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANTS - Agence nationale des titres sécurisés",
@@ -996,7 +2186,9 @@
    "etpt_2026": {
     "sous_plafond": 163.0,
     "hors_plafond": 8.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IRD - Institut de recherche pour le développement",
@@ -1019,7 +2211,9 @@
    "etpt_2026": {
     "sous_plafond": 2120.0,
     "hors_plafond": 452.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IFREMER - Institut français de recherche pour l'exploitation de la mer",
@@ -1042,7 +2236,9 @@
    "etpt_2026": {
     "sous_plafond": 1363.0,
     "hors_plafond": 278.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IFPEN - IFP Energies Nouvelles",
@@ -1065,7 +2261,9 @@
    "etpt_2026": {
     "sous_plafond": 1666.0,
     "hors_plafond": 100.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée du Louvre",
@@ -1088,7 +2286,9 @@
    "etpt_2026": {
     "sous_plafond": 1975.0,
     "hors_plafond": 45.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "BnF - Bibliothèque nationale de France",
@@ -1111,7 +2311,9 @@
    "etpt_2026": {
     "sous_plafond": 2195.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Opéra national de Paris",
@@ -1134,7 +2336,9 @@
    "etpt_2026": {
     "sous_plafond": 1476.0,
     "hors_plafond": 68.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CIRAD - Centre de coopération internationale en recherche agronomique pour le développement",
@@ -1157,7 +2361,9 @@
    "etpt_2026": {
     "sous_plafond": 1779.0,
     "hors_plafond": 119.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Ecoles d'enseignement supérieur agricole et vétérinaire",
@@ -1180,7 +2386,9 @@
    "etpt_2026": {
     "sous_plafond": 1127.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Pass Culture",
@@ -1203,7 +2411,9 @@
    "etpt_2026": {
     "sous_plafond": 176.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "ANGDM - Agence nationale pour la garantie des droits des mineurs",
@@ -1226,7 +2436,9 @@
    "etpt_2026": {
     "sous_plafond": 110.0,
     "hors_plafond": 2.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "ONaCVG - Office nationale des combattants et victimes de guerre",
@@ -1249,7 +2461,9 @@
    "etpt_2026": {
     "sous_plafond": 779.0,
     "hors_plafond": 26.0
-   }
+   },
+   "fonction": 10,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CMN - Centre des monuments nationaux",
@@ -1272,7 +2486,9 @@
    "etpt_2026": {
     "sous_plafond": 1517.0,
     "hors_plafond": 36.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "Rmn-GP - Réunion des musées nationaux - Grand Palais",
@@ -1295,7 +2511,9 @@
    "etpt_2026": {
     "sous_plafond": 903.0,
     "hors_plafond": 105.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "INRAP - Institut national de recherches archéologiques préventives",
@@ -1318,7 +2536,9 @@
    "etpt_2026": {
     "sous_plafond": 2003.0,
     "hors_plafond": 40.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "X - Ecole polytechnique",
@@ -1341,7 +2561,9 @@
    "etpt_2026": {
     "sous_plafond": 2692.0,
     "hors_plafond": 616.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "BRGM - Bureau de recherches géologiques et minières",
@@ -1364,7 +2586,9 @@
    "etpt_2026": {
     "sous_plafond": 967.0,
     "hors_plafond": 120.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IGN - Institut national de l'information géographique et forestière",
@@ -1387,7 +2611,9 @@
    "etpt_2026": {
     "sous_plafond": 1388.0,
     "hors_plafond": 63.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANSéS - Agence nationale de sécurité sanitaire, de l'alimentation, de l'environnement et du travail",
@@ -1410,7 +2636,9 @@
    "etpt_2026": {
     "sous_plafond": 1317.0,
     "hors_plafond": 141.0
-   }
+   },
+   "fonction": 7,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Universcience",
@@ -1433,7 +2661,9 @@
    "etpt_2026": {
     "sous_plafond": 1014.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INPI - Institut national de la propriété industrielle",
@@ -1456,7 +2686,9 @@
    "etpt_2026": {
     "sous_plafond": 761.0,
     "hors_plafond": 7.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENAC - Ecole nationale de l'aviation civile",
@@ -1479,7 +2711,9 @@
    "etpt_2026": {
     "sous_plafond": 782.0,
     "hors_plafond": 140.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPV - Etablissement public du musée et du domaine national de Versailles",
@@ -1502,7 +2736,9 @@
    "etpt_2026": {
     "sous_plafond": 948.0,
     "hors_plafond": 81.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "EPIDE - Etablissement pour l'insertion dans l'emploi",
@@ -1525,7 +2761,9 @@
    "etpt_2026": {
     "sous_plafond": 1142.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 10,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "ANCT - Agence nationale de la cohésion des territoires",
@@ -1548,7 +2786,9 @@
    "etpt_2026": {
     "sous_plafond": 338.0,
     "hors_plafond": 20.0
-   }
+   },
+   "fonction": 10,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNAC-GP - Centre national d'art et de culture - Georges Pompidou",
@@ -1571,7 +2811,9 @@
    "etpt_2026": {
     "sous_plafond": 945.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANTAI - Agence nationale de traitement automatisé des infractions",
@@ -1594,7 +2836,9 @@
    "etpt_2026": {
     "sous_plafond": 61.0,
     "hors_plafond": 15.0
-   }
+   },
+   "fonction": 3,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INCa - Institut National du Cancer",
@@ -1617,7 +2861,9 @@
    "etpt_2026": {
     "sous_plafond": 132.0,
     "hors_plafond": 30.0
-   }
+   },
+   "fonction": 7,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNM - Centre national de la musique",
@@ -1640,7 +2886,9 @@
    "etpt_2026": {
     "sous_plafond": 121.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPCMPP - Etablissement public de la Cité de la musique - Philharmonie de Paris",
@@ -1663,7 +2911,9 @@
    "etpt_2026": {
     "sous_plafond": 496.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Communautés d'universités et d'établissements",
@@ -1686,7 +2936,9 @@
    "etpt_2026": {
     "sous_plafond": 978.0,
     "hors_plafond": 551.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "OFPRA - Office français de protection des réfugiés et apatrides",
@@ -1709,7 +2961,9 @@
    "etpt_2026": {
     "sous_plafond": 1113.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Réseau Canopé",
@@ -1732,7 +2986,9 @@
    "etpt_2026": {
     "sous_plafond": 1137.0,
     "hors_plafond": 53.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Parcs nationaux",
@@ -1755,7 +3011,9 @@
    "etpt_2026": {
     "sous_plafond": 851.0,
     "hors_plafond": 119.0
-   }
+   },
+   "fonction": 5,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNED - Centre national d'enseignement à distance",
@@ -1778,7 +3036,9 @@
    "etpt_2026": {
     "sous_plafond": 927.0,
     "hors_plafond": 30.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Ecoles d'architecture - Ecoles nationales supérieures d'architecture",
@@ -1801,7 +3061,9 @@
    "etpt_2026": {
     "sous_plafond": 789.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée d'Orsay et musée de l'Orangerie",
@@ -1824,7 +3086,9 @@
    "etpt_2026": {
     "sous_plafond": 669.0,
     "hors_plafond": 28.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "ACMOSS - Agence des Communications Mobiles Opérationnelles de Sécurité et de Secours",
@@ -1847,7 +3111,9 @@
    "etpt_2026": {
     "sous_plafond": 98.0,
     "hors_plafond": 3.0
-   }
+   },
+   "fonction": 3,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "LADOM - L'agence de l'Outre-mer pour la mobilité",
@@ -1870,7 +3136,9 @@
    "etpt_2026": {
     "sous_plafond": 134.0,
     "hors_plafond": 15.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INERIS - Institut national de l'environnement industriel et des risques",
@@ -1893,7 +3161,9 @@
    "etpt_2026": {
     "sous_plafond": 489.0,
     "hors_plafond": 55.0
-   }
+   },
+   "fonction": 5,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ISAE - Institut supérieur de l'aéronautique et de l'espace",
@@ -1916,7 +3186,9 @@
    "etpt_2026": {
     "sous_plafond": 412.0,
     "hors_plafond": 225.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "LNE - Laboratoire national de métrologie et d'essais",
@@ -1939,7 +3211,9 @@
    "etpt_2026": {
     "sous_plafond": 275.0,
     "hors_plafond": 323.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "SHOM - Service hydrographique et océanographique de la marine",
@@ -1962,7 +3236,9 @@
    "etpt_2026": {
     "sous_plafond": 505.0,
     "hors_plafond": 70.0
-   }
+   },
+   "fonction": 2,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENSTA - Ecole nationale supérieure de techniques avancées",
@@ -1985,7 +3261,9 @@
    "etpt_2026": {
     "sous_plafond": 368.0,
     "hors_plafond": 170.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPMQB - Etablissement public du musée du quai Branly",
@@ -2008,7 +3286,9 @@
    "etpt_2026": {
     "sous_plafond": 246.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "G-ISP - Groupe des instituts du service public",
@@ -2031,7 +3311,9 @@
    "etpt_2026": {
     "sous_plafond": 749.0,
     "hors_plafond": 3.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "IFCE - Institut français du cheval et de l'équitation",
@@ -2054,7 +3336,9 @@
    "etpt_2026": {
     "sous_plafond": 590.0,
     "hors_plafond": 11.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Manufactures nationales, Mobilier-Sèvres",
@@ -2077,7 +3361,9 @@
    "etpt_2026": {
     "sous_plafond": 591.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "Atout-France",
@@ -2100,7 +3386,9 @@
    "etpt_2026": {
     "sous_plafond": 215.0,
     "hors_plafond": 15.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "ENPC - Ecole nationale des Ponts et Chaussées",
@@ -2123,7 +3411,9 @@
    "etpt_2026": {
     "sous_plafond": 307.0,
     "hors_plafond": 182.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPPGHV - Etablissement public du parc et de la grande halle de la Villette",
@@ -2146,7 +3436,9 @@
    "etpt_2026": {
     "sous_plafond": 215.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENM - Ecole nationale de la magistrature",
@@ -2169,7 +3461,9 @@
    "etpt_2026": {
     "sous_plafond": 283.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INSP - Institut national du service public",
@@ -2192,7 +3486,9 @@
    "etpt_2026": {
     "sous_plafond": 442.0,
     "hors_plafond": 15.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANFr - Agence nationale des fréquences",
@@ -2215,7 +3511,9 @@
    "etpt_2026": {
     "sous_plafond": 287.0,
     "hors_plafond": 5.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Comédie Française",
@@ -2238,7 +3536,9 @@
    "etpt_2026": {
     "sous_plafond": 397.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INSEP - Institut national du sport, de l'expertise et de la performance",
@@ -2261,7 +3561,9 @@
    "etpt_2026": {
     "sous_plafond": 276.0,
     "hors_plafond": 15.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CELRL - Conservatoire de l'espace littoral et des rivages lacustres",
@@ -2284,7 +3586,9 @@
    "etpt_2026": {
     "sous_plafond": 178.0,
     "hors_plafond": 28.0
-   }
+   },
+   "fonction": 5,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "SOLIDEO Alpes 2030",
@@ -2307,7 +3611,9 @@
    "etpt_2026": {
     "sous_plafond": 62.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "CNPF - Centre national de la propriété forestière",
@@ -2330,7 +3636,9 @@
    "etpt_2026": {
     "sous_plafond": 374.0,
     "hors_plafond": 97.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "INI - Institution nationale des Invalides",
@@ -2353,7 +3661,9 @@
    "etpt_2026": {
     "sous_plafond": 410.0,
     "hors_plafond": 9.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "Musée des arts décoratifs",
@@ -2376,7 +3686,9 @@
    "etpt_2026": {
     "sous_plafond": 262.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "Ecole navale",
@@ -2399,7 +3711,9 @@
    "etpt_2026": {
     "sous_plafond": 372.0,
     "hors_plafond": 40.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "FEI – France éducation international",
@@ -2422,7 +3736,9 @@
    "etpt_2026": {
     "sous_plafond": 251.0,
     "hors_plafond": 30.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "attribuée à la main"
   },
   {
    "nom": "ENAP - Ecole nationale de l'administration pénitentiaire",
@@ -2445,7 +3761,9 @@
    "etpt_2026": {
     "sous_plafond": 275.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Groupe ENSAE-ENSAI - Groupe des écoles nationales d'économie et statistique",
@@ -2468,7 +3786,9 @@
    "etpt_2026": {
     "sous_plafond": 195.0,
     "hors_plafond": 62.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNSMD Paris - Conservatoire national supérieur de musique et de danse de Paris",
@@ -2491,7 +3811,9 @@
    "etpt_2026": {
     "sous_plafond": 349.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Grande Chancellerie de la Légion d'Honneur",
@@ -2514,7 +3836,9 @@
    "etpt_2026": {
     "sous_plafond": 360.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IPP - Institut Polytechnique de Paris",
@@ -2537,7 +3861,9 @@
    "etpt_2026": {
     "sous_plafond": 34.0,
     "hors_plafond": 71.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "MuCEM - Musée des civilisations de l'Europe et de la Méditerranée",
@@ -2560,7 +3886,9 @@
    "etpt_2026": {
     "sous_plafond": 63.0,
     "hors_plafond": 20.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENSPolice - Ecole nationale supérieure de la police",
@@ -2583,7 +3911,9 @@
    "etpt_2026": {
     "sous_plafond": 290.0,
     "hors_plafond": 8.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANACT - Agence nationale pour l'amélioration des conditions de travail",
@@ -2606,7 +3936,9 @@
    "etpt_2026": {
     "sous_plafond": 265.0,
     "hors_plafond": 25.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ONISEP - Office national d'information sur les enseignements et les professions",
@@ -2629,7 +3961,9 @@
    "etpt_2026": {
     "sous_plafond": 296.0,
     "hors_plafond": 30.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Ecole de l'air et de l'espace",
@@ -2652,7 +3986,9 @@
    "etpt_2026": {
     "sous_plafond": 300.0,
     "hors_plafond": 19.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENSM - Ecole nationale supérieure maritime",
@@ -2675,7 +4011,9 @@
    "etpt_2026": {
     "sous_plafond": 239.0,
     "hors_plafond": 10.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Cinémathèque française",
@@ -2698,7 +4036,9 @@
    "etpt_2026": {
     "sous_plafond": 212.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée de l'armée",
@@ -2721,7 +4061,9 @@
    "etpt_2026": {
     "sous_plafond": 168.0,
     "hors_plafond": 10.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENTPE - Ecole nationale des travaux publics de l'Etat",
@@ -2744,7 +4086,9 @@
    "etpt_2026": {
     "sous_plafond": 181.0,
     "hors_plafond": 42.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Institut Français",
@@ -2767,7 +4111,9 @@
    "etpt_2026": {
     "sous_plafond": 153.0,
     "hors_plafond": 19.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNL - Centre national du livre",
@@ -2790,7 +4136,9 @@
    "etpt_2026": {
     "sous_plafond": 63.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "AGRASC - Agence de gestion et de recouvrement des avoirs saisis et confisqués",
@@ -2813,7 +4161,9 @@
    "etpt_2026": {
     "sous_plafond": 69.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 3,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INED - Institut national d'études démographiques",
@@ -2836,7 +4186,9 @@
    "etpt_2026": {
     "sous_plafond": 201.0,
     "hors_plafond": 66.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ECPAD - Etablissement de communication et de production audiovisuelle de la défense",
@@ -2859,7 +4211,9 @@
    "etpt_2026": {
     "sous_plafond": 257.0,
     "hors_plafond": 6.0
-   }
+   },
+   "fonction": 2,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Ecoles nationales des sports",
@@ -2882,7 +4236,9 @@
    "etpt_2026": {
     "sous_plafond": 193.0,
     "hors_plafond": 6.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CAPA - Cité de l'architecture et du patrimoine",
@@ -2905,7 +4261,9 @@
    "etpt_2026": {
     "sous_plafond": 135.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée national de la marine",
@@ -2928,7 +4286,9 @@
    "etpt_2026": {
     "sous_plafond": 120.0,
     "hors_plafond": 12.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INAO - Institut national de l'origine et de la qualité",
@@ -2951,7 +4311,9 @@
    "etpt_2026": {
     "sous_plafond": 228.0,
     "hors_plafond": 7.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CAMPUS France",
@@ -2974,7 +4336,9 @@
    "etpt_2026": {
     "sous_plafond": 233.0,
     "hors_plafond": 25.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPMSM - Etablissement public du Mont-Saint-Michel",
@@ -2997,7 +4361,9 @@
    "etpt_2026": {
     "sous_plafond": 16.0,
     "hors_plafond": 3.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IPEV - Institut polaire français Paul-Emile Victor",
@@ -3020,7 +4386,9 @@
    "etpt_2026": {
     "sous_plafond": 53.0,
     "hors_plafond": 15.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Opéra comique",
@@ -3043,7 +4411,9 @@
    "etpt_2026": {
     "sous_plafond": 93.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "GIP - BIO - Agence française pour le développement et la promotion de l'agriculture biologique",
@@ -3066,7 +4436,9 @@
    "etpt_2026": {
     "sous_plafond": 19.0,
     "hors_plafond": 4.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENSAD - Ecole nationale supérieure des arts décoratifs",
@@ -3089,7 +4461,9 @@
    "etpt_2026": {
     "sous_plafond": 152.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANCOLS - Agence nationale de contrôle du logement social",
@@ -3112,7 +4486,9 @@
    "etpt_2026": {
     "sous_plafond": 133.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 10,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNAPS - Conseil national des activités privées de sécurité",
@@ -3135,7 +4511,9 @@
    "etpt_2026": {
     "sous_plafond": 217.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 3,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Chaillot – Théâtre national de la Danse",
@@ -3158,7 +4536,9 @@
    "etpt_2026": {
     "sous_plafond": 136.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ANSC - Agence nationale du numérique de la sécurité civile",
@@ -3181,7 +4561,9 @@
    "etpt_2026": {
     "sous_plafond": 23.0,
     "hors_plafond": 5.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Ecoles d'art en Région",
@@ -3204,7 +4586,9 @@
    "etpt_2026": {
     "sous_plafond": 105.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "APIJ - Agence publique pour l'immobilier de la Justice",
@@ -3227,7 +4611,9 @@
    "etpt_2026": {
     "sous_plafond": 164.0,
     "hors_plafond": 5.0
-   }
+   },
+   "fonction": 3,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "TNO - Théâtre national de l'Odéon",
@@ -3250,7 +4636,9 @@
    "etpt_2026": {
     "sous_plafond": 130.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée de l'air et de l'espace",
@@ -3273,7 +4661,9 @@
    "etpt_2026": {
     "sous_plafond": 104.0,
     "hors_plafond": 7.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNSMD Lyon - Conservatoire national supérieur de musique et de danse de Lyon",
@@ -3296,7 +4686,9 @@
    "etpt_2026": {
     "sous_plafond": 206.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée Picasso",
@@ -3319,7 +4711,9 @@
    "etpt_2026": {
     "sous_plafond": 45.0,
     "hors_plafond": 22.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPSF - Etablissement public de sécurité ferroviaire",
@@ -3342,7 +4736,9 @@
    "etpt_2026": {
     "sous_plafond": 106.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENSCI - Ecole nationale supérieure de création industrielle",
@@ -3365,7 +4761,9 @@
    "etpt_2026": {
     "sous_plafond": 68.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPPD - Etablissement public du palais de la porte Dorée",
@@ -3388,7 +4786,9 @@
    "etpt_2026": {
     "sous_plafond": 75.0,
     "hors_plafond": 4.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENSMIS - Ecole nationale supérieure des métiers de l'image et du son",
@@ -3411,7 +4811,9 @@
    "etpt_2026": {
     "sous_plafond": 69.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "TNS - Théâtre national de Strasbourg",
@@ -3434,7 +4836,9 @@
    "etpt_2026": {
     "sous_plafond": 98.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Génopole",
@@ -3457,7 +4861,9 @@
    "etpt_2026": {
     "sous_plafond": 50.0,
     "hors_plafond": 6.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "INTEFP - Institut national du travail, de l'emploi et de la formation professionnelle",
@@ -3480,7 +4886,9 @@
    "etpt_2026": {
     "sous_plafond": 91.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNAP - Centre national des arts plastiques",
@@ -3503,7 +4911,9 @@
    "etpt_2026": {
     "sous_plafond": 21.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "OPPIC - Opérateur du patrimoine et des projets immobiliers de la Culture",
@@ -3526,7 +4936,9 @@
    "etpt_2026": {
     "sous_plafond": 136.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "BPI - Bibliothèque publique d'information",
@@ -3549,7 +4961,9 @@
    "etpt_2026": {
     "sous_plafond": 60.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ENSBA - Ecole nationale supérieure des beaux-arts",
@@ -3572,7 +4986,9 @@
    "etpt_2026": {
     "sous_plafond": 111.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "TNC - Théâtre national de la Colline",
@@ -3595,7 +5011,9 @@
    "etpt_2026": {
     "sous_plafond": 95.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée Guimet",
@@ -3618,7 +5036,9 @@
    "etpt_2026": {
     "sous_plafond": 50.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "ODEADOM - Office de développement de l'économie agricole d'Outre-mer",
@@ -3641,7 +5061,9 @@
    "etpt_2026": {
     "sous_plafond": 40.0,
     "hors_plafond": 1.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CND - Centre national de la danse",
@@ -3664,7 +5086,9 @@
    "etpt_2026": {
     "sous_plafond": 98.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IHEDN - Institut des hautes études de Défense nationale",
@@ -3687,7 +5111,9 @@
    "etpt_2026": {
     "sous_plafond": 66.0,
     "hors_plafond": 8.0
-   }
+   },
+   "fonction": 2,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INP - Institut national du patrimoine",
@@ -3710,7 +5136,9 @@
    "etpt_2026": {
     "sous_plafond": 76.0,
     "hors_plafond": 1.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "EPRNDP - Etablissement public chargé de la conservation et de la restauration de la cathédrale Notre-Dame de Paris",
@@ -3733,7 +5161,9 @@
    "etpt_2026": {
     "sous_plafond": 31.0,
     "hors_plafond": 3.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Etablissement public du château de Fontainebleau",
@@ -3756,7 +5186,9 @@
    "etpt_2026": {
     "sous_plafond": 8.0,
     "hors_plafond": 4.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CEREQ - Centre d'Etudes et de Recherches sur les Qualifications",
@@ -3779,7 +5211,9 @@
    "etpt_2026": {
     "sous_plafond": 96.0,
     "hors_plafond": 6.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "AFR - Académie de France à Rome",
@@ -3802,7 +5236,9 @@
    "etpt_2026": {
     "sous_plafond": 47.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "Ecole du Louvre",
@@ -3825,7 +5261,9 @@
    "etpt_2026": {
     "sous_plafond": 32.0,
     "hors_plafond": 9.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Associations de coordination technique agricole et des industries agroalimentaires",
@@ -3848,7 +5286,9 @@
    "etpt_2026": {
     "sous_plafond": 0.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 4,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "OFDT - Observatoire Français des Drogues et des Tendances addictives",
@@ -3871,7 +5311,9 @@
    "etpt_2026": {
     "sous_plafond": 30.0,
     "hors_plafond": 5.0
-   }
+   },
+   "fonction": 7,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNSAD - Conservatoire national supérieur d'art dramatique",
@@ -3894,7 +5336,9 @@
    "etpt_2026": {
     "sous_plafond": 41.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "GEODERIS",
@@ -3917,7 +5361,9 @@
    "etpt_2026": {
     "sous_plafond": 0.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "GIP Les entreprises s’engagent",
@@ -3940,7 +5386,9 @@
    "etpt_2026": {
     "sous_plafond": 11.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "GIP Plateforme de l’inclusion",
@@ -3963,7 +5411,9 @@
    "etpt_2026": {
     "sous_plafond": 35.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "MNS - Musée national du sport",
@@ -3986,7 +5436,9 @@
    "etpt_2026": {
     "sous_plafond": 23.0,
     "hors_plafond": 6.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "CNAC - Centre national des arts du cirque",
@@ -4009,7 +5461,9 @@
    "etpt_2026": {
     "sous_plafond": 37.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Ordre de la Libération - Conseil National des communes « Compagnons de la libération »",
@@ -4032,7 +5486,9 @@
    "etpt_2026": {
     "sous_plafond": 16.0,
     "hors_plafond": 1.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "INFOMA - Institut national de formation des personnels du ministère de l'agriculture",
@@ -4055,7 +5511,9 @@
    "etpt_2026": {
     "sous_plafond": 5.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 9,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Etablissement public du Marais poitevin",
@@ -4078,7 +5536,9 @@
    "etpt_2026": {
     "sous_plafond": 8.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": null,
+   "fonction_source": null
   },
   {
    "nom": "Académie des technologies",
@@ -4101,7 +5561,9 @@
    "etpt_2026": {
     "sous_plafond": 9.0,
     "hors_plafond": 0.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "Musée Henner-Moreau",
@@ -4124,7 +5586,9 @@
    "etpt_2026": {
     "sous_plafond": 7.0,
     "hors_plafond": 2.0
-   }
+   },
+   "fonction": 8,
+   "fonction_source": "liste Insee"
   },
   {
    "nom": "IRB – Institut Robert Badinter",
@@ -4147,7 +5611,9 @@
    "etpt_2026": {
     "sous_plafond": 5.0,
     "hors_plafond": 5.0
-   }
+   },
+   "fonction": 1,
+   "fonction_source": "liste Insee"
   }
  ]
 }

@@ -142,6 +142,12 @@
   "octets": 55052,
   "sha256": "61c0877784e15906f44df49a99c8ba90bea9744da8b00a49cabbb61cdc63b912"
  },
+ "insee/liste-odac-sd2024.pdf": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8988934/Liste_ODAC_SD2024.pdf",
+  "date": "2026-12-15",
+  "octets": 351493,
+  "sha256": "117882a91ed79e8e2ff5525cb4677de281baa03107dd27192aa5f64753a41028"
+ },
  "ircom/ircom-2025-revenus-2024.zip": {
   "url": "https://static.data.gouv.fr/resources/limpot-sur-le-revenu-par-collectivite-territoriale-ircom/20260526-131537/ircom-2025-revenus-2024.zip",
   "date": "2026-12-14",
