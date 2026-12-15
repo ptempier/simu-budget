@@ -146,7 +146,7 @@ On la laisse de côté. Seule exception, peu coûteuse : la largeur fixe des axe
 2. **Imputer les revenus** à partir des distributions publiées :
    - salaires par âge, sexe, quotité et catégorie (Insee) ;
    - pensions (DREES) ;
-   - loyers par zone et par parc (SDES / enquête logement, à vérifier) ;
+   - ~~loyers par zone et par parc~~ (fait le 15/12/2026) ;
    - revenus du patrimoine (tables DGFiP par tranche de RFR) ;
    - AAH (effectifs DREES).
 3. **Caler sur plus de marges** : IR et foyers par tranche de RFR (IRCOM, déjà dans le dépôt), données ouvertes CNAF.
@@ -261,8 +261,21 @@ On la laisse de côté. Seule exception, peu coûteuse : la largeur fixe des axe
     - ASF +60 % : part des parents isolés qui perçoivent une pension alimentaire, une hypothèse ;
     - foyers à la prime d'activité −34 %.
   - Déciles de niveau de vie 10 à 15 % sous l'Insee : il manque les revenus du patrimoine.
+  - ~~Loyers par zone et par parc~~ fait le 15/12/2026 (`scripts/loyers.py`, service `loyers`) : surface, pièces et type du
+    logement recensé × loyer au m² du département (RPLS 2025 ; carte des loyers 2025 pour la géographie du privé, niveau calé sur
+    le compte du logement 2024 : 95,1 Md€ de loyers réels, 7,88 M de logements libres). Loyer moyen 718 €/mois (privé),
+    434 € (social). Lien faible au revenu (corrélation 0,3, dispersion 0,3 : hypothèses ; la DREES, fiche 13 des minima
+    sociaux, montre que les ménages modestes ne paient pas des loyers beaucoup plus bas). Contrôle exporté : loyers / revenus
+    par parc et quartile contre l'Insee (Insee Première n° 2128) : privé 58 / 30 / 23 / 14,5 % contre 40 / 23,6 / 19,4 / 13,6,
+    social 34 / 17,6 / 13,6 / 8,9 contre 27,4 / 16,9 / 13,5 / 11,2. L'excès vient des revenus imputés (niveaux de vie 10 à
+    17 % sous l'Insee), pas des loyers. Aides au logement avant calage 11,4 Md€ (13,0 avant ; cible 15,6). Plafond des aides à
+    90 % du loyer (RN) : 0,21 Md€ au lieu de 0,03. Locataires du privé dont le loyer dépasse le revenu disponible : 0,75 M.
+  - **Revenus des indépendants par catégorie sociale** (révélé par les loyers) : une seule loi log-normale pour tous ; un
+    professionnel libéral de 23 ans (CS 31) dans un meublé de 90 m² des Hauts-de-Seine tire 130 €/mois. Imputer par CS ou par
+    secteur (Insee, revenus des non-salariés), et plus largement lier les revenus imputés au logement recensé.
+  - **Précalcul sur plusieurs cœurs** : un seul cœur pour 12 disponibles ; les 8 lots de 2 500 ménages sont indépendants (pool de
+    3-4 processus, mesurer la mémoire : un TaxBenefitSystem par processus).
   - Imputer :
-    - les loyers par zone et par parc ;
     - les revenus du patrimoine ;
     - l'AAH.
   - Caler sur l'IRCOM (foyers et IR par tranche de RFR).

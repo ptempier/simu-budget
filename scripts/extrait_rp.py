@@ -19,7 +19,7 @@ import pyarrow.parquet as pq
 
 GRAINE = 20211231
 COLONNES = ["REGION", "DEPT", "NUMMR", "IPONDI", "CATPC", "LPRM", "AGEREV", "SEXE", "TACT", "STAT", "EMPL", "TP",
-            "NA38", "CS1", "CS2", "STOCD", "HLML", "INPER", "COUPLE"]
+            "NA38", "CS1", "CS2", "STOCD", "HLML", "INPER", "COUPLE", "SURF", "NBPI", "TYPL"]
 
 
 def lire(chemin: str):

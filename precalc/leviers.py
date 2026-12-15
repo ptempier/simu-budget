@@ -349,3 +349,31 @@ def menages_detail(pop, res: dict, poids: np.ndarray, dec: np.ndarray, niveau_vi
         },
         "sources": [source_rp, {"titre": "OpenFisca-France, législation 2025 : prestations, impôt sur le revenu et revenu disponible de chaque ménage", "url": "https://github.com/openfisca/openfisca-france"}],
     }
+
+
+def controle_loyers(pop, res: dict, poids: np.ndarray, uc: np.ndarray, cibles: dict) -> dict:
+    """Loyers rapportés aux revenus des locataires, par parc et quartile de revenu par UC (rapport des sommes), comparés à
+    l'Insee (Insee Première n° 2128, enquête Logement 2023-2024). Revenu Insee ≈ revenu disponible hors aides au logement
+    × le rapport publié entre les deux (tableau complémentaire 6). Diagnostic : rien n'est calé dessus, sauf le niveau
+    d'ensemble du privé (coefficient prive_en_place_hors_charges de population.py)."""
+    loyer = pop.loyer * 12
+    rev = res["revenu_disponible"] - res["aide_logement"]
+    rang = rev / uc
+    # Champ Insee : hors ménages dont la personne de référence est étudiante, hors revenus négatifs ou nuls.
+    premier = np.r_[True, pop.menage[1:] != pop.menage[:-1]]
+    champ = (pop.activite[premier] != "etudiant") & (rev > 0)
+    o = np.argsort(rang[champ]); cw = np.cumsum(poids[champ][o]) / poids[champ].sum()
+    bornes = [rang[champ][o][np.searchsorted(cw, q)] for q in (0.25, 0.5, 0.75)]
+    quart = np.searchsorted(bornes, rang, side="right")
+    out = {}
+    for parc, st in (("social", ["locataire_hlm"]), ("prive", ["locataire_vide", "locataire_meuble"])):
+        m = np.isin(pop.statut_logement, st) & champ
+        r = np.array(cibles["revenuSurRevenuDisponible"][parc])[quart] * rev
+        par_q = [round(float(100 * (poids * loyer)[m & (quart == q)].sum() / (poids * r)[m & (quart == q)].sum()), 1) for q in range(4)]
+        ens = round(float(100 * (poids * loyer)[m].sum() / (poids * r)[m].sum()), 1)
+        au_dela = round(float(poids[m & (loyer > res["revenu_disponible"])].sum() / poids[m].sum()), 3)
+        moyen = round(float((poids * loyer)[m].sum() / poids[m].sum() / 12))
+        out[parc] = {"parQuartile": par_q, "ensemble": ens, "cibleParQuartile": cibles["loyersSurRevenus"][parc],
+                     "cibleEnsemble": cibles["loyersSurRevenusEnsemble"][parc], "partLoyerSuperieurAuRevenu": au_dela,
+                     "loyerMoyenMensuel": moyen}
+    return out

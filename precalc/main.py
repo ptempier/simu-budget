@@ -3,12 +3,12 @@
 Usage : python main.py [n_menages]   (défaut 20 000, plafond : 20 000 pour ménager la mémoire)
 """
 from __future__ import annotations
-import datetime, pathlib, sys, time
+import datetime, json, pathlib, sys, time
 import numpy as np
 import population as P
 from calage import BORNES, caler
 from export import ecrire
-from leviers import aides_logement_loyer, csg_pensions, deciles, description_deciles, foyers_ir, plafond_aides, smic, smic_budget, intervalles_bootstrap, menages_detail, unites_consommation
+from leviers import aides_logement_loyer, controle_loyers, csg_pensions, deciles, description_deciles, foyers_ir, plafond_aides, smic, smic_budget, intervalles_bootstrap, menages_detail, unites_consommation
 from openfisca_run import VARIABLES, VARIABLES_EMPLOI, VARIABLES_FISCALES, Cache, calculer, version_openfisca
 
 MAX_MENAGES = 20_000
@@ -137,6 +137,10 @@ def main():
     lev_al = aides_logement_loyer(res, poids, pop.loyer, dec)
     i90 = lev_al["taux"].index(0.9)
     print(f"  aides au logement ≤ 90 % du loyer : {lev_al['economie'][i90]:.2f} Md€, {lev_al['foyersTouches'][i90]:.2f} M foyers (assiette {lev_al['assiette']:.1f} Md€)")
+    ctrl_loyers = controle_loyers(pop, res, poids, uc, json.loads(P.FICHIER_LOYERS.read_text(encoding="utf-8"))["cibles"])
+    for parc, c in ctrl_loyers.items():
+        print(f"  loyers / revenus, parc {parc} : quartiles {c['parQuartile']} (Insee {c['cibleParQuartile']}), ensemble {c['ensemble']} "
+              f"(Insee {c['cibleEnsemble']}) ; loyer moyen {c['loyerMoyenMensuel']} €/mois ; loyer > revenu disponible : {c['partLoyerSuperieurAuRevenu']:.1%}")
 
     # Hausse du SMIC : population recalculée par OpenFisca pour chaque hausse (cache), mêmes tirages de non-recours.
     cache = Cache("/cache/openfisca.sqlite")
@@ -188,7 +192,7 @@ def main():
     lev["intervalles"] = intervalles_bootstrap(res, poids, pop, budgets)
     for k, v in lev["intervalles"].items():
         print(f"  IC 90 % {k:42s} {v['valeur']:8.2f}  [{v['bas']:.2f} ; {v['haut']:.2f}]")
-    lev["controleHorsCalage"] = {"prestationsFamilialesModelisees": round(pf, 2), "prestationsFamilialesDrees": 34.142}
+    lev["controleHorsCalage"] = {"prestationsFamilialesModelisees": round(pf, 2), "prestationsFamilialesDrees": 34.142, "loyers": ctrl_loyers}
     meta = {
         "genere": datetime.date.today().isoformat(),
         "openfisca": version_openfisca(), "annee": P.ANNEE,

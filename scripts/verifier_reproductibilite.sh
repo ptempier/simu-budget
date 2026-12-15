@@ -43,6 +43,7 @@ etape "Calage de la micro-simulation IR"
 $DC --profile test run --rm test sh -c "npm install --no-audit --no-fund --silent && npm run calage"
 
 etape "Précalcul OpenFisca (cache : quelques secondes si rien n'a changé, ≈ 10 min sinon)"
+$DC --profile tools run --rm loyers
 $DC --profile tools run --rm precalc
 
 etape "Comparaison avec les fichiers versionnés"

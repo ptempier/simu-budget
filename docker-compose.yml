@@ -137,6 +137,19 @@ services:
       - ./sources:/sources
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/depenses_publiques.py"]
 
+  # ── Loyers au m² par département (RPLS, Carte des loyers) et cibles Insee : precalc/donnees/loyers.json ──
+  loyers:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 512m
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./precalc/donnees:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/loyers.py"]
+
   # ── Opérateurs de l'État (PLF 2027, data.economie.gouv.fr) : src/data/depenses/operateurs-2026.json ──
   operateurs-etat:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }

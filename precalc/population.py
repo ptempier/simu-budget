@@ -19,6 +19,7 @@ import numpy as np
 
 ANNEE = 2025
 FICHIER_RP = pathlib.Path(__file__).parent / "donnees" / "rp2021_menages.csv.gz"
+FICHIER_LOYERS = pathlib.Path(__file__).parent / "donnees" / "loyers.json"   # scripts/loyers.py (service loyers)
 SOURCE_RP = {"titre": "Insee, recensement de la population 2021, fichier détail « Individus localisés à la région » (ménages tirés au sort, voir scripts/extrait_rp.py)",
              "url": "https://www.insee.fr/fr/statistiques/8205946"}
 
@@ -66,7 +67,17 @@ HYP = {
     "part_public": {"OZ": 0.95, "PZ": 0.80, "QA": 0.70, "QB": 0.30},
     "chomage_indemnise": 0.5, "chomage_mensuel": [700.0, 2200.0],
     "revalorisation_pensions_2023_2025": 1.06,   # revalorisations de fin 2023 à 2025, base et complémentaires confondues (à vérifier)
-    "loyer_hlm": 430.0, "loyer_prive": 720.0,
+    # Loyers (voir loyers_menages) : surface tirée uniformément dans la tranche du recensement (bornes extrêmes : hypothèses),
+    # loyer au m² du département (RPLS pour le social ; Carte des loyers pour le privé : loyers d'annonce charges comprises,
+    # dont seule la géographie est gardée), dispersion log-normale liée au rang de revenu du ménage. Niveau du privé : calé sur
+    # le compte du logement (loyers réels des locataires moins ceux du social, par logement loué du secteur libre), qui ne
+    # dépend pas des revenus imputés. Corrélation et dispersion (grille du 15/12/2026, hypothèses) : un lien faible, car la
+    # DREES (Minima sociaux, édition 2024, fiche 13) montre que les ménages modestes ne paient pas des loyers beaucoup plus
+    # bas (« les écarts de revenus contribuent le plus aux différences de taux d'efforts bruts ») ; un lien fort (0,7)
+    # reproduisait les taux d'effort de l'Insee mais donnait des loyers trop bas aux ménages pauvres (aides au logement
+    # avant calage 10,5 Md€, aide > 90 % du loyer pour 1,25 M de foyers).
+    "surface_tranches": [[14, 30], [30, 40], [40, 60], [60, 80], [80, 100], [100, 120], [120, 170]],
+    "sigma_loyer": 0.3, "correlation_loyer_revenu": 0.3,
     # Zone APL : Paris et petite couronne en zone 1 ; grande couronne en zone 1 avec cette probabilité, sinon zone 2 ;
     # ailleurs, zone 2 avec cette probabilité, sinon zone 3 (communes de plus ou moins 100 000 habitants : non fourni par le RP).
     "zone1_grande_couronne": 0.75, "zone2_province": 0.42,
@@ -143,7 +154,7 @@ PERSONNES = ["menage", "foyer", "role", "age", "sexe", "activite", "salaire_brut
 
 
 def version(n: int) -> str:
-    code = pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes()
+    code = pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes() + FICHIER_LOYERS.read_bytes()
     h = hashlib.sha256(code + json.dumps([n, GRAINE, HYP, MENAGES_INSEE_2023, QUANTILES_SALAIRE_NET_2023, SALAIRES_CS_2023,
                                           STATUT_OCCUPATION_2023, PENSION_TOTALE_2023, DISTRIBUTION_PENSIONS_2020], sort_keys=True).encode())
     return h.hexdigest()[:12]
@@ -201,6 +212,43 @@ def sigmas_pensions() -> dict[str, float]:
     return out
 
 
+def _par_menage(x: np.ndarray, menage: np.ndarray, ref: np.ndarray, n: int) -> np.ndarray:
+    out = np.empty(n, dtype=object); out[menage[ref]] = x[ref]
+    return out
+
+
+def loyers_menages(statut, dep, surf, nbpi, typl, revenu_uc, alea) -> np.ndarray:
+    """Loyer mensuel hors charges de chaque ménage locataire : surface du logement (tranche du recensement) × loyer au m²
+    de son département et de son parc, × une dispersion log-normale dont une part suit le rang de revenu par UC."""
+    L = json.loads(FICHIER_LOYERS.read_text(encoding="utf-8"))
+    rng = np.random.default_rng(GRAINE + 1)
+    n = len(statut)
+    tr = np.array(HYP["surface_tranches"], float)
+    k = np.clip(np.array([int(s) if str(s).isdigit() else 3 for s in surf]) - 1, 0, len(tr) - 1)
+    surface = tr[k, 0] + (tr[k, 1] - tr[k, 0]) * rng.random(n)
+    pieces = np.array([int(x) if str(x).isdigit() else 3 for x in nbpi])
+    nat = lambda d: float(np.mean(list(d.values())))
+    social = np.array([L["social"].get(str(d), nat(L["social"])) for d in dep])
+    cle = np.where(typl == "1", "maison", np.where(pieces <= 2, "app12", "app3"))
+    prive = np.array([L["prive"][c].get(str(d), nat(L["prive"][c])) for c, d in zip(cle, dep)])
+    m2 = np.where(statut == "locataire_hlm", social, prive)
+    # Rang de revenu (0-1) → score normal, mêlé à l'aléa : corrélation ρ entre la dispersion et le revenu.
+    from statistics import NormalDist
+    rang = (np.argsort(np.argsort(revenu_uc)) + 0.5) / n
+    z = np.array([NormalDist().inv_cdf(r) for r in rang])
+    rho = HYP["correlation_loyer_revenu"]
+    s = HYP["sigma_loyer"]
+    e = rho * z + np.sqrt(1 - rho * rho) * alea
+    loyer = surface * m2 * np.exp(s * e - s * s / 2)
+    # Niveau du privé : loyer moyen par logement libre = (loyers réels − loyers du social) / logements libres, porté en 2025.
+    C = L["cibles"]["compteLogement"]
+    hlm, libre = statut == "locataire_hlm", np.isin(statut, ["locataire_vide", "locataire_meuble"])
+    social_total = loyer[hlm].mean() * 12 * C["logementsSociauxMilliers"] * 1e3
+    cible = (C["loyersReelsMd"] * 1e9 - social_total) / (C["logementsLibresMilliers"] * 1e3 * 12) * (1 + C["hausseLoyersLibres2024"])
+    loyer = np.where(libre, loyer * cible / loyer[libre].mean(), loyer)
+    return np.where(hlm | libre, loyer, 0.0)
+
+
 def generer(n: int) -> Population:
     rng = np.random.default_rng(GRAINE)
     d = lire_rp(n)
@@ -230,6 +278,7 @@ def generer(n: int) -> Population:
     tp, na38, cs1 = d["TP"][ordre], d["NA38"][ordre], d["CS1"][ordre]
     region, dept = d["REGION"][ordre], d["DEPT"][ordre]
     stocd, noyau = d["STOCD"][ordre], noyau[ordre]
+    surf, nbpi, typl = d["SURF"][ordre], d["NBPI"][ordre], d["TYPL"][ordre]
 
     # ── Type de ménage (définition Insee : enfants de tout âge) et mineurs du noyau.
     ref = lprm == "1"
@@ -297,9 +346,12 @@ def generer(n: int) -> Population:
     st_m = np.full(n, "loge_gratuitement", dtype=object)
     st_rp = {"10": "proprietaire", "21": "locataire_vide", "22": "locataire_hlm", "23": "locataire_meuble", "30": "loge_gratuitement"}
     st_m[menage[ref]] = [st_rp.get(x, "loge_gratuitement") for x in stocd[ref]]
-    base = np.where(st_m == "locataire_hlm", HYP["loyer_hlm"], HYP["loyer_prive"])
-    loyer_m = np.where(np.isin(st_m, ["proprietaire", "loge_gratuitement"]), 0.0, base * (0.8 + 0.12 * taille) * rng.lognormal(0, 0.2, n))
     dep_m = np.empty(n, dtype=object); dep_m[menage[ref]] = dept[ref]
+    alea = np.log(rng.lognormal(0, 1, n))    # même place dans le flux aléatoire que l'ancien tirage du loyer
+    rev_m = np.bincount(menage, weights=sal + cho + ret + rev_ind / 12, minlength=n)
+    uc_m = 1 + 0.5 * np.maximum(taille - mineurs - 1, 0) + 0.3 * mineurs
+    loyer_m = loyers_menages(st_m, dep_m, _par_menage(surf, menage, ref, n), _par_menage(nbpi, menage, ref, n),
+                             _par_menage(typl, menage, ref, n), rev_m / uc_m, alea)
     reg_m = np.empty(n, dtype=object); reg_m[menage[ref]] = region[ref]
     u = rng.random(n)
     zone_m = np.where(np.isin(dep_m, ["75", "92", "93", "94"]), "zone_1",

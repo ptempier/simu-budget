@@ -214,6 +214,48 @@
   "octets": 18181698,
   "sha256": "3df14c80f69afb76a8c6d1f13cd2fb9e861ba9e162bc1e516c6fb2ed77338b00"
  },
+ "loyers/carte-app12-2025.csv": {
+  "url": "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-144934/pred-app12-mef-dhup.csv",
+  "date": "2026-12-15",
+  "octets": 4754556,
+  "sha256": "363baef0ce893ad920bf8751214ca77b9ff14422ea412c44716055937992d4bf"
+ },
+ "loyers/carte-app3-2025.csv": {
+  "url": "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-144951/pred-app3-mef-dhup.csv",
+  "date": "2026-12-15",
+  "octets": 4757613,
+  "sha256": "fb35d4238de2e6a72d1a0890aaee56f372e6519410be3a21c2333f52e1fc91dc"
+ },
+ "loyers/carte-maison-2025.csv": {
+  "url": "https://static.data.gouv.fr/resources/carte-des-loyers-indicateurs-de-loyers-dannonce-par-commune-en-2025/20251211-145039/pred-mai-mef-dhup.csv",
+  "date": "2026-12-15",
+  "octets": 4763456,
+  "sha256": "fd4f5e33ec1d7c8d97deeb024bab4b4a76466f2822f83a3739d1777c3b7bd72b"
+ },
+ "loyers/compte-logement-2024.pdf": {
+  "url": "https://www.statistiques.developpement-durable.gouv.fr/media/8828/download?inline",
+  "date": "2026-12-15",
+  "octets": 3011749,
+  "sha256": "4aafacbcef2ce5753dedb76abd7e9fdc200e0a027b91fe6a33896f7be25c8a9d"
+ },
+ "loyers/insee-ip2128.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/9053584/ip2128.xlsx",
+  "date": "2026-12-15",
+  "octets": 42025,
+  "sha256": "53964d3f3531a69a79609b76cf82433dd97423a0d9c2831aabb43f7a60eb854d"
+ },
+ "loyers/rpls-2025.zip": {
+  "url": "https://www.statistiques.developpement-durable.gouv.fr/media/8938/download?inline",
+  "date": "2026-12-15",
+  "octets": 21150091,
+  "sha256": "5228df69be12461a687ef7a318d768845ea94c05ebb68580f311e2f2102cde87"
+ },
+ "rp2021/RP2021_indreg.parquet": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8205946/RP2021_indreg.parquet",
+  "date": "2026-12-15",
+  "octets": 621495560,
+  "sha256": "d2b24a47e02e303b9b61d038275b78ded3b2b68fd6248dda799b4834c72f2929"
+ },
  "senat.fr/pjl25-726": {
   "url": "https://www.senat.fr/leg/pjl25-726.html",
   "date": "2026-12-15",

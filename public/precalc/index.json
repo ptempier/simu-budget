@@ -1,9 +1,9 @@
 {
-  "genere": "2026-12-14",
+  "genere": "2026-12-15",
   "openfisca": "177.1.7",
   "annee": 2025,
   "population": {
-    "version": "fa6b25c4dfdc",
+    "version": "2a126f116418",
     "menages": 20000,
     "personnes": 43093,
     "foyers": 21862,
@@ -15,12 +15,12 @@
       6.0
     ],
     "converge": true,
-    "ecartMoyenAvantCalage": 0.1162,
-    "partAuxBornes": 0.0001,
+    "ecartMoyenAvantCalage": 0.1198,
+    "partAuxBornes": 0.0,
     "rapportPoids": [
-      0.534,
-      0.968,
-      1.395
+      0.511,
+      0.963,
+      1.426
     ]
   },
   "sources": [
@@ -83,39 +83,39 @@
   ],
   "leviers": {
     "plafond-aides": {
-      "fichier": "plafond-aides.ba6d435280.json",
+      "fichier": "plafond-aides.4f56f32074.json",
       "titre": "Plafond du total des aides sociales par adulte",
-      "octets": 8370
+      "octets": 8708
     },
     "aides-logement-loyer": {
-      "fichier": "aides-logement-loyer.45a24a6512.json",
+      "fichier": "aides-logement-loyer.6402db5e79.json",
       "titre": "Aides au logement plafonnées à un pourcentage du loyer",
-      "octets": 1342
+      "octets": 1369
     },
     "deciles": {
-      "fichier": "deciles.0c61ce5ee2.json",
+      "fichier": "deciles.cddce6f0e9.json",
       "titre": "Population par décile de niveau de vie",
-      "octets": 3871
+      "octets": 3869
     },
     "smic": {
-      "fichier": "smic.d1b6170943.json",
+      "fichier": "smic.a0d7ddf8e1.json",
       "titre": "Hausse du SMIC : budget des ménages",
-      "octets": 2721
+      "octets": 2716
     },
     "foyers-ir": {
-      "fichier": "foyers-ir.4d00a6fa66.json",
+      "fichier": "foyers-ir.8d96d175fa.json",
       "titre": "Foyers fiscaux de la population (revenus imposables et parts calculés par OpenFisca)",
-      "octets": 769490
+      "octets": 766503
     },
     "csg-pensions": {
-      "fichier": "csg-pensions.a3022bb218.json",
+      "fichier": "csg-pensions.b5efe22dee.json",
       "titre": "Pensions de retraite par taux de CSG et par décile",
-      "octets": 852
+      "octets": 847
     },
     "menages": {
-      "fichier": "menages.ff5100381b.json",
+      "fichier": "menages.439f8cf0a3.json",
       "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
-      "octets": 2310514
+      "octets": 2309518
     }
   }
 }
