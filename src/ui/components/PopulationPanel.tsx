@@ -237,7 +237,7 @@ function FicheMenage({ m, i, total }: { m: MenagesDetail; i: number; total: numb
       <p>
         Représente <strong>{nf0.format(m.poids[i])}</strong> ménages, soit {partPct((100 * m.poids[i]) / total)} de la population.
         Décile {m.decile[i] + 1} ; {m.regions[m.region[i]] ?? "région inconnue"} ; {LOGEMENT[m.statutsLogement[m.logement[i]]]}
-        {m.loyer[i] > 0 && <>, loyer {mois(m.loyer[i])} par mois (zone APL {m.zoneApl[i]})</>}.
+        {m.loyer[i] > 0 && <>, loyer {mois(m.loyer[i])} par mois hors charges (zone APL {m.zoneApl[i]})</>}.
         {m.foyers[i] > 1 && <> {m.foyers[i]} foyers fiscaux : les adultes hébergés déclarent leurs revenus séparément.</>}
       </p>
       <table className="tableau-compact">

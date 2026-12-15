@@ -140,7 +140,7 @@ export function MenagesPanel({ state }: Props) {
         <ul>
           <li>
             <strong>Budget 2025</strong> de chaque ménage : OpenFisca-France {CAS_TYPES.openfisca}, législation {CAS_TYPES.annee} (salaires, pensions, impôt sur le revenu,
-            RSA, prime d'activité, aides au logement, prestations familiales), zone 2 des aides au logement. Loyers : 720 €/mois dans le parc privé, 430 € en HLM (hypothèses).
+            RSA, prime d'activité, aides au logement, prestations familiales), zone 2 des aides au logement. Loyers hors charges : 720 €/mois dans le parc privé, 430 € en HLM (hypothèses).
           </li>
           <li>
             <strong>Effet calculé pour le ménage</strong> ({MODELES_CAS.length} modèles de mesures) : barème de l'impôt sur le revenu (recalculé par le moteur), variation de l'IR,
