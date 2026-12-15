@@ -9,6 +9,7 @@ Sources (donnees-brutes/entreprises, non versionnées ; téléchargement : telec
   - is_dixiemes.xls, n25480.xls : DGFiP, IS par dixième de chiffre d'affaires et par secteur (onglet 2023) ;
   - DD_esane23m23ep_caracteristiques_taille.xlsx : Insee, Ésane 2023 par secteur et catégorie d'entreprise ;
   - gleif/siren_groupe.parquet : groupes de sociétés (gleif_groupes.py).
+  - inpi/comptes_saisis.parquet : impôt sur les bénéfices déclaré, comptes annuels saisis INPI (inpi_comptes.py ; facultatif).
 
 Méthode :
   1. échantillon = bilans complets ou simplifiés (types C et S) dont le CA est publié : exercice 2023, sinon 2024,
@@ -27,7 +28,7 @@ Méthode :
 Usage : docker compose --profile tools run --rm base-entreprises
 """
 from __future__ import annotations
-import json, sys
+import json, os, sys
 import numpy as np
 import pandas as pd
 
@@ -122,6 +123,19 @@ def charger():
     s["tranche"] = s.trancheEffectifsUniteLegale.fillna("NN")
     s["deposant"] = s.siren.isin(deposants)
     e = d.merge(s, on="siren", how="inner")
+    # Impôt sur les bénéfices déclaré (comptes saisis INPI, inpi_comptes.py) : même société, même exercice, même liasse.
+    p = f"{D}/inpi/comptes_saisis.parquet"
+    if os.path.exists(p):
+        k = pd.read_parquet(p, columns=["siren", "type_bilan", "date_cloture", "impot", "participation", "ca"])
+        k = k[k.type_bilan.isin(["C", "S"])].rename(columns={"impot": "is_declare", "ca": "ca_saisi"})
+        k["date_cloture"] = pd.to_datetime(k.date_cloture, errors="coerce")
+        e["date_cloture"] = pd.to_datetime(e.date_cloture_exercice, errors="coerce")
+        e = e.merge(k.drop_duplicates(["siren", "date_cloture", "type_bilan"]), on=["siren", "date_cloture", "type_bilan"], how="left")
+        e["saisi"] = e.ca_saisi.notna() | e.is_declare.notna() | e.participation.notna()
+        e.loc[e.saisi & e.is_declare.isna(), "is_declare"] = 0   # liasse saisie sans ligne d'impôt : pas d'impôt
+        print(f"Comptes saisis INPI appariés : {e.saisi.sum():,} bilans sur {len(e):,} ({100 * e.saisi.mean():.0f} %)")
+    else:
+        e["saisi"], e["is_declare"] = False, np.nan
     return e, s
 
 
@@ -213,7 +227,8 @@ def main():
 
     rapport = controles(e, dix, sec)
     e[["siren", "secteur", "tranche", "categorieEntreprise", "activitePrincipaleUniteLegale", "chiffre_d_affaires",
-       "ebe", "ebit", "resultat_net", "resultat_courant_avant_impots_sur_ca", "dixieme", "w0", "w"]].to_parquet(f"{D}/base_{AN}.parquet")
+       "ebe", "ebit", "resultat_net", "resultat_courant_avant_impots_sur_ca", "is_declare", "is_estime", "saisi",
+       "dixieme", "w0", "w"]].to_parquet(f"{D}/base_{AN}.parquet")
     with open(f"{D}/controles_{AN}.json", "w") as f:
         json.dump(rapport, f, ensure_ascii=False, indent=1, default=float)
 
@@ -263,17 +278,40 @@ def controles(e, dix, sec):
         lignes.append({"dixieme": k + 1, "base": v, "dgfip": dix.is_brut[k] / 1e3})
         print(f"  dixième {k + 1:2d} : {v:6.1f} Md€  vs {dix.is_brut[k] / 1e3:5.1f}")
     r["is_par_dixieme"] = lignes
-    print("Par secteur :")
+    # 3 bis. IS déclaré (ligne HK ou 306 des comptes saisis INPI) ; bilans sans saisie : IS théorique × rapport
+    #       déclaré / théorique observé dans le même dixième (pondéré).
+    sa = e.saisi.values.astype(bool)
+    decl = e.is_declare.fillna(0).values.astype(float)
+    is_est = np.where(sa, decl, 0.0)
+    print("IS déclaré (comptes saisis INPI, imputé sans saisie) par dixième : base vs IS brut et net DGFiP")
+    r["is_declare_par_dixieme"] = []
+    for k in range(10):
+        m = e.dixieme.values == k
+        th = (w * is_th)[m & sa].sum()
+        f = (w * decl)[m & sa].sum() / th if th > 0 else 1.0
+        is_est[m & ~sa] = f * is_th[m & ~sa]
+        v = (w * is_est)[m].sum() / 1e9
+        cap = np.clip(ca, 0, None)
+        cov = (w * cap)[m & sa].sum() / max((w * cap)[m].sum(), 1)
+        r["is_declare_par_dixieme"].append({"dixieme": k + 1, "base": v, "rapport_declare_theorique": f,
+                                            "part_ca_saisie": cov, "dgfip_brut": dix.is_brut[k] / 1e3, "dgfip_net": dix.is_net[k] / 1e3})
+        print(f"  dixième {k + 1:2d} : {v:6.1f} Md€  vs brut {dix.is_brut[k] / 1e3:5.1f}, net {dix.is_net[k] / 1e3:5.1f}"
+              f"  (CA saisi {100 * cov:3.0f} %, déclaré/théorique {f:4.2f})")
+    e["is_estime"] = is_est
+    tot = (w * is_est).sum() / 1e9
+    r["is_declare_total"] = {"base": tot, "dgfip_brut": dix.is_brut.sum() / 1e3, "dgfip_net": dix.is_net.sum() / 1e3}
+    print(f"  total : {tot:.1f} Md€ vs brut {dix.is_brut.sum() / 1e3:.1f}, net {dix.is_net.sum() / 1e3:.1f}")
+    print("Par secteur : IS théorique, IS déclaré, DGFiP brut")
     r["is_par_secteur"] = []
     for code in sec.index:
         m = e.secteur.values == code
         v = (w * is_th)[m].sum() / 1e9
-        r["is_par_secteur"].append({"secteur": code, "base": v, "dgfip": sec.is_brut[code] / 1e3})
-        print(f"  {code} : {v:6.1f} Md€  vs {sec.is_brut[code] / 1e3:5.1f}")
+        vd = (w * is_est)[m].sum() / 1e9
+        r["is_par_secteur"].append({"secteur": code, "base": v, "declare": vd, "dgfip": sec.is_brut[code] / 1e3})
+        print(f"  {code} : {v:6.1f}  {vd:6.1f} Md€  vs {sec.is_brut[code] / 1e3:5.1f}")
 
     # 4. Groupes (GLEIF) : CA cumulé des sociétés françaises d'un même groupe, comme l'assiette de la surtaxe
     #    (rapport AN n° 3189, exercice 2025 : 135 redevables ≥ 3 Md€, 239 entre 1 et 3 Md€, 19 sous 1 Md€).
-    import os
     if os.path.exists(f"{D}/gleif/siren_groupe.parquet"):
         g = pd.read_parquet(f"{D}/gleif/siren_groupe.parquet")
         x = pd.DataFrame({"siren": e.siren, "ca": w * ca}).merge(g[["siren", "lei_tete"]], on="siren", how="left")

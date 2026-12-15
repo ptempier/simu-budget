@@ -13,7 +13,7 @@
 #  Précalcul OpenFisca (JSON dans public/precalc) : docker compose --profile tools run --rm precalc [10000]
 #  Téléchargements tracés (sources/manifeste.json) : docker compose --profile tools run --rm telecharger <rp2021|imports|entreprises>
 #  Séries Eurostat / tableaux publiés  : docker compose --profile tools run --rm import-historique | import-publications
-#  Base d'entreprises (étude)      :  telecharger entreprises, puis gleif-groupes, puis base-entreprises
+#  Base d'entreprises (étude)      :  telecharger entreprises, stock INPI déposé à la main puis inpi-comptes, gleif-groupes, base-entreprises
 #  Tout régénérer et comparer       :  scripts/verifier_reproductibilite.sh [--complet]
 #  Banc d'essai OpenFisca            :  docker compose --profile bench run --rm bench-openfisca [1000 3000 10000]  (jamais plus de 20 000 ménages)
 # ======================================================================
@@ -206,6 +206,19 @@ services:
       - ./scripts:/scripts:ro
       - ./donnees-brutes/entreprises:/d
     entrypoint: ["python", "-I", "/scripts/gleif_groupes.py"]
+
+  # 2 bis. comptes annuels saisis INPI (stock téléchargé à la main dans donnees-brutes/entreprises/inpi, compte data.inpi.fr)
+  inpi-comptes:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 10g       # pic ≈ 4,8 Go mesuré (4 processus de lecture, TRAVAILLEURS=4)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./donnees-brutes/entreprises:/d
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/inpi_comptes.py"]
 
   # 3. base calée et contrôles (base_2023.parquet, controles_2023.json)
   base-entreprises:

@@ -1,4 +1,11 @@
 {
+ "entreprises/inpi/stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip": {
+  "url": "https://data.inpi.fr (Mes accès SFTP RNE, compte personnel, téléchargement manuel)",
+  "date": "2026-12-15",
+  "octets": 4298343268,
+  "sha256": "518c4d0b314726a331e538385085abc5d68f42945dedb427e6200a588d370321",
+  "note": "Stock JSON des comptes annuels saisis non confidentiels (RNE). Licence de réutilisation des informations du RNE, INPI."
+ },
  "eurostat/gov_10a_exp": {
   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=FR&sector=S13&unit=PC_GDP&cofog99=GF1002&na_item=TE&sinceTimePeriod=1999",
   "date": "2026-12-14",

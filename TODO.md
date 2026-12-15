@@ -416,7 +416,9 @@ Pour les ménages, on avait plusieurs objets « ménage » calculés différemme
 Coût : important, mais par objet et dans l'ordre ci-dessus. Les salariés et les agents publics sont les plus simples et règlent aussi le SMIC ; les entreprises demandent d'abord de choisir les sources du compte agrégé.
 
 ## 6. Base d'entreprises (étude du 14/12/2026, non branchée sur le moteur)
-Scripts : `scripts/telecharger.py entreprises` (manifeste daté `sources/manifeste.json`), `scripts/gleif_groupes.py`, `scripts/base_entreprises.py` ; services compose `telecharger`, `gleif-groupes`, `base-entreprises`. Données dans `donnees-brutes/entreprises` (≈ 1,4 Go, non versionnées).
+Scripts : `scripts/telecharger.py entreprises` (manifeste daté `sources/manifeste.json`), `scripts/inpi_comptes.py`, `scripts/gleif_groupes.py`, `scripts/base_entreprises.py` ; services compose `telecharger`, `inpi-comptes`, `gleif-groupes`, `base-entreprises`. Données dans `donnees-brutes/entreprises` (≈ 5,7 Go, non versionnées).
+
+**Comptes saisis INPI** (15/12/2026) : stock JSON `stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip` (4,3 Go, 6,6 M de dépôts depuis 2014), téléchargé à la main depuis data.inpi.fr (« Mes accès SFTP RNE », compte personnel de l'utilisateur, quota 10 Go/jour) dans `donnees-brutes/entreprises/inpi/`, inscrit au manifeste avec son SHA-256. Licence de réutilisation des informations du RNE (INPI, homologuée) : réutilisation libre, citer « INPI, comptes annuels du RNE » et la date des données ; on ne publie que des agrégats, on ne versionne pas les fichiers. 40 fichiers du stock ont une liste JSON non refermée : relus dépôt par dépôt. Banques et assurances (liasses B et A) non lues : pas de ligne d'impôt dans la documentation INPI.
 
 **Règle des sources** : un prélèvement, une source, celle de l'administration qui le perçoit (IS : DGFiP ; C3S : Urssaf via CCSS et CPO ; surtaxe des grandes entreprises : rapport AN n° 3189 ; cotisations et allègements : Urssaf). Eurostat et Ésane ne servent qu'aux recoupements (les données d'entreprises Eurostat pour la France sont Ésane). Pièges : groupe (Ésane, surtaxe) contre société juridique (INPI, C3S) ; redevable intégré fiscalement (DGFiP) ; produits bancaires bruts comptés comme CA (DGFiP, finance) ; années (Ésane 2023, DGFiP 2024 provisoire).
 
@@ -430,9 +432,12 @@ Scripts : `scripts/telecharger.py entreprises` (manifeste daté `sources/manifes
 | Groupes ≥ 3 Md€ / 1-3 Md€ (GLEIF) | 112 / 344 | 135 / 239 redevables de la surtaxe 2025 |
 | CA par secteur | −3 à −21 % ; immobilier +117 % | DGFiP 2023 |
 | IS (résultat d'exploitation × barème) | dixièmes 2 à 9 proches ; dernier dixième 76 Md€ | 57,5 Md€ (DGFiP, IS brut) |
+| IS déclaré (ligne HK ou 306 des comptes saisis INPI, 82 % des bilans appariés, le reste imputé par dixième) | 60,5 Md€ ; dernier dixième 48,9 Md€ | 61,6 Md€ IS net (50,7 au dernier dixième), DGFiP 2023 |
+| IS déclaré par secteur | industrie 13,7, commerce 18,2, construction 3,6 Md€ ; immobilier 10,1 ; finance 4,7 ; information 1,4 | DGFiP brut : 15,3, 19,4, 4,9 ; 3,8 ; 9,6 ; 3,5 |
 
 **Reste à faire** :
-1. IS réel : la ligne « impôts sur les bénéfices » des comptes INPI complets (compte gratuit data.inpi.fr à créer par l'utilisateur). Sans elle, l'IS des grandes sociétés est surestimé (pas de déficits reportés ni d'intégration fiscale).
+1. ~~IS réel~~ fait le 15/12/2026 (comptes saisis INPI). La ligne comptable est nette des crédits d'impôt (CIR) : on la compare à l'IS net DGFiP. Restent : la finance (−51 %, banques et assurances non lues, CA bancaire absent de l'extrait) et l'information-communication (−60 %, à comprendre : intégration fiscale chez une tête de groupe classée ailleurs ?).
+   Piste complémentaire : rapports pays par pays publics des groupes de plus de 750 M€ (directive UE 2021/2101), rassemblés par Taxplorer (EU Tax Observatory, https://www.taxplorer.eu/data/, CC BY-NC-ND). Au 24/11/2026, seulement 17 groupes à siège français pour l'exercice 2025 ; leurs premiers rapports sont dus au 31/12/2026. À revoir au premier semestre 2027.
 2. Immobilier (+117 %) : beaucoup de CA légitimement codé 68.20B (foncières de groupe, franchiseurs qui vivent des loyers de leurs franchisés comme McDonald's France), plus des sociétés HLM en partie exonérées d'IS et quelques codes douteux (START PEOPLE, intérim). Trouver comment la DGFiP classe ces sociétés avant de corriger quoi que ce soit.
 3. C3S de l'industrie (+30 %) : non expliqué ; la déduction des taxes sur les produits pétroliers (L651-5 CSS) ne pèse qu'environ 0,05 Md€.
 4. Groupes : GLEIF ne rattache que 11 227 sociétés françaises à une mère ; les petits groupes restent éclatés.

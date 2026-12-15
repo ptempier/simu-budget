@@ -6,6 +6,9 @@ Groupes :
   imports     tableaux DGFiP de l'IR et fichiers Insee (quelques centaines de Ko) : entrée de import_publications.py
   entreprises bilans INPI, Sirene, DGFiP IS, Ésane, Urssaf, GLEIF (≈ 1,4 Go) : entrée de base_entreprises.py
 
+Le stock des comptes annuels saisis INPI (inpi_comptes.py) ne se télécharge pas ici : il faut un compte personnel
+data.inpi.fr (rubrique « Mes accès SFTP RNE ») ; le déposer à la main dans donnees-brutes/entreprises/inpi/.
+
 Les jeux INPI, Sirene et GLEIF sont mis à jour en continu : un nouveau téléchargement donne une base un peu différente.
 
 Usage : docker compose --profile tools run --rm telecharger <groupe> [--force]
