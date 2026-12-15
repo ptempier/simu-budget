@@ -1,0 +1,862 @@
+{
+ "description": "Dépenses de l'État exécutées en 2025 (loi de règlement), Md€ : budget général par mission et programme (crédits de paiement, « cp », et autorisations d'engagement, « ae ») et comptes d'affectation spéciale. « fonction » : fonction principale de la mission (CFAP), attribuée à la main, indicative. Étude : pas encore utilisée par le moteur.",
+ "source": {
+  "titre": "Sénat, projet de loi relatif aux résultats de la gestion et portant approbation des comptes de l'année 2025 (n° 726, 2025-2026), articles 4 et 6",
+  "url": "https://www.senat.fr/leg/pjl25-726.html"
+ },
+ "totaux": {
+  "budget_general_cp": 578.039,
+  "budget_general_ae": 591.344,
+  "remboursements_degrevements": 141.3642,
+  "comptes_affectation_speciale": 75.381
+ },
+ "missions": [
+  {
+   "mission": "Remboursements et dégrèvements",
+   "fonction": null,
+   "cp": 141.3642,
+   "ae": 141.3649,
+   "programmes": [
+    {
+     "programme": "Remboursements et dégrèvements d’impôts d’État (crédits évaluatifs)",
+     "cp": 136.8443
+    },
+    {
+     "programme": "Remboursements et dégrèvements d’impôts locaux (crédits évaluatifs)",
+     "cp": 4.5199
+    }
+   ]
+  },
+  {
+   "mission": "Enseignement scolaire",
+   "fonction": 9,
+   "cp": 87.7459,
+   "ae": 87.6902,
+   "programmes": [
+    {
+     "programme": "Enseignement scolaire public du second degré",
+     "cp": 38.9742
+    },
+    {
+     "programme": "Enseignement scolaire public du premier degré",
+     "cp": 27.3585
+    },
+    {
+     "programme": "Enseignement privé du premier et du second degrés",
+     "cp": 8.8122
+    },
+    {
+     "programme": "Vie de l’élève",
+     "cp": 7.949
+    },
+    {
+     "programme": "Soutien de la politique de l’éducation nationale",
+     "cp": 2.9638
+    },
+    {
+     "programme": "Enseignement technique agricole",
+     "cp": 1.6883
+    }
+   ]
+  },
+  {
+   "mission": "Défense",
+   "fonction": 2,
+   "cp": 62.1237,
+   "ae": 80.5846,
+   "programmes": [
+    {
+     "programme": "Soutien de la politique de la défense",
+     "cp": 25.194
+    },
+    {
+     "programme": "Équipement des forces",
+     "cp": 19.2831
+    },
+    {
+     "programme": "Préparation et emploi des forces",
+     "cp": 15.5724
+    },
+    {
+     "programme": "Environnement et prospective de la politique de défense",
+     "cp": 2.0742
+    }
+   ]
+  },
+  {
+   "mission": "Engagements financiers de l’État",
+   "fonction": 1,
+   "cp": 53.1798,
+   "ae": 53.0017,
+   "programmes": [
+    {
+     "programme": "Charge de la dette et trésorerie de l’État (crédits évaluatifs)",
+     "cp": 50.8956
+    },
+    {
+     "programme": "Appels en garantie de l’État (crédits évaluatifs)",
+     "cp": 1.3443
+    },
+    {
+     "programme": "Charge de la dette de SNCF Réseau reprise par l’État",
+     "cp": 0.6873
+    },
+    {
+     "programme": "Fonds de soutien relatif aux prêts et contrats financiers structurés à risque",
+     "cp": 0.1777
+    },
+    {
+     "programme": "Épargne",
+     "cp": 0.075
+    }
+   ]
+  },
+  {
+   "mission": "Solidarité, insertion et égalité des chances",
+   "fonction": 10,
+   "cp": 30.8569,
+   "ae": 30.8561,
+   "programmes": [
+    {
+     "programme": "Handicap et dépendance",
+     "cp": 16.1838
+    },
+    {
+     "programme": "Inclusion sociale et protection des personnes",
+     "cp": 14.5727
+    },
+    {
+     "programme": "Égalité entre les femmes et les hommes",
+     "cp": 0.1004
+    }
+   ]
+  },
+  {
+   "mission": "Recherche et enseignement supérieur",
+   "fonction": 9,
+   "cp": 30.5868,
+   "ae": 30.8262,
+   "programmes": [
+    {
+     "programme": "Formations supérieures et recherche universitaire",
+     "cp": 15.3144
+    },
+    {
+     "programme": "Recherches scientifiques et technologiques pluridisciplinaires",
+     "cp": 7.9019
+    },
+    {
+     "programme": "Vie étudiante",
+     "cp": 3.2058
+    },
+    {
+     "programme": "Recherche spatiale",
+     "cp": 1.6357
+    },
+    {
+     "programme": "Recherche dans les domaines de l’énergie, du développement et de la mobilité durables",
+     "cp": 1.614
+    },
+    {
+     "programme": "Enseignement supérieur et recherche agricoles",
+     "cp": 0.4142
+    },
+    {
+     "programme": "Recherche et enseignement supérieur en matière économique et industrielle",
+     "cp": 0.3682
+    },
+    {
+     "programme": "Recherche duale (civile et militaire)",
+     "cp": 0.1327
+    }
+   ]
+  },
+  {
+   "mission": "Écologie, développement et mobilité durables",
+   "fonction": 4,
+   "cp": 26.1107,
+   "ae": 26.4256,
+   "programmes": [
+    {
+     "programme": "Service public de l’énergie",
+     "cp": 9.7151
+    },
+    {
+     "programme": "Infrastructures et services de transports",
+     "cp": 8.2847
+    },
+    {
+     "programme": "Conduite et pilotage des politiques de l’écologie, du développement et de la mobilité durables",
+     "cp": 3.1198
+    },
+    {
+     "programme": "Énergie, climat et après-mines",
+     "cp": 1.4229
+    },
+    {
+     "programme": "Prévention des risques",
+     "cp": 1.2513
+    },
+    {
+     "programme": "Fonds d’accélération de la transition écologique dans les territoires",
+     "cp": 0.8092
+    },
+    {
+     "programme": "Expertise, information géographique et météorologie",
+     "cp": 0.5127
+    },
+    {
+     "programme": "Paysages, eau et biodiversité",
+     "cp": 0.3581
+    },
+    {
+     "programme": "Sûreté nucléaire et radioprotection",
+     "cp": 0.3559
+    },
+    {
+     "programme": "Affaires maritimes, pêche et aquaculture",
+     "cp": 0.281
+    }
+   ]
+  },
+  {
+   "mission": "Sécurités",
+   "fonction": 3,
+   "cp": 25.789,
+   "ae": 26.0824,
+   "programmes": [
+    {
+     "programme": "Police nationale",
+     "cp": 13.4898
+    },
+    {
+     "programme": "Gendarmerie nationale",
+     "cp": 11.2716
+    },
+    {
+     "programme": "Sécurité civile",
+     "cp": 0.9675
+    },
+    {
+     "programme": "Sécurité et éducation routières",
+     "cp": 0.0601
+    }
+   ]
+  },
+  {
+   "mission": "Cohésion des territoires",
+   "fonction": 6,
+   "cp": 23.706,
+   "ae": 23.858,
+   "programmes": [
+    {
+     "programme": "Aide à l’accès au logement",
+     "cp": 16.6556
+    },
+    {
+     "programme": "Hébergement, parcours vers le logement et insertion des personnes vulnérables",
+     "cp": 3.1323
+    },
+    {
+     "programme": "Urbanisme, territoires et amélioration de l’habitat",
+     "cp": 2.8448
+    },
+    {
+     "programme": "Politique de la ville",
+     "cp": 0.5552
+    },
+    {
+     "programme": "Impulsion et coordination de la politique d’aménagement du territoire",
+     "cp": 0.3875
+    },
+    {
+     "programme": "Interventions territoriales de l’État",
+     "cp": 0.1305
+    }
+   ]
+  },
+  {
+   "mission": "Travail, emploi et administration des ministères sociaux",
+   "fonction": 4,
+   "cp": 20.4519,
+   "ae": 19.6502,
+   "programmes": [
+    {
+     "programme": "Accompagnement des mutations économiques et développement de l’emploi",
+     "cp": 11.7522
+    },
+    {
+     "programme": "Accès et retour à l’emploi",
+     "cp": 6.6526
+    },
+    {
+     "programme": "Soutien des ministères sociaux",
+     "cp": 1.9678
+    },
+    {
+     "programme": "Amélioration de la qualité de l’emploi et des relations du travail",
+     "cp": 0.0794
+    }
+   ]
+  },
+  {
+   "mission": "Justice",
+   "fonction": 3,
+   "cp": 12.3803,
+   "ae": 11.701,
+   "programmes": [
+    {
+     "programme": "Administration pénitentiaire",
+     "cp": 5.1834
+    },
+    {
+     "programme": "Justice judiciaire",
+     "cp": 4.5841
+    },
+    {
+     "programme": "Protection judiciaire de la jeunesse",
+     "cp": 1.107
+    },
+    {
+     "programme": "Accès au droit et à la justice",
+     "cp": 0.7847
+    },
+    {
+     "programme": "Conduite et pilotage de la politique de la justice",
+     "cp": 0.7153
+    },
+    {
+     "programme": "Conseil supérieur de la magistrature",
+     "cp": 0.0058
+    }
+   ]
+  },
+  {
+   "mission": "Gestion des finances publiques",
+   "fonction": 1,
+   "cp": 10.6951,
+   "ae": 10.7628,
+   "programmes": [
+    {
+     "programme": "Gestion fiscale et financière de l’État et du secteur public local",
+     "cp": 8.0013
+    },
+    {
+     "programme": "Facilitation et sécurisation des échanges",
+     "cp": 1.7288
+    },
+    {
+     "programme": "Conduite et pilotage des politiques économiques et financières",
+     "cp": 0.9649
+    }
+   ]
+  },
+  {
+   "mission": "Régimes sociaux et de retraite",
+   "fonction": 10,
+   "cp": 6.0708,
+   "ae": 6.0708,
+   "programmes": [
+    {
+     "programme": "Régimes sociaux et de retraite des transports terrestres",
+     "cp": 4.1803
+    },
+    {
+     "programme": "Régimes de retraite des mines, de la SEITA et divers",
+     "cp": 1.0914
+    },
+    {
+     "programme": "Régimes de retraite et de sécurité sociale des marins",
+     "cp": 0.7991
+    }
+   ]
+  },
+  {
+   "mission": "Administration générale et territoriale de l’État",
+   "fonction": 1,
+   "cp": 4.7781,
+   "ae": 4.4773,
+   "programmes": [
+    {
+     "programme": "Administration territoriale de l’État",
+     "cp": 2.6427
+    },
+    {
+     "programme": "Conduite et pilotage des politiques de l’intérieur",
+     "cp": 2.0263
+    },
+    {
+     "programme": "Vie politique",
+     "cp": 0.109
+    }
+   ]
+  },
+  {
+   "mission": "Aide publique au développement",
+   "fonction": 1,
+   "cp": 4.203,
+   "ae": 3.6241,
+   "programmes": [
+    {
+     "programme": "Solidarité à l’égard des pays en développement",
+     "cp": 1.8663
+    },
+    {
+     "programme": "Aide économique et financière au développement",
+     "cp": 1.4537
+    },
+    {
+     "programme": "Fonds de solidarité pour le développement",
+     "cp": 0.738
+    },
+    {
+     "programme": "Renforcement des fonds propres de l’Agence française de développement",
+     "cp": 0.145
+    }
+   ]
+  },
+  {
+   "mission": "Agriculture, alimentation, forêt et affaires rurales",
+   "fonction": 4,
+   "cp": 4.0513,
+   "ae": 3.8017,
+   "programmes": [
+    {
+     "programme": "Compétitivité et durabilité de l’agriculture, de l’agroalimentaire et de la forêt",
+     "cp": 2.1436
+    },
+    {
+     "programme": "Sécurité et qualité sanitaires de l’alimentation",
+     "cp": 0.8481
+    },
+    {
+     "programme": "Conduite et pilotage des politiques de l’agriculture",
+     "cp": 0.6367
+    },
+    {
+     "programme": "Allègements du coût du travail en agriculture (TODE-AG)",
+     "cp": 0.423
+    }
+   ]
+  },
+  {
+   "mission": "Relations avec les collectivités territoriales",
+   "fonction": 1,
+   "cp": 3.9302,
+   "ae": 3.8052,
+   "programmes": [
+    {
+     "programme": "Concours financiers aux collectivités territoriales et à leurs groupements",
+     "cp": 3.6071
+    },
+    {
+     "programme": "Concours spécifiques et administration",
+     "cp": 0.3231
+    }
+   ]
+  },
+  {
+   "mission": "Culture",
+   "fonction": 8,
+   "cp": 3.8675,
+   "ae": 3.8642,
+   "programmes": [
+    {
+     "programme": "Patrimoines",
+     "cp": 1.2765
+    },
+    {
+     "programme": "Création",
+     "cp": 0.9835
+    },
+    {
+     "programme": "Soutien aux politiques du ministère de la culture",
+     "cp": 0.8517
+    },
+    {
+     "programme": "Transmission des savoirs et démocratisation de la culture",
+     "cp": 0.756
+    }
+   ]
+  },
+  {
+   "mission": "Économie",
+   "fonction": 4,
+   "cp": 3.7837,
+   "ae": 4.8795,
+   "programmes": [
+    {
+     "programme": "Développement des entreprises et régulations",
+     "cp": 2.3962
+    },
+    {
+     "programme": "Stratégies économiques",
+     "cp": 0.7136
+    },
+    {
+     "programme": "Statistiques et études économiques",
+     "cp": 0.4662
+    },
+    {
+     "programme": "Plan “France Très haut débit”",
+     "cp": 0.2077
+    }
+   ]
+  },
+  {
+   "mission": "Action extérieure de l’État",
+   "fonction": 1,
+   "cp": 3.378,
+   "ae": 3.35,
+   "programmes": [
+    {
+     "programme": "Action de la France en Europe et dans le monde",
+     "cp": 2.6139
+    },
+    {
+     "programme": "Diplomatie culturelle et d’influence",
+     "cp": 0.6246
+    },
+    {
+     "programme": "Français à l’étranger et affaires consulaires",
+     "cp": 0.1395
+    }
+   ]
+  },
+  {
+   "mission": "Investir pour la France de 2030",
+   "fonction": 4,
+   "cp": 3.3017,
+   "ae": 0.4116,
+   "programmes": [
+    {
+     "programme": "Financement des investissements stratégiques",
+     "cp": 2.0949
+    },
+    {
+     "programme": "Financement structurel des écosystèmes d’innovation",
+     "cp": 0.8188
+    },
+    {
+     "programme": "Valorisation de la recherche",
+     "cp": 0.1955
+    },
+    {
+     "programme": "Soutien des progrès de l’enseignement et de la recherche",
+     "cp": 0.1563
+    },
+    {
+     "programme": "Accélération de la modernisation des entreprises",
+     "cp": 0.0362
+    }
+   ]
+  },
+  {
+   "mission": "Outre-mer",
+   "fonction": 4,
+   "cp": 3.0412,
+   "ae": 3.3633,
+   "programmes": [
+    {
+     "programme": "Emploi outre-mer",
+     "cp": 2.163
+    },
+    {
+     "programme": "Conditions de vie outre-mer",
+     "cp": 0.8782
+    }
+   ]
+  },
+  {
+   "mission": "Immigration, asile et intégration",
+   "fonction": 3,
+   "cp": 2.0581,
+   "ae": 1.8772,
+   "programmes": [
+    {
+     "programme": "Immigration et asile",
+     "cp": 1.7121
+    },
+    {
+     "programme": "Intégration et accès à la nationalité française",
+     "cp": 0.3461
+    }
+   ]
+  },
+  {
+   "mission": "Anciens combattants, mémoire et liens avec la Nation",
+   "fonction": 10,
+   "cp": 1.8501,
+   "ae": 1.8447,
+   "programmes": [
+    {
+     "programme": "Reconnaissance et réparation en faveur du monde combattant, mémoire et liens avec la Nation",
+     "cp": 1.7804
+    },
+    {
+     "programme": "Indemnisation des victimes des persécutions antisémites et des actes de barbarie pendant la seconde guerre mondiale",
+     "cp": 0.0697
+    }
+   ]
+  },
+  {
+   "mission": "Santé",
+   "fonction": 7,
+   "cp": 1.5376,
+   "ae": 1.4788,
+   "programmes": [
+    {
+     "programme": "Protection maladie",
+     "cp": 1.2163
+    },
+    {
+     "programme": "Prévention, sécurité sanitaire et offre de soins",
+     "cp": 0.2673
+    },
+    {
+     "programme": "Reversement à la Sécurité sociale des recettes de la Facilité pour la relance et la résilience (FRR) européenne au titre du volet “Ségur investissement” du plan national de relance et de résilience (PNRR)",
+     "cp": 0.054
+    }
+   ]
+  },
+  {
+   "mission": "Plan de relance",
+   "fonction": 4,
+   "cp": 1.4864,
+   "ae": -0.1325,
+   "programmes": [
+    {
+     "programme": "Écologie",
+     "cp": 1.2151
+    },
+    {
+     "programme": "Compétitivité",
+     "cp": 0.2713
+    }
+   ]
+  },
+  {
+   "mission": "Sport, jeunesse et vie associative",
+   "fonction": 8,
+   "cp": 1.3509,
+   "ae": 1.3335,
+   "programmes": [
+    {
+     "programme": "Jeunesse et vie associative",
+     "cp": 0.8337
+    },
+    {
+     "programme": "Sport",
+     "cp": 0.5205
+    },
+    {
+     "programme": "Jeux Olympiques et Paralympiques d’hiver 2030",
+     "cp": 0.0089
+    },
+    {
+     "programme": "Jeux Olympiques et Paralympiques 2024",
+     "cp": -0.0122
+    }
+   ]
+  },
+  {
+   "mission": "Pouvoirs publics",
+   "fonction": 1,
+   "cp": 1.1378,
+   "ae": 1.1378,
+   "programmes": [
+    {
+     "programme": "Assemblée nationale",
+     "cp": 0.6076
+    },
+    {
+     "programme": "Sénat",
+     "cp": 0.3535
+    },
+    {
+     "programme": "Présidence de la République",
+     "cp": 0.1226
+    },
+    {
+     "programme": "La Chaîne parlementaire",
+     "cp": 0.0352
+    },
+    {
+     "programme": "Conseil constitutionnel",
+     "cp": 0.0179
+    },
+    {
+     "programme": "Cour de justice de la République",
+     "cp": 0.001
+    }
+   ]
+  },
+  {
+   "mission": "Direction de l’action du Gouvernement",
+   "fonction": 1,
+   "cp": 1.0715,
+   "ae": 1.0583,
+   "programmes": [
+    {
+     "programme": "Coordination du travail gouvernemental",
+     "cp": 0.9363
+    },
+    {
+     "programme": "Protection des droits et libertés",
+     "cp": 0.1352
+    }
+   ]
+  },
+  {
+   "mission": "Conseil et contrôle de l’État",
+   "fonction": 1,
+   "cp": 0.8642,
+   "ae": 0.7901,
+   "programmes": [
+    {
+     "programme": "Conseil d’État et autres juridictions administratives",
+     "cp": 0.5706
+    },
+    {
+     "programme": "Cour des comptes et autres juridictions financières",
+     "cp": 0.2596
+    },
+    {
+     "programme": "Conseil économique, social et environnemental",
+     "cp": 0.0341
+    }
+   ]
+  },
+  {
+   "mission": "Médias, livre et industries culturelles",
+   "fonction": 8,
+   "cp": 0.6935,
+   "ae": 0.6997,
+   "programmes": [
+    {
+     "programme": "Presse et médias",
+     "cp": 0.3506
+    },
+    {
+     "programme": "Livre et industries culturelles",
+     "cp": 0.3429
+    }
+   ]
+  },
+  {
+   "mission": "Transformation et fonction publiques",
+   "fonction": 1,
+   "cp": 0.5927,
+   "ae": 0.8052,
+   "programmes": [
+    {
+     "programme": "Fonction publique",
+     "cp": 0.2492
+    },
+    {
+     "programme": "Performance et résilience des bâtiments de l’État et de ses opérateurs",
+     "cp": 0.2393
+    },
+    {
+     "programme": "Transformation publique",
+     "cp": 0.0533
+    },
+    {
+     "programme": "Conduite et pilotage de la transformation et de la fonction publiques",
+     "cp": 0.051
+    }
+   ]
+  }
+ ],
+ "comptes_affectation_speciale": [
+  {
+   "compte": "Pensions",
+   "depenses": 69.3373
+  },
+  {
+   "compte": "Participations financières de l’État",
+   "depenses": 3.3988
+  },
+  {
+   "compte": "Contrôle de la circulation et du stationnement routiers",
+   "depenses": 1.8639
+  },
+  {
+   "compte": "Financement des aides aux collectivités pour l’électrification rurale",
+   "depenses": 0.3746
+  },
+  {
+   "compte": "Gestion du patrimoine immobilier de l’État",
+   "depenses": 0.2676
+  },
+  {
+   "compte": "Développement agricole et rural",
+   "depenses": 0.1387
+  }
+ ],
+ "recoupement": {
+  "insee_etat_2025": {
+   "consolide": 479.44,
+   "non_consolide": 607.731,
+   "remunerations_D1": 153.8
+  },
+  "budget_general_hors_remboursements": 436.67,
+  "cas_pensions": 69.3373,
+  "prelevements_sur_recettes": 69.04,
+  "dont_union_europeenne": 22.96,
+  "ecart_restant": 32.68,
+  "note": "Écart restant : différences de champ non détaillées ici (cotisations de l'État employeur au compte Pensions comptées deux fois côté budget ; intérêts courus contre payés ; dépenses fiscales traitées en dépenses par l'Insee (crédits d'impôt) ; autres comptes spéciaux…).",
+  "par_fonction": [
+   {
+    "fonction": 1,
+    "missions_cp": 83.83,
+    "insee_non_consolide": 154.906
+   },
+   {
+    "fonction": 2,
+    "missions_cp": 62.12,
+    "insee_non_consolide": 59.864
+   },
+   {
+    "fonction": 3,
+    "missions_cp": 40.23,
+    "insee_non_consolide": 42.357
+   },
+   {
+    "fonction": 4,
+    "missions_cp": 62.23,
+    "insee_non_consolide": 81.705
+   },
+   {
+    "fonction": 5,
+    "missions_cp": 0,
+    "insee_non_consolide": 3.216
+   },
+   {
+    "fonction": 6,
+    "missions_cp": 23.71,
+    "insee_non_consolide": 4.155
+   },
+   {
+    "fonction": 7,
+    "missions_cp": 1.54,
+    "insee_non_consolide": 2.813
+   },
+   {
+    "fonction": 8,
+    "missions_cp": 5.91,
+    "insee_non_consolide": 10.494
+   },
+   {
+    "fonction": 9,
+    "missions_cp": 118.33,
+    "insee_non_consolide": 102.793
+   },
+   {
+    "fonction": 10,
+    "missions_cp": 38.78,
+    "insee_non_consolide": 145.428
+   }
+  ]
+ }
+}

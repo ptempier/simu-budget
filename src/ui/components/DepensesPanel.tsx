@@ -40,6 +40,33 @@ type Operateurs = {
   operateurs: Operateur[];
 };
 
+type Etat = {
+  source: { titre: string; url: string };
+  totaux: { budget_general_cp: number; remboursements_degrevements: number; comptes_affectation_speciale: number };
+  missions: { mission: string; fonction: number | null; cp: number; programmes: { programme: string; cp: number }[] }[];
+  comptes_affectation_speciale: { compte: string; depenses: number }[];
+  recoupement: {
+    insee_etat_2025: { non_consolide: number; consolide: number };
+    budget_general_hors_remboursements: number; cas_pensions: number; prelevements_sur_recettes: number;
+    dont_union_europeenne: number; ecart_restant: number; note: string;
+  };
+};
+type Collectivites = {
+  sources: { titre: string; url: string }[];
+  niveaux: Record<string, { libelle: string; annees: Record<string, Record<string, number>> }>;
+  recoupement_insee: Record<string, { ofgl_personnel: number; insee_remunerations_D1: number; ofgl_total_hors_remb: number;
+    insee_non_consolide: number; ofgl_equipement: number; insee_investissement_P5L: number }>;
+};
+type Secu = {
+  sources: { titre: string; url: string }[];
+  branches_2025: Record<string, { recettes: number; depenses: number; solde: number }>;
+  ondam_2025: number;
+  ondam: Record<string, { total: number; sous_objectifs: Record<string, number> }>;
+  objectifs_branches_2027: Record<string, number>;
+  recoupement: { insee_secu_2025: { non_consolide: number; sante_GF07: number }; regimes_de_base_2025: number; note: string };
+};
+type Donnees = { apu: Apu; ops: Operateurs; etat: Etat; coll: Collectivites; secu: Secu };
+
 const SECTEURS = [
   { id: "S13111", court: "État" },
   { id: "S13112", court: "Organismes nationaux" },
@@ -54,18 +81,23 @@ const md = (x: number) => `${nf1(x)} Md€`;
 const libFonction = (apu: Apu, code: string) => apu.fonctions[code].replace(/^\s*[\d.]+ - /, "");
 
 export function DepensesPanel() {
-  const [apu, setApu] = useState<Apu | null>(null);
-  const [ops, setOps] = useState<Operateurs | null>(null);
+  const [d, setD] = useState<Donnees | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [annee, setAnnee] = useState("2025");
   const [choix, setChoix] = useState<{ s: string; f: string } | null>(null);
 
   useEffect(() => {
-    Promise.all([import("../../data/depenses/apu-cofog.json"), import("../../data/depenses/operateurs-2026.json")])
-      .then(([a, o]) => { setApu(a.default as unknown as Apu); setOps(o.default as unknown as Operateurs); })
+    Promise.all([import("../../data/depenses/apu-cofog.json"), import("../../data/depenses/operateurs-2026.json"),
+      import("../../data/depenses/etat-missions-2025.json"), import("../../data/depenses/collectivites-ofgl.json"),
+      import("../../data/depenses/secu-2025.json")])
+      .then(([a, o, e, c, s]) => setD({
+        apu: a.default as unknown as Apu, ops: o.default as unknown as Operateurs, etat: e.default as unknown as Etat,
+        coll: c.default as unknown as Collectivites, secu: s.default as unknown as Secu,
+      }))
       .catch((e) => setErreur(String(e)));
   }, []);
 
+  const apu = d?.apu;
   const arbre = apu?.arbre[annee];
   const max = useMemo(() => {
     if (!arbre) return 1;
@@ -73,7 +105,7 @@ export function DepensesPanel() {
   }, [arbre]);
 
   if (erreur) return <section><p className="avertissement">Chargement impossible : {erreur}</p></section>;
-  if (!apu || !ops || !arbre) return <section><p className="muted">Chargement des comptes…</p></section>;
+  if (!d || !apu || !arbre) return <section><p className="muted">Chargement des comptes…</p></section>;
 
   const annees = Object.keys(apu.arbre).sort();
   const total = arbre.S13.TOTAL.consolide;
@@ -145,14 +177,16 @@ export function DepensesPanel() {
         </p>
       </section>
 
-      {choix && <Detail apu={apu} ops={ops} noeud={arbre[choix.s][choix.f]} secteur={choix.s} fonction={choix.f} annee={annee} />}
+      {choix && <Detail d={d} noeud={arbre[choix.s][choix.f]} secteur={choix.s} fonction={choix.f} annee={annee} />}
 
-      <Recoupement ops={ops} />
+      <Recoupement ops={d.ops} />
+      <RecoupementAutres d={d} />
     </>
   );
 }
 
-function Detail({ apu, ops, noeud, secteur, fonction, annee }: { apu: Apu; ops: Operateurs; noeud: Noeud; secteur: string; fonction: string; annee: string }) {
+function Detail({ d, noeud, secteur, fonction, annee }: { d: Donnees; noeud: Noeud; secteur: string; fonction: string; annee: string }) {
+  const { apu, ops } = d;
   const sous = Object.entries(noeud.sous ?? {}).filter(([, n]) => n.non_consolide >= 0.005).sort((a, b) => b[1].non_consolide - a[1].non_consolide);
   const natures = Object.entries(noeud.natures).filter(([, v]) => v >= 0.005).sort((a, b) => b[1] - a[1]);
   const maxNat = Math.max(...natures.map(([, v]) => v), 0.001);
@@ -185,15 +219,10 @@ function Detail({ apu, ops, noeud, secteur, fonction, annee }: { apu: Apu; ops: 
           ))}
         </ul>
       </div>
-      {secteur === ODAC ? <OrganismesNationaux ops={ops} fonction={nf} /> : (
-        <aside className="fiche-menage">
-          <p className="avertissement petit">
-            {secteur === "S13111" && "Le détail de l'État par mission et programme (budget voté, exécution) n'est pas encore rattaché : il n'existe en données ouvertes que pour le PLF 2025."}
-            {secteur === "S1313" && "Le détail par niveau de collectivité (communes, départements, régions, intercommunalités) n'est pas encore rattaché : les comptes de l'OFGL le permettraient."}
-            {secteur === "S1314" && "Le détail par régime et par sous-objectif de l'ONDAM n'est pas encore rattaché (publié en PDF dans les annexes du PLFSS)."}
-          </p>
-        </aside>
-      )}
+      {secteur === ODAC && <OrganismesNationaux ops={ops} fonction={nf} />}
+      {secteur === "S13111" && <MissionsEtat etat={d.etat} fonction={nf} />}
+      {secteur === "S1313" && <NiveauxCollectivites coll={d.coll} annee={annee} fonction={nf} />}
+      {secteur === "S1314" && <SecuriteSociale secu={d.secu} fonction={nf} />}
     </section>
   );
 }
@@ -244,6 +273,179 @@ function OrganismesNationaux({ ops, fonction }: { ops: Operateurs; fonction: num
         </>
       )}
     </aside>
+  );
+}
+
+function MissionsEtat({ etat, fonction }: { etat: Etat; fonction: number }) {
+  const [ouverte, setOuverte] = useState<string | null>(null);
+  const liste = etat.missions.filter((m) => m.fonction === fonction);
+  return (
+    <aside className="fiche-menage fiche-depenses">
+      <h3>Missions du budget de l'État (exécution 2025)</h3>
+      <p className="muted petit">
+        Crédits de paiement consommés en 2025, d'après la loi de règlement. Rattachement des missions aux fonctions fait à la main et
+        indicatif : une mission couvre souvent plusieurs fonctions. Le budget ne se compare pas case à case aux comptes de l'Insee (voir le
+        contrôle en bas de page). Un clic sur une mission affiche ses programmes.
+      </p>
+      {liste.length ? (
+        <table className="tableau-compact">
+          <thead><tr><th>Mission</th><th>Md€</th></tr></thead>
+          <tbody>
+            {liste.flatMap((m) => [
+              <tr key={m.mission} className="cliquable" onClick={() => setOuverte(ouverte === m.mission ? null : m.mission)}>
+                <td>{ouverte === m.mission ? "▾" : "▸"} {m.mission}</td><td>{nf1(m.cp)}</td>
+              </tr>,
+              ...(ouverte === m.mission ? m.programmes.map((p) => (
+                <tr key={m.mission + p.programme} className="sous-ligne"><td>{p.programme}</td><td>{p.cp.toLocaleString("fr-FR", { maximumFractionDigits: 2 })}</td></tr>
+              )) : []),
+            ])}
+          </tbody>
+        </table>
+      ) : <p className="muted petit">Aucune mission rattachée à titre principal à cette fonction.</p>}
+      {fonction === 10 && (
+        <p className="petit">
+          Les pensions des fonctionnaires de l'État passent par un compte spécial, hors missions :{" "}
+          {md(etat.comptes_affectation_speciale.find((c) => c.compte === "Pensions")?.depenses ?? 0)} en 2025.
+        </p>
+      )}
+      <p className="muted petit">Source : <a href={etat.source.url}>{etat.source.titre}</a>.</p>
+    </aside>
+  );
+}
+
+const NIVEAUX_COLONNES: [string, string][] = [
+  ["Dépenses totales hors remb", "Total"], ["Frais de personnel", "Personnel"], ["Dépenses d'investissement hors remb", "Investissement"],
+];
+const SOCIAL_DEPARTEMENTS = ["Allocations RSA", "Allocations APA", "Allocations PCH", "Frais d'hébergement"];
+
+function NiveauxCollectivites({ coll, annee, fonction }: { coll: Collectivites; annee: string; fonction: number }) {
+  const niveaux = Object.entries(coll.niveaux).filter(([, n]) => n.annees[annee]);
+  const dep = coll.niveaux.departements?.annees[annee];
+  return (
+    <aside className="fiche-menage fiche-depenses">
+      <h3>Collectivités par niveau ({annee})</h3>
+      <p className="muted petit">
+        Comptes de l'OFGL, toutes fonctions confondues : ils ne sont pas ventilés par fonction pour tous les niveaux. Les niveaux se
+        versent de l'argent entre eux (communes vers intercommunalités, départements vers SDIS…) : la somme des lignes compte ces
+        flux deux fois.
+      </p>
+      {niveaux.length ? (
+        <table className="tableau-compact">
+          <thead><tr><th>Niveau</th>{NIVEAUX_COLONNES.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
+          <tbody>
+            {niveaux.map(([k, n]) => (
+              <tr key={k}><td>{n.libelle}</td>{NIVEAUX_COLONNES.map(([c]) => <td key={c}>{nf1(n.annees[annee][c] ?? 0)}</td>)}</tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <p className="muted petit">Pas de comptes OFGL pour {annee}.</p>}
+      {dep && (fonction === 10 || fonction === 1) && (
+        <>
+          <h3>Aides sociales des départements</h3>
+          <table className="tableau-compact">
+            <tbody>
+              {SOCIAL_DEPARTEMENTS.map((c) => <tr key={c}><td>{c}</td><td>{nf1(dep[c] ?? 0)}</td></tr>)}
+            </tbody>
+          </table>
+        </>
+      )}
+      <p className="muted petit">Sources : {coll.sources.map((s, i) => <span key={s.url}>{i > 0 && " ; "}<a href={s.url}>{s.titre.replace("OFGL, ", "").replace(/ \(.*\)$/, "")}</a></span>)} (OFGL).</p>
+    </aside>
+  );
+}
+
+function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
+  const annees = Object.keys(secu.ondam).sort();
+  const branches = Object.entries(secu.branches_2025).filter(([b]) => !b.startsWith("Toutes"));
+  const tot = secu.branches_2025["Toutes branches (hors transferts entre branches)"];
+  return (
+    <aside className="fiche-menage fiche-depenses">
+      {fonction === 7 ? (
+        <>
+          <h3>Objectif de dépenses d'assurance maladie (ONDAM)</h3>
+          <p className="muted petit">
+            Constaté en 2025 : {md(secu.ondam_2025)}. Par sous-objectif, 2026 rectifié et 2027, d'après le projet de loi de financement
+            transmis au Sénat (les montants votés peuvent différer légèrement). L'ONDAM inclut le médico-social, que l'Insee range en
+            protection sociale, et le fonds d'intervention régional versé par les agences régionales de santé.
+          </p>
+          <table className="tableau-compact">
+            <thead><tr><th>Sous-objectif</th>{annees.map((a) => <th key={a}>{a}</th>)}</tr></thead>
+            <tbody>
+              {Object.keys(secu.ondam[annees[0]].sous_objectifs).map((so) => (
+                <tr key={so}><td>{so}</td>{annees.map((a) => <td key={a}>{nf1(secu.ondam[a].sous_objectifs[so] ?? 0)}</td>)}</tr>
+              ))}
+              <tr className="total"><td>Total</td>{annees.map((a) => <td key={a}>{nf1(secu.ondam[a].total)}</td>)}</tr>
+            </tbody>
+          </table>
+        </>
+      ) : (
+        <>
+          <h3>Régimes obligatoires de base, par branche (2025)</h3>
+          <p className="muted petit">
+            Dépenses constatées en 2025 (loi d'approbation des comptes) et objectifs 2027. L'Insee compte en plus l'assurance chômage, les
+            retraites complémentaires et les hôpitaux publics.
+          </p>
+          <table className="tableau-compact">
+            <thead><tr><th>Branche</th><th>Dépenses 2025</th><th>Solde 2025</th></tr></thead>
+            <tbody>
+              {branches.map(([b, v]) => <tr key={b}><td>{b}</td><td>{nf1(v.depenses)}</td><td>{nf1(v.solde)}</td></tr>)}
+              {tot && <tr className="total"><td>Toutes branches (hors transferts entre elles)</td><td>{nf1(tot.depenses)}</td><td>{nf1(tot.solde)}</td></tr>}
+            </tbody>
+          </table>
+        </>
+      )}
+      <p className="muted petit">Sources : {secu.sources.map((s, i) => <span key={s.url}>{i > 0 && " ; "}<a href={s.url}>{s.titre}</a></span>)}.</p>
+    </aside>
+  );
+}
+
+function RecoupementAutres({ d }: { d: Donnees }) {
+  const e = d.etat.recoupement;
+  const c = d.coll.recoupement_insee["2025"];
+  const s = d.secu.recoupement;
+  return (
+    <section>
+      <h2>Contrôle : budgets et comptes de l'Insee (2025)</h2>
+      <div className="grille-population-cadre">
+      <table className="tableau-compact tableau-controle">
+        <thead><tr><th>Sous-secteur</th><th>Source détaillée</th><th>Md€</th><th>Insee</th><th>Lecture</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>État</td>
+            <td>Budget général hors remboursements d'impôts + compte Pensions + prélèvements sur recettes (collectivités, Union européenne)</td>
+            <td>{nf1(e.budget_general_hors_remboursements + e.cas_pensions + e.prelevements_sur_recettes)}</td>
+            <td>{nf1(e.insee_etat_2025.non_consolide)}</td>
+            <td>écart {nf1(e.ecart_restant)} non détaillé</td>
+          </tr>
+          {c && (
+            <>
+              <tr>
+                <td>Collectivités</td><td>Frais de personnel, tous niveaux (OFGL)</td>
+                <td>{nf1(c.ofgl_personnel)}</td><td>{nf1(c.insee_remunerations_D1)}</td><td>proches</td>
+              </tr>
+              <tr>
+                <td>Collectivités</td><td>Dépenses d'équipement, tous niveaux (OFGL)</td>
+                <td>{nf1(c.ofgl_equipement)}</td><td>{nf1(c.insee_investissement_P5L)}</td><td>proches</td>
+              </tr>
+              <tr>
+                <td>Collectivités</td><td>Dépenses totales, tous niveaux additionnés (OFGL)</td>
+                <td>{nf1(c.ofgl_total_hors_remb)}</td><td>{nf1(c.insee_non_consolide)}</td><td>flux entre niveaux comptés deux fois</td>
+              </tr>
+            </>
+          )}
+          <tr>
+            <td>Sécurité sociale</td><td>Régimes obligatoires de base, toutes branches</td>
+            <td>{nf1(s.regimes_de_base_2025)}</td><td>{nf1(s.insee_secu_2025.non_consolide)}</td><td>l'Insee inclut chômage, complémentaires, hôpitaux</td>
+          </tr>
+          <tr>
+            <td>Sécurité sociale</td><td>ONDAM constaté</td>
+            <td>{nf1(d.secu.ondam_2025)}</td><td>{nf1(s.insee_secu_2025.sante_GF07)}</td><td>champs différents (médico-social, FIR)</td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+      <p className="muted petit">{e.note} {s.note}</p>
+    </section>
   );
 }
 

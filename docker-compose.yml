@@ -151,6 +151,45 @@ services:
       - ./donnees-brutes/entreprises/inpi:/inpi:ro   # facultatif : chiffre les ODAC sociétés
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/operateurs_etat.py"]
 
+  # ── Collectivités locales par niveau (OFGL, comptes consolidés 2019-2025) : src/data/depenses/collectivites-ofgl.json ──
+  collectivites-ofgl:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 64m       # pic ≈ 27 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/collectivites_ofgl.py"]
+
+  # ── État : dépenses 2025 par mission et programme (loi de règlement, Sénat) : src/data/depenses/etat-missions-2025.json ──
+  etat-missions:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 64m       # pic ≈ 32 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/etat_missions.py"]
+
+  # ── Sécurité sociale : branches 2025 et ONDAM par sous-objectif (textes du Sénat) : src/data/depenses/secu-2025.json ──
+  secu-ondam:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 96m       # pic ≈ 37 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/secu_ondam.py"]
+
   # ── Tableaux publiés (DGFiP IR par dixième, Insee pouvoir d'achat et consommation par quintile) ──
   # Entrées : donnees-brutes/imports (telecharger imports).
   import-publications:

@@ -23,6 +23,54 @@
   "octets": 708845,
   "sha256": "226305b6b42ae81256a1fe898d77f2b8e874324e9578a557b983527b4e27bde5"
  },
+ "data.ofgl.fr/ofgl-base-ccas-cias/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-ccas-cias/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 30692,
+  "sha256": "33fee18db7c1d24f9e4fee76cb0f60e3654c4ad993dc2c4cb84639e07fa7ac4a"
+ },
+ "data.ofgl.fr/ofgl-base-communes-consolidee/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-communes-consolidee/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 38286,
+  "sha256": "50adc420ac778de8fc968a0915503d770e7e148a4ee836b5ef9c6e8a31ec915c"
+ },
+ "data.ofgl.fr/ofgl-base-departements-consolidee/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-departements-consolidee/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 47555,
+  "sha256": "2331c90dc974a028dd38f67f93f8966266ddae0dcd53cf8226dc48a0640911ca"
+ },
+ "data.ofgl.fr/ofgl-base-epl-consolidee/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-epl-consolidee/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 35915,
+  "sha256": "13399460df53e1f6a1a0a73b492d27f67acef91ff94cdf808901325a7c2a7c36"
+ },
+ "data.ofgl.fr/ofgl-base-gfp-consolidee/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-gfp-consolidee/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 38065,
+  "sha256": "267e0756bf989a9da691a171e90bbce6d49462415fabe5df93ec50b39b7e4b81"
+ },
+ "data.ofgl.fr/ofgl-base-regions-consolidee/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-regions-consolidee/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 46899,
+  "sha256": "7c5092cfb6aeec1006adb6308fcf2ea596375f9aaa578b87b17b149c311f583a"
+ },
+ "data.ofgl.fr/ofgl-base-sdis/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-sdis/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 47954,
+  "sha256": "c5ee3e56c80700a3f03efa985ca4d0539e3a7d79f44e45fc3fbf584a2bd38f8c"
+ },
+ "data.ofgl.fr/ofgl-base-syndicats-consolidee/agregats-par-exercice": {
+  "url": "https://data.ofgl.fr/api/explore/v2.1/catalog/datasets/ofgl-base-syndicats-consolidee/exports/json?select=agregat%2Cexer%2Csum%28montant%29+as+m&group_by=agregat%2Cexer&where=year%28exer%29%3E%3D2019",
+  "date": "2026-12-15",
+  "octets": 37597,
+  "sha256": "b10784dc78974db3ad630de50d7f3504e62eddba226a784368fd3a31f6f76547"
+ },
  "entreprises/inpi/stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip": {
   "url": "https://data.inpi.fr (Mes accès SFTP RNE, compte personnel, téléchargement manuel)",
   "date": "2026-12-15",
@@ -153,5 +201,23 @@
   "date": "2026-12-14",
   "octets": 18181698,
   "sha256": "3df14c80f69afb76a8c6d1f13cd2fb9e861ba9e162bc1e516c6fb2ed77338b00"
+ },
+ "senat.fr/pjl25-726": {
+  "url": "https://www.senat.fr/leg/pjl25-726.html",
+  "date": "2026-12-15",
+  "octets": 831713,
+  "sha256": "7d7a54757cd020c4824690c6eb4d719c432dbf8fc2bfcc5d3ff100fa270898c7"
+ },
+ "senat.fr/pjl25-727": {
+  "url": "https://www.senat.fr/leg/pjl25-727.html",
+  "date": "2026-12-15",
+  "octets": 292095,
+  "sha256": "2f114591af9c076f11a8c8894d915123fd48e163dfa7136a49bf72f19db5a038"
+ },
+ "senat.fr/pjl26-138": {
+  "url": "https://www.senat.fr/leg/pjl26-138.html",
+  "date": "2026-12-15",
+  "octets": 2598217,
+  "sha256": "d9e3aa5ef926d084415f7eeb60f0a6ee51568fe68aa2e632c87598d8888bcc0a"
  }
 }

@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 import apu from "../src/data/depenses/apu-cofog.json";
 import ops from "../src/data/depenses/operateurs-2026.json";
 import baseline from "../src/data/baseline-2025.json";
+import etat from "../src/data/depenses/etat-missions-2025.json";
+import coll from "../src/data/depenses/collectivites-ofgl.json";
+import secu from "../src/data/depenses/secu-2025.json";
 
 /** Données de l'onglet « Dépenses publiques » : la grille doit s'additionner et rejoindre le moteur. */
 type Noeud = { consolide: number; non_consolide: number; natures: Record<string, number> };
@@ -30,5 +33,23 @@ describe("dépenses publiques (Insee)", () => {
     expect(sans).toEqual([]);
     const r = ops.recoupement;
     expect(Math.abs(r.operateurs_odac_2026.personnel - r.insee_odac_2025.remunerations_D1)).toBeLessThan(1);
+  });
+
+  it("État : les missions font le total du budget général", () => {
+    const s = etat.missions.reduce((a, m) => a + m.cp, 0);
+    expect(s).toBeCloseTo(etat.totaux.budget_general_cp, 1);
+  });
+
+  it("collectivités : personnel OFGL à moins de 6 % de l'Insee, chaque année", () => {
+    for (const r of Object.values(coll.recoupement_insee)) {
+      expect(Math.abs(r.ofgl_personnel / r.insee_remunerations_D1 - 1)).toBeLessThan(0.06);
+    }
+  });
+
+  it("sécurité sociale : les sous-objectifs de l'ONDAM font le total (arrondis)", () => {
+    for (const o of Object.values(secu.ondam)) {
+      const s = Object.values(o.sous_objectifs).reduce((a, b) => a + b, 0);
+      expect(Math.abs(s - o.total)).toBeLessThanOrEqual(0.3);
+    }
   });
 });

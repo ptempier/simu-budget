@@ -27,6 +27,9 @@ etape "Séries Eurostat"
 $DC --profile tools run --rm import-historique
 $DC --profile tools run --rm depenses-publiques
 $DC --profile tools run --rm operateurs-etat
+$DC --profile tools run --rm collectivites-ofgl
+$DC --profile tools run --rm etat-missions
+$DC --profile tools run --rm secu-ondam
 
 etape "IRCOM"
 $DC --profile tools run --rm import-ircom

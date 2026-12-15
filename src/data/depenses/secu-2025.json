@@ -1,0 +1,93 @@
+{
+ "description": "Sécurité sociale : dépenses 2025 constatées par branche des régimes obligatoires de base, ONDAM 2025 constaté, ONDAM 2026 rectifié et 2027 par sous-objectif (PLFSS transmis au Sénat), objectifs de dépenses 2027 par branche, Md€. Étude : pas encore utilisée par le moteur.",
+ "sources": [
+  {
+   "titre": "Sénat, projet de loi d'approbation des comptes de la sécurité sociale de l'année 2025 (n° 727, 2025-2026)",
+   "url": "https://www.senat.fr/leg/pjl25-727.html"
+  },
+  {
+   "titre": "Sénat, projet de loi de financement de la sécurité sociale pour 2027 transmis au Sénat (n° 138, 2026-2027)",
+   "url": "https://www.senat.fr/leg/pjl26-138.html"
+  }
+ ],
+ "branches_2025": {
+  "Maladie": {
+   "recettes": 246.7,
+   "depenses": 262.6,
+   "solde": -15.9
+  },
+  "Accidents du travail et maladies professionnelles": {
+   "recettes": 17.2,
+   "depenses": 17.4,
+   "solde": -0.2
+  },
+  "Vieillesse": {
+   "recettes": 297.0,
+   "depenses": 304.1,
+   "solde": -7.1
+  },
+  "Famille": {
+   "recettes": 59.7,
+   "depenses": 58.5,
+   "solde": 1.2
+  },
+  "Autonomie": {
+   "recettes": 41.9,
+   "depenses": 41.8,
+   "solde": 0.1
+  },
+  "Toutes branches (hors transferts entre branches)": {
+   "recettes": 643.7,
+   "depenses": 665.7,
+   "solde": -22.0
+  },
+  "Toutes branches (hors transferts entre branches) y compris Fonds de solidarité vieillesse": {
+   "recettes": 644.4,
+   "depenses": 666.0,
+   "solde": -21.6
+  }
+ },
+ "ondam_2025": 265.4,
+ "ondam": {
+  "2026": {
+   "total": 273.3,
+   "sous_objectifs": {
+    "Soins de ville": 117.4,
+    "Établissements de santé": 112.6,
+    "Personnes âgées (établissements et services)": 18.2,
+    "Personnes handicapées (établissements et services)": 16.0,
+    "Fonds d'intervention régional et investissement": 6.0,
+    "Autres prises en charge": 3.3
+   }
+  },
+  "2027": {
+   "total": 278.7,
+   "sous_objectifs": {
+    "Soins de ville": 118.3,
+    "Établissements de santé": 116.0,
+    "Personnes âgées (établissements et services)": 18.8,
+    "Personnes handicapées (établissements et services)": 16.3,
+    "Fonds d'intervention régional et investissement": 5.9,
+    "Autres prises en charge": 3.4
+   }
+  }
+ },
+ "objectifs_branches_2027": {
+  "maladie, maternité, invalidité et décès": 277.1,
+  "Accidents du travail et maladies professionnelles": 19.5,
+  "vieillesse": 316.2,
+  "famille": 60.2,
+  "autonomie": 44.4
+ },
+ "recoupement": {
+  "insee_secu_2025": {
+   "consolide": 782.784,
+   "non_consolide": 803.164,
+   "sante_GF07": 257.037,
+   "protection_sociale_GF10": 537.929
+  },
+  "regimes_de_base_2025": 665.7,
+  "ondam_2025": 265.4,
+  "note": "L'Insee couvre aussi l'assurance chômage, les retraites complémentaires et les hôpitaux publics ; l'ONDAM inclut le médico-social (classé en protection sociale par l'Insee) et le Fonds d'intervention régional versé par les ARS (classées parmi les organismes nationaux)."
+ }
+}
