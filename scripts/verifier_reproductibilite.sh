@@ -17,6 +17,9 @@ if [ "${1:-}" = "--complet" ]; then
   etape "Recensement 2021 (téléchargement si absent) et échantillon de ménages"
   $DC --profile tools run --rm telecharger rp2021
   $DC --profile tools run --rm extrait-rp
+  etape "Base tous salariés 2023 (téléchargement si absent) et salaires par profession"
+  $DC --profile tools run --rm telecharger bts2023
+  $DC --profile tools run --rm salaires-bts
 fi
 
 etape "Tableaux publiés (DGFiP, Insee)"

@@ -5,6 +5,18 @@
   "octets": 659458,
   "sha256": "4e8bc4462b5253ddd45762d1d17637ef8b60c2b66b93a1b53ad2e2674f5c209f"
  },
+ "bts2023/FD_SALAAN_2023.parquet": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8730395/FD_SALAAN_2023.parquet",
+  "date": "2026-12-17",
+  "octets": 34906162,
+  "sha256": "abf3873fb44a063df39b67d4771b189e4f46dfa0860f83ea6ec422e99d4d43d8"
+ },
+ "bts2023/descriptif_variables_2023.pdf": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8730395/Descriptif%20des%20variables%20des%20fichiers%20de%20diffusion%20super-anonymises_2023.pdf",
+  "date": "2026-12-17",
+  "octets": 389611,
+  "sha256": "0f82420f8e7c0f2c65b04872578a3ef2daeba44cbb09d046608bdca2ee133a7a"
+ },
  "data.economie.gouv.fr/liste-op-odac-27": {
   "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/liste-op-odac-27/exports/json",
   "date": "2026-12-15",

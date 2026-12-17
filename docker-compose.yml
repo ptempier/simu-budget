@@ -163,6 +163,19 @@ services:
       - ./sources:/sources
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/non_salaries.py"]
 
+  # ── Salaires par profession (Insee, base tous salariés 2023, donnees-brutes/bts2023) : precalc/donnees/salaires_bts.json ──
+  salaires-bts:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 3g          # pic ≈ 1,4 Go mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./donnees-brutes/bts2023:/bts:ro
+      - ./precalc/donnees:/out
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/salaires_bts.py"]
+
   # ── Opérateurs de l'État (PLF 2027, data.economie.gouv.fr) : src/data/depenses/operateurs-2026.json ──
   operateurs-etat:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }

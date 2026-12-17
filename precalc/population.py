@@ -39,8 +39,11 @@ QUANTILES_SALAIRE_NET_2023 = [
 ]
 # Figure 1 : salaires mensuels moyens en EQTP par catégorie sociale (brut, net) et part des effectifs EQTP (%).
 SALAIRES_CS_2023 = {"3": (6132.0, 4573.0, 23.4), "4": (3519.0, 2656.0, 20.4), "5": (2551.0, 1959.0, 26.9), "6": (2638.0, 2031.0, 29.3)}
-# Même publication : « à poste comparable », l'écart de salaire entre femmes et hommes est de 3,8 %.
-ECART_FEMMES_POSTE_COMPARABLE = 0.038
+# Salaires par profession : base tous salariés 2023 de l'Insee (fichier détail « Salariés »), cellules de donneurs préparées par
+# scripts/salaires_bts.py dans donnees/salaires_bts.json.gz ; voir salaires_salaries. Les tranches de salaire net annuel
+# s'arrêtent à 50 000 € et plus : au-delà, loi de Pareto dont le paramètre vient des 95e et 99e centiles de la figure 3
+# ci-dessus (salaire net EQTP du privé ; même pente supposée pour les salaires annuels de tous les salariés : à vérifier).
+FICHIER_SALAIRES_BTS = pathlib.Path(__file__).parent / "donnees" / "salaires_bts.json.gz"
 # Indépendants : revenus par secteur, micro-entrepreneurs, ancienneté (Insee Première n° 2012, revenus 2022), lus par
 # scripts/non_salaries.py dans donnees/non_salaries.json ; voir revenus_independants.
 FICHIER_NON_SALARIES = pathlib.Path(__file__).parent / "donnees" / "non_salaries.json"
@@ -61,10 +64,6 @@ APPRENTIS_PART_SMIC = [(18, 0.27), (21, 0.43), (26, 0.53), (200, 1.00)]
 # Hypothèses (à vérifier) : corrigées en partie par le calage.
 HYP = {
     "smic_brut": 1801.8, "evolution_salaires_2023_2025": 1.04, "evolution_revenus_2022_2025": 1.05,
-    # Salariés au SMIC : part des employés et ouvriers du privé tirés au SMIC ; le calage ramène l'effectif à 2,2 M (DARES).
-    "part_smic_employes_ouvriers": 0.18,
-    "temps_partiel": [0.5, 0.85],        # quotité des temps partiels (TP = 2 au recensement) : tirage uniforme
-    "contrat_court": [0.2, 0.7],         # CDD et intérim (EMPL 12, 15) : part de l'année travaillée, tirage uniforme
     # Indépendants (voir revenus_independants) : ancienneté tirée uniformément entre 0 et (âge − 20) ans, au plus 45 ;
     # part de micro-entrepreneurs des professions où l'Insee la juge non significative ; revenu au plus bas (u = 0) en part
     # du 1er décile ; aides familiaux (conjoints collaborateurs) sans revenu propre.
@@ -160,7 +159,8 @@ PERSONNES = ["menage", "foyer", "role", "age", "sexe", "activite", "salaire_brut
 
 
 def version(n: int) -> str:
-    code = pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes() + FICHIER_LOYERS.read_bytes() + FICHIER_NON_SALARIES.read_bytes()
+    code = (pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes() + FICHIER_LOYERS.read_bytes() + FICHIER_NON_SALARIES.read_bytes()
+            + FICHIER_SALAIRES_BTS.read_bytes())
     h = hashlib.sha256(code + json.dumps([n, GRAINE, HYP, MENAGES_INSEE_2023, QUANTILES_SALAIRE_NET_2023, SALAIRES_CS_2023,
                                           STATUT_OCCUPATION_2023, PENSION_TOTALE_2023, DISTRIBUTION_PENSIONS_2020,
                                           ECART_FEMMES_NON_SALARIES], sort_keys=True).encode())
@@ -177,32 +177,50 @@ def lire_rp(n: int) -> dict[str, np.ndarray]:
     return {k: np.array([x[k] for x in r]) for k in r[0]}
 
 
-def sigmas_salaires() -> dict[str, float]:
-    """Dispersion (log) du salaire net EQTP de chaque catégorie sociale : lois log-normales de moyenne publiée,
-    dont le mélange (parts publiées) reproduit au mieux les déciles publiés de l'ensemble (moindres carrés relatifs)."""
-    qs = np.array([q for q, _ in QUANTILES_SALAIRE_NET_2023[1:-1]])
-    vs = np.array([v for _, v in QUANTILES_SALAIRE_NET_2023[1:-1]])
-    grille = np.exp(np.linspace(np.log(1000), np.log(30000), 3000))
-    cs = list(SALAIRES_CS_2023)
-    parts = np.array([SALAIRES_CS_2023[c][2] for c in cs]); parts /= parts.sum()
-    from math import erf, sqrt
+def pareto_salaires() -> float:
+    """Paramètre de la loi de Pareto du haut des salaires, tiré des 95e et 99e centiles publiés (figure 3, Insee Première n° 2020)."""
+    q = dict(QUANTILES_SALAIRE_NET_2023)
+    return float(np.log(0.05 / 0.01) / np.log(q[0.99] / q[0.95]))
 
-    def cdf(sig):
-        F = np.zeros_like(grille)
-        for c, s, p in zip(cs, sig, parts):
-            mu = np.log(SALAIRES_CS_2023[c][1]) - s * s / 2
-            F += p * 0.5 * (1 + np.vectorize(erf)((np.log(grille) - mu) / (s * sqrt(2))))
-        return F
 
-    def err(sig):
-        return float(np.sum((np.interp(qs, cdf(sig), grille) / vs - 1) ** 2))
-
-    sig = [0.4] * len(cs)
-    for _ in range(4):                       # descente coordonnée par coordonnée sur une grille
-        for i in range(len(cs)):
-            essais = np.linspace(0.1, 0.9, 33)
-            sig[i] = float(min(essais, key=lambda s: err(sig[:i] + [s] + sig[i + 1:])))
-    return dict(zip(cs, sig))
+def salaires_salaries(rng, salarie, prof, public, empl, tp, sexe, age) -> tuple[np.ndarray, np.ndarray]:
+    """Salaire net annuel 2023 et quotité de chaque salarié : « donneur » tiré dans la base tous salariés 2023 (Insee), dans la
+    cellule la plus fine qui a assez de donneurs (profession, public, contrat, temps partiel, sexe, âge ; voir
+    scripts/salaires_bts.py). Le donneur donne une tranche de salaire (tirage uniforme dedans ; Pareto au-delà de 50 000 €) et
+    une classe de quotité (heures de l'année / temps plein ; tirage uniforme dans le dixième, 1 pour un temps plein)."""
+    b = json.loads(gzip.decompress(FICHIER_SALAIRES_BTS.read_bytes()))
+    cel, bornes, ages = b["cellules"], b["bornesTranches"], b["agesTranches"]
+    p = len(salarie)
+    prof = np.char.upper(prof.astype(str))
+    pub = np.where(public, "1", "0")
+    contrat = np.select([empl == "11", np.isin(empl, ["12", "13", "14", "15"])], ["app", "court"], "long")
+    tpc = np.where(tp == "2", "P", "C")
+    agec = np.searchsorted(ages, age, side="right").astype(str)
+    sx = sexe.astype(str)
+    cles = [
+        lambda i: f"1|{prof[i]}|{pub[i]}|{contrat[i]}|{tpc[i]}|{sx[i]}|{agec[i]}",
+        lambda i: f"2|{prof[i]}|{pub[i]}|{contrat[i]}|{tpc[i]}",
+        lambda i: f"3|{prof[i]}|{contrat[i]}|{tpc[i]}",
+        lambda i: f"4|{prof[i][:3]}|{contrat[i]}|{tpc[i]}",
+        lambda i: f"5|{prof[i][:2]}|{contrat[i]}|{tpc[i]}",
+        lambda i: f"6|{contrat[i]}|{tpc[i]}",
+    ]
+    cellule = np.full(p, "", dtype=object)
+    for i in np.flatnonzero(salarie):
+        cellule[i] = next(c for c in (f(i) for f in cles) if c in cel)
+    net = np.zeros(p); quot = np.zeros(p)
+    alpha = pareto_salaires()
+    for c in sorted(set(cellule[salarie])):
+        idx = np.flatnonzero(cellule == c)
+        d = np.array(cel[c], float)
+        k = rng.choice(len(d), size=len(idx), p=d[:, 2] / d[:, 2].sum())
+        tr, qb = d[k, 0].astype(int), d[k, 1].astype(int)
+        u = rng.random(len(idx))
+        bas = np.array(bornes)[tr]
+        haut = np.array(bornes[1:] + [bornes[-1]])[tr]
+        net[idx] = np.where(tr < len(bornes) - 1, bas + u * (haut - bas), bornes[-1] * (1 - u) ** (-1 / alpha))
+        quot[idx] = np.where(qb >= 10, 1.0, np.maximum((qb + rng.random(len(idx))) / 10, 0.02))
+    return net, quot
 
 
 def sigmas_pensions() -> dict[str, float]:
@@ -461,35 +479,32 @@ def generer(n: int) -> Population:
     salarie = (tact == "11") & (stat == "10")
     independant = (tact == "11") & np.isin(stat, ["21", "22", "23"])
 
-    # ── Salaires : loi log-normale par catégorie sociale (CS 1-2 rares chez les salariés : rattachées aux ouvriers / PI).
-    sig = sigmas_salaires()
+    # ── Salaires : donneur de la base tous salariés 2023 (Insee) dans la cellule de la profession (voir salaires_salaries) ;
+    # salaire net annuel et quotité du donneur, salaire brut par le rapport brut / net de la catégorie sociale (privé, 2023 :
+    # pour le public, à vérifier). Tirages dans un générateur à part ; ceux de l'ancienne méthode sont gardés pour ne pas
+    # déplacer le reste du flux aléatoire.
     cs_sal = np.select([cs1 == "3", cs1 == "4", cs1 == "5"], ["3", "4", "5"], np.where(cs1 == "2", "4", "6"))
-    femmes_cs = {c: float(np.mean(sexe[salarie & (cs_sal == c)] == 2)) if (salarie & (cs_sal == c)).any() else 0.5 for c in SALAIRES_CS_2023}
-    net = np.zeros(p); brut_eqtp = np.zeros(p)
-    for c, (b, nt, _) in SALAIRES_CS_2023.items():
-        m = salarie & (cs_sal == c)
-        s = sig[c]
-        x = rng.lognormal(np.log(nt) - s * s / 2, s, m.sum())
-        pf = femmes_cs[c]
-        x *= np.where(sexe[m] == 2, 1 - ECART_FEMMES_POSTE_COMPARABLE * (1 - pf), 1 + ECART_FEMMES_POSTE_COMPARABLE * pf)
-        net[m] = x
-        brut_eqtp[m] = x * b / nt * HYP["evolution_salaires_2023_2025"]
+    for c in SALAIRES_CS_2023:
+        rng.lognormal(0, 1, (salarie & (cs_sal == c)).sum())
     public = np.zeros(p, bool)
     for na, q in HYP["part_public"].items():
         m = salarie & (na38 == na)
         public[m] = rng.random(m.sum()) < q
+    rng.random(p)
+    rng.uniform(size=(salarie & (tp == "2")).sum())
+    rng.uniform(size=(salarie & np.isin(empl, ["12", "15"])).sum())
+    net_an, quot = salaires_salaries(np.random.default_rng(GRAINE + 3), salarie, d["PROF"][ordre], public, empl, tp, sexe, age)
+    brut_sur_net = np.array([SALAIRES_CS_2023[c][0] / SALAIRES_CS_2023[c][1] for c in cs_sal])
+    brut_eqtp = np.where(salarie, net_an * brut_sur_net / 12 / np.maximum(quot, 1e-9) * HYP["evolution_salaires_2023_2025"], 0.0)
     smic = HYP["smic_brut"]
+    # Salariés au SMIC : ceux du privé dont le salaire horaire tiré est sous le SMIC (2,5 M avant calage ; le calage ramène
+    # l'effectif à 2,2 M, DARES), portés au SMIC comme tous les autres salaires horaires plus bas.
+    au_smic = salarie & ~public & (brut_eqtp < smic)
     brut_eqtp = np.where(salarie, np.maximum(brut_eqtp, smic), 0.0)
-    au_smic = salarie & ~public & np.isin(cs_sal, ["5", "6"]) & (rng.random(p) < HYP["part_smic_employes_ouvriers"])
     brut_eqtp = np.where(au_smic, smic, brut_eqtp)
     apprenti = salarie & (empl == "11")
     part_app = np.select([age < a for a, _ in APPRENTIS_PART_SMIC], [x for _, x in APPRENTIS_PART_SMIC], 1.0)
     brut_eqtp = np.where(apprenti, smic * part_app, brut_eqtp)
-    quot = np.where(salarie, 1.0, 0.0)
-    tpart = salarie & (tp == "2")
-    quot[tpart] *= rng.uniform(*HYP["temps_partiel"], tpart.sum())
-    court = salarie & np.isin(empl, ["12", "15"])
-    quot[court] *= rng.uniform(*HYP["contrat_court"], court.sum())
     sal = brut_eqtp * quot
 
     # ── Indépendants : revenu du secteur et de la profession (Insee, 2022), selon le statut tiré (micro-entrepreneur ou

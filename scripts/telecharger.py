@@ -3,6 +3,7 @@ sources/manifeste.json (URL, date, taille, SHA-256). Un fichier déjà présent 
 
 Groupes :
   rp2021      recensement 2021, individus localisés à la région (Insee, 592 Mo) : entrée de extrait_rp.py
+  bts2023     base tous salariés 2023, fichier détail « Salariés » (Insee, 35 Mo) : entrée de salaires_bts.py
   imports     tableaux DGFiP de l'IR et fichiers Insee (quelques centaines de Ko) : entrée de import_publications.py
   entreprises bilans INPI, Sirene, DGFiP IS, Ésane, Urssaf, GLEIF (≈ 1,4 Go) : entrée de base_entreprises.py
 
@@ -39,6 +40,13 @@ def rp2021():
     return {"RP2021_indreg.parquet": "https://www.insee.fr/fr/statistiques/fichier/8205946/RP2021_indreg.parquet"}
 
 
+def bts2023():
+    # Base tous salariés 2023, fichiers de diffusion super-anonymisés (https://www.insee.fr/fr/statistiques/8730395).
+    base = "https://www.insee.fr/fr/statistiques/fichier/8730395/"
+    return {"FD_SALAAN_2023.parquet": base + "FD_SALAAN_2023.parquet",
+            "descriptif_variables_2023.pdf": base + "Descriptif%20des%20variables%20des%20fichiers%20de%20diffusion%20super-anonymises_2023.pdf"}
+
+
 def imports():
     return {
         "dgfip_ir_25518.xls": "https://www.impots.gouv.fr/node/25518",   # IR par dixième de RFR par part
@@ -67,7 +75,7 @@ def entreprises():
     }
 
 
-GROUPES = {"rp2021": rp2021, "imports": imports, "entreprises": entreprises}
+GROUPES = {"rp2021": rp2021, "bts2023": bts2023, "imports": imports, "entreprises": entreprises}
 
 
 def main():
