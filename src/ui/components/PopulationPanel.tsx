@@ -269,6 +269,12 @@ function FicheMenage({ m, i, total }: { m: MenagesDetail; i: number; total: numb
           {lignesBudget.filter(([, v]) => v !== 0).map(([l, v]) => <tr key={l}><td>{l}</td><td>{mois(v)}</td><td>{euros(v)}</td></tr>)}
           <tr className="total"><td>Revenu disponible (après cotisations, CSG, impôt et prestations)</td><td>{mois(m.revenuDisponible[i])}</td><td>{euros(m.revenuDisponible[i])}</td></tr>
           <tr><td>Niveau de vie (par unité de consommation)</td><td>{mois(m.niveauVie[i])}</td><td>{euros(m.niveauVie[i])}</td></tr>
+          {m.loyer[i] > 0 && (
+            <>
+              <tr><td>Loyer (hors charges)</td><td>{mois(-m.loyer[i])}</td><td>{euros(-m.loyer[i])}</td></tr>
+              <tr className="total"><td>Reste après loyer (aides au logement comprises ; avant charges, énergie et autres dépenses)</td><td>{mois(m.revenuDisponible[i] - m.loyer[i])}</td><td>{euros(m.revenuDisponible[i] - m.loyer[i])}</td></tr>
+            </>
+          )}
         </tbody>
       </table></div>
       {(m.rsaNonDemande[i] > 0 || m.ppaNonDemandee[i] > 0) && (
