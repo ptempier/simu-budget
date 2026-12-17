@@ -48,6 +48,7 @@ $DC --profile test run --rm test sh -c "npm install --no-audit --no-fund --silen
 etape "Précalcul OpenFisca (cache : quelques secondes si rien n'a changé, ≈ 10 min sinon)"
 $DC --profile tools run --rm loyers
 $DC --profile tools run --rm non-salaries
+$DC --profile tools run --rm patrimoine-erfs
 $DC --profile tools run --rm precalc
 
 etape "Comparaison avec les fichiers versionnés"

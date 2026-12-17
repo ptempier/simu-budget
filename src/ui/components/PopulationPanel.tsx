@@ -221,6 +221,7 @@ function FicheMenage({ m, i, total }: { m: MenagesDetail; i: number; total: numb
     ["Revenus d'indépendant", somme(P.independant)],
     ["Retraites (brutes)", somme(P.pension)],
     ["Allocations chômage (brutes)", somme(P.chomage)],
+    ["Revenus du patrimoine (avant prélèvements sociaux)", m.patrimoine[i]],
     ["RSA", m.rsa[i]],
     ["Prime d'activité", m.ppa[i]],
     ["Aides au logement", m.aideLogement[i]],

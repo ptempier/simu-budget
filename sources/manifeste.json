@@ -268,6 +268,18 @@
   "octets": 50629,
   "sha256": "813f578515fea316c49a206b03ca4cf8039a5bd2cf1a12b6973b16764b32217b"
  },
+ "patrimoine/insee-erfs2024-t03.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/9167226/irsocerfs2024_t03.xlsx",
+  "date": "2026-12-17",
+  "octets": 7991,
+  "sha256": "8a0a9686c034e705de9f46223c6d56b328ccb3061c4c56eb0695bcc46bf1d2c4"
+ },
+ "patrimoine/insee-erfs2024-trd04.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/9167194/irsocerfs2024_TRD04.xlsx",
+  "date": "2026-12-17",
+  "octets": 9518,
+  "sha256": "9a7f07dcb929bbad63df3b5431d42fc4ee81f5c4eaaf3aababe66e877cb6c650"
+ },
  "rp2021/RP2021_indreg.parquet": {
   "url": "https://www.insee.fr/fr/statistiques/fichier/8205946/RP2021_indreg.parquet",
   "date": "2026-12-15",

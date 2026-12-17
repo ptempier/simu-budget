@@ -233,6 +233,8 @@ export interface MenagesDetail {
   foyers: number[];
   niveauVie: number[];
   revenuDisponible: number[];
+  /** Revenus du patrimoine imputés (ERFS 2024, répartition supposée), €/an avant prélèvements sociaux ; compris, nets, dans revenuDisponible. */
+  patrimoine: number[];
   impotRevenu: number[];
   rsa: number[];
   ppa: number[];

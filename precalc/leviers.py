@@ -336,6 +336,8 @@ def menages_detail(pop, res: dict, poids: np.ndarray, dec: np.ndarray, niveau_vi
         "foyers": [int(x) for x in np.bincount(pop.foyer_menage, minlength=n)],
         "niveauVie": e(niveau_vie),
         "revenuDisponible": e(res["revenu_disponible"]),
+        # Revenus du patrimoine imputés (ERFS 2024, répartition supposée), avant prélèvements sociaux ; compris, nets, dans revenuDisponible.
+        "patrimoine": e(pop.patrimoine),
         "impotRevenu": e(-res["impot_revenu_restant_a_payer"]),
         "rsa": e(res["rsa"]), "ppa": e(res["ppa"]),
         # Non-recours (tiré au sort aux taux DREES) : montant auquel le ménage aurait droit mais qu'il ne demande pas.

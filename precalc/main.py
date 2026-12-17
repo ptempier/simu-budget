@@ -124,20 +124,31 @@ def main():
     pf = sum(float((poids * res[v]).sum()) for v in ["af", "cf", "asf", "paje_base", "ars"]) / 1e9
     print(f"  prestations familiales modélisées (AF, CF, ASF, PAJE base, ARS) : {pf:.1f} Md€ (DREES, toutes PF : 34,1)")
 
+    # Revenus du patrimoine (imputés hors OpenFisca, ERFS 2024) : ajoutés au revenu disponible, nets de prélèvements
+    # sociaux, pour le niveau de vie, les déciles, les fiches ménages et le contrôle des loyers. Les leviers, calculés par
+    # différence avec la situation de base d'OpenFisca, n'en dépendent que par le classement en déciles.
+    pat_net = pop.patrimoine * (1 - P.TAUX_PRELEVEMENTS_PATRIMOINE)
+    res_rd = dict(res, revenu_disponible=res["revenu_disponible"] + pat_net)
+    print(f"  revenus du patrimoine imputés : {float((poids * pop.patrimoine).sum()) / 1e9:.1f} Md€ avant prélèvements, "
+          f"{float((poids * pat_net).sum()) / 1e9:.1f} Md€ nets ; {float((poids * pop.patrimoine).sum() / poids.sum()):,.0f} € par ménage "
+          f"(ERFS 2024 : {json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['revenuDisponibleMoyenEnsemble'] * json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['partPatrimoineEnsemble']:,.0f} €)")
+
     # Niveau de vie et déciles (pondérés par les personnes, comme l'Insee) sur la population calée.
     uc = unites_consommation(pop.menage, pop.role, pop.age, n)
     taille = np.bincount(pop.menage, minlength=n).astype(float)
-    bornes, dec = deciles(res["revenu_disponible"] / uc, poids * taille)
+    bornes, dec = deciles(res_rd["revenu_disponible"] / uc, poids * taille)
     salaires = np.bincount(pop.menage, weights=pop.salaire_brut * 12, minlength=n)
     retraites = np.bincount(pop.menage, weights=pop.retraite_brute * 12, minlength=n)
-    lev_dec = description_deciles(res, poids, uc, taille, dec, bornes, salaires, retraites)
+    lev_dec = description_deciles(res_rd, poids, uc, taille, dec, bornes, salaires, retraites)
     print("Déciles de niveau de vie (modèle / Insee 2024) : " + ", ".join(f"D{k + 1} {b:,.0f}/{i:,}" for k, (b, i) in enumerate(zip(bornes, lev_dec["bornesInsee"]))))
     ir = float(-(poids * res["impot_revenu_restant_a_payer"]).sum() / 1e9)
-    print(f"  impôt sur le revenu modélisé : {ir:.1f} Md€ ; revenu disponible : {float((poids * res['revenu_disponible']).sum() / 1e9):.0f} Md€")
+    print(f"  impôt sur le revenu modélisé : {ir:.1f} Md€ ; revenu disponible : {float((poids * res_rd['revenu_disponible']).sum() / 1e9):.0f} Md€ "
+          f"({float((poids * res_rd['revenu_disponible']).sum() / poids.sum()):,.0f} € par ménage ; ERFS 2024 : "
+          f"{json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['revenuDisponibleMoyenEnsemble']:,.0f} €, métropole)")
     lev_al = aides_logement_loyer(res, poids, pop.loyer, dec)
     i90 = lev_al["taux"].index(0.9)
     print(f"  aides au logement ≤ 90 % du loyer : {lev_al['economie'][i90]:.2f} Md€, {lev_al['foyersTouches'][i90]:.2f} M foyers (assiette {lev_al['assiette']:.1f} Md€)")
-    ctrl_loyers = controle_loyers(pop, res, poids, uc, json.loads(P.FICHIER_LOYERS.read_text(encoding="utf-8"))["cibles"])
+    ctrl_loyers = controle_loyers(pop, res_rd, poids, uc, json.loads(P.FICHIER_LOYERS.read_text(encoding="utf-8"))["cibles"])
     for parc, c in ctrl_loyers.items():
         print(f"  loyers / revenus, parc {parc} : quartiles {c['parQuartile']} (Insee {c['cibleParQuartile']}), ensemble {c['ensemble']} "
               f"(Insee {c['cibleEnsemble']}) ; loyer moyen {c['loyerMoyenMensuel']} €/mois ; loyer > revenu disponible : {c['partLoyerSuperieurAuRevenu']:.1%}")
@@ -203,7 +214,7 @@ def main():
     rp = P.lire_rp(n)
     region = np.empty(n, dtype=object); ref_rp = rp["LPRM"] == "1"
     region[rp["menage"][ref_rp].astype(int)] = rp["REGION"][ref_rp]
-    lev_menages = menages_detail(pop, res, poids, dec, res["revenu_disponible"] / uc, region, P.SOURCE_RP, res_avant_recours)
+    lev_menages = menages_detail(pop, res_rd, poids, dec, res_rd["revenu_disponible"] / uc, region, P.SOURCE_RP, res_avant_recours)
     idx = ecrire(sortie, meta, [lev, lev_al, lev_dec, lev_smic, lev_foyers, lev_csg, lev_menages])
     print(f"Export : {', '.join(v['fichier'] for v in idx['leviers'].values())} en {time.perf_counter() - t0:.0f} s")
     i = lev["taux"].index(0.7)

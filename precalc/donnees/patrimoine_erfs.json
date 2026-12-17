@@ -1,0 +1,50 @@
+{
+ "source": "Insee, enquête Revenus fiscaux et sociaux 2024, tableaux T03 et TRD04",
+ "url": "https://www.insee.fr/fr/statistiques/9167299",
+ "urlsTableaux": [
+  "https://www.insee.fr/fr/statistiques/fichier/9167226/irsocerfs2024_t03.xlsx",
+  "https://www.insee.fr/fr/statistiques/fichier/9167194/irsocerfs2024_TRD04.xlsx"
+ ],
+ "champ": "France métropolitaine, ménages ordinaires, revenus 2024 (euros 2024)",
+ "tranchesAge": [
+  "Moins de 30 ans",
+  "De 30 à 39 ans",
+  "De 40 à 49 ans",
+  "De 50 à 64 ans",
+  "De 65 à 74 ans",
+  "75 ans ou plus"
+ ],
+ "bornesAge": [
+  30,
+  40,
+  50,
+  65,
+  75
+ ],
+ "partPatrimoine": [
+  0.03,
+  0.059000000000000004,
+  0.083,
+  0.138,
+  0.201,
+  0.196
+ ],
+ "revenuDisponibleMoyen": [
+  32840.0,
+  47030.0,
+  53450.0,
+  53990.0,
+  40980.0,
+  37850.0
+ ],
+ "patrimoineMoyen": [
+  985.2,
+  2774.8,
+  4436.4,
+  7450.6,
+  8237.0,
+  7418.6
+ ],
+ "partPatrimoineEnsemble": 0.126,
+ "revenuDisponibleMoyenEnsemble": 46550.0
+}

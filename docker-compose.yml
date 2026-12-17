@@ -163,6 +163,19 @@ services:
       - ./sources:/sources
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/non_salaries.py"]
 
+  # ── Revenus du patrimoine selon l'âge (Insee, ERFS 2024) : precalc/donnees/patrimoine_erfs.json ──
+  patrimoine-erfs:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 640m      # pic ≈ 270 Mo mesuré (openpyxl)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./precalc/donnees:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/patrimoine_erfs.py"]
+
   # ── Salaires par profession (Insee, base tous salariés 2023, donnees-brutes/bts2023) : precalc/donnees/salaires_bts.json ──
   salaires-bts:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
