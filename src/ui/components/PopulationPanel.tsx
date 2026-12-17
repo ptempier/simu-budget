@@ -90,7 +90,9 @@ export function PopulationPanel() {
     if (!m || !caseChoisie) return [];
     const r: number[] = [];
     for (let i = 0; i < m.poids.length; i++) if (m.decile[i] === caseChoisie.d && ligneDe(m, i, lignes) === caseChoisie.l) r.push(i);
-    return r.sort((a, b) => m.poids[b] - m.poids[a]);
+    // Par niveau de vie, pas par poids : le calage donne des poids plus faibles aux locataires du privé (plus nombreux
+    // au recensement de 2021 qu'en 2023), qu'un tri par poids repoussait hors des premiers ménages affichés.
+    return r.sort((a, b) => m.niveauVie[a] - m.niveauVie[b]);
   }, [m, caseChoisie, lignes]);
 
   if (!m || !grille) {
@@ -189,7 +191,7 @@ export function PopulationPanel() {
             <p className="muted petit">
               {partPct((100 * grille.poids[caseChoisie.l][caseChoisie.d]) / grille.total)} des ménages ({nf0.format(grille.poids[caseChoisie.l][caseChoisie.d])}),
               représentés par {liste.length} ménage{liste.length > 1 ? "s" : ""} de l'échantillon
-              {liste.length < SEUIL && " : trop peu pour une moyenne fiable"}. La barre montre combien de ménages français chacun représente.
+              {liste.length < SEUIL && " : trop peu pour une moyenne fiable"}, du niveau de vie le plus bas au plus haut. La barre montre combien de ménages français chacun représente.
             </p>
             <ul className="liste-menages">
               {liste.slice(0, nListe).map((i) => (
