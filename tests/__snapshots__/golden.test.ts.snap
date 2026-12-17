@@ -957,32 +957,32 @@ exports[`golden > retailleau-2027 / central 1`] = `
   {
     "annee": 2035,
     "chomage": 7.27,
-    "deficit": 3.76,
+    "deficit": 3.77,
     "dette": 129.06,
   },
   {
     "annee": 2040,
     "chomage": 7.17,
     "deficit": 4.07,
-    "dette": 128.52,
+    "dette": 128.54,
   },
   {
     "annee": 2045,
     "chomage": 7.17,
     "deficit": 4.36,
-    "dette": 127.86,
+    "dette": 127.88,
   },
   {
     "annee": 2050,
     "chomage": 7.17,
     "deficit": 4.96,
-    "dette": 130.39,
+    "dette": 130.42,
   },
   {
     "annee": 2055,
     "chomage": 7.17,
     "deficit": 5.67,
-    "dette": 136.07,
+    "dette": 136.11,
   },
 ]
 `;
@@ -1005,31 +1005,31 @@ exports[`golden > retailleau-2027 / prudent 1`] = `
     "annee": 2035,
     "chomage": 7.24,
     "deficit": 5.33,
-    "dette": 139.38,
+    "dette": 139.39,
   },
   {
     "annee": 2040,
     "chomage": 7.16,
     "deficit": 6.58,
-    "dette": 149.32,
+    "dette": 149.34,
   },
   {
     "annee": 2045,
     "chomage": 7.16,
     "deficit": 8.15,
-    "dette": 162.61,
+    "dette": 162.64,
   },
   {
     "annee": 2050,
     "chomage": 7.16,
-    "deficit": 10.82,
-    "dette": 185.42,
+    "deficit": 10.83,
+    "dette": 185.47,
   },
   {
     "annee": 2055,
     "chomage": 7.16,
-    "deficit": 15.36,
-    "dette": 223.1,
+    "deficit": 15.37,
+    "dette": 223.18,
   },
 ]
 `;
@@ -1123,7 +1123,7 @@ exports[`golden > rn-2027 / prudent 1`] = `
     "annee": 2055,
     "chomage": 7.74,
     "deficit": 66.43,
-    "dette": 513.21,
+    "dette": 513.22,
   },
 ]
 `;

@@ -60,11 +60,15 @@ def unites_consommation(menage: np.ndarray, role: np.ndarray, age: np.ndarray, n
     return np.bincount(menage, weights=poids_uc, minlength=n)
 
 
-def deciles(niveau_vie: np.ndarray, poids_personnes: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    """Bornes D1..D9 (pondérées par les personnes, comme l'Insee) et décile (0 à 9) de chaque ménage."""
-    ordre = np.argsort(niveau_vie)
-    cumul = np.cumsum(poids_personnes[ordre]) / poids_personnes.sum()
-    bornes = np.array([niveau_vie[ordre][np.searchsorted(cumul, q / 10)] for q in range(1, 10)])
+def deciles(niveau_vie: np.ndarray, poids_personnes: np.ndarray, champ: np.ndarray | None = None) -> tuple[np.ndarray, np.ndarray]:
+    """Bornes D1..D9 (pondérées par les personnes, comme l'Insee) et décile (0 à 9) de chaque ménage. Les bornes sont
+    calculées sur le champ (Insee : ménages dont la personne de référence n'est pas étudiante) ; les ménages hors champ
+    reçoivent le décile de leur niveau de vie."""
+    champ = np.ones(len(niveau_vie), bool) if champ is None else champ
+    nv, pp = niveau_vie[champ], poids_personnes[champ]
+    ordre = np.argsort(nv)
+    cumul = np.cumsum(pp[ordre]) / pp.sum()
+    bornes = np.array([nv[ordre][np.searchsorted(cumul, q / 10)] for q in range(1, 10)])
     return bornes, np.searchsorted(bornes, niveau_vie, side="right")
 
 
@@ -341,7 +345,7 @@ def menages_detail(pop, res: dict, poids: np.ndarray, dec: np.ndarray, niveau_vi
         "impotRevenu": e(-res["impot_revenu_restant_a_payer"]),
         "rsa": e(res["rsa"]), "ppa": e(res["ppa"]),
         # Non-recours (tiré au sort aux taux DREES) : montant auquel le ménage aurait droit mais qu'il ne demande pas.
-        "rsaNonDemande": e(avant_recours["rsa"] - res["rsa"]), "ppaNonDemandee": e(avant_recours["ppa"] - res["ppa"]), "aideLogement": e(res["aide_logement"]), "prestationsFamiliales": e(pf),
+        "rsaNonDemande": e(avant_recours["rsa"] - res["rsa"]), "ppaNonDemandee": e(avant_recours["ppa"] - res["ppa"]), "aideLogement": e(res["aide_logement"]), "aah": e(res["aah"]), "prestationsFamiliales": e(pf),
         "debut": [int(i) for i in np.flatnonzero(premier_m)],
         "personnes": {
             "lien": [int(x) for x in lien], "age": [int(a) for a in pop.age], "sexe": [int(s) for s in pop.sexe],

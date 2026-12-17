@@ -478,3 +478,10 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - Lots OpenFisca calculés en parallèle (`PRECALC_PROCESSUS`, 8 processus par défaut, un système socio-fiscal par processus, cache écrit par le seul processus principal) : précalcul complet 611 → 176 s, pic 3,2 → 7,0 Go (`mem_limit: 14g`). Avec 4 processus : 332 s, 5,0 Go. Lots de 10 000 ménages au lieu de 2 500 : seulement −20 % en un processus, non retenu.
 - RFR de n-2 : les foyers sans point fixe (retraités au seuil d'un taux de CSG, 60 à 80 par lot de 5 000) alternaient entre deux valeurs jusqu'à la fin des itérations ; le cycle est détecté et la plus basse des deux valeurs retenue. Effet : dette 2032 du scénario Retailleau 127,85 → 127,86 % du PIB, le reste inchangé.
 - Page population : les ménages d'une case sont triés par niveau de vie et non plus par poids ; le tri par poids écartait les locataires du privé (poids abaissés par le calage) des 40 ménages affichés.
+
+## 17/12/2026 — Reste après loyer, déciles hors étudiants, AAH
+
+- Fiche ménage : loyer et reste après loyer (aides au logement comprises). Ménages dont le loyer dépasse le revenu disponible : 0,93 M (7,3 % des locataires), surtout des personnes seules : étudiants sans revenu imputé, inactifs sans ressource (AAH absente), non-recours au RSA tiré au hasard.
+- Déciles : bornes calculées hors ménages dont la personne de référence est étudiante (0,55 M), comme l'Insee. D1 11 451 → 11 966.
+- Actifs occupés sans revenu (0,29 M) : indépendants à revenu nul, 8,3 % des non-salariés, part publiée par l'Insee : pas un bug.
+- AAH : handicap tiré selon la situation au recensement (hypothèses), allocation calculée par OpenFisca, effectifs et dépense calés sur la DREES (1 352,8 milliers, 12 717 M€ ; avant calage 1,47 M et 16,1 Md€). RSA avant calage 1,95 → 1,58 M de foyers (des allocataires de l'AAH n'y ont plus droit). Déciles : D1 12 424, D2 15 632, D5 24 503, D9 47 314 (Insee 13 970 / 17 700 / 26 740 / 48 580) ; revenu disponible 44 771 € par ménage hors étudiants (ERFS 46 550). Références : dette 2032 de Retailleau 127,86 → 127,88 % du PIB, écarts de 0,04 point au plus.

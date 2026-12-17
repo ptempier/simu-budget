@@ -227,6 +227,7 @@ function FicheMenage({ m, i, total }: { m: MenagesDetail; i: number; total: numb
     ["RSA", m.rsa[i]],
     ["Prime d'activité", m.ppa[i]],
     ["Aides au logement", m.aideLogement[i]],
+    ["Allocation aux adultes handicapés", m.aah[i]],
     ["Prestations familiales", m.prestationsFamiliales[i]],
     ["Impôt sur le revenu payé", -m.impotRevenu[i]],
   ];

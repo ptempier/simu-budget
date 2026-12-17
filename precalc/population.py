@@ -100,6 +100,10 @@ HYP = {
     # début de la loi de Pareto et le facteur des propriétaires restent des hypothèses (à vérifier).
     "sigma_patrimoine": 1.5, "correlation_patrimoine_revenu": 0.5, "alpha_patrimoine": 1.5,
     "patrimoine_debut_pareto": 0.95, "facteur_patrimoine_proprietaire": 2.0,
+    # AAH : personnes de 20 à 64 ans déclarées en situation de handicap (taux d'incapacité de 80 %), tirées selon leur
+    # situation au recensement (hypothèses, à vérifier) ; OpenFisca calcule l'allocation (ressources, déconjugalisation) et
+    # le calage aligne effectifs et dépenses sur la DREES (MS2025, vue d'ensemble : 1 352,8 milliers fin 2023, 12 717 M€).
+    "aah_part_autres_inactifs": 0.42, "aah_part_au_foyer": 0.08, "aah_part_chomeurs": 0.03, "aah_part_actifs": 0.025,
     "pension_alimentaire_part": 0.72, "pension_alimentaire_enfant": 190.0,   # parents isolés : part qui la perçoit, €/enfant/mois
 }
 GRAINE = 20251213
@@ -133,6 +137,7 @@ class Population:
     quotite: np.ndarray              # salariés : fraction d'un temps plein sur l'année (0 sinon) ; salaire / quotité = salaire EQTP
     public: np.ndarray               # salarié du public (bool)
     cadre: np.ndarray                # cadre (CS 3, bool)
+    handicap: np.ndarray             # en situation de handicap, taux d'incapacité de 80 % (bool) : AAH
 
     @property
     def n_foyers(self) -> int:
@@ -171,7 +176,7 @@ class Population:
 
 
 PERSONNES = ["menage", "foyer", "role", "age", "sexe", "activite", "salaire_brut", "chomage_brut", "retraite_brute", "revenu_independant",
-             "pension_alimentaire", "quotite", "public", "cadre"]
+             "pension_alimentaire", "quotite", "public", "cadre", "handicap"]
 
 
 def version(n: int) -> str:
@@ -595,6 +600,10 @@ def generer(n: int) -> Population:
     activite = np.select([tact == "11", tact == "12", tact == "21", tact == "22", (tact == "23") & (age >= 3)],
                          ["actif", "chomeur", "retraite", "etudiant", "etudiant"], "inactif")
     salarie = (tact == "11") & (stat == "10")
+    # Handicap (AAH) : tirage selon la situation au recensement (24 : au foyer ; 25 : autres inactifs), générateur à part.
+    part_aah = np.select([tact == "25", tact == "24", tact == "12", tact == "11"],
+                         [HYP["aah_part_autres_inactifs"], HYP["aah_part_au_foyer"], HYP["aah_part_chomeurs"], HYP["aah_part_actifs"]], 0.0)
+    handicap = (age >= 20) & (age <= 64) & (np.random.default_rng(GRAINE + 5).random(p) < part_aah)
     independant = (tact == "11") & np.isin(stat, ["21", "22", "23"])
 
     # ── Salaires : donneur de la base tous salariés 2023 (Insee) dans la cellule de la profession (voir salaires_salaries) ;
@@ -670,4 +679,4 @@ def generer(n: int) -> Population:
                                HYP["sigma_patrimoine"], HYP["correlation_patrimoine_revenu"], HYP["alpha_patrimoine"])
 
     return Population(n, tm, mineurs, poids, st_m, loyer_m, zone_m.astype(str), foyer_menage, pat_m, age_ref, menage, foyer, role, age, sexe, activite,
-                      sal, cho, ret, rev_ind, pension_alimentaire, quot, public, cs1 == "3")
+                      sal, cho, ret, rev_ind, pension_alimentaire, quot, public, cs1 == "3", handicap)

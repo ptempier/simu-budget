@@ -242,6 +242,7 @@ export interface MenagesDetail {
   rsaNonDemande: number[];
   ppaNonDemandee: number[];
   aideLogement: number[];
+  aah: number[];
   prestationsFamiliales: number[];
   debut: number[];
   personnes: { lien: number[]; age: number[]; sexe: number[]; activite: number[]; public: number[]; salaire: number[]; pension: number[]; chomage: number[]; independant: number[]; quotite: number[] };

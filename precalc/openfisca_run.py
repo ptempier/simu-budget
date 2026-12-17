@@ -14,7 +14,7 @@ from population import ANNEE, Population
 
 # Montants annuels par ménage (sommes des familles et foyers fiscaux du ménage) : prestations, puis revenu disponible
 # (niveau de vie, déciles) et impôt sur le revenu (+ = remboursement, convention OpenFisca).
-VARIABLES = ["rsa", "ppa", "aide_logement", "af", "cf", "asf", "paje_base", "ars", "revenu_disponible", "impot_revenu_restant_a_payer"]
+VARIABLES = ["rsa", "ppa", "aide_logement", "af", "cf", "asf", "paje_base", "ars", "revenu_disponible", "impot_revenu_restant_a_payer", "aah"]
 # Foyers fiscaux pour le barème de l'IR du moteur (nombre de parts) et revenus imposables, CSG des pensions (par personne).
 VARIABLES_FISCALES = ["nbptr", "impot_revenu_restant_a_payer", "rpns_imposables", "salaire_imposable", "chomage_imposable", "retraite_imposable", "retraite_brute", "csg_deductible_retraite"]
 # Cotisations, CSG et allègements par salarié (individu) : coût de la hausse du SMIC pour les administrations publiques.
@@ -91,6 +91,8 @@ def _simulation(tbs, pop: Population, rfr: np.ndarray | None = None):
             sim.set_input("statut_occupation_logement", per, pop.statut_logement)
             sim.set_input("loyer", per, pop.loyer)
             sim.set_input("zone_apl", per, pop.zone_apl)
+            sim.set_input("handicap", per, pop.handicap)
+            sim.set_input("taux_incapacite", per, np.where(pop.handicap, 0.8, 0.0))
     for an in (ANNEE - 2, ANNEE - 1, ANNEE):   # indépendants : bénéfices imposables (régime réel, BIC)
         sim.set_input("abic_impn", str(an), pop.revenu_independant)
     if rfr is not None:   # RFR de n-2 et n-1 fixé : sinon la CSG sur les pensions, qui en dépend, boucle et tombe à 0
@@ -186,7 +188,13 @@ def calculer(pop: Population, version_pop: str, cache: Cache, journal=print, var
             journal(f"  lot {k + 1}/{len(lots)} : cache")
     out = {v: [cache.lire(version_pop, of, ANNEE, v, k) for k in range(len(lots))] for v in variables}
     brut = {v: np.concatenate(x) for v, x in out.items()}
-    return brut if par_foyer else par_menage(pop, brut)
+    if par_foyer:
+        return brut
+    res = par_menage(pop, brut)
+    if "aah" in res and len(res["aah"]) == len(pop.menage) != pop.n_menages:   # AAH individuelle : somme et effectif par ménage
+        res["aah_n"] = np.bincount(pop.menage, weights=(res["aah"] > 0).astype(float), minlength=pop.n_menages)
+        res["aah"] = np.bincount(pop.menage, weights=res["aah"], minlength=pop.n_menages)
+    return res
 
 
 def par_menage(pop: Population, res: dict[str, np.ndarray]) -> dict[str, np.ndarray]:

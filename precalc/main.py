@@ -38,7 +38,7 @@ RECOURS = {
                    "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260708-non-recours-prime-dactivite-2021"}),
 }
 # DREES MS2025, vue d'ensemble : effectifs fin 2023 (milliers) et dépenses 2023 (M€).
-CIBLES_PRESTATIONS = {"rsa": (1849.7, 12218), "ppa": (4683.7, 10545), "aide_logement": (5871.2, 15624),
+CIBLES_PRESTATIONS = {"rsa": (1849.7, 12218), "ppa": (4683.7, 10545), "aide_logement": (5871.2, 15624), "aah": (1352.8, 12717),
 # DREES MS2025, fiche 33, tableaux 3 (familles bénéficiaires fin 2023, milliers) et 4 (dépenses 2023, M€).
                       "af": (4955, 13370), "cf": (872, 2437), "ars": (2962, 2107), "asf": (902, 3045), "paje_base": (1404, 2994)}
 
@@ -97,7 +97,8 @@ def main():
         statut = np.where(pop.statut_logement == "locataire_meuble", "locataire_vide", pop.statut_logement)   # meublés : comptés avec le locatif privé
         colonnes.append((statut == st).astype(float)); cibles.append(part / 100 * P.MENAGES_TOTAL_2023 * 1000); noms.append(f"logement {st}")
     for v, (eff, md) in CIBLES_PRESTATIONS.items():
-        colonnes.append((res[v] > 0).astype(float)); cibles.append(eff * 1000); noms.append(f"{v} foyers")
+        colonnes.append(res.get(f"{v}_n", (res[v] > 0).astype(float))); cibles.append(eff * 1000)
+        noms.append(f"{v} {'allocataires' if f'{v}_n' in res else 'foyers'}")
         colonnes.append(res[v] / 1e9); cibles.append(md / 1000); noms.append(f"{v} Md€")
     X, c = np.column_stack(colonnes), np.array(cibles)
     avant = X.T @ pop.poids
@@ -144,15 +145,19 @@ def main():
           f"{float((poids * pat_net).sum()) / 1e9:.1f} Md€ nets ; {float((poids * pop.patrimoine).sum() / poids.sum()):,.0f} € par ménage "
           f"(ERFS 2024 : {json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['revenuDisponibleMoyenEnsemble'] * json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['partPatrimoineEnsemble']:,.0f} €)")
 
-    # Niveau de vie et déciles (pondérés par les personnes, comme l'Insee) sur la population calée.
-    bornes, dec = deciles(res_rd["revenu_disponible"] / uc, poids * taille)
+    # Niveau de vie et déciles (pondérés par les personnes, comme l'Insee) sur la population calée. Champ de l'Insee (ERFS) :
+    # ménages dont la personne de référence n'est pas étudiante (le modèle ne leur impute ni aide des parents ni bourse).
+    premier = np.r_[True, pop.menage[1:] != pop.menage[:-1]]
+    champ = pop.activite[premier] != "etudiant"
+    print(f"  ménages dont la personne de référence est étudiante (hors champ des déciles) : {float(poids[~champ].sum()) / 1e6:.2f} M")
+    bornes, dec = deciles(res_rd["revenu_disponible"] / uc, poids * taille, champ)
     salaires = np.bincount(pop.menage, weights=pop.salaire_brut * 12, minlength=n)
     retraites = np.bincount(pop.menage, weights=pop.retraite_brute * 12, minlength=n)
     lev_dec = description_deciles(res_rd, poids, uc, taille, dec, bornes, salaires, retraites)
     print("Déciles de niveau de vie (modèle / Insee 2024) : " + ", ".join(f"D{k + 1} {b:,.0f}/{i:,}" for k, (b, i) in enumerate(zip(bornes, lev_dec["bornesInsee"]))))
     ir = float(-(poids * res["impot_revenu_restant_a_payer"]).sum() / 1e9)
     print(f"  impôt sur le revenu modélisé : {ir:.1f} Md€ ; revenu disponible : {float((poids * res_rd['revenu_disponible']).sum() / 1e9):.0f} Md€ "
-          f"({float((poids * res_rd['revenu_disponible']).sum() / poids.sum()):,.0f} € par ménage ; ERFS 2024 : "
+          f"({float((poids * res_rd['revenu_disponible'])[champ].sum() / poids[champ].sum()):,.0f} € par ménage hors étudiants ; ERFS 2024 : "
           f"{json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['revenuDisponibleMoyenEnsemble']:,.0f} €, métropole)")
     lev_al = aides_logement_loyer(res, poids, pop.loyer, dec)
     i90 = lev_al["taux"].index(0.9)
