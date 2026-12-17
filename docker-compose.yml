@@ -150,6 +150,19 @@ services:
       - ./sources:/sources
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/loyers.py"]
 
+  # ── Revenus des non-salariés par secteur (Insee Première n° 2012) : precalc/donnees/non_salaries.json ──
+  non-salaries:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 256m
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./precalc/donnees:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/non_salaries.py"]
+
   # ── Opérateurs de l'État (PLF 2027, data.economie.gouv.fr) : src/data/depenses/operateurs-2026.json ──
   operateurs-etat:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }

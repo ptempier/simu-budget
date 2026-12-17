@@ -250,6 +250,12 @@
   "octets": 21150091,
   "sha256": "5228df69be12461a687ef7a318d768845ea94c05ebb68580f311e2f2102cde87"
  },
+ "non-salaries/insee-ip2012.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8246378/ip2012.xlsx",
+  "date": "2026-12-15",
+  "octets": 50629,
+  "sha256": "813f578515fea316c49a206b03ca4cf8039a5bd2cf1a12b6973b16764b32217b"
+ },
  "rp2021/RP2021_indreg.parquet": {
   "url": "https://www.insee.fr/fr/statistiques/fichier/8205946/RP2021_indreg.parquet",
   "date": "2026-12-15",

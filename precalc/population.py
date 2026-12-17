@@ -41,9 +41,12 @@ QUANTILES_SALAIRE_NET_2023 = [
 SALAIRES_CS_2023 = {"3": (6132.0, 4573.0, 23.4), "4": (3519.0, 2656.0, 20.4), "5": (2551.0, 1959.0, 26.9), "6": (2638.0, 2031.0, 29.3)}
 # Même publication : « à poste comparable », l'écart de salaire entre femmes et hommes est de 3,8 %.
 ECART_FEMMES_POSTE_COMPARABLE = 0.038
-# Indépendants (Insee Première n° 2012, https://www.insee.fr/fr/statistiques/8246378) : revenu d'activité mensuel moyen
-# de l'ensemble des non-salariés en 2022, y compris revenus nuls ou déficitaires et micro-entrepreneurs.
-REVENU_INDEPENDANTS_2022 = 2060.0
+# Indépendants : revenus par secteur, micro-entrepreneurs, ancienneté (Insee Première n° 2012, revenus 2022), lus par
+# scripts/non_salaries.py dans donnees/non_salaries.json ; voir revenus_independants.
+FICHIER_NON_SALARIES = pathlib.Path(__file__).parent / "donnees" / "non_salaries.json"
+# Même publication (texte) : à secteur identique, les femmes gagnent 31 % de moins que les hommes (non-salariés classiques),
+# 13 % de moins (micro-entrepreneurs) ; part des femmes parmi les classiques : 37,4 % (tableau complémentaire 3).
+ECART_FEMMES_NON_SALARIES = {"classiques": 0.31, "micro": 0.13, "partFemmesClassiques": 0.374}
 # Statut d'occupation au 1er janvier 2023 (Insee-SDES, https://www.insee.fr/fr/statistiques/2415555), en % (marges de calage).
 STATUT_OCCUPATION_2023 = {"proprietaire": 57.5, "locataire_hlm": 17.4, "locataire_vide": 22.9, "loge_gratuitement": 2.2}
 # Pensions (DREES, Les retraités et les retraites, édition 2025, fiche 05, https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf).
@@ -62,7 +65,10 @@ HYP = {
     "part_smic_employes_ouvriers": 0.18,
     "temps_partiel": [0.5, 0.85],        # quotité des temps partiels (TP = 2 au recensement) : tirage uniforme
     "contrat_court": [0.2, 0.7],         # CDD et intérim (EMPL 12, 15) : part de l'année travaillée, tirage uniforme
-    "sigma_independants": 1.0,           # dispersion (log) des revenus des indépendants
+    # Indépendants (voir revenus_independants) : ancienneté tirée uniformément entre 0 et (âge − 20) ans, au plus 45 ;
+    # part de micro-entrepreneurs des professions où l'Insee la juge non significative ; revenu au plus bas (u = 0) en part
+    # du 1er décile ; aides familiaux (conjoints collaborateurs) sans revenu propre.
+    "anciennete_debut_age": 20, "part_micro_ns": 0.05, "plancher_sur_d1": 0.1,
     # Salariés du public selon le secteur (NA38) ; le calage ramène l'effectif aux 5,5 M d'agents civils (Insee).
     "part_public": {"OZ": 0.95, "PZ": 0.80, "QA": 0.70, "QB": 0.30},
     "chomage_indemnise": 0.5, "chomage_mensuel": [700.0, 2200.0],
@@ -154,9 +160,10 @@ PERSONNES = ["menage", "foyer", "role", "age", "sexe", "activite", "salaire_brut
 
 
 def version(n: int) -> str:
-    code = pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes() + FICHIER_LOYERS.read_bytes()
+    code = pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes() + FICHIER_LOYERS.read_bytes() + FICHIER_NON_SALARIES.read_bytes()
     h = hashlib.sha256(code + json.dumps([n, GRAINE, HYP, MENAGES_INSEE_2023, QUANTILES_SALAIRE_NET_2023, SALAIRES_CS_2023,
-                                          STATUT_OCCUPATION_2023, PENSION_TOTALE_2023, DISTRIBUTION_PENSIONS_2020], sort_keys=True).encode())
+                                          STATUT_OCCUPATION_2023, PENSION_TOTALE_2023, DISTRIBUTION_PENSIONS_2020,
+                                          ECART_FEMMES_NON_SALARIES], sort_keys=True).encode())
     return h.hexdigest()[:12]
 
 
@@ -210,6 +217,163 @@ def sigmas_pensions() -> dict[str, float]:
             return (phi((log(1000) - mu) / sig) - bas) ** 2 + (1 - phi((log(3000) - mu) / sig) - haut) ** 2
         out[s] = float(min(np.linspace(0.2, 1.2, 201), key=err))
     return out
+
+
+# Ligne Insee (Insee Première n° 2012, tableaux complémentaires 1 et 2) de chaque indépendant : d'abord la profession pour
+# les professions réglementées, sinon le secteur fin (NAF rév. 2) du recensement. Correspondance faite à la main.
+PROFESSION_LIGNE = {"311A": "Médecins et dentistes", "311B": "Médecins et dentistes", "311C": "Médecins et dentistes",
+                    "311E": "Vétérinaires", "311F": "Commerce pharmaceutique",
+                    "312A": "Activités juridiques et comptables", "312B": "Activités juridiques et comptables",
+                    "312C": "Activités juridiques et comptables"}
+METIERS_DE_BOUCHE = {"1013B", "1071B", "1071C", "1071D", "4722Z", "4723Z", "4724Z"}
+
+
+def ligne_insee(naf: str, prof: str) -> str:
+    if prof in PROFESSION_LIGNE:
+        return PROFESSION_LIGNE[prof]
+    if len(naf) < 4 or not naf[:2].isdigit():
+        return "Indéterminé"
+    d2 = int(naf[:2])
+    if naf in METIERS_DE_BOUCHE:
+        return "Métiers de bouche"
+    if d2 <= 3:
+        return "Agriculture"
+    if d2 <= 39:
+        return "Industrie (hors artisanat commercial)"
+    if d2 <= 43:
+        return "Construction"
+    if d2 == 45:
+        return "Commerce et réparation d'automobiles"
+    if d2 == 46:
+        return "Commerce de gros"
+    if d2 == 47:
+        return "Commerce pharmaceutique" if naf == "4773Z" else "Commerce de détail hors magasin" if naf[:3] in ("478", "479") else "Commerce de détail en magasin"
+    if d2 <= 53:
+        return "Taxis et voitures de transport avec chauffeurs (VTC)" if naf == "4932Z" else "Autres activités de transport et entreposage"
+    if d2 <= 56:
+        return "Hébergement et restauration"
+    if d2 <= 63:
+        return "Information et communication"
+    if d2 <= 66:
+        return "Activités financières et d'assurance"
+    if d2 == 68:
+        return "Activités immobilières"
+    if d2 == 69:
+        return "Activités juridiques et comptables"
+    if d2 == 70:
+        return "Conseil de gestion"
+    if d2 == 71:
+        return "Architecture, ingénierie"
+    if d2 == 75:
+        return "Vétérinaires"
+    if d2 <= 74:
+        return "Autres activités spécialisées"
+    if d2 <= 82:
+        return "Services administratifs et de soutien aux entreprises"
+    if d2 == 85:
+        return "Enseignement"
+    if d2 == 86:
+        return "Médecins et dentistes" if naf[:3] in ("862",) else "Professions paramédicales, sages-femmes" if naf[:3] == "869" else "Autres services de santé et action sociale"
+    if d2 <= 88:
+        return "Autres services de santé et action sociale"
+    if d2 <= 93:
+        return "Arts, spectacles et activités récréatives"
+    if naf[:5] in ("9602A", "9602B"):
+        return "Coiffure et soins de beauté"
+    return "Autres services personnels"
+
+
+def tirer_quantiles(u: np.ndarray, q: list[float], moyenne: float, plancher: float) -> np.ndarray:
+    """Tirage dans une loi définie par ses quantiles publiés (D1, Q1, médiane, Q3, D9), interpolée en log entre eux ;
+    la borne haute (u = 1) est choisie pour que la moyenne soit la moyenne publiée (revenus positifs)."""
+    us = np.array([0.0, 0.1, 0.25, 0.5, 0.75, 0.9, 1.0])
+
+    def points(haut):
+        return np.array([q[0] * plancher] + list(q) + [haut])
+
+    def moy(haut):
+        v = np.log(points(haut)); du = np.diff(us); dv = np.diff(v)
+        seg = np.where(np.abs(dv) < 1e-9, np.exp(v[:-1]), (np.exp(v[1:]) - np.exp(v[:-1])) / np.where(np.abs(dv) < 1e-9, 1, dv))
+        return float(np.sum(seg * du))
+
+    bas, haut = q[-1] * 1.01, q[-1] * 200
+    if moy(bas) >= moyenne:
+        haut = bas
+    else:
+        for _ in range(60):
+            mil = (bas + haut) / 2
+            bas, haut = (mil, haut) if moy(mil) < moyenne else (bas, mil)
+    return np.exp(np.interp(u, us, np.log(points(haut))))
+
+
+def revenus_independants(independant, stat, naf, prof, cs1, age, sexe) -> np.ndarray:
+    """Revenu mensuel 2022 de chaque indépendant (€). Ligne Insee de la profession ou du secteur ; statut tiré : micro-
+    entrepreneur avec la probabilité du secteur (jamais pour un employeur), sinon classique ; part de revenus nuls ;
+    revenu positif tiré dans les quantiles publiés (classiques : ceux du secteur, multipliés par l'effet d'ancienneté ;
+    micro-entrepreneurs : ceux de l'ensemble, ramenés à la moyenne du secteur) ; écart femmes-hommes à secteur égal."""
+    N = json.loads(FICHIER_NON_SALARIES.read_text(encoding="utf-8"))
+    S, M, A = N["secteurs"], N["micro"], N["agriculture"]
+    rng = np.random.default_rng(GRAINE + 2)
+    p = len(independant)
+    lignes = np.array([ligne_insee(str(a), str(b)) if i else "" for a, b, i in zip(naf, prof, independant)], dtype=object)
+    agri = independant & ((lignes == "Agriculture") | (cs1 == "1"))
+    lignes[agri] = "Agriculture"
+    employeur = stat == "22"
+    # Probabilité d'être micro-entrepreneur, corrigée pour que les employeurs (toujours classiques) ne la diluent pas.
+    p_micro = np.zeros(p)
+    for l in set(lignes[independant]):
+        m = independant & (lignes == l)
+        if l == "Agriculture":
+            part = A["microBA"]["effectif"] / (A["microBA"]["effectif"] + A["reel"]["effectif"])
+        else:
+            part = S.get(l, S["Indéterminé"])["partMicro"]
+            part = HYP["part_micro_ns"] if part is None else part
+        non_emp = (m & ~employeur).sum()
+        p_micro[m & ~employeur] = min(0.95, part * m.sum() / non_emp) if non_emp else 0.0
+    micro = independant & (rng.random(p) < p_micro)
+    # Ancienneté (classiques) : effet relatif sur le revenu moyen et sur la part de revenus nuls (tableau complémentaire 3).
+    bornes = np.array([1, 2, 3, 6, 11, 21])
+    anc = rng.random(p) * np.clip(age - HYP["anciennete_debut_age"], 0.5, 45)
+    k = np.searchsorted(bornes, anc, side="right")
+    tranches = N["anciennete"]
+    moy_cl = S["Ensemble"]["moyenneClassiques"]
+    f_anc = np.array([t["moyenne"] for t in tranches])[k] / moy_cl
+    nuls_tot = S["Ensemble des classiques"]["partNuls"]
+    f_nuls = np.array([t["partNuls"] for t in tranches])[k] / nuls_tot
+    cl = independant & ~micro
+    f_anc = f_anc / np.average(f_anc[cl]) if cl.any() else f_anc
+    rev = np.zeros(p)
+    u = rng.random(p); v = rng.random(p)
+    ensemble_cl = S["Ensemble des classiques"]
+    for l in set(lignes[independant]):
+        for est_micro in (False, True):
+            m = independant & (lignes == l) & (micro == est_micro)
+            if not m.any():
+                continue
+            if l == "Agriculture":
+                a = A["microBA"] if est_micro else A["reel"]
+                nuls, moy = a["partNuls"], a["moyenne"]
+                base = M if est_micro else ensemble_cl
+                q = [x * moy / (S["Ensemble"]["moyenneMicro"] if est_micro else moy_cl) for x in base["quantiles"]]
+            elif est_micro:
+                sect = S.get(l, S["Indéterminé"])
+                moy = sect["moyenneMicro"] or S["Ensemble"]["moyenneMicro"]
+                nuls = M["partNuls"]
+                q = [x * moy / S["Ensemble"]["moyenneMicro"] for x in M["quantiles"]]
+            else:
+                sect = S.get(l, S["Indéterminé"])
+                nuls, moy, q = sect["partNuls"], sect["moyenneClassiques"], sect["quantiles"]
+            pnul = np.clip(nuls * (1.0 if est_micro else f_nuls[m]), 0, 0.6)
+            positif = tirer_quantiles(u[m], q, moy / (1 - nuls), HYP["plancher_sur_d1"])
+            rev[m] = np.where(v[m] < pnul, 0.0, positif * (1.0 if est_micro else f_anc[m]))
+    # Écart femmes-hommes à secteur égal, sans changer la moyenne du groupe (même forme que pour les salaires).
+    E = ECART_FEMMES_NON_SALARIES
+    for est_micro, g in ((False, E["classiques"]), (True, E["micro"])):
+        m = independant & (micro == est_micro)
+        pf = float(np.mean(sexe[m] == 2)) if m.any() else 0.5
+        rev[m] *= np.where(sexe[m] == 2, 1 - g * (1 - pf), 1 + g * pf)
+    rev[independant & (stat == "23")] = 0.0      # aides familiaux : pas de revenu propre (hypothèse)
+    return rev
 
 
 def _par_menage(x: np.ndarray, menage: np.ndarray, ref: np.ndarray, n: int) -> np.ndarray:
@@ -328,10 +492,10 @@ def generer(n: int) -> Population:
     quot[court] *= rng.uniform(*HYP["contrat_court"], court.sum())
     sal = brut_eqtp * quot
 
-    # ── Indépendants : revenu annuel log-normal de moyenne publiée (Insee, 2022), porté en 2025.
-    s = HYP["sigma_independants"]
-    m_ind = REVENU_INDEPENDANTS_2022 * 12 * HYP["evolution_revenus_2022_2025"]
-    rev_ind = np.where(independant, rng.lognormal(np.log(m_ind) - s * s / 2, s, p), 0.0)
+    # ── Indépendants : revenu du secteur et de la profession (Insee, 2022), selon le statut tiré (micro-entrepreneur ou
+    # classique), l'ancienneté et le sexe, porté en 2025 (€ / an).
+    rng.lognormal(0, 1, p)                   # garde la place de l'ancien tirage dans le flux aléatoire
+    rev_ind = revenus_independants(independant, stat, d["NAF08"][ordre], d["PROF"][ordre], cs1, age, sexe) * 12 * HYP["evolution_revenus_2022_2025"]
 
     # ── Chômage, pensions.
     cho = np.where((activite == "chomeur") & (rng.random(p) < HYP["chomage_indemnise"]), rng.uniform(*HYP["chomage_mensuel"], p), 0.0)

@@ -270,9 +270,19 @@ On la laisse de côté. Seule exception, peu coûteuse : la largeur fixe des axe
     social 34 / 17,6 / 13,6 / 8,9 contre 27,4 / 16,9 / 13,5 / 11,2. L'excès vient des revenus imputés (niveaux de vie 10 à
     17 % sous l'Insee), pas des loyers. Aides au logement avant calage 11,4 Md€ (13,0 avant ; cible 15,6). Plafond des aides à
     90 % du loyer (RN) : 0,21 Md€ au lieu de 0,03. Locataires du privé dont le loyer dépasse le revenu disponible : 0,75 M.
-  - **Revenus des indépendants par catégorie sociale** (révélé par les loyers) : une seule loi log-normale pour tous ; un
-    professionnel libéral de 23 ans (CS 31) dans un meublé de 90 m² des Hauts-de-Seine tire 130 €/mois. Imputer par CS ou par
-    secteur (Insee, revenus des non-salariés), et plus largement lier les revenus imputés au logement recensé.
+  - **Fait : revenus des indépendants par profession et secteur** (Insee Première n° 2012, revenus 2022,
+    `scripts/non_salaries.py`). Le recensement donne la profession (PROF) et le secteur (NAF08) de chaque actif occupé.
+    Par ligne Insee : part de micro-entrepreneurs, moyennes classiques / micro, part de revenus nuls, quantiles D1–D9 ;
+    effet de l'ancienneté (tirée selon l'âge), écart femmes / hommes ; agriculture (réel / micro-BA) à part. Moyenne
+    imputée 2 574 €/mois (Insee 2 420 hors agriculture), revenus nuls 8,3 % (5,9 %). Masse des bénéfices imposables
+    120 Md€ (97 avant), cohérente avec l'agrégat Insee (environ 119 Md€ revalorisés). Effet : IR OpenFisca 98,4 Md€
+    (88,2 avant), au-dessus de la cible DGFiP (91,3) ; 82 000 foyers déclarent plus de 200 000 € de bénéfices (13 000
+    avant). À examiner : la queue haute (le haut de la loi est extrapolé au-delà du D9 pour retrouver la moyenne) et la
+    part des revenus de libéraux perçue en dividendes (imposés au PFU, pas au barème) : à vérifier.
+  - **Salaires par profession et secteur** (même logique que les indépendants) : base tous salariés 2023 de l'Insee,
+    fichiers détail (https://www.insee.fr/fr/statistiques/8730395 : PCS sur 4 positions, A38, public/privé, âge, sexe,
+    EQTP, salaire brut en 24 tranches plafonnées à 50 000 € et plus). Le fichier parquet « Salariés » téléchargé n'a pas
+    pu être lu (pas un parquet) : essayer le zip csv. Problème : la tranche ouverte au-delà de 50 000 € pour les cadres.
   - **Précalcul sur plusieurs cœurs** : un seul cœur pour 12 disponibles ; les 8 lots de 2 500 ménages sont indépendants (pool de
     3-4 processus, mesurer la mémoire : un TaxBenefitSystem par processus).
   - Imputer :
