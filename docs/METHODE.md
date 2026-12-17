@@ -189,7 +189,7 @@ Mesures d'OpenFisca (IR, CSG, RSA, prime d'activité, APL, AF) : 6 s par scénar
 
 Fichiers : `population.py` (ménages, graine fixe), `openfisca_run.py`, `calage.py` (logit borné 0,2 à 6, Newton amorti, colonnes normalisées), `leviers.py`, `export.py`, `main.py`, `cas_types.py`.
 
-**Durée et mémoire** : 20 000 ménages par défaut (`docker compose --profile tools run --rm precalc`), environ 6 à 10 min sans cache, pic ≈ 3,2 Go mesuré, `mem_limit: 7g` ; quelques secondes si le cache est à jour. Un seul cœur est utilisé (voir TODO). **Jamais plus de 20 000 ménages** : au-delà, la machine sature.
+**Durée et mémoire** : 20 000 ménages par défaut (`docker compose --profile tools run --rm precalc`), environ 3 min sans cache, pic ≈ 7,0 Go mesuré, `mem_limit: 14g` ; quelques secondes si le cache est à jour. Les lots de 2 500 ménages sont calculés en parallèle (`PRECALC_PROCESSUS`, 8 processus par défaut ; 4 : 5,0 Go et 5,5 min ; 1 : à la suite, environ 10 min). Le RFR de référence (n-2) est pris égal au RFR calculé de l'année, par itérations ; les quelques retraités au seuil d'un taux de CSG, sans point fixe, reçoivent la plus basse des deux valeurs entre lesquelles ils alternent. **Jamais plus de 20 000 ménages** : au-delà, la machine sature.
 
 Pièges OpenFisca : le RFR de n−2 tourne en boucle (CSG des pensions) : il est fixé en entrée et itéré (`_simulation_rfr`, 5 passes au plus, écart résiduel journalisé) ; utiliser les sous-rôles (demandeur, conjoint, declarant_principal) ; les aides au logement lisent les revenus jusqu'à n−2 (renseigner trois ans d'entrées).
 

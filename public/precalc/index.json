@@ -20,7 +20,7 @@
     "rapportPoids": [
       0.547,
       0.962,
-      1.408
+      1.409
     ]
   },
   "sources": [
@@ -83,39 +83,39 @@
   ],
   "leviers": {
     "plafond-aides": {
-      "fichier": "plafond-aides.393ec43f15.json",
+      "fichier": "plafond-aides.7cb5898337.json",
       "titre": "Plafond du total des aides sociales par adulte",
-      "octets": 8625
+      "octets": 8611
     },
     "aides-logement-loyer": {
-      "fichier": "aides-logement-loyer.9e59d41176.json",
+      "fichier": "aides-logement-loyer.cf89c3dedc.json",
       "titre": "Aides au logement plafonnées à un pourcentage du loyer",
-      "octets": 1387
+      "octets": 1385
     },
     "deciles": {
-      "fichier": "deciles.986a714388.json",
+      "fichier": "deciles.c634acbc71.json",
       "titre": "Population par décile de niveau de vie",
-      "octets": 3864
+      "octets": 3865
     },
     "smic": {
-      "fichier": "smic.d0581330be.json",
+      "fichier": "smic.b98f5f5899.json",
       "titre": "Hausse du SMIC : budget des ménages",
-      "octets": 2725
+      "octets": 2718
     },
     "foyers-ir": {
-      "fichier": "foyers-ir.86f1ba264f.json",
+      "fichier": "foyers-ir.94f9c5b158.json",
       "titre": "Foyers fiscaux de la population (revenus imposables et parts calculés par OpenFisca)",
-      "octets": 768459
+      "octets": 768007
     },
     "csg-pensions": {
-      "fichier": "csg-pensions.2a70762d46.json",
+      "fichier": "csg-pensions.6e5eb4acc7.json",
       "titre": "Pensions de retraite par taux de CSG et par décile",
-      "octets": 841
+      "octets": 842
     },
     "menages": {
-      "fichier": "menages.774dbce3ab.json",
+      "fichier": "menages.b6f7714707.json",
       "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
-      "octets": 2401639
+      "octets": 2401637
     }
   }
 }

@@ -3,9 +3,12 @@
 Clé du cache : (version de la population, version d'openfisca-france, année, variable, lot).
 Un résultat déjà calculé n'est jamais recalculé : relancer l'export après une modification de
 leviers.py ou export.py est instantané. Les lots bornent la mémoire (~2 500 ménages par simulation).
+Les lots manquants sont calculés en parallèle (PRECALC_PROCESSUS processus, 8 par défaut ; 1 = à la suite) ; chaque
+processus garde son système socio-fiscal OpenFisca d'un appel à l'autre. Le cache n'est écrit que par le processus principal.
 """
 from __future__ import annotations
-import hashlib, importlib.metadata as md, pathlib, sqlite3, time
+import atexit, hashlib, importlib.metadata as md, multiprocessing as mp, os, pathlib, sqlite3, time
+from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from population import ANNEE, Population
 
@@ -18,6 +21,7 @@ VARIABLES_FISCALES = ["nbptr", "impot_revenu_restant_a_payer", "rpns_imposables"
 # cotisations_employeur et cotisations_salariales sont négatives (prélevées) ; allegement_general est positif.
 VARIABLES_EMPLOI = ["allegement_general", "cotisations_employeur", "cotisations_salariales", "csg_deductible_salaire", "csg_imposable_salaire", "crds_salaire"]
 TAILLE_LOT = 2500
+PROCESSUS = max(1, int(os.environ.get("PRECALC_PROCESSUS", "8")))
 # Le code de calcul entre dans la clé du cache : une correction (ex. RFR ci-dessous) invalide les anciens résultats.
 VERSION_CALCUL = hashlib.sha256(pathlib.Path(__file__).read_bytes()).hexdigest()[:8]
 
@@ -96,18 +100,65 @@ def _simulation(tbs, pop: Population, rfr: np.ndarray | None = None):
 
 
 def _simulation_rfr(tbs, pop: Population, journal):
-    """Revenus supposés stables : RFR de n-2 = RFR calculé de l'année, par itérations (2 ou 3 suffisent)."""
+    """Revenus supposés stables : RFR de n-2 = RFR calculé de l'année, par itérations (2 ou 3 suffisent). Quelques retraités
+    proches d'un seuil de taux de CSG n'ont pas de point fixe (le taux dépend du RFR, la CSG déductible le modifie) : leur
+    RFR alterne entre deux valeurs ; dès que ce cycle apparaît, on retient la plus basse des deux."""
     rfr = np.asarray(_simulation(tbs, pop).calculate("rfr", str(ANNEE)), dtype=np.float64)
+    precedent = None
     for k in range(4):
         sim = _simulation(tbs, pop, rfr)
         nouveau = np.asarray(sim.calculate("rfr", str(ANNEE)), dtype=np.float64)
-        ecart = float(np.abs(nouveau - rfr).max())
-        if ecart < 1:
+        ecart = np.abs(nouveau - rfr)
+        if ecart.max() < 1:
             return sim
-        rfr = nouveau
         del sim
-    journal(f"  RFR : écart résiduel {ecart:.0f} € après itérations")
+        if precedent is not None:
+            cycle = (ecart >= 1) & (np.abs(nouveau - precedent) < 1)
+            if cycle.sum() == (ecart >= 1).sum():
+                journal(f"  RFR : {int(cycle.sum())} foyers alternent entre deux valeurs (seuil de CSG) : la plus basse est retenue")
+                return _simulation(tbs, pop, np.minimum(rfr, nouveau))
+        precedent, rfr = rfr, nouveau
+    journal(f"  RFR : écart résiduel {ecart.max():.0f} € après itérations")
     return _simulation(tbs, pop, rfr)
+
+
+_SYSTEME: dict = {}     # par processus : hausse du SMIC -> système socio-fiscal (le dernier seulement)
+_POOL = None
+
+
+def _systeme(hausse_smic: float):
+    if hausse_smic not in _SYSTEME:
+        _SYSTEME.clear()                    # un seul système en mémoire par processus
+        from openfisca_france import CountryTaxBenefitSystem
+        tbs = CountryTaxBenefitSystem()
+        if hausse_smic:
+            relever_smic(tbs, hausse_smic)
+        _SYSTEME[hausse_smic] = tbs
+    return _SYSTEME[hausse_smic]
+
+
+def _calculer_lot(sous_pop: Population, hausse_smic: float, variables: list[str]):
+    """Un lot : (valeurs et durée par variable, messages, durée totale)."""
+    tbs = _systeme(hausse_smic)
+    messages = []
+    t0 = time.perf_counter()
+    sim = _simulation_rfr(tbs, sous_pop, messages.append)
+    vals = {}
+    for v in variables:
+        t = time.perf_counter()
+        periode = tbs.variables[v].definition_period
+        val = sim.calculate(v, str(ANNEE)) if str(periode) == "year" else sim.calculate_add(v, str(ANNEE))
+        vals[v] = (np.asarray(val, dtype=np.float64), time.perf_counter() - t)
+    del sim
+    return vals, messages, time.perf_counter() - t0
+
+
+def _pool():
+    global _POOL
+    if _POOL is None:
+        _POOL = ProcessPoolExecutor(PROCESSUS, mp_context=mp.get_context("fork"))
+        atexit.register(_POOL.shutdown)
+    return _POOL
 
 
 def calculer(pop: Population, version_pop: str, cache: Cache, journal=print, variables: list[str] = VARIABLES, hausse_smic: float = 0.0,
@@ -116,29 +167,24 @@ def calculer(pop: Population, version_pop: str, cache: Cache, journal=print, var
     une entité par ménage ici) ou un par personne pour les variables individuelles."""
     of = f"{version_openfisca()}+{VERSION_CALCUL}"
     lots = [(d, min(d + TAILLE_LOT, pop.n_menages)) for d in range(0, pop.n_menages, TAILLE_LOT)]
-    out = {v: [] for v in variables}
-    tbs = None
-    for k, (d, f) in enumerate(lots):
-        manquants = [v for v in variables if cache.lire(version_pop, of, ANNEE, v, k) is None]
-        if manquants:
-            if tbs is None:
-                from openfisca_france import CountryTaxBenefitSystem
-                tbs = CountryTaxBenefitSystem()
-                if hausse_smic:
-                    relever_smic(tbs, hausse_smic)
-            t0 = time.perf_counter()
-            sim = _simulation_rfr(tbs, pop.lot(d, f), journal)
-            for v in manquants:
-                t = time.perf_counter()
-                periode = tbs.variables[v].definition_period
-                val = sim.calculate(v, str(ANNEE)) if str(periode) == "year" else sim.calculate_add(v, str(ANNEE))
-                cache.ecrire(version_pop, of, ANNEE, v, k, np.asarray(val, dtype=np.float64), time.perf_counter() - t)
-            journal(f"  lot {k + 1}/{len(lots)} ({f - d} ménages) : {', '.join(manquants)} en {time.perf_counter() - t0:.1f} s")
-            del sim
-        else:
+    manquants = {k: [v for v in variables if cache.lire(version_pop, of, ANNEE, v, k) is None] for k in range(len(lots))}
+    a_faire = [k for k in range(len(lots)) if manquants[k]]
+    if PROCESSUS > 1 and len(a_faire) > 1:
+        futurs = {k: _pool().submit(_calculer_lot, pop.lot(*lots[k]), hausse_smic, manquants[k]) for k in a_faire}
+        resultats = (futurs[k].result() for k in a_faire)
+    else:
+        resultats = (_calculer_lot(pop.lot(*lots[k]), hausse_smic, manquants[k]) for k in a_faire)
+    for k, (vals, messages, duree) in zip(a_faire, resultats):
+        for m in messages:
+            journal(m)
+        for v, (val, secondes) in vals.items():
+            cache.ecrire(version_pop, of, ANNEE, v, k, val, secondes)
+        d, f = lots[k]
+        journal(f"  lot {k + 1}/{len(lots)} ({f - d} ménages) : {', '.join(manquants[k])} en {duree:.1f} s")
+    for k in range(len(lots)):
+        if not manquants[k]:
             journal(f"  lot {k + 1}/{len(lots)} : cache")
-        for v in variables:
-            out[v].append(cache.lire(version_pop, of, ANNEE, v, k))
+    out = {v: [cache.lire(version_pop, of, ANNEE, v, k) for k in range(len(lots))] for v in variables}
     brut = {v: np.concatenate(x) for v, x in out.items()}
     return brut if par_foyer else par_menage(pop, brut)
 

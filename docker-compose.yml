@@ -315,7 +315,7 @@ services:
     image: simu-budget-openfisca:latest
     profiles: [tools]
     user: "${UID:-1000}:${GID:-1000}"
-    mem_limit: 7g        # 20 000 ménages (RP 2021) : pic ≈ 3,2 Go mesuré, 10 min
+    mem_limit: 14g       # 20 000 ménages, 8 processus OpenFisca (PRECALC_PROCESSUS) : pic ≈ 7,0 Go mesuré, 3 min ; 4 processus : 5,0 Go, 5,5 min
     working_dir: /precalc
     volumes:
       - ./precalc:/precalc:ro
