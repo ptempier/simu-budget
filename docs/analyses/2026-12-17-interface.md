@@ -1,5 +1,7 @@
 # Analyse de l'interface (PC et téléphone)
 
+> **État au 17/12/2026 (après l'analyse).** Les corrections proposées ont été codées (commit 9008819 : téléphone et PC), **sauf P4** (champs numériques à l'anglaise), **P12** (dix onglets, nom « Atelier ») et **P13 / T15** (page Méthode en un seul bloc). Ces trois points sont repris dans [TODO.md](../../TODO.md). Le reste de ce document est l'analyse telle qu'elle a été écrite ; les captures citées étaient dans le scratchpad de la session (temporaire).
+
 Date : 17/12/2026. Analyse seule : aucun fichier de code n'a été modifié.
 
 **Méthode.** J'ai lu le code de `src/ui/` (App, styles.css, les 18 composants). J'ai lancé le site en local à partir des sources (Vite dans un conteneur `node:26-alpine`, sources montées en lecture seule), puis je l'ai piloté avec Playwright (`mcr.microsoft.com/playwright:v1.66.0-noble`) :
