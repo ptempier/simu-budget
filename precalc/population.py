@@ -93,11 +93,13 @@ HYP = {
     # Zone APL : Paris et petite couronne en zone 1 ; grande couronne en zone 1 avec cette probabilité, sinon zone 2 ;
     # ailleurs, zone 2 avec cette probabilité, sinon zone 3 (communes de plus ou moins 100 000 habitants : non fourni par le RP).
     "zone1_grande_couronne": 0.75, "zone2_province": 0.42,
-    # Revenus du patrimoine (voir patrimoine_menages) : seule la moyenne par tranche d'âge est publiée ; la répartition entre
-    # ménages d'une même tranche est une hypothèse (à vérifier) : loi log-normale de dispersion sigma, liée au rang de revenu
-    # du ménage (corrélation), propriétaires de leur logement pondérés par le facteur. Contrôles hors calage : part du
-    # patrimoine dans le niveau de vie des plus aisés (Insee, très hauts revenus) et déciles de niveau de vie (ERFS 2024).
-    "sigma_patrimoine": 1.5, "correlation_patrimoine_revenu": 0.5, "facteur_patrimoine_proprietaire": 2.0,
+    # Revenus du patrimoine (voir patrimoine_menages) : moyenne par tranche d'âge publiée (ERFS 2024) ; répartition entre
+    # ménages d'une même tranche : loi log-normale (dispersion sigma) prolongée au-delà du quantile « debut_pareto » par une
+    # loi de Pareto (paramètre alpha), liée au rang de revenu du ménage (corrélation). Corrélation et alpha sont ajustés dans
+    # le précalcul (caler_patrimoine) sur Filosofi 2021 ; les valeurs ci-dessous ne servent qu'avant ce calage. Sigma, le
+    # début de la loi de Pareto et le facteur des propriétaires restent des hypothèses (à vérifier).
+    "sigma_patrimoine": 1.5, "correlation_patrimoine_revenu": 0.5, "alpha_patrimoine": 1.5,
+    "patrimoine_debut_pareto": 0.95, "facteur_patrimoine_proprietaire": 2.0,
     "pension_alimentaire_part": 0.72, "pension_alimentaire_enfant": 190.0,   # parents isolés : part qui la perçoit, €/enfant/mois
 }
 GRAINE = 20251213
@@ -115,6 +117,7 @@ class Population:
     zone_apl: np.ndarray             # str, par ménage
     foyer_menage: np.ndarray         # ménage de chaque foyer (famille et foyer fiscal)
     patrimoine: np.ndarray           # revenus du patrimoine du ménage, € / an avant prélèvements (hors OpenFisca)
+    age_reference: np.ndarray        # âge de la personne de référence, par ménage
     # personnes
     menage: np.ndarray               # indice du ménage de chaque personne
     foyer: np.ndarray                # indice du foyer de chaque personne
@@ -149,7 +152,7 @@ class Population:
         perso["menage"] = self.menage[m] - debut
         perso["foyer"] = self.foyer[m] - f0
         return Population(fin - debut, self.type_menage[sl], self.mineurs[sl], self.poids[sl], self.statut_logement[sl], self.loyer[sl],
-                          self.zone_apl[sl], self.foyer_menage[fm] - debut, self.patrimoine[sl], **perso)
+                          self.zone_apl[sl], self.foyer_menage[fm] - debut, self.patrimoine[sl], self.age_reference[sl], **perso)
 
     @property
     def au_smic(self) -> np.ndarray:
@@ -412,25 +415,106 @@ def _par_menage(x: np.ndarray, menage: np.ndarray, ref: np.ndarray, n: int) -> n
     return out
 
 
-def patrimoine_menages(rng, age_ref, statut, revenu_uc) -> np.ndarray:
-    """Revenus du patrimoine de chaque ménage (€ / an, euros 2024 : la hausse 2024-2025 n'est pas appliquée). Dans chaque
-    tranche d'âge de la personne de référence, la moyenne est celle de l'ERFS 2024 (part du patrimoine × revenu disponible
-    moyen) ; la répartition entre ménages (log-normale liée au rang de revenu, propriétaires favorisés) est une hypothèse."""
-    d = json.loads(FICHIER_PATRIMOINE.read_text(encoding="utf-8"))
-    n = len(age_ref)
-    tranche = np.searchsorted(d["bornesAge"], age_ref, side="right")
-    s, rho = HYP["sigma_patrimoine"], HYP["correlation_patrimoine_revenu"]
-    rang = (np.argsort(np.argsort(revenu_uc)) + 0.5) / n
+def _quantiles_normale(n: int) -> np.ndarray:
+    """Quantiles de la loi normale aux rangs (k + 0,5) / n, k = 0..n-1."""
     from statistics import NormalDist
-    z = np.array([NormalDist().inv_cdf(float(r)) for r in rang])
-    e = rho * z + np.sqrt(1 - rho * rho) * rng.standard_normal(n)
-    g = np.exp(s * e) * np.where(statut == "proprietaire", HYP["facteur_patrimoine_proprietaire"], 1.0)
+    nd = NormalDist()
+    return np.array([nd.inv_cdf((k + 0.5) / n) for k in range(n)])
+
+
+def _rangs(x: np.ndarray) -> np.ndarray:
+    return np.argsort(np.argsort(x, kind="stable"), kind="stable")
+
+
+def bruit_patrimoine(n: int) -> np.ndarray:
+    """Part individuelle (non liée au revenu) du patrimoine : générateur à part, le reste du flux aléatoire est inchangé."""
+    return np.random.default_rng(GRAINE + 4).standard_normal(n)
+
+
+def patrimoine_menages(tranche, proprietaire, revenu_uc, bruit, poids, sigma, rho, alpha, qn=None) -> np.ndarray:
+    """Revenus du patrimoine de chaque ménage (€ / an, euros 2024 : la hausse 2024-2025 n'est pas appliquée).
+
+    Indice de patrimoine e = rho × (rang normal du revenu par UC hors patrimoine) + sqrt(1 - rho²) × bruit ; selon son rang u,
+    le ménage reçoit exp(sigma × quantile normal de u) jusqu'au quantile p0, puis une loi de Pareto de paramètre alpha
+    raccordée en p0 ; propriétaires × facteur. Dans chaque tranche d'âge, la moyenne (pondérée) est celle de l'ERFS 2024."""
+    d = json.loads(FICHIER_PATRIMOINE.read_text(encoding="utf-8"))
+    n = len(tranche)
+    qn = _quantiles_normale(n) if qn is None else qn
+    e = rho * qn[_rangs(revenu_uc)] + np.sqrt(1 - rho * rho) * bruit
+    r = _rangs(e)
+    u = (r + 0.5) / n
+    p0 = HYP["patrimoine_debut_pareto"]
+    k0 = int(p0 * n)
+    g = np.where(u <= p0, np.exp(sigma * qn[r]), np.exp(sigma * qn[min(k0, n - 1)]) * ((1 - p0) / (1 - u)) ** (1 / alpha))
+    g = g * np.where(proprietaire, HYP["facteur_patrimoine_proprietaire"], 1.0)
     pat = np.zeros(n)
     for k, moyenne in enumerate(d["patrimoineMoyen"]):
         m = tranche == k
         if m.any():
-            pat[m] = g[m] * moyenne / g[m].mean()
+            pat[m] = g[m] * moyenne / np.average(g[m], weights=poids[m])
     return pat
+
+
+def tranche_age_patrimoine(age_reference) -> np.ndarray:
+    d = json.loads(FICHIER_PATRIMOINE.read_text(encoding="utf-8"))
+    return np.searchsorted(d["bornesAge"], age_reference, side="right")
+
+
+def revenu_initial_menages(pop: "Population") -> np.ndarray:
+    """Revenu avant redistribution hors patrimoine, € / an par ménage : salaires bruts, chômage, pensions, bénéfices."""
+    return np.bincount(pop.menage, weights=12 * (pop.salaire_brut + pop.chomage_brut + pop.retraite_brute) + pop.revenu_independant,
+                       minlength=pop.n_menages)
+
+
+def parts_filosofi(pat, rd_hors_patrimoine, revenu_initial, uc, poids_personnes, taux_prelevements):
+    """Part des revenus du patrimoine (bruts) dans le niveau de vie des 90 % / 9 % / 1 % de personnes classées selon leur
+    revenu avant redistribution par UC (patrimoine compris), comme dans la fiche Insee « Très hauts revenus »."""
+    nv = (rd_hors_patrimoine + pat * (1 - taux_prelevements)) / uc
+    o = np.argsort((revenu_initial + pat) / uc, kind="stable")
+    c = np.cumsum(poids_personnes[o]) / poids_personnes.sum()
+    groupes = [o[c <= 0.90], o[(c > 0.90) & (c <= 0.99)], o[c > 0.99]]
+    return [float(np.dot(poids_personnes[g], pat[g] / uc[g]) / np.dot(poids_personnes[g], nv[g])) for g in groupes], groupes
+
+
+def caler_patrimoine(pop: "Population", poids, rd_hors_patrimoine, uc, taille, taux_prelevements):
+    """Ajuste la corrélation au revenu et alpha pour retrouver la forme de la répartition Filosofi 2021 : rapports entre la
+    part du patrimoine dans le niveau de vie des 9 % suivants, du 1 % le plus aisé, et celle des 90 % restants. Le niveau
+    reste celui de l'ERFS 2024 (moyennes par âge) : en 2024 le patrimoine pèse plus qu'en 2021 (taux d'intérêt), les parts
+    Filosofi ne peuvent donc pas être visées telles quelles. Sur la population calée ; recherche sur grille puis affinage
+    (écart quadratique des logarithmes des rapports)."""
+    d = json.loads(FICHIER_PATRIMOINE.read_text(encoding="utf-8"))["repartition"]
+    c = np.log(d["partPatrimoineNiveauVie"])
+    cibles = c[1:] - c[0]
+    s = HYP["sigma_patrimoine"]
+    n = pop.n_menages
+    qn = _quantiles_normale(n)
+    tranche = tranche_age_patrimoine(pop.age_reference)
+    proprio = pop.statut_logement == "proprietaire"
+    rev = revenu_initial_menages(pop)
+    bruit = bruit_patrimoine(n)
+    wp = poids * taille
+
+    def ecart(rho, a):
+        pat = patrimoine_menages(tranche, proprio, rev / uc, bruit, poids, s, rho, a, qn)
+        lp = np.log(parts_filosofi(pat, rd_hors_patrimoine, rev, uc, wp, taux_prelevements)[0])
+        return float(((lp[1:] - lp[0] - cibles) ** 2).sum())
+
+    meilleur = min((ecart(r, a), r, a) for r in np.arange(0.1, 0.96, 0.05) for a in np.arange(1.1, 4.01, 0.1))
+    pas = [0.025, 0.05]
+    for _ in range(4):
+        _, r0, a0 = meilleur
+        meilleur = min([meilleur] + [(ecart(r, a), r, a) for r in (r0 - pas[0], r0, r0 + pas[0]) if 0 <= r <= 0.99
+                                     for a in (a0 - pas[1], a0, a0 + pas[1]) if a > 1.02])
+        pas = [x / 2 for x in pas]
+    _, rho, a = meilleur
+    pat = patrimoine_menages(tranche, proprio, rev / uc, bruit, poids, s, rho, a, qn)
+    parts, groupes = parts_filosofi(pat, rd_hors_patrimoine, rev, uc, wp, taux_prelevements)
+    proprietaires = [float(np.average(proprio[g], weights=wp[g])) for g in groupes]
+    o = np.argsort((rev + pat) / uc); c = np.cumsum(wp[o]) / wp.sum()
+    seuils = {q: float(((rev + pat) / uc)[o][np.searchsorted(c, x)]) for q, x in (("D9", 0.9), ("Q99", 0.99))}
+    return pat, {"sigma": s, "correlation": round(float(rho), 3), "alpha": round(float(a), 3), "parts": parts,
+                 "cibles": d["partPatrimoineNiveauVie"], "proprietaires": proprietaires,
+                 "proprietairesFilosofi": d["partProprietaires"], "seuils": seuils, "seuilsFilosofi": d["seuilsRevenuInitialUC"]}
 
 
 def loyers_menages(statut, dep, surf, nbpi, typl, revenu_uc, alea) -> np.ndarray:
@@ -581,8 +665,9 @@ def generer(n: int) -> Population:
     # ── Revenus du patrimoine : moyenne de la tranche d'âge de la personne de référence (ERFS 2024), répartie selon le revenu
     # et le statut de propriétaire (générateur à part : le reste du flux aléatoire est inchangé).
     age_ref = np.zeros(n, int); age_ref[menage[ref]] = age[ref]
-    pat_m = patrimoine_menages(np.random.default_rng(GRAINE + 4), age_ref, st_m, rev_m / uc_m)
-
     poids = np.full(n, MENAGES_TOTAL_2023 * 1000 / n)
-    return Population(n, tm, mineurs, poids, st_m, loyer_m, zone_m.astype(str), foyer_menage, pat_m, menage, foyer, role, age, sexe, activite,
+    pat_m = patrimoine_menages(tranche_age_patrimoine(age_ref), st_m == "proprietaire", rev_m / uc_m, bruit_patrimoine(n), poids,
+                               HYP["sigma_patrimoine"], HYP["correlation_patrimoine_revenu"], HYP["alpha_patrimoine"])
+
+    return Population(n, tm, mineurs, poids, st_m, loyer_m, zone_m.astype(str), foyer_menage, pat_m, age_ref, menage, foyer, role, age, sexe, activite,
                       sal, cho, ret, rev_ind, pension_alimentaire, quot, public, cs1 == "3")

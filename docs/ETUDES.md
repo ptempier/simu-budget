@@ -44,7 +44,7 @@ Ce sont les plus grosses incertitudes sur les niveaux. Elles s'annulent en grand
 ### 1.3 Précalcul (ménages)
 - Bruit d'échantillon (bootstrap, intervalle à 90 %) : plafond Retailleau 2,81 Md€ [2,20 ; 3,60] (±25 %) ; minima et logement 0,14 [0,08 ; 0,21] (±50 %) ; IR ±3 %.
 - Biais avant calage encore marqués : chômeurs +55 % (chômage déclaré, pas BIT), ASF +60 %, foyers à la prime d'activité −34 %.
-- Niveaux de vie 10 à 15 % sous l'Insee à tous les déciles : revenus du patrimoine absents. *Depuis leur imputation (17/12/2026) : D1 11 854 / 13 970, D5 24 938 / 26 740, D9 48 209 / 48 580 (modèle / Insee 2024) ; revenu disponible 43 749 € par ménage contre 46 550 € (ERFS 2024), −6 %.*
+- Niveaux de vie 10 à 15 % sous l'Insee à tous les déciles : revenus du patrimoine absents. *Depuis leur imputation (17/12/2026, concentration calée sur Filosofi 2021) : D1 11 451 / 13 970, D5 24 080 / 26 740, D9 47 243 / 48 580 (modèle / Insee 2024) ; revenu disponible 43 721 € par ménage contre 46 550 € (ERFS 2024), −6 %. L'écart restant est surtout dans le bas de la distribution (D1 à D4 : −11 à −18 %).*
 - SMIC : le coût public n'est pas modélisé (sans diffusion aux salaires voisins, −12 Md€ pour +10 %, implausible).
 
 ### 1.3 bis Précalcul : diagnostics du 14/12/2026

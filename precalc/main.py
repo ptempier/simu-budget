@@ -126,7 +126,18 @@ def main():
 
     # Revenus du patrimoine (imputés hors OpenFisca, ERFS 2024) : ajoutés au revenu disponible, nets de prélèvements
     # sociaux, pour le niveau de vie, les déciles, les fiches ménages et le contrôle des loyers. Les leviers, calculés par
-    # différence avec la situation de base d'OpenFisca, n'en dépendent que par le classement en déciles.
+    # différence avec la situation de base d'OpenFisca, n'en dépendent que par le classement en déciles. Répartition ajustée
+    # ici, sur la population calée, sur Filosofi 2021 (part du patrimoine dans le niveau de vie des 90 % / 9 % / 1 %).
+    uc = unites_consommation(pop.menage, pop.role, pop.age, n)
+    taille = np.bincount(pop.menage, minlength=n).astype(float)
+    pop.patrimoine, info_pat = P.caler_patrimoine(pop, poids, res["revenu_disponible"], uc, taille, P.TAUX_PRELEVEMENTS_PATRIMOINE)
+    pc = lambda xs: " / ".join(f"{100 * x:.1f}" for x in xs)
+    print(f"  patrimoine ajusté sur Filosofi 2021 : sigma {info_pat['sigma']}, corrélation au revenu {info_pat['correlation']}, "
+          f"alpha {info_pat['alpha']} ; part dans le niveau de vie (90 % / 9 % / 1 %) {pc(info_pat['parts'])} % "
+          f"(Filosofi {pc(info_pat['cibles'])}) ; propriétaires {pc(info_pat['proprietaires'])} % (Filosofi "
+          f"{pc(info_pat['proprietairesFilosofi'])}) ; revenu initial par UC D9 {info_pat['seuils']['D9']:,.0f} €, "
+          f"Q99 {info_pat['seuils']['Q99']:,.0f} € (Filosofi 2021 : {info_pat['seuilsFilosofi']['D9']:,.0f}, "
+          f"{info_pat['seuilsFilosofi']['Q99']:,.0f})")
     pat_net = pop.patrimoine * (1 - P.TAUX_PRELEVEMENTS_PATRIMOINE)
     res_rd = dict(res, revenu_disponible=res["revenu_disponible"] + pat_net)
     print(f"  revenus du patrimoine imputés : {float((poids * pop.patrimoine).sum()) / 1e9:.1f} Md€ avant prélèvements, "
@@ -134,8 +145,6 @@ def main():
           f"(ERFS 2024 : {json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['revenuDisponibleMoyenEnsemble'] * json.loads(P.FICHIER_PATRIMOINE.read_text(encoding='utf-8'))['partPatrimoineEnsemble']:,.0f} €)")
 
     # Niveau de vie et déciles (pondérés par les personnes, comme l'Insee) sur la population calée.
-    uc = unites_consommation(pop.menage, pop.role, pop.age, n)
-    taille = np.bincount(pop.menage, minlength=n).astype(float)
     bornes, dec = deciles(res_rd["revenu_disponible"] / uc, poids * taille)
     salaires = np.bincount(pop.menage, weights=pop.salaire_brut * 12, minlength=n)
     retraites = np.bincount(pop.menage, weights=pop.retraite_brute * 12, minlength=n)

@@ -280,6 +280,12 @@
   "octets": 9518,
   "sha256": "9a7f07dcb929bbad63df3b5431d42fc4ee81f5c4eaaf3aababe66e877cb6c650"
  },
+ "patrimoine/insee-filosofi2021-rpm2024-f10.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/7941389/RPM2024-F10.xlsx",
+  "date": "2026-12-17",
+  "octets": 28651,
+  "sha256": "338050e7d92cad47bd0b773d4b8b9ca8d9f08824744caeeee4ddda7a4ee8b4c8"
+ },
  "rp2021/RP2021_indreg.parquet": {
   "url": "https://www.insee.fr/fr/statistiques/fichier/8205946/RP2021_indreg.parquet",
   "date": "2026-12-15",

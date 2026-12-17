@@ -46,5 +46,30 @@
   7418.6
  ],
  "partPatrimoineEnsemble": 0.126,
- "revenuDisponibleMoyenEnsemble": 46550.0
+ "revenuDisponibleMoyenEnsemble": 46550.0,
+ "repartition": {
+  "source": "Insee Références 2024, fiche « Très hauts revenus », Filosofi 2021, figures 1 à 3",
+  "url": "https://www.insee.fr/fr/statistiques/7941389",
+  "urlTableau": "https://www.insee.fr/fr/statistiques/fichier/7941389/RPM2024-F10.xlsx",
+  "groupes": [
+   "90 % les moins aisés",
+   "9 % suivants",
+   "1 % les plus aisés"
+  ],
+  "partPatrimoineNiveauVie": [
+   0.047,
+   0.141,
+   0.49
+  ],
+  "partProprietaires": [
+   0.57,
+   0.83,
+   0.86
+  ],
+  "seuilsRevenuInitialUC": {
+   "D9": 50140.0,
+   "Q99": 121370.0
+  },
+  "champ": "France métropolitaine, personnes des ménages fiscaux en logement ordinaire, revenus 2021 ; personnes classées selon leur revenu avant redistribution par UC"
+ }
 }
