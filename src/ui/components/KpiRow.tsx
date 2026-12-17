@@ -31,9 +31,9 @@ export function KpiRow({ proj, ref, annee, repartition }: Props) {
       {bn && (
         <div className="kpi" title={`Taux apparent de la dette ${num(bn.tauxApparent, 2)} %, croissance nominale ${num(bn.croissanceNominale, 2)} %. Quand le taux dépasse la croissance, la dette (en % du PIB) monte à solde primaire nul : c'est l'effet « boule de neige ».`}>
           <div className="kpi-label">Solde primaire {annee} <small>% du PIB</small></div>
-          <div className="kpi-val">{signe(bn.soldePrimaire, (x) => num(x, 1))}</div>
+          <div className="kpi-val">{signe(bn.soldePrimaire, (x) => num(x, 1))} %</div>
           <div className={`kpi-delta ${bn.soldePrimaire >= bn.soldeStabilisant ? "pos" : "neg"}`}>
-            stabilisant la dette : {signe(bn.soldeStabilisant, (x) => num(x, 1))}
+            stabilisant la dette : {signe(bn.soldeStabilisant, (x) => num(x, 1))} %
           </div>
         </div>
       )}

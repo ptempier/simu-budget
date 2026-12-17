@@ -41,25 +41,25 @@ export function PrecalcMethode() {
             Précision de l'échantillon (diagnostic) : intervalle à 90 % obtenu en retirant 200 fois les ménages avec remise, sans recaler les poids.
             Un résultat qui repose sur peu de ménages a un intervalle large.
           </p>
-          <table className="tableau-compact">
+          <div className="table-wrap"><table className="tableau-compact">
             <thead><tr><th>Résultat</th><th>Valeur</th><th>Intervalle à 90 %</th><th>Ménages concernés</th></tr></thead>
             <tbody>
               {Object.entries(pa.intervalles).map(([nom, v]) => (
                 <tr key={nom}><td>{nom}</td><td>{nombre(v.valeur)}</td><td>{nombre(v.bas)} à {nombre(v.haut)}</td><td>{v.menagesConcernes.toLocaleString("fr-FR")}</td></tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </>
       )}
       {pa && (
-        <table className="tableau-compact">
+        <div className="table-wrap"><table className="tableau-compact">
           <thead><tr><th>Marge de calage</th><th>Avant calage</th><th>Après</th><th>Cible</th></tr></thead>
           <tbody>
             {pa.calage.map((m) => (
               <tr key={m.marge}><td>{m.marge}</td><td>{nombre(m.avantCalage)}</td><td>{nombre(m.apresCalage)}</td><td>{nombre(m.cible)}</td></tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
       <ul>
         {idx.sources.map((s) => <li key={s.titre}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.titre}</a> : s.titre}</li>)}

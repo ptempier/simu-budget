@@ -6,7 +6,8 @@ import { projeter } from "../projeter";
 import type { UiState } from "../state";
 import { md1, signe } from "../format";
 import { NEUTRE } from "../colors";
-import { couper, useEtroit } from "../useEtroit";
+import { useEtroit } from "../useEtroit";
+import { CAR_PAR_LIGNE, TickMultiligne, hauteurLigne } from "./ImpactChart";
 
 interface Props { state: UiState }
 
@@ -99,11 +100,11 @@ export function MenagesPanel({ state }: Props) {
             Variation du revenu disponible mensuel (€/mois)
             <small> · couleur : effet calculé pour le ménage (bleu-vert : gain, orange : perte) · gris : effets nationaux répartis en moyenne</small>
           </figcaption>
-          <ResponsiveContainer width="100%" height={data.length * 34 + 60}>
+          <ResponsiveContainer width="100%" height={data.length * (etroit ? hauteurLigne(data.map((d) => d.label), CAR_PAR_LIGNE, 34) : 34) + 60}>
             <BarChart data={data} layout="vertical" stackOffset="sign" margin={{ top: 4, right: 24, bottom: 4, left: 8 }} barCategoryGap={4}>
               <CartesianGrid stroke="#eee" horizontal={false} />
               <XAxis type="number" tick={{ fontSize: 11, fill: "#666" }} tickLine={false} axisLine={false} tickFormatter={(v) => eur.format(Number(v))} />
-              <YAxis type="category" dataKey="label" width={etroit ? 120 : 300} tick={{ fontSize: 11, fill: "#333" }} tickLine={false} axisLine={false} tickFormatter={(v) => (etroit ? couper(String(v), 20) : String(v))} />
+              <YAxis type="category" dataKey="label" width={etroit ? 170 : 300} tick={etroit ? <TickMultiligne max={CAR_PAR_LIGNE} /> : { fontSize: 11, fill: "#333" }} tickLine={false} axisLine={false} interval={0} />
               <ReferenceLine x={0} stroke="#999" />
               <Tooltip formatter={(v, n) => [signe(Math.round(Number(v)), euros) + "/mois", n]} />
               <Legend wrapperStyle={{ fontSize: 12 }} />
@@ -115,6 +116,7 @@ export function MenagesPanel({ state }: Props) {
           </ResponsiveContainer>
         </figure>
 
+        <div className="table-wrap">
         <table className="table-menages">
           <thead>
             <tr>
@@ -130,6 +132,7 @@ export function MenagesPanel({ state }: Props) {
             {res.resultats.map((r) => <LigneMenage key={r.cas.id} r={r} ouvert={ouverts.has(r.cas.id)} basculer={() => basculer(r.cas.id)} />)}
           </tbody>
         </table>
+        </div>
         <p className="muted petit">Cliquer sur un ménage pour le détail par mesure et la composition de son budget 2025 (montants mensuels).</p>
       </section>
 
@@ -208,8 +211,9 @@ function LigneMenage({ r, ouvert, basculer }: { r: ResultatCas; ouvert: boolean;
   const ton = (x: number) => (Math.abs(x) < 6 ? "" : x > 0 ? "gain" : "perte"); // moins de 0,50 €/mois : neutre
   return (
     <Fragment>
-      <tr className="cliquable" onClick={basculer} aria-expanded={ouvert}>
-        <td><span className="chevron">{ouvert ? "▾" : "▸"}</span> {r.cas.label}</td>
+      <tr className="cliquable" onClick={basculer}>
+        {/* Le clic du bouton remonte jusqu'à la ligne : joignable au clavier, sans double bascule. */}
+        <td><button type="button" className="btn-ligne" aria-expanded={ouvert}><span className="chevron">{ouvert ? "▾" : "▸"}</span> {r.cas.label}</button></td>
         <td className="num">{euros(r.reference / 12)}</td>
         <td className={`num ${ton(r.effetCalcule)}`}>{mois(r.effetCalcule)} <small>({pctRevenu(r.effetCalcule, r.reference)})</small></td>
         <td className={`num ${ton(r.effetMoyen)}`}>{mois(r.effetMoyen)}</td>
@@ -259,9 +263,6 @@ function LigneMenage({ r, ouvert, basculer }: { r: ResultatCas; ouvert: boolean;
   );
 }
 
-/** Méthode (calculé ou prorata) : teintes neutres, le signe se lit sur l'axe. */
-const COULEUR_CALCULE = "#4a5568";
-const COULEUR_PRORATA = "#b4bcc8";
 const EPARGNE_QUINTILES = CONSO_QUINTILES.quintiles.map((q) => q.tauxEpargne);
 
 function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstance[]; annee: YearResult; anneeDebut: number }) {
@@ -279,6 +280,7 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
 
   const parMethode = (meth: "calcule" | "prorata", d: number) => r.mesures.filter((m) => m.methode === meth).reduce((s, m) => s + m.parDecile[d], 0);
   const data = desc.deciles.map((_, d) => ({ label: `D${d + 1}`, calcule: parMethode("calcule", d) / 12, prorata: parMethode("prorata", d) / 12 }));
+  const avecProrata = data.some((x) => Math.abs(x.prorata) >= 0.005);
   const nonReparti = r.nonRepartis.reduce((s, x) => s + x.montant, 0);
   const reparti = r.mesures.reduce((s, x) => s + x.total, 0);
   const idx = PRECALC.index;
@@ -294,7 +296,10 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
       <figure className="graphe large">
         <figcaption>
           Variation moyenne du revenu disponible par ménage (€/mois)
-          <small> · foncé : calculé ménage par ménage (OpenFisca) · clair : effet national réparti au prorata d'une assiette</small>
+          <small>
+            {" "}· bleu-vert : gain, orange : perte
+            {avecProrata ? " · foncé : calculé ménage par ménage (OpenFisca) · clair : effet national réparti au prorata d'une assiette" : " · calculé ménage par ménage (OpenFisca)"}
+          </small>
         </figcaption>
         <ResponsiveContainer width="100%" height={260}>
           <BarChart data={data} stackOffset="sign" margin={{ top: 8, right: 16, bottom: 4, left: 8 }} barCategoryGap={6}>
@@ -303,9 +308,14 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
             <YAxis tick={{ fontSize: 11, fill: "#666" }} tickLine={false} axisLine={false} tickFormatter={(v) => eur.format(Number(v))} />
             <ReferenceLine y={0} stroke="#999" />
             <Tooltip formatter={(v, n) => [signe(Math.round(Number(v)), euros) + "/mois", n]} />
-            <Legend wrapperStyle={{ fontSize: 12 }} />
-            <Bar isAnimationActive={false} dataKey="calcule" stackId="d" name="Calculé (OpenFisca)" fill={COULEUR_CALCULE} maxBarSize={36} stroke="#fff" strokeWidth={1} />
-            <Bar isAnimationActive={false} dataKey="prorata" stackId="d" name="Au prorata d'une assiette" fill={COULEUR_PRORATA} maxBarSize={36} stroke="#fff" strokeWidth={1} />
+            <Bar isAnimationActive={false} dataKey="calcule" stackId="d" name="Calculé (OpenFisca)" fill={GAIN} maxBarSize={36} stroke="#fff" strokeWidth={1}>
+              {data.map((x, i) => <Cell key={i} fill={x.calcule >= 0 ? GAIN : PERTE} />)}
+            </Bar>
+            {avecProrata && (
+              <Bar isAnimationActive={false} dataKey="prorata" stackId="d" name="Au prorata d'une assiette" fill={GAIN} fillOpacity={0.45} maxBarSize={36} stroke="#fff" strokeWidth={1}>
+                {data.map((x, i) => <Cell key={i} fill={x.prorata >= 0 ? GAIN : PERTE} fillOpacity={0.45} />)}
+              </Bar>
+            )}
           </BarChart>
         </ResponsiveContainer>
       </figure>

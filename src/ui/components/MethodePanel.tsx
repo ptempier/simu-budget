@@ -33,14 +33,14 @@ export function MethodePanel() {
 
       <h2>Données de référence {BASELINE.annee}</h2>
       <div className="deux-col">
-        <table>
+        <div className="table-wrap"><table>
           <thead><tr><th>Recettes</th><th>Md€</th></tr></thead>
           <tbody>{POSTES_RECETTES.map((p) => <tr key={p}><td>{LABELS_RECETTES[p]}</td><td>{md1(BASELINE.recettes[p])}</td></tr>)}</tbody>
-        </table>
-        <table>
+        </table></div>
+        <div className="table-wrap"><table>
           <thead><tr><th>Dépenses (hors intérêts)</th><th>Md€</th></tr></thead>
           <tbody>{POSTES_DEPENSES.map((p) => <tr key={p}><td>{LABELS_DEPENSES[p]}</td><td>{md1(BASELINE.depenses[p])}</td></tr>)}</tbody>
-        </table>
+        </table></div>
       </div>
       <p>PIB {md1(BASELINE.pib)} · dette {md1(BASELINE.dette)} · intérêts {md1(BASELINE.interets)} · chômage {BASELINE.chomage} %</p>
 

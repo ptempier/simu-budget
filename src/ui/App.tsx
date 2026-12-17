@@ -74,6 +74,9 @@ export function App() {
   const anneeFin = BASELINE.annee + state.horizon;
   const programme = PROGRAMMES.find((p) => p.id === state.programmeId);
   const ecarts = useMemo(() => ecartsAuProgramme(state), [state]);
+  // Horizon et « Depuis » n'agissent que sur les onglets qui tracent une trajectoire datée.
+  const temporel = onglet === "simulation" || onglet === "comparer";
+  const allerA = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
     <div className="app">
@@ -111,24 +114,28 @@ export function App() {
               {state.presetId === "perso" && <option value="perso">Personnalisées</option>}
             </select>
           </label>
-          <div className="horizon" role="group" aria-label="Horizon">
-            <span>Horizon</span>
-            {HORIZONS.map((h) => (
-              <button key={h} className={h === state.horizon ? "on" : ""} onClick={() => dispatch({ type: "horizon", value: h })}>
-                {h} ans
-              </button>
-            ))}
-          </div>
-          <div className="horizon" role="group" aria-label="Début des courbes" title="Les années avant 2025 sont les comptes observés (Eurostat)">
-            <span>Depuis</span>
-            {DEBUTS.map((d) => (
-              <button key={d} className={d === debut ? "on" : ""} onClick={() => setDebut(d)}>{d}</button>
-            ))}
-          </div>
+          {temporel && (
+            <div className="horizon" role="group" aria-label="Horizon (ans)">
+              <span>Horizon (ans)</span>
+              {HORIZONS.map((h) => (
+                <button key={h} className={h === state.horizon ? "on" : ""} aria-pressed={h === state.horizon} onClick={() => dispatch({ type: "horizon", value: h })}>
+                  {h}
+                </button>
+              ))}
+            </div>
+          )}
+          {temporel && (
+            <div className="horizon" role="group" aria-label="Début des courbes" title="Les années avant 2025 sont les comptes observés (Eurostat)">
+              <span>Depuis</span>
+              {DEBUTS.map((d) => (
+                <button key={d} className={d === debut ? "on" : ""} aria-pressed={d === debut} onClick={() => setDebut(d)}>{d}</button>
+              ))}
+            </div>
+          )}
         </div>
-        <nav className="tabs">
+        <nav className="tabs" aria-label="Onglets">
           {ONGLETS.map((o) => (
-            <button key={o.id} className={o.id === onglet ? "on" : ""} onClick={() => setOnglet(o.id)}>{o.label}</button>
+            <button key={o.id} className={o.id === onglet ? "on" : ""} aria-current={o.id === onglet ? "page" : undefined} onClick={() => setOnglet(o.id)}>{o.label}</button>
           ))}
         </nav>
       </header>
@@ -160,8 +167,9 @@ export function App() {
       {onglet === "synthese" && <SynthesePanel state={state} dispatch={dispatch} ouvrir={setOnglet} />}
       {onglet === "simulation" && (
         <main className="simulation">
-          <MeasurePanel state={state} dispatch={dispatch} programme={programme} baseline={BASELINE} />
-          <section className="resultats">
+          <MeasurePanel state={state} dispatch={dispatch} programme={programme} baseline={BASELINE} voirResultats={() => allerA("resultats")} />
+          <section className="resultats" id="resultats">
+            <button type="button" className="lien saut" onClick={() => allerA("mesures")}>↓ Voir les mesures et les réglages</button>
             <KpiRow proj={proj} ref={ref} annee={anneeFin} repartition={repartition} />
             <AlertePlafonds proj={proj} />
             <TrajectoryCharts proj={proj} ref={ref} anneeFin={anneeFin} debut={debut} />

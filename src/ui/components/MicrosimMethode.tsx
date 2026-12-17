@@ -5,7 +5,7 @@ import { num } from "../format";
 
 function TableControles({ titre, lignes }: { titre: string; lignes: Controle[] }) {
   return (
-    <table className="controles">
+    <div className="table-wrap"><table className="controles">
       <thead><tr><th>{titre}</th><th>Publié</th><th>Simulé</th><th>Écart</th><th>Source</th></tr></thead>
       <tbody>
         {lignes.map((c) => {
@@ -21,7 +21,7 @@ function TableControles({ titre, lignes }: { titre: string; lignes: Controle[] }
           );
         })}
       </tbody>
-    </table>
+    </table></div>
   );
 }
 
@@ -67,13 +67,13 @@ export function MicrosimMethode() {
         <TableControles titre="Taux marginal" lignes={ctrl.tmi} />
       </div>
       <TableControles titre="Impôt net par tranche de revenu fiscal du foyer" lignes={ctrl.ircom} />
-      <table className="controles">
+      <div className="table-wrap"><table className="controles">
         <thead><tr><th>Impôt au barème par part, calage</th>{CALAGE_IR.ecarts.map((e) => <th key={e.bande}>{e.bande}</th>)}</tr></thead>
         <tbody>
           <tr><td>Publié (€)</td>{CALAGE_IR.ecarts.map((e) => <td key={e.bande}>{num(e.cible, 0)}</td>)}</tr>
           <tr><td>Simulé (€)</td>{CALAGE_IR.ecarts.map((e) => <td key={e.bande}>{num(e.simule, 0)}</td>)}</tr>
         </tbody>
-      </table>
+      </table></div>
 
       <h3>Barèmes alternatifs publiés</h3>
       <ul>

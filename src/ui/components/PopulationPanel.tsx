@@ -240,7 +240,7 @@ function FicheMenage({ m, i, total }: { m: MenagesDetail; i: number; total: numb
         {m.loyer[i] > 0 && <>, loyer {mois(m.loyer[i])} par mois hors charges (zone APL {m.zoneApl[i]})</>}.
         {m.foyers[i] > 1 && <> {m.foyers[i]} foyers fiscaux : les adultes hébergés déclarent leurs revenus séparément.</>}
       </p>
-      <table className="tableau-compact">
+      <div className="table-wrap"><table className="tableau-compact">
         <thead><tr><th>Personne</th><th>Âge</th><th>Situation</th><th>Revenu imputé (par mois)</th></tr></thead>
         <tbody>
           {ps.map((k) => {
@@ -259,15 +259,15 @@ function FicheMenage({ m, i, total }: { m: MenagesDetail; i: number; total: numb
             );
           })}
         </tbody>
-      </table>
-      <table className="tableau-compact">
+      </table></div>
+      <div className="table-wrap"><table className="tableau-compact">
         <thead><tr><th>Budget (législation 2025)</th><th>Par mois</th><th>Par an</th></tr></thead>
         <tbody>
           {lignesBudget.filter(([, v]) => v !== 0).map(([l, v]) => <tr key={l}><td>{l}</td><td>{mois(v)}</td><td>{euros(v)}</td></tr>)}
           <tr className="total"><td>Revenu disponible (après cotisations, CSG, impôt et prestations)</td><td>{mois(m.revenuDisponible[i])}</td><td>{euros(m.revenuDisponible[i])}</td></tr>
           <tr><td>Niveau de vie (par unité de consommation)</td><td>{mois(m.niveauVie[i])}</td><td>{euros(m.niveauVie[i])}</td></tr>
         </tbody>
-      </table>
+      </table></div>
       {(m.rsaNonDemande[i] > 0 || m.ppaNonDemandee[i] > 0) && (
         <p className="avertissement petit">
           Non-recours : ce ménage aurait droit à{" "}

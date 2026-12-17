@@ -8,7 +8,7 @@ export function YearTable({ proj, ref, anneeFin }: Props) {
   const lignes = proj.annees.filter((y) => y.annee <= anneeFin && ((y.annee - base) % 5 === 0 || y.annee === base + 2));
   return (
     <figure className="graphe large">
-      <figcaption>Tableau par tranches de 5 ans (Md€ courants et % du PIB)</figcaption>
+      <figcaption>Tableau tous les 5 ans, plus {base + 2} (Md€ courants et % du PIB)</figcaption>
       <div className="table-wrap">
         <table>
           <thead>

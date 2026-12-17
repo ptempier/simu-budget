@@ -14,9 +14,11 @@ interface Props {
   dispatch: Dispatch<Action>;
   programme?: Programme;
   baseline: Baseline;
+  /** Écran étroit : les résultats passent au-dessus des mesures, ce lien y remonte. */
+  voirResultats?: () => void;
 }
 
-export function MeasurePanel({ state, dispatch, programme, baseline }: Props) {
+export function MeasurePanel({ state, dispatch, programme, baseline, voirResultats }: Props) {
   const [deplie, setDeplie] = useState(false);
   const [versionDepli, setVersionDepli] = useState(0);
   const basculerTout = () => { setDeplie(!deplie); setVersionDepli((v) => v + 1); };
@@ -55,7 +57,8 @@ export function MeasurePanel({ state, dispatch, programme, baseline }: Props) {
   }, [state.mesures, state.hyp, anneeFin, anneeQuinquennat]);
 
   return (
-    <aside className="mesures">
+    <aside className="mesures" id="mesures">
+      {voirResultats && <button type="button" className="lien saut" onClick={voirResultats}>↑ Voir les résultats</button>}
       {programme && (
         <div className="programme-info">
           <h2>{programme.label}</h2>

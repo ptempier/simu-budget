@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
-import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BASELINE, PROGRAMMES, SERVICES } from "../../data";
 import { projeter } from "../projeter";
 import { LABELS_PERIMETRE, appliquerPerimetre, repartitionChiffres, type MeasureInstance, type Perimetre, type Projection, type RepartitionChiffres } from "../../engine";
@@ -88,7 +88,6 @@ export function ComparePanel({ state, anneeFin, debut }: Props) {
             <XAxis dataKey="annee" tick={{ fontSize: 11, fill: "#666" }} tickLine={false} axisLine={{ stroke: "#ccc" }} />
             <YAxis tick={{ fontSize: 11, fill: "#666" }} tickLine={false} axisLine={false} width={40} domain={["auto", "auto"]} tickFormatter={(v) => num(Number(v), 1)} />
             <Tooltip formatter={(v) => `${ecart && Number(v) > 0 ? "+" : ""}${num(Number(v), 1)} ${ecart ? "pt" : "%"}`} labelFormatter={(l) => `Année ${l}`} itemSorter={(i) => -Number(i.value)} />
-            <Legend wrapperStyle={{ fontSize: 12 }} formatter={(v) => <span style={{ color: "#333" }}>{v}</span>} />
             {passe.length > 0 && <ReferenceLine x={BASELINE.annee} stroke="#ccc" strokeDasharray="2 3" />}
             {passe.length > 0 && <Line isAnimationActive={false} type="linear" dataKey="observe" name="Observé (Eurostat)" stroke={OBSERVE} strokeWidth={2} dot={false} />}
             {series.map((s) => (
@@ -139,7 +138,7 @@ export function ComparePanel({ state, anneeFin, debut }: Props) {
           : perimetre === "calcule-reconstitue"
             ? "les lignes non calculées (montant repris de l'annonce) sont retirées ; les paramètres reconstitués à partir d'un montant restent."
             : "ne restent que les mesures dont les paramètres publiés sont appliqués à une assiette par le modèle."}{" "}
-        Chaque programme est évalué avec ses paramètres par défaut et les hypothèses en cours. Couleur = famille politique ; pointillés courts = programme 2022 ; tirets = référence.
+        Chaque programme est évalué avec ses paramètres par défaut et les hypothèses en cours. Couleur = famille politique (pastilles de la liste ci-dessus) ; pointillés courts = programme 2022 ; tirets = référence ; trait noir = observé (Eurostat).
       </p>
       {series.length > 0 && (
         <>
@@ -149,7 +148,7 @@ export function ComparePanel({ state, anneeFin, debut }: Props) {
             {chart("chomage", ecart ? "Chômage : écart à la référence (points)" : "Taux de chômage (%)")}
           </div>
           <figure className="graphe large">
-            <figcaption>Tableau comparatif — dette / déficit {ecart ? "(écart à la référence, points de PIB)" : "(% du PIB)"} par tranches de 5 ans</figcaption>
+            <figcaption>Tableau comparatif — dette / déficit {ecart ? "(écart à la référence, points de PIB)" : "(% du PIB)"} aux années clés</figcaption>
             <p className="muted petit">
               Dette en {finQuinquennat} (fin du quinquennat) et en 2036 (horizon des projections de la Commission) : les chiffres les plus solides{jalons.includes(2036) ? "" : " (2036 : choisissez un horizon de 15 ans ou plus)"}.
               Au-delà, la dette dépend fortement des taux d'intérêt et de la prime de risque ; comparez les programmes entre eux plutôt que les niveaux.

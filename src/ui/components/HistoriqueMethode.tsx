@@ -38,7 +38,7 @@ export function HistoriqueMethode() {
       </p>
       <div className="horizon" role="group" aria-label="Départ du rejeu">
         <span>Départ</span>
-        {DEPARTS.map((d) => <button key={d} className={d === debut ? "on" : ""} onClick={() => setDebut(d)}>{d}</button>)}
+        {DEPARTS.map((d) => <button key={d} className={d === debut ? "on" : ""} aria-pressed={d === debut} onClick={() => setDebut(d)}>{d}</button>)}
       </div>
       <figure className="graphe">
         <figcaption>Dette publique (% du PIB) : comptes publiés et moteur</figcaption>

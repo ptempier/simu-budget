@@ -215,12 +215,12 @@ function Detail({ d, noeud, secteur, fonction, annee }: { d: Donnees; noeud: Noe
           administrations. Le détail ci-dessous est sur cette seconde base.
         </p>
         {sous.length > 0 && (
-          <table className="tableau-compact">
+          <div className="table-wrap"><table className="tableau-compact">
             <thead><tr><th>Sous-fonction</th><th>Md€</th></tr></thead>
             <tbody>
               {sous.map(([c, n]) => <tr key={c}><td>{libFonction(apu, c)}</td><td>{nf1(n.non_consolide)}</td></tr>)}
             </tbody>
-          </table>
+          </table></div>
         )}
         <h3>Par nature</h3>
         <ul className="liste-natures">
@@ -256,7 +256,7 @@ function OrganismesNationaux({ ops, fonction }: { ops: Operateurs; fonction: num
         </p>
       )}
       {liste.length ? (
-        <table className="tableau-compact">
+        <div className="table-wrap"><table className="tableau-compact">
           <thead><tr><th>Opérateur</th><th>Charges (Md€)</th><th>dont personnel</th><th>Emplois</th></tr></thead>
           <tbody>
             {liste.map((o) => (
@@ -268,7 +268,7 @@ function OrganismesNationaux({ ops, fonction }: { ops: Operateurs; fonction: num
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : <p className="muted petit">Aucun opérateur classé dans cette fonction.</p>}
       {hors.length > 0 && (
         <>
@@ -302,19 +302,19 @@ function MissionsEtat({ etat, fonction }: { etat: Etat; fonction: number }) {
         contrôle en bas de page). Un clic sur une mission affiche ses programmes.
       </p>
       {liste.length ? (
-        <table className="tableau-compact">
+        <div className="table-wrap"><table className="tableau-compact">
           <thead><tr><th>Mission</th><th>Md€</th></tr></thead>
           <tbody>
             {liste.flatMap((m) => [
               <tr key={m.mission} className="cliquable" onClick={() => setOuverte(ouverte === m.mission ? null : m.mission)}>
-                <td>{ouverte === m.mission ? "▾" : "▸"} {m.mission}</td><td>{nf1(m.cp)}</td>
+                <td><button type="button" className="btn-ligne" aria-expanded={ouverte === m.mission}>{ouverte === m.mission ? "▾" : "▸"} {m.mission}</button></td><td>{nf1(m.cp)}</td>
               </tr>,
               ...(ouverte === m.mission ? m.programmes.map((p) => (
                 <tr key={m.mission + p.programme} className="sous-ligne"><td>{p.programme}</td><td>{p.cp.toLocaleString("fr-FR", { maximumFractionDigits: 2 })}</td></tr>
               )) : []),
             ])}
           </tbody>
-        </table>
+        </table></div>
       ) : <p className="muted petit">Aucune mission rattachée à titre principal à cette fonction.</p>}
       {fonction === 10 && (
         <p className="petit">
@@ -344,23 +344,23 @@ function NiveauxCollectivites({ coll, annee, fonction }: { coll: Collectivites; 
         flux deux fois.
       </p>
       {niveaux.length ? (
-        <table className="tableau-compact">
+        <div className="table-wrap"><table className="tableau-compact">
           <thead><tr><th>Niveau</th>{NIVEAUX_COLONNES.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
           <tbody>
             {niveaux.map(([k, n]) => (
               <tr key={k}><td>{n.libelle}</td>{NIVEAUX_COLONNES.map(([c]) => <td key={c}>{nf1(n.annees[annee][c] ?? 0)}</td>)}</tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       ) : <p className="muted petit">Pas de comptes OFGL pour {annee}.</p>}
       {dep && (fonction === 10 || fonction === 1) && (
         <>
           <h3>Aides sociales des départements</h3>
-          <table className="tableau-compact">
+          <div className="table-wrap"><table className="tableau-compact">
             <tbody>
               {SOCIAL_DEPARTEMENTS.map((c) => <tr key={c}><td>{c}</td><td>{nf1(dep[c] ?? 0)}</td></tr>)}
             </tbody>
-          </table>
+          </table></div>
         </>
       )}
       <p className="muted petit">Sources : {coll.sources.map((s, i) => <span key={s.url}>{i > 0 && " ; "}<a href={s.url}>{s.titre.replace("OFGL, ", "").replace(/ \(.*\)$/, "")}</a></span>)} (OFGL).</p>
@@ -382,7 +382,7 @@ function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
             loi de financement transmis au Sénat (les montants votés peuvent différer légèrement). L'ONDAM inclut le médico-social, que l'Insee range en
             protection sociale, et le fonds d'intervention régional versé par les agences régionales de santé.
           </p>
-          <table className="tableau-compact">
+          <div className="table-wrap"><table className="tableau-compact">
             <thead><tr><th>Sous-objectif</th>{annees.map((a) => <th key={a}>{a}</th>)}</tr></thead>
             <tbody>
               {Object.keys(secu.ondam[annees[0]].sous_objectifs).map((so) => (
@@ -390,7 +390,7 @@ function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
               ))}
               <tr className="total"><td>Total</td>{annees.map((a) => <td key={a}>{nf1(secu.ondam[a].total)}</td>)}</tr>
             </tbody>
-          </table>
+          </table></div>
         </>
       ) : (
         <>
@@ -399,13 +399,13 @@ function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
             Dépenses constatées en 2025 (loi d'approbation des comptes) et objectifs 2027. L'Insee compte en plus l'assurance chômage, les
             retraites complémentaires et les hôpitaux publics.
           </p>
-          <table className="tableau-compact">
+          <div className="table-wrap"><table className="tableau-compact">
             <thead><tr><th>Branche</th><th>Dépenses 2025</th><th>Solde 2025</th></tr></thead>
             <tbody>
               {branches.map(([b, v]) => <tr key={b}><td>{b}</td><td>{nf1(v.depenses)}</td><td>{nf1(v.solde)}</td></tr>)}
               {tot && <tr className="total"><td>Toutes branches (hors transferts entre elles)</td><td>{nf1(tot.depenses)}</td><td>{nf1(tot.solde)}</td></tr>}
             </tbody>
-          </table>
+          </table></div>
         </>
       )}
       <p className="muted petit">Sources : {secu.sources.map((s, i) => <span key={s.url}>{i > 0 && " ; "}<a href={s.url}>{s.titre}</a></span>)}.</p>
@@ -475,14 +475,14 @@ function Recoupement({ ops }: { ops: Operateurs }) {
         les opérateurs classés ODAC contre {md(r.insee_odac_2025.remunerations_D1)} pour l'Insee. Les autres dépenses ne concordent qu'en partie : l'Insee
         compte aussi des organismes qui ne sont pas opérateurs.
       </p>
-      <table className="tableau-compact">
+      <div className="table-wrap"><table className="tableau-compact">
         <thead><tr><th>Fonction</th><th>Insee 2025, hors investissement</th><th>Opérateurs 2026, hors amortissements</th><th>Écart</th></tr></thead>
         <tbody>
           {r.par_fonction.map((p) => (
             <tr key={p.fonction}><td>{p.libelle}</td><td>{nf1(p.insee_hors_investissement)}</td><td>{nf1(p.operateurs_hors_amortissements)}</td><td>{nf1(p.ecart)}</td></tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <p className="muted petit">{r.note_par_fonction}</p>
       <p className="muted petit">
         Opérateurs classés hors des organismes nationaux (sécurité sociale, collectivités ou hors administrations) : {horsOdac.map((o) => o.nom.split(" - ")[0]).join(", ")}…
@@ -498,6 +498,7 @@ const signe = (x: number) => (x > 0 ? "+" : x < 0 ? "−" : "") + nf1(Math.abs(x
 
 /** Dépenses annoncées par chaque programme 2027, rangées par fonction de l'Insee (chiffres publiés, Md€/an). */
 function ProgrammesParFonction() {
+  const [sel, setSel] = useState<{ p: string; f: string } | null>(null);
   const A = BASELINE.assiettesInsee;
   const progs = PROGRAMMES.filter((p) => p.election === 2027 && p.id !== "reference")
     .map((p) => ({ p, r: repartitionParFonction(p.mesures) }))
@@ -517,13 +518,13 @@ function ProgrammesParFonction() {
         Variation de dépense annoncée par chaque programme (Md€ par an, chiffres publiés ; « − » : économie, « + » : dépense nouvelle),
         rangée selon la fonction de l'Insee que touche chaque mesure. Le rattachement des mesures est fait à la main quand le modèle de
         la mesure ne suffit pas : il est indicatif. Les lignes « transversal » regroupent les mesures qui touchent un employeur ou un
-        sous-secteur entier (salaires de tous les agents publics, opérateurs, collectivités, État). Survolez une case pour voir ses
+        sous-secteur entier (salaires de tous les agents publics, opérateurs, collectivités, État). Touchez ou cliquez une case pour voir ses
         mesures. Les recettes (impôts, cotisations) ne figurent pas ici.
       </p>
       <div className="grille-population-cadre">
         <table className="tableau-compact tableau-programmes">
           <thead>
-            <tr><th>Fonction</th><th>Dépense {A.annee}</th>{progs.map(({ p }) => <th key={p.id} title={p.label}>{p.candidat || p.label}</th>)}</tr>
+            <tr><th>Fonction</th><th>Dépense {A.annee}</th>{progs.map(({ p }) => <th key={p.id} title={`${p.candidat} : ${p.label}`}>{p.candidat ? p.candidat.split(" (")[0] : p.label}</th>)}</tr>
           </thead>
           <tbody>
             {[...lignes, ["nonVentile", "Non ventilé"] as [string, string]].map(([f, lib]) => (
@@ -532,7 +533,17 @@ function ProgrammesParFonction() {
                 <td className="muted">{f === "nonVentile" ? "" : nf1(A.assiettes[f] ?? 0)}</td>
                 {progs.map(({ p, r }) => {
                   const v = valeur(r, f);
-                  return <td key={p.id} title={titre(r, f) || undefined}>{Math.abs(v) >= 0.05 ? signe(v) : ""}</td>;
+                  const t = titre(r, f);
+                  const on = sel?.p === p.id && sel.f === f;
+                  return (
+                    <td key={p.id} title={t || undefined} className={on ? "on" : undefined}>
+                      {t ? (
+                        <button type="button" className="case-prog" aria-pressed={on} onClick={() => setSel(on ? null : { p: p.id, f })}>
+                          {Math.abs(v) >= 0.05 ? signe(v) : "·"}
+                        </button>
+                      ) : Math.abs(v) >= 0.05 ? signe(v) : ""}
+                    </td>
+                  );
                 })}
               </tr>
             ))}
@@ -543,6 +554,20 @@ function ProgrammesParFonction() {
           </tbody>
         </table>
       </div>
+      {(() => {
+        const x = sel && progs.find(({ p }) => p.id === sel.p);
+        if (!sel || !x) return null;
+        const lib = [...lignes, ["nonVentile", "Non ventilé"] as [string, string]].find(([f]) => f === sel.f)?.[1] ?? sel.f;
+        return (
+          <div className="mesures-case" role="region" aria-live="polite">
+            <strong>{x.p.candidat ? x.p.candidat.split(" (")[0] : x.p.label} · {lib}</strong>{" "}
+            <button type="button" className="lien" onClick={() => setSel(null)}>Fermer</button>
+            <ul>
+              {(x.r.detail[sel.f] ?? []).map((m, i) => <li key={i}><span className="nombre">{signe(m.montant)}</span> {m.label}</li>)}
+            </ul>
+          </div>
+        );
+      })()}
       <p className="muted petit">
         Seules les mesures dont le programme publie un chiffrage figurent ici ; les objectifs globaux désactivés par défaut (enveloppes) sont
         exclus. Dépense {A.annee} : dépense publique consolidée de la fonction, pour l'ordre de grandeur.
@@ -564,7 +589,7 @@ function ComparaisonEurope({ eu }: { eu: Europe }) {
     const e = ecart(c);
     return (
       <tr key={c} className={sous ? "sous-ligne" : c === "TOTAL" ? "total" : "cliquable"} onClick={sous || c === "TOTAL" ? undefined : () => setOuverte(ouverte === c ? null : c)}>
-        <td>{!sous && c !== "TOTAL" && (ouverte === c ? "▾ " : "▸ ")}{c === "TOTAL" ? "Total" : lib(c)}</td>
+        <td>{!sous && c !== "TOTAL" ? <button type="button" className="btn-ligne" aria-expanded={ouverte === c}>{ouverte === c ? "▾ " : "▸ "}{lib(c)}</button> : c === "TOTAL" ? "Total" : lib(c)}</td>
         {geos.map((g) => <td key={g} className={g === "FR" ? "fort" : undefined}>{pt(v[g]?.[c])}</td>)}
         <td>{Number.isFinite(e) ? `${e > 0 ? "+" : e < 0 ? "−" : ""}${pt(Math.abs(e))}` : "—"}</td>
         <td>{Number.isFinite(e) ? signe((e * eu.pib_france) / 100) : "—"}</td>

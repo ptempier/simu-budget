@@ -1,4 +1,4 @@
-import { useMemo, type Dispatch } from "react";
+import { useEffect, useMemo, useRef, useState, type Dispatch } from "react";
 import { BASELINE, PROGRAMMES, SERVICES } from "../../data";
 import { repartitionChiffres, type Projection, type RepartitionChiffres } from "../../engine";
 import { projeter } from "../projeter";
@@ -38,6 +38,14 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
   const fin = hyp.anneeDebut + 5; // fin du quinquennat (2032)
   const anneeEffet = hyp.anneeDebut + 4; // effets directs : dernière année pleine du quinquennat
   const ref = useMemo(() => projeter({ mesures: [], hyp }), [hyp]);
+  // Après un clic sur une carte : défiler jusqu'à la synthèse du programme (rendue au tour suivant).
+  const synthese = useRef<HTMLElement>(null);
+  const [defiler, setDefiler] = useState(false);
+  useEffect(() => {
+    if (!defiler) return;
+    synthese.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setDefiler(false);
+  }, [defiler, state.programmeId]);
 
   const cartes = useMemo(() => PROGRAMMES.filter((p) => p.election === 2027 && p.id !== "reference").map((p) => ({
     p,
@@ -69,17 +77,19 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
           Programmes tels que publiés, hypothèses {state.presetId === "perso" ? "personnalisées" : state.presetId === "central" ? "centrales" : state.presetId === "prudent" ? "prudentes" : "optimistes"}.
           Déficit en {fin} (fin du quinquennat) et écart de dette avec la référence en 2036. La barre colorée montre d'où vient l'effet des mesures : vert, calculé par le modèle ; ocre, reconstitué ; orange, bleu et rouge, montants repris des annonces.
         </p>
+        <p className="invite">Cliquez sur un programme pour voir sa synthèse.</p>
         <div className="cartes-programmes">
           {cartes.map(({ p, proj: pr, rep: rp }) => {
             const ecartDette = an(pr, 2036).dettePct - an(ref, 2036).dettePct;
             return (
-              <button key={p.id} className={`carte-programme ${p.id === state.programmeId ? "choisi" : ""}`} onClick={() => dispatch({ type: "programme", id: p.id })}>
+              <button key={p.id} className={`carte-programme ${p.id === state.programmeId ? "choisi" : ""}`} onClick={() => { dispatch({ type: "programme", id: p.id }); setDefiler(true); }}>
                 <strong>{p.candidat}</strong>
                 <span className="muted petit">{p.label}</span>
                 <span>Déficit {fin} : <strong>{pct(an(pr, fin).deficitPct)}</strong> <small className="muted">(réf. {pct(an(ref, fin).deficitPct)})</small></span>
                 <span>Dette 2036 : <strong className={ton(ecartDette, false, 0.5)}>{ecartPt(ecartDette)}</strong> <small className="muted">vs référence</small></span>
                 {rp.total > 0.05 && <BarreFiabilite rep={rp} />}
                 {rp.total > 0.05 && <span className="muted petit">{Math.round(rp.partCalculee * 100)} % calculé par le modèle</span>}
+                <span className="voir-synthese">{p.id === state.programmeId ? "Synthèse ci-dessous ↓" : "Voir la synthèse →"}</span>
               </button>
             );
           })}
@@ -89,7 +99,7 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
       {!programme || programme.id === "reference" ? (
         <section><p>Choisissez un programme ci-dessus (ou en haut de page) pour en voir la synthèse.</p></section>
       ) : (
-        <section className="synthese-programme">
+        <section className="synthese-programme" ref={synthese}>
           <h2>{programme.label}</h2>
           <p className="candidat">{programme.candidat} · <span className={`statut ${programme.statut}`}>{programme.statut}</span></p>
           <p>{programme.description}</p>
@@ -98,6 +108,7 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
           <div className="synthese-grille">
             <div>
               <h3>Trajectoire</h3>
+              <div className="table-wrap">
               <table className="table-synthese">
                 <thead><tr><th /><th>{fin}</th><th>2036</th></tr></thead>
                 <tbody>
@@ -112,6 +123,7 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
                   ))}
                 </tbody>
               </table>
+              </div>
               <p className="muted petit">Écart avec la référence à politique inchangée, rétroactions macroéconomiques comprises. Au-delà de 2036, la dette dépend surtout des taux d'intérêt (onglet Comparer).</p>
             </div>
             <div>

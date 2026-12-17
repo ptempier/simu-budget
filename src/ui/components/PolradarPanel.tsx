@@ -53,7 +53,7 @@ export function PolradarPanel({ state, dispatch }: { state: UiState; dispatch: D
       {groupes.map((c) => (
         <section key={c} className="graphe large">
           <h3>{noms[c]?.nom ?? c} <small>{noms[c]?.organisation}</small></h3>
-          <table className="polradar-table">
+          <div className="table-wrap"><table className="polradar-table">
             <thead><tr><th>Mesure</th><th>Nature</th><th>Montant</th><th>Période</th><th>Source</th><th /></tr></thead>
             <tbody>
               {liste.filter((b) => b.candidat === c).map((b) => {
@@ -79,7 +79,7 @@ export function PolradarPanel({ state, dispatch }: { state: UiState; dispatch: D
                 );
               })}
             </tbody>
-          </table>
+          </table></div>
         </section>
       ))}
     </main>

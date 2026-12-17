@@ -15,7 +15,7 @@ export function IrDeciles({ params }: { params: Params }) {
         Variation de l'IR par foyer, selon le revenu par part (micro-simulation, revenus 2024) :{" "}
         <strong>{signe(impact.totalApres - impact.totalAvant, (x) => `${num(x, 2)} Md€`)}</strong>
       </div>
-      <table>
+      <div className="table-wrap"><table>
         <thead>
           <tr><th>Tranche</th><th>Impôt moyen</th><th colSpan={2}>Variation €/an</th></tr>
         </thead>
@@ -32,7 +32,7 @@ export function IrDeciles({ params }: { params: Params }) {
             );
           })}
         </tbody>
-      </table>
+      </table></div>
       <div className="muted petit">Bleu-vert : le foyer paie moins ; orange : il paie plus. D1…D9 : déciles de foyers ; P90-99, P99-99,9, P99,9-100 : les 10 % les plus aisés découpés. Hors réactions des contribuables.</div>
     </div>
   );
