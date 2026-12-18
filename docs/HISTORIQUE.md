@@ -520,3 +520,13 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - **Vérification de la population** : la référence du chômage devient les 37 Md€ d'allocations et les 2,7 M d'indemnisés (calés). La dépense totale de l'Unédic (45,3 Md€) reste comme écart attendu.
 - **Script maître local** (`scripts/verifier_reproductibilite.sh`) : téléchargements, imports, OpenFisca, précalcul, vérifications (rapports `.log` et `.json` dans `donnees-brutes/verifications`), tests et compilation, puis comparaison. Option `--entreprises` pour reconstruire la base d'entreprises ; sa vérification tourne dès que la base existe. GitHub Actions reste inchangé.
 - La méthode comptait 27 marges de calage, il y en avait 34 : il y en a maintenant 36.
+
+## 18/12/2026 — Vérification de la population sans calage
+
+- **Pourquoi** : le calage ramène l'échantillon sur ses marges, donc une vérification faite avec les poids calés masquait les écarts du modèle (le chômage en était l'exemple).
+- **Export** : le précalcul exporte aussi les poids de sondage (`menages.poidsInitiaux`). Le site ne les lit pas ; les 417 tests passent.
+- **`verifier_population.py`** :
+  - tous les contrôles sont recalculés à partir des tableaux exportés (déciles, loyers, foyers, IR, chômage…), une fois avec les poids de sondage (verdict), une fois avec les poids calés (familles « — après calage », pour information seulement) ;
+  - les marges du calage mesurées avant calage deviennent des contrôles indépendants ;
+  - 167 comparaisons ; contrôles indépendants : 2 concordants, 37 similaires, 19 possibles, 14 improbables, 1 erreur ; 13 lignes à examiner (chômage, RSA, prime d'activité, aides au logement, AAH, ASF, foyers salariés).
+- **Constat** : sans calage, les déciles (−3 à −7 %), les salaires déclarés (−7 %) et les loyers du privé (+24 % au 1er quartile) sont plus proches des chiffres publiés qu'après calage (−11 %, −13 %, +38 %). Détail : ETUDES.md, 1.3 ter.

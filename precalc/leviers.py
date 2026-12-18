@@ -326,11 +326,13 @@ def menages_detail(pop, res: dict, poids: np.ndarray, dec: np.ndarray, niveau_vi
     return {
         "id": "menages",
         "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
-        "unites": {"montants": "€ par an (législation 2025)", "poids": "ménages représentés", "niveauVie": "€ par an et par unité de consommation"},
+        "unites": {"montants": "€ par an (législation 2025)", "poids": "ménages représentés (après calage)", "poidsInitiaux": "ménages représentés (poids de sondage, avant calage)", "niveauVie": "€ par an et par unité de consommation"},
         "types": [{"id": i, "label": l} for i, l in TYPES_MENAGE],
         "activites": ACTIVITES, "statutsLogement": STATUTS_LOGEMENT, "liens": ["référence", "conjoint", "enfant", "adulte hébergé"],
         "regions": REGIONS,
         "poids": [round(float(w), 1) for w in poids],
+        # Poids de sondage avant calage : la vérification (scripts/verifier_population.py) juge le modèle sans calage.
+        "poidsInitiaux": [round(float(w), 1) for w in pop.poids],
         "decile": [int(d) for d in dec],
         "type": [int(t) for t in typologie(pop)],
         "region": [str(r) for r in region],

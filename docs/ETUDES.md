@@ -68,7 +68,7 @@ Ce sont les plus grosses incertitudes sur les niveaux. Elles s'annulent en grand
 ### 1.3 ter Vérifications face aux chiffres publiés (18/12/2026)
 
 Trois scripts partagent le même classement (`scripts/verification_commun.py`) :
-- `verifier_population.py` : précalcul exporté, 121 comparaisons ;
+- `verifier_population.py` : précalcul exporté, 167 comparaisons (verdict sans calage, voir plus bas) ;
 - `verifier_depenses.py` : comptes publics et dépenses, 52 comparaisons ;
 - `verifier_entreprises.py` : partie 2.
 
@@ -77,22 +77,40 @@ Trois scripts partagent le même classement (`scripts/verification_commun.py`) :
 - **Rien n'est masqué.** Chaque ligne indique son origine (calé, imputé, recopié, ajusté : la concordance ne prouve alors rien) et l'écart attendu avec son sens.
 - **Pas de nouveau téléchargement** : les scripts relisent les fichiers exportés et les JSON du dépôt.
 
-**Population** (contrôles indépendants : 4 concordants, 33 similaires, 21 possibles, 11 improbables, 2 erreurs). Premiers constats :
-- **Allocations chômage** (corrigé le 18/12/2026) :
-  - avant correction : 16,5 Md€ versés à 0,96 M de personnes, contre 37 Md€ d'allocations (CAE) et 2,7 M d'indemnisés (Unédic). Seuls la moitié des chômeurs du recensement étaient indemnisés, et aucun allocataire en activité réduite ;
-  - désormais : chômeurs du recensement et salariés payés moins d'un SMIC dans l'année indemnisés par tirage, montants selon l'Unédic, deux marges de calage (2,7 M, 37 Md€) ;
-  - avant calage, le modèle donne 3,6 M d'indemnisés et 50 Md€, parce que les chômeurs du recensement dépassent de 55 % le chômage BIT ;
-  - effet de bord : avant calage, le RSA (−30 % de foyers) et la prime d'activité (−46 %) s'éloignent de leurs cibles, et l'écart moyen aux marges passe de 12,8 à 15,7 % ;
-  - D1 de niveau de vie : 12 424 → 12 637 € ; revenu disponible par ménage hors étudiants : 44 817 → 45 012 €.
-- **Foyers fiscaux** :
-  - 34,9 M contre 41,6 M (IRCOM), soit −16 % ;
-  - foyers déclarant des salaires : −28 % ;
-  - salaires déclarés : −14 %, alors qu'on attendait un modèle légèrement au-dessus (revenus 2025).
-- **Déciles de niveau de vie** : −11 % de D1 à D4, −3 à −8 % au-dessus.
-- **Taux d'effort du parc privé** : premier quartile à 56,6 % contre 40,1 %.
-- **Échantillon avant calage** :
-  - chômeurs +55 %, prime d'activité −39 %, ASF +60 % ;
-  - le calage corrige ces écarts, mais ils mesurent le réalisme du tirage.
+**Population : verdict sans calage** (depuis le 18/12/2026)
+- Le calage peut ramener n'importe quel échantillon sur ses marges. Le verdict porte donc sur la population pondérée par les poids de sondage du recensement (`menages.poidsInitiaux`, exportés par le précalcul).
+- Chaque contrôle est refait avec les poids calés, dans des familles « — après calage ». Ces lignes sont données pour information : elles ne comptent ni dans les contrôles indépendants ni dans la liste à examiner.
+- Les marges du calage elles-mêmes, mesurées avant calage, deviennent des contrôles indépendants.
+
+Résultat sans calage : 73 contrôles indépendants, dont 2 concordants, 37 similaires, 19 possibles, 14 improbables et 1 erreur. 13 lignes sont à examiner en priorité :
+
+| Contrôle (poids de sondage) | Modèle | Référence | Écart |
+|---|---|---|---|
+| Chômeurs BIT | 3,62 M | 2,33 M | +55 % |
+| Chômage indemnisé | 3,56 M | 2,70 M | +32 % |
+| Allocations chômage | 50,2 Md€ | 37,0 Md€ | +36 % |
+| RSA, foyers | 1,29 M | 1,85 M | −30 % |
+| RSA, montant | 7,7 Md€ | 12,2 Md€ | −37 % |
+| Prime d'activité, foyers | 2,55 M | 4,68 M | −46 % |
+| Prime d'activité, montant | 6,5 Md€ | 10,5 Md€ | −39 % |
+| Aides au logement, montant | 10,7 Md€ | 15,6 Md€ | −32 % |
+| AAH, montant | 16,0 Md€ | 12,7 Md€ | +26 % |
+| ASF, foyers (erreur) | 1,45 M | 0,90 M | +60 % |
+| Taux d'effort, parc social, 4e quartile | 8,1 % | 11,2 % | −28 % |
+| Part des indemnisés qui travaillent | 0,21 | 0,32 | −34 % |
+| Foyers déclarant des salaires | 19,8 M | 26,4 M | −25 % |
+
+Autres constats sans calage :
+- **Déciles de niveau de vie** : −3 à −7 %, tous similaires. Le calage les éloigne (−9 à −11 % de D1 à D4).
+- **Foyers fiscaux** : −18 %, contre −16 % après calage.
+- **Salaires déclarés** : −7 % sans calage, −13 % après. Le calage aggrave cet écart.
+- **Taux d'effort du parc privé, 1er quartile** : +24 % sans calage, +38 % après.
+- **IR** : 99,3 Md€ sans calage (+4,5 % face à la recette 2025), 96,7 Md€ après calage (+1,7 %).
+
+Lecture :
+- Les écarts de l'échantillon se concentrent sur le chômage et les minima sociaux. Le recensement compte trop de chômeurs. Les revenus imputés aux bas revenus semblent trop élevés pour le RSA et la prime d'activité.
+- Pour plusieurs contrôles non calés (déciles, salaires déclarés, loyers du privé), le calage dégrade le résultat : il corrige ses marges au prix d'autres distributions.
+- Ces écarts sont à corriger à la source, dans le tirage et les imputations, plutôt que par le calage.
 
 **Dépenses** (contrôles indépendants : 16 concordants, 20 similaires, 9 possibles, 1 improbable, 1 erreur, aucun à examiner en priorité). Constats :
 - **Cohérence** : le moteur, l'Insee et Eurostat concordent sur les totaux (dépenses, solde à −0,6 % de l'Insee, intérêts, COFOG 2024 par fonction).
