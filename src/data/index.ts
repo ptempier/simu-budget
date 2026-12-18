@@ -2,11 +2,13 @@ import type { AssiettesInsee, Baseline, MeasureInstance, Programme, Services } f
 import type { Historique } from "../engine/historique";
 import { MICROSIM_IR } from "./microsim";
 import { PRECALC } from "./precalc";
-import { baselineSchema, casTypesSchema, consoQuintilesSchema, historiqueSchema, measureInstanceSchema, menagesInseeSchema, programmeSchema, type MenagesInsee } from "./schema";
+import { baselineSchema, casTypesSchema, consoQuintilesSchema, historiqueSchema, measureInstanceSchema, menagesInseeSchema, parametresMenagesSchema, programmeSchema, type MenagesInsee } from "./schema";
+import { parametresMenages } from "../engine/menages";
 import type { DonneesCasTypes, DonneesConsoQuintiles } from "../engine/casTypes";
 import casTypesJson from "./menages/cas-types.json";
 import consoQuintilesJson from "./menages/conso-quintiles.json";
 import menagesJson from "./menages-insee.json";
+import parametresMenagesJson from "./menages/parametres.json";
 import historiqueJson from "./historique.json";
 import baselineJson from "./baseline-2025.json";
 import assiettesInseeJson from "./depenses/assiettes-insee.json";
@@ -30,14 +32,22 @@ export const RAW_PROGRAMMES: unknown[] = [
   macron2022, lepen2022, melenchon2022, pecresse2022,
 ];
 
-/** Référence 2025, avec les assiettes de la dépense publique de l'Insee (contrôles de vraisemblance par case). */
-export const BASELINE: Baseline = { ...baselineSchema.parse(baselineJson), assiettesInsee: assiettesInseeJson as AssiettesInsee };
+/** Revenu disponible et pouvoir d'achat des ménages observés depuis 1999 (Insee). */
+export const MENAGES_INSEE: MenagesInsee = menagesInseeSchema.parse(menagesJson);
+const BASE = baselineSchema.parse(baselineJson);
+/**
+ * Référence 2025, avec les assiettes de la dépense publique de l'Insee (contrôles de vraisemblance par case) et le
+ * revenu des ménages de la même année (comptes nationaux).
+ */
+export const BASELINE: Baseline = {
+  ...BASE,
+  assiettesInsee: assiettesInseeJson as AssiettesInsee,
+  menages: parametresMenages(MENAGES_INSEE, BASE.annee, BASE.recettes.cotisations, parametresMenagesSchema.parse(parametresMenagesJson).partTvaMenages),
+};
 export const PROGRAMMES: Programme[] = RAW_PROGRAMMES.map((p) => programmeSchema.parse(p));
 /** Comptes publics observés depuis 1999 (Eurostat) : courbes passées et contrôle du moteur. */
 export const HISTORIQUE: Historique = historiqueSchema.parse(historiqueJson);
 export const CATALOGUE: MeasureInstance[] = measureInstanceSchema.array().parse(catalogueJson);
-/** Revenu disponible et pouvoir d'achat des ménages observés depuis 1999 (Insee). */
-export const MENAGES_INSEE: MenagesInsee = menagesInseeSchema.parse(menagesJson);
 /** Budgets de ménages types, législation 2025 (OpenFisca-France). */
 export const CAS_TYPES: DonneesCasTypes = casTypesSchema.parse(casTypesJson);
 /** Épargne et structure de consommation par quintile (Insee Focus n° 338). */

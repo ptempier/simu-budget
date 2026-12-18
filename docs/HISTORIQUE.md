@@ -544,3 +544,9 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - Nouveau `scripts/cibles_chomage.py` (service `cibles-chomage`, pic 42 Mo, appelé par `verifier_reproductibilite.sh`) : télécharge les tableaux Insee (chômeurs BIT et halo par sexe et âge, xlsx), la page Unédic (indemnisés, montants moyens, répartition) et la note n° 90 du CAE (PDF), les inscrit au manifeste et met à jour `precalc/donnees/cibles_chomage.json`. Il s'arrête si une page ou un tableau change de forme. La date de lecture d'un bloc ne change qu'avec son contenu.
 - Seule la définition du chômage au recensement (fiche conseil Insee) reste une citation recopiée ; le précalcul n'en lit aucun chiffre.
 - Citation du CAE corrigée : le chiffre de 37 Md€ est en page 3 (« dépenses d'indemnisation chômage », renvoi à l'Unédic), pas dans un tableau 1. Valeurs inchangées.
+
+## 18/12/2026 — Paramètres des ménages sortis du moteur
+
+- `src/engine/menages.ts` contenait des chiffres de données (RDB 2025, taux d'épargne, croissance des unités de consommation, cotisations des ménages rapportées à 450 Md€). Ils sont désormais calculés par `parametresMenages` à partir de `src/data/menages-insee.json` (Insee, déjà importé par script) et des cotisations de la référence, puis passés au moteur dans `Baseline.menages`.
+- Le dénominateur des cotisations était périmé : 450 Md€ au lieu des 446,3 de la référence. La part des ménages passe de 39,02 à 39,34 %.
+- Seule la part de la TVA payée par les ménages (60 %, Fipeco) reste recopiée, dans `src/data/menages/parametres.json`, avec la phrase exacte. L'ancienne attribution « d'après le CPO » ne figure pas dans la phrase de Fipeco : retirée.

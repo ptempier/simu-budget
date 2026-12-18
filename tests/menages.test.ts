@@ -1,7 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { BASELINE, MENAGES_INSEE, SERVICES } from "../src/data";
-import { MENAGES, effetMenages, indicateursMenages, project } from "../src/engine";
+import { effetMenages as effetMenages4, indicateursMenages as indicateurs, project, type Effects, type Params } from "../src/engine";
 import { HYP, inst } from "./helpers";
+
+const MENAGES = BASELINE.menages;
+const effetMenages = (t: string, p: Params, e: Effects) => effetMenages4(t, p, e, MENAGES);
+const indicateursMenages = (p: Parameters<typeof indicateurs>[0]) => indicateurs(p, MENAGES);
 
 const proj = (mesures: ReturnType<typeof inst>[], macroActif = false) =>
   project(BASELINE, { mesures, hyp: { ...HYP, macroActif } }, 10, SERVICES);
@@ -39,9 +43,14 @@ describe("ménages : indicateurs", () => {
     expect(m[0].inflation).toBeNull();
     for (const x of m) expect(x.rdbPct).toBeCloseTo((MENAGES.rdb / BASELINE.pib) * 100, 6);
   });
-  it("données Insee : la base du modèle est la dernière année publiée", () => {
-    expect(MENAGES_INSEE.annees.at(-1)!.annee).toBe(BASELINE.annee);
-    expect(MENAGES_INSEE.annees.at(-1)!.rdb).toBeCloseTo(MENAGES.rdb, 2);
+  it("données Insee : la base du modèle est la dernière année publiée, paramètres tirés des comptes", () => {
+    const a = MENAGES_INSEE.annees.at(-1)!;
+    expect(a.annee).toBe(BASELINE.annee);
+    expect(MENAGES.rdb).toBe(a.rdb);
+    expect(MENAGES.tauxEpargne).toBe(a.tauxEpargne);
+    expect(MENAGES.partCotisationsMenages).toBeCloseTo((a.cotisationsSalaries + a.cotisationsNonSalaries) / BASELINE.recettes.cotisations, 12);
+    const dix = MENAGES_INSEE.annees.slice(-10);
+    expect(MENAGES.croissanceUc).toBeCloseTo(dix.reduce((t, x) => t + x.uc, 0) / 10, 12);
   });
   it("une hausse de TVA relève les prix l'année où elle s'applique et fait baisser le pouvoir d'achat", () => {
     const ref = indicateursMenages(proj([]));

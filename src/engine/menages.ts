@@ -1,25 +1,44 @@
-import type { Effects, Params, PosteDepense, PosteRecette, Projection, Source } from "./types";
+import type { Effects, ParametresMenages, Params, PosteDepense, PosteRecette, Projection, Source } from "./types";
 
 /**
  * Revenu et pouvoir d'achat des ménages, en moyenne (comptabilité nationale) : ce que les mesures prennent ou versent
  * aux ménages, et leur effet sur les prix à la consommation. Pas de répartition entre ménages (déciles, profils).
  */
-export const MENAGES = {
-  /** Revenu disponible brut des ménages 2025 (Md€). */
-  rdb: 1876.86,
-  /** Taux d'épargne 2025 (%) : la consommation vaut ≈ RDB × (1 − taux). */
-  tauxEpargne: 17.91,
-  /** Croissance annuelle du nombre d'unités de consommation : moyenne 2016-2025 (%). */
-  croissanceUc: 0.56,
-  /** Part de la TVA payée sur la consommation des ménages : ≈ 60 % des emplois taxables (Fipeco, d'après le CPO). */
-  partTvaMenages: 0.6,
-  /** Cotisations à la charge des salariés (138,2) et des non-salariés (37,4) en 2025, rapportées aux 450 Md€ de cotisations de la référence. */
-  partCotisationsMenages: (138.22 + 37.35) / 450,
-  sources: [
-    { titre: "Insee, « Revenu disponible brut et pouvoir d'achat — données annuelles de 1960 à 2025 » : RDB 2025 1 876,9 Md€, taux d'épargne 17,9 %, unités de consommation, cotisations des salariés et non-salariés", url: "https://www.insee.fr/fr/statistiques/2830244" },
-    { titre: "Fipeco (14/12/2023) d'après le CPO : la consommation des ménages représente ≈ 60 % des emplois taxables à la TVA", url: "https://fipeco.fr/pdf/TauxReduitsTVA2023.pdf" },
-  ] as Source[],
-} as const;
+/** Une année des comptes nationaux des ménages (Insee), telle que la couche données la fournit. */
+export interface AnneeMenagesInsee {
+  annee: number;
+  rdb: number;
+  /** Évolution du nombre d'unités de consommation (%). */
+  uc: number;
+  tauxEpargne: number;
+  cotisationsSalaries: number;
+  cotisationsNonSalaries: number;
+}
+
+/** Nombre d'années pour la croissance moyenne des unités de consommation. */
+const ANNEES_UC = 10;
+
+/**
+ * Paramètres des ménages de l'année de base, calculés à partir des comptes nationaux (Insee) et des cotisations de la
+ * référence ; seule la part de TVA payée par les ménages vient d'une publication.
+ */
+export function parametresMenages(
+  insee: { annees: AnneeMenagesInsee[]; sources: Source[] }, annee: number, cotisationsReference: number,
+  tva: { valeur: number; source: Source },
+): ParametresMenages {
+  const a = insee.annees.find((x) => x.annee === annee);
+  if (!a) throw new Error(`Comptes des ménages : année ${annee} absente`);
+  const uc = insee.annees.filter((x) => x.annee > annee - ANNEES_UC && x.annee <= annee);
+  if (uc.length !== ANNEES_UC) throw new Error(`Comptes des ménages : ${ANNEES_UC} années attendues jusqu'à ${annee}`);
+  return {
+    rdb: a.rdb,
+    tauxEpargne: a.tauxEpargne,
+    croissanceUc: uc.reduce((t, x) => t + x.uc, 0) / uc.length,
+    partTvaMenages: tva.valeur,
+    partCotisationsMenages: (a.cotisationsSalaries + a.cotisationsNonSalaries) / cotisationsReference,
+    sources: [...insee.sources, tva.source],
+  };
+}
 
 /** Effet direct d'une mesure sur les ménages (Md€ courants de l'année). */
 export interface EffetMenages {
@@ -31,13 +50,13 @@ export interface EffetMenages {
   nonAttribue: number;
 }
 
-type Regle = "revenu" | "conso" | "aucun" | "nonAttribue" | number; // nombre : part « ménages » du revenu
+type Regle = "revenu" | "conso" | "aucun" | "nonAttribue" | "partCotisations"; // partCotisations : part payée par les ménages
 
 /** Postes de recettes : − sur le revenu des ménages s'ils les paient. */
 const RECETTES: Record<PosteRecette, Regle> = {
   ir: "revenu",
   csg: "revenu",
-  cotisations: MENAGES.partCotisationsMenages,
+  cotisations: "partCotisations",
   tva: "conso",
   is: "aucun",
   autresImpots: "nonAttribue",
@@ -79,7 +98,7 @@ const PAR_MODELE: Record<string, { recettes?: Partial<Record<PosteRecette, Regle
   "ticpe-carburants": { recettes: { autresImpots: "conso", tva: "conso" } }, // part des ménages traitée ci-dessous
 };
 
-export function effetMenages(template: string, params: Params, e: Effects): EffetMenages {
+export function effetMenages(template: string, params: Params, e: Effects, m: ParametresMenages): EffetMenages {
   const r: EffetMenages = { revenu: 0, taxesConso: 0, nonAttribue: 0 };
   const ex = PAR_MODELE[template] ?? {};
   for (const [p, v] of Object.entries(e.recettes ?? {})) {
@@ -87,7 +106,7 @@ export function effetMenages(template: string, params: Params, e: Effects): Effe
     const exceptionnel = template === "impot-patrimoine" && Number(params.duree ?? 0) > 0;
     const regle = exceptionnel ? "aucun" : (ex.recettes?.[p as PosteRecette] ?? RECETTES[p as PosteRecette]);
     if (regle === "revenu") r.revenu -= v;
-    else if (typeof regle === "number") r.revenu -= v * regle;
+    else if (regle === "partCotisations") r.revenu -= v * m.partCotisationsMenages;
     else if (regle === "nonAttribue") r.nonAttribue += v;
     else if (regle === "conso") {
       if (template === "ticpe-carburants") {
@@ -95,14 +114,14 @@ export function effetMenages(template: string, params: Params, e: Effects): Effe
         r.taxesConso += p === "tva" ? v : v * (Number(params.partMenages ?? 100) / 100);
       } else if (template === "tva-produits") {
         r.taxesConso += v; // classes de la consommation des ménages (Insee) : entièrement payée par les ménages
-      } else r.taxesConso += v * MENAGES.partTvaMenages;
+      } else r.taxesConso += v * m.partTvaMenages;
     }
   }
   for (const [p, v] of Object.entries(e.depenses ?? {})) {
     if (!v) continue;
     const regle = ex.depenses?.[p as PosteDepense] ?? DEPENSES[p as PosteDepense];
     if (regle === "revenu") r.revenu += v;
-    else if (typeof regle === "number") r.revenu += v * regle;
+    else if (regle === "partCotisations") r.revenu += v * m.partCotisationsMenages;
     else if (regle === "nonAttribue") r.nonAttribue += v;
   }
   return r;
@@ -125,26 +144,26 @@ export interface IndicateursMenages {
 }
 
 /**
- * Hypothèses : sans mesure, le revenu disponible suit le PIB de référence (part constante, 62,8 % en 2025) ;
- * un écart de PIB dû aux mesures (rétroactions) se transmet au revenu dans la même proportion ; les taxes sur la
- * consommation sont répercutées en totalité sur les prix ; les unités de consommation croissent de 0,56 % par an.
+ * Hypothèses : sans mesure, le revenu disponible suit le PIB de référence (part constante) ; un écart de PIB dû aux
+ * mesures (rétroactions) se transmet au revenu dans la même proportion ; les taxes sur la consommation sont répercutées
+ * en totalité sur les prix ; les unités de consommation croissent au rythme moyen des dix dernières années.
  */
-export function indicateursMenages(p: Projection): IndicateursMenages[] {
+export function indicateursMenages(p: Projection, pm: ParametresMenages): IndicateursMenages[] {
   const b = p.annees[0];
-  const partRdb = MENAGES.rdb / b.pib;
-  const conso0 = MENAGES.rdb * (1 - MENAGES.tauxEpargne / 100);
+  const partRdb = pm.rdb / b.pib;
+  const conso0 = pm.rdb * (1 - pm.tauxEpargne / 100);
   let prixPrec = 1;
   return p.annees.map((y, i) => {
     const m = y.menages;
     const ratio = y.pibTendanciel / b.pib;
-    const rdb = MENAGES.rdb * ratio + m.revenuDirect + (y.pib - y.pibTendanciel) * partRdb;
+    const rdb = pm.rdb * ratio + m.revenuDirect + (y.pib - y.pibTendanciel) * partRdb;
     const prix = m.indicePrix * (1 + m.taxesConso / (conso0 * ratio));
-    const uc = Math.pow(1 + MENAGES.croissanceUc / 100, i);
+    const uc = Math.pow(1 + pm.croissanceUc / 100, i);
     const inflation = i === 0 ? null : (prix / prixPrec - 1) * 100;
     prixPrec = prix;
     return {
       annee: y.annee,
-      pouvoirAchatUc: (rdb / prix / uc / MENAGES.rdb) * 100,
+      pouvoirAchatUc: (rdb / prix / uc / pm.rdb) * 100,
       rdbPct: (rdb / y.pib) * 100,
       inflation,
       ecartPrix: (prix / m.indicePrix - 1) * 100,

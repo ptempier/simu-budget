@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { CartesianGrid, Legend, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { MENAGES, indicateursMenages, type IndicateursMenages, type Projection, type YearResult } from "../../engine";
+import { BASELINE } from "../../data";
+import { indicateursMenages, type IndicateursMenages, type Projection, type YearResult } from "../../engine";
 import { NEUTRE, OBSERVE, SCENARIO_COLOR } from "../colors";
 import { md1, num } from "../format";
 import { anneesObservees, observe, observeMenages, type CleMenages, type CleObservee } from "../historique";
@@ -75,8 +76,8 @@ function Graphe({ s, proj, ref, mProj, mRef, anneeFin, debut }: { s: Serie; proj
 }
 
 export function TrajectoryCharts({ proj, ref, anneeFin, debut }: Props) {
-  const mProj = useMemo(() => indicateursMenages(proj), [proj]);
-  const mRef = useMemo(() => indicateursMenages(ref), [ref]);
+  const mProj = useMemo(() => indicateursMenages(proj, BASELINE.menages), [proj]);
+  const mRef = useMemo(() => indicateursMenages(ref, BASELINE.menages), [ref]);
   const props = { proj, ref, mProj, mRef, anneeFin, debut };
   const nonAttribue = Math.max(...mProj.filter((m) => m.annee <= anneeFin).map((m) => Math.abs(m.nonAttribue)));
   return (
@@ -91,14 +92,14 @@ export function TrajectoryCharts({ proj, ref, anneeFin, debut }: Props) {
       <p className="muted petit">
         Moyenne de tous les ménages (comptabilité nationale), sans dire qui gagne ou perd. Le revenu disponible reçoit les
         prestations en espèces (retraites, allocations, chômage, indemnités journalières) et perd les impôts payés par les ménages
-        (impôt sur le revenu, CSG, {Math.round(MENAGES.partCotisationsMenages * 100)} % des cotisations, impôt annuel sur la fortune) ;
+        (impôt sur le revenu, CSG, {Math.round(BASELINE.menages.partCotisationsMenages * 100)} % des cotisations, impôt annuel sur la fortune) ;
         les soins remboursés, les services publics, l'impôt sur les sociétés et les impôts de production n'y entrent pas ; droits de
         succession et contributions exceptionnelles sur le patrimoine non plus (transferts en capital pour l'Insee). Les taxes sur la
-        consommation ({Math.round(MENAGES.partTvaMenages * 100)} % de la TVA, carburants) passent dans les prix. Hypothèses : sans mesure, le revenu
-        suit le PIB ; un écart de PIB dû aux mesures se transmet au revenu dans la même proportion ; unités de consommation + {num(MENAGES.croissanceUc, 2)} % par an
+        consommation ({Math.round(BASELINE.menages.partTvaMenages * 100)} % de la TVA, carburants) passent dans les prix. Hypothèses : sans mesure, le revenu
+        suit le PIB ; un écart de PIB dû aux mesures se transmet au revenu dans la même proportion ; unités de consommation + {num(BASELINE.menages.croissanceUc, 2)} % par an
         (moyenne 2016-2025).
         {nonAttribue > 0.05 && <> <strong>Non attribués :</strong> jusqu'à {md1(nonAttribue)} par an d'« autres impôts » ou « autres recettes » saisis sans module (on ne sait pas qui les paie), laissés hors du revenu des ménages.</>}
-        {" "}Sources : <a href={MENAGES.sources[0].url} target="_blank" rel="noreferrer">Insee, revenu disponible et pouvoir d'achat 1960-2025</a>, <a href={MENAGES.sources[1].url} target="_blank" rel="noreferrer">Fipeco d'après le CPO</a>.
+        {" "}Sources : <a href={BASELINE.menages.sources[0].url} target="_blank" rel="noreferrer">Insee, revenu disponible et pouvoir d'achat 1960-2025</a>, <a href={BASELINE.menages.sources.at(-1)!.url} target="_blank" rel="noreferrer">Fipeco</a>.
       </p>
     </>
   );

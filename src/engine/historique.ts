@@ -65,6 +65,7 @@ export function baselineHistorique(h: Historique, annee: number, structure: Base
     recettes,
     depenses,
     retraitesPctPib: [{ annee, valeur: (depenses.retraites / a.pib) * 100 }],
+    menages: structure.menages,
     trajectoire: {
       croissancePotentielle: h.annees.filter((x) => x.annee > annee).map((x) => ({ annee: x.annee, valeur: x.croissanceReelle })),
       ecartProduction: plat,

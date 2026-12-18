@@ -1,0 +1,12 @@
+{
+ "description": "Paramètres des ménages que les comptes nationaux ne donnent pas directement (src/engine/menages.ts). Recopiés de la publication citée : pas de fichier téléchargeable.",
+ "partTvaMenages": {
+  "valeur": 0.6,
+  "source": {
+   "titre": "Fipeco, « Les nouvelles possibilités de baisse des taux de TVA » (F. Ecalle, 14/12/2023) : « La TVA s'applique économiquement à une assiette, appelée « emplois taxables », constituée pour environ 60 % d'une partie de la consommation des ménages »",
+   "url": "https://fipeco.fr/pdf/TauxReduitsTVA2023.pdf"
+  },
+  "recopie": true,
+  "verifie": "2026-12-18"
+ }
+}

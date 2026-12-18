@@ -61,6 +61,23 @@ export interface Baseline {
   /** Trajectoire de référence calée sur les projections officielles (Commission européenne, HCFP). */
   trajectoire: Trajectoire;
   sources: Record<string, Source>;
+  /** Revenu des ménages de l'année de base (comptes nationaux) : voir parametresMenages. */
+  menages: ParametresMenages;
+}
+
+/** Paramètres des ménages, tirés des données fournies au moteur (voir parametresMenages dans menages.ts). */
+export interface ParametresMenages {
+  /** Revenu disponible brut des ménages de l'année de base (Md€). */
+  rdb: number;
+  /** Taux d'épargne de l'année de base (%) : la consommation vaut ≈ RDB × (1 − taux). */
+  tauxEpargne: number;
+  /** Croissance annuelle du nombre d'unités de consommation : moyenne des dix dernières années (%). */
+  croissanceUc: number;
+  /** Part de la TVA payée sur la consommation des ménages. */
+  partTvaMenages: number;
+  /** Cotisations à la charge des salariés et des non-salariés, rapportées aux cotisations de la référence. */
+  partCotisationsMenages: number;
+  sources: Source[];
 }
 
 export type Points = { annee: number; valeur: number }[];

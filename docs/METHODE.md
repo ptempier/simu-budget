@@ -224,12 +224,12 @@ Pièges OpenFisca : le RFR de n−2 tourne en boucle (CSG des pensions) : il est
 - (pas de graphique des prix : seul l'effet des taxes sur la consommation est modélisé, un palier souvent nul ; il reste compté dans le pouvoir d'achat).
 
 Chaque effet de mesure est attribué par poste, avec des exceptions par modèle (`effetMenages`) :
-- **revenu** : prestations en espèces, impôt sur le revenu, CSG, 39 % des cotisations (part des salariés et non-salariés, Insee 2025), impôt annuel sur la fortune ;
-- **prix** : 60 % de la TVA (Fipeco d'après le CPO), part des ménages des taxes sur les carburants ; `tva-produits` entièrement à la charge des ménages ;
+- **revenu** : prestations en espèces, impôt sur le revenu, CSG, 39 % des cotisations (cotisations des salariés et non-salariés de l'Insee rapportées aux cotisations de la référence), impôt annuel sur la fortune ;
+- **prix** : 60 % de la TVA (Fipeco, recopié dans `src/data/menages/parametres.json`), part des ménages des taxes sur les carburants ; `tva-produits` entièrement à la charge des ménages ;
 - **rien** : impôt sur les sociétés, impôts de production, santé en nature, services publics, et les transferts en capital (succession, contribution exceptionnelle), exclus du revenu disponible par l'Insee ;
 - **non attribué** : « autres impôts » saisis sans module ; le montant est affiché.
 
-Hypothèses : sans mesure, le revenu suit le PIB (62,8 % en 2025) ; un écart de PIB dû aux mesures se transmet au revenu dans la même proportion ; les taxes sur la consommation sont répercutées entièrement sur les prix ; les unités de consommation augmentent de 0,56 % par an (moyenne Insee 2016-2025). Ces graphiques ne disent pas qui gagne ou qui perd : c'est le rôle de l'onglet « Ménages ».
+Hypothèses : sans mesure, le revenu suit le PIB (62,8 % en 2025) ; un écart de PIB dû aux mesures se transmet au revenu dans la même proportion ; les taxes sur la consommation sont répercutées entièrement sur les prix ; les unités de consommation augmentent de 0,56 % par an (moyenne Insee des dix dernières années). Ces paramètres ne sont pas écrits dans le moteur : `parametresMenages` les calcule à partir de `menages-insee.json` et de la référence, et la couche données les passe dans `Baseline.menages`. Ces graphiques ne disent pas qui gagne ou qui perd : c'est le rôle de l'onglet « Ménages ».
 
 **Onglet « Ménages »** (`src/engine/casTypes.ts`, `src/ui/components/MenagesPanel.tsx`) : effet du programme choisi (ou des réglages en cours) sur le revenu disponible de 8 ménages types, à la fin du quinquennat, en euros 2025 par mois.
 - Budget 2025 de chaque ménage calculé par OpenFisca-France (`precalc/cas_types.py` → `src/data/menages/cas-types.json`, service `cas-types`) : SMIC (seul, parent isolé, couple), deux salaires médians, cadre au 95e centile (Insee Première n° 2020), retraités à pension moyenne (DREES 2025), RSA. Pour les profils au SMIC, budget aussi calculé pour des salaires relevés de 0 à 30 % (prime d'activité et aides recalculées). Le RFR de n−2 est itéré jusqu'à convergence (taux de CSG sur les pensions). Loyers hors charges.

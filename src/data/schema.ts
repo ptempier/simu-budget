@@ -163,6 +163,11 @@ export const menagesInseeSchema = z.object({
 });
 export type MenagesInsee = z.infer<typeof menagesInseeSchema>;
 
+export const parametresMenagesSchema = z.object({
+  description: z.string(),
+  partTvaMenages: z.object({ valeur: z.number().min(0).max(1), source, recopie: z.boolean(), verifie: z.string().nullable() }),
+});
+
 const budgetCas = z.object({
   salaireBrut: z.number(), salaireNet: z.number(), retraiteBrute: z.number(), retraiteNette: z.number(),
   salaireImposable: z.number(), retraiteImposable: z.number(), impotRevenu: z.number(), revenuDisponible: z.number(),

@@ -1,10 +1,9 @@
-import type { MeasureInstance, Source, YearResult } from "./types";
+import type { MeasureInstance, ParametresMenages, Source, YearResult } from "./types";
 import type { MicrosimIR, Population } from "./microsim";
 import { appliquerReforme, calculIR } from "./microsim";
 import { num, rampe, str } from "./measures/_util";
 import { interpoler } from "./measures/plafond-aides";
 import { reformeIR } from "./measures/ir-bareme";
-import { MENAGES } from "./menages";
 
 /**
  * Cas types de ménages : budget annuel 2025 calculé par OpenFisca-France (precalc/cas_types.py), puis effet d'un
@@ -252,6 +251,8 @@ export interface EntreeCasTypes {
   annee: YearResult;
   /** Nombre de ménages (pour la répartition moyenne). */
   nbMenages: number;
+  /** Revenu et épargne des ménages de l'année de base (Baseline.menages). */
+  menages: ParametresMenages;
   ir?: MicrosimIR;
 }
 
@@ -259,7 +260,7 @@ export function evaluerCasTypes(e: EntreeCasTypes): ResultatCasTypes {
   const y = e.annee;
   const k = y.annee - e.anneeDebut;
   const deflateur = y.echelle; // Md€ courants → Md€ ramenés à l'économie de 2025
-  const consoNationale = MENAGES.rdb * (1 - MENAGES.tauxEpargne / 100); // Md€ 2025
+  const consoNationale = e.menages.rdb * (1 - e.menages.tauxEpargne / 100); // Md€ de l'année de base
   const actives = e.mesures.filter((m) => m.enabled);
   const nonAttribues = actives
     .filter((m) => y.menages.parMesure[m.uid]?.nonAttribue)

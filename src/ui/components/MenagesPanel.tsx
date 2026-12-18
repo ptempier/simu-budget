@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useMemo, useState } from "react";
 import { Bar, BarChart, CartesianGrid, Cell, Legend, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { CAS_TYPES, CONSO_QUINTILES, MENAGES_INSEE, NB_MENAGES, PRECALC, PROGRAMMES, SERVICES, chargerPrecalc, lecteurHttp } from "../../data";
+import { BASELINE, CAS_TYPES, CONSO_QUINTILES, MENAGES_INSEE, NB_MENAGES, PRECALC, PROGRAMMES, SERVICES, chargerPrecalc, lecteurHttp } from "../../data";
 import { MODELES_CAS, controleIRFoyers, effetsParDecile, evaluerCasTypes, facteurInflation, resolveParams, type MeasureInstance, type MethodeCas, type ResultatCas, type YearResult } from "../../engine";
 import { projeter } from "../projeter";
 import type { UiState } from "../state";
@@ -46,6 +46,7 @@ export function MenagesPanel({ state }: Props) {
       anneeDebut: state.hyp.anneeDebut,
       annee: y,
       nbMenages: NB_MENAGES,
+      menages: BASELINE.menages,
       ir: SERVICES.ir,
     });
   }, [y, mesures, state.hyp.anneeDebut]);

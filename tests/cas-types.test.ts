@@ -11,7 +11,7 @@ function evaluer(mesures: ReturnType<typeof inst>[]) {
   const annee = proj.annees.find((y) => y.annee === HYP.anneeDebut + 4)!;
   return evaluerCasTypes({
     donnees: CAS_TYPES, quintiles: CONSO_QUINTILES, facteurPrixQuintiles: FACTEUR, anneeDebut: HYP.anneeDebut, annee,
-    mesures: mesures.map((m) => ({ ...m, params: resolveParams(m) })), nbMenages: NB_MENAGES, ir: SERVICES.ir,
+    mesures: mesures.map((m) => ({ ...m, params: resolveParams(m) })), nbMenages: NB_MENAGES, menages: BASELINE.menages, ir: SERVICES.ir,
   });
 }
 
