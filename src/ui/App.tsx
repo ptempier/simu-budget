@@ -4,7 +4,7 @@ import { BASELINE, PROGRAMMES, SERVICES } from "../data";
 import { projeter } from "./projeter";
 import { repartitionChiffres, type PresetId } from "../engine";
 import { DEBUTS, type Debut } from "./historique";
-import { HORIZONS, decodeState, decodeStateV1, ecartsAuProgramme, encodeState, initialState, reducer } from "./state";
+import { HORIZONS, ecartsAuProgramme, encodeState, etatDepuisAdresse, reducer } from "./state";
 import { MeasurePanel } from "./components/MeasurePanel";
 import { KpiRow } from "./components/KpiRow";
 import { AlertePlafonds } from "./components/AlertePlafonds";
@@ -20,52 +20,54 @@ import { MenagesPanel } from "./components/MenagesPanel";
 import { PopulationPanel } from "./components/PopulationPanel";
 import { DepensesPanel } from "./components/DepensesPanel";
 import { SynthesePanel } from "./components/SynthesePanel";
-
-type Onglet = "synthese" | "simulation" | "comparer" | "menages" | "population" | "depenses" | "annonces" | "chiffrages" | "hypotheses" | "methode";
-const ONGLETS: { id: Onglet; label: string }[] = [
-  { id: "synthese", label: "Synthèse" },
-  { id: "simulation", label: "Atelier" },
-  { id: "comparer", label: "Comparer les programmes" },
-  { id: "menages", label: "Ménages" },
-  { id: "population", label: "Population" },
-  { id: "depenses", label: "Dépenses publiques" },
-  { id: "annonces", label: "Annoncé / simulé" },
-  { id: "chiffrages", label: "Chiffrages Polradar" },
-  { id: "hypotheses", label: "Hypothèses" },
-  { id: "methode", label: "Méthode & sources" },
-];
-
-/** #s=… : scénario complet partagé ; #p=<id> : ouvre directement un programme. */
-function etatDepuisUrl() {
-  const h = window.location.hash;
-  const d = h.match(/[#&]d=([^&]+)/);
-  if (d) {
-    const etat = decodeState(d[1]);
-    if (etat) return etat;
-  }
-  const s = h.match(/[#&]s=([^&]+)/); // ancien format
-  if (s) {
-    const etat = decodeStateV1(decodeURIComponent(s[1]));
-    if (etat) return etat;
-  }
-  const p = h.match(/[#&]p=([^&]+)/);
-  if (p) return reducer(initialState(), { type: "programme", id: decodeURIComponent(p[1]) });
-  return initialState();
-}
+import { ESPACES, ecrireAdresse, espaceDe, lireAdresse, premierOnglet, type Espace, type Onglet } from "./navigation";
 
 export function App() {
-  const [state, dispatch] = useReducer(reducer, undefined, etatDepuisUrl);
-  const [onglet, setOnglet] = useState<Onglet>(() => {
-    const o = window.location.hash.match(/[#&]o=([a-z]+)/)?.[1];
-    return ONGLETS.some((x) => x.id === o) ? (o as Onglet) : "synthese";
-  });
+  const [state, dispatch] = useReducer(reducer, undefined, () => etatDepuisAdresse(window.location.hash));
+  const [adresse] = useState(() => lireAdresse(window.location.hash));
+  const [onglet, setOnglet] = useState<Onglet>(adresse.onglet);
+  // Ancre d'un renvoi (#a=…) : l'élément visé est mis en vue une fois l'onglet affiché.
+  const [ancre, setAncre] = useState<string | null>(adresse.ancre);
+  const [saut, setSaut] = useState(0); // relance la mise en vue quand on renvoie deux fois vers la même ancre
+  // Dernier onglet ouvert dans chaque espace : on y revient en changeant d'espace.
+  const [dernier, setDernier] = useState<Record<Espace, Onglet>>(() => ({
+    public: espaceDe(adresse.onglet) === "public" ? adresse.onglet : premierOnglet("public"),
+    coulisses: espaceDe(adresse.onglet) === "coulisses" ? adresse.onglet : premierOnglet("coulisses"),
+  }));
   const [debut, setDebut] = useState<Debut>(2015);
+  const espace = espaceDe(onglet);
+
+  /** Ouvre un onglet ; avec une ancre, met en vue l'élément qui porte cet identifiant. */
+  const ouvrir = (o: Onglet, a: string | null = null) => {
+    setOnglet(o);
+    setAncre(a);
+    setSaut((n) => n + 1);
+    setDernier((d) => ({ ...d, [espaceDe(o)]: o }));
+    if (!a) window.scrollTo({ top: 0 });
+  };
 
   useEffect(() => compterOnglet(onglet), [onglet]);
 
   useEffect(() => {
-    window.history.replaceState(null, "", `#o=${onglet}&d=${encodeState(state)}`);
-  }, [state, onglet]);
+    window.history.replaceState(null, "", ecrireAdresse(onglet, ancre, encodeState(state)));
+  }, [state, onglet, ancre]);
+
+  // Mise en vue de l'ancre : certains onglets chargent leurs données après coup, on réessaie pendant quelques secondes.
+  useEffect(() => {
+    if (!ancre) return;
+    let essais = 0;
+    let minuterie: ReturnType<typeof setTimeout>;
+    const chercher = () => {
+      const el = document.getElementById(ancre);
+      if (el) {
+        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        el.classList.add("cible-renvoi");
+        minuterie = setTimeout(() => el.classList.remove("cible-renvoi"), 2500);
+      } else if (essais++ < 40) minuterie = setTimeout(chercher, 100);
+    };
+    minuterie = setTimeout(chercher, 0);
+    return () => clearTimeout(minuterie);
+  }, [onglet, ancre, saut]);
 
   const scenario = useMemo(() => ({ mesures: state.mesures, hyp: state.hyp }), [state.mesures, state.hyp]);
   const proj = useMemo(() => projeter(scenario), [scenario]);
@@ -133,9 +135,22 @@ export function App() {
             </div>
           )}
         </div>
-        <nav className="tabs" aria-label="Onglets">
-          {ONGLETS.map((o) => (
-            <button key={o.id} className={o.id === onglet ? "on" : ""} aria-current={o.id === onglet ? "page" : undefined} onClick={() => setOnglet(o.id)}>{o.label}</button>
+        <nav className="navigation" aria-label="Navigation du site">
+          <div className="espaces" role="group" aria-label="Espaces du site">
+            {ESPACES.map((e) => (
+              <button key={e.id} type="button" className={`espace-${e.id}${e.id === espace ? " on" : ""}`} aria-pressed={e.id === espace} title={e.aide}
+                onClick={() => e.id !== espace && ouvrir(dernier[e.id])}>
+                {e.label}
+              </button>
+            ))}
+          </div>
+          {ESPACES.find((e) => e.id === espace)!.rangees.map((r, _i, rs) => (
+            <div key={r.titre} className="tabs" role="group" aria-label={r.titre}>
+              {rs.length > 1 && <span className="rangee-titre">{r.titre}</span>}
+              {r.onglets.map((o) => (
+                <button key={o.id} type="button" className={o.id === onglet ? "on" : ""} aria-current={o.id === onglet ? "page" : undefined} onClick={() => ouvrir(o.id)}>{o.label}</button>
+              ))}
+            </div>
           ))}
         </nav>
       </header>
@@ -164,7 +179,7 @@ export function App() {
         toutes visibles et modifiables. Les programmes 2027 sont <strong>provisoires</strong>, les sources sont indiquées pour chaque mesure.
       </p>
 
-      {onglet === "synthese" && <SynthesePanel state={state} dispatch={dispatch} ouvrir={setOnglet} />}
+      {onglet === "synthese" && <SynthesePanel state={state} dispatch={dispatch} ouvrir={ouvrir} />}
       {onglet === "simulation" && (
         <main className="simulation">
           <MeasurePanel state={state} dispatch={dispatch} programme={programme} baseline={BASELINE} voirResultats={() => allerA("resultats")} />

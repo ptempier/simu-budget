@@ -190,3 +190,20 @@ export function ecartsAuProgramme(s: UiState): EcartsProgramme {
   const retirees = base.mesures.filter((m) => !presents.has(m.uid)).length;
   return { modifiees, activation, ajoutees, retirees, total: modifiees + activation + ajoutees + retirees };
 }
+
+/** État lu dans l'adresse : #d=… (format compact), #s=… (ancien format), #p=<id> (ouvre un programme), sinon la référence. */
+export function etatDepuisAdresse(h: string): UiState {
+  const d = h.match(/[#&]d=([^&]+)/);
+  if (d) {
+    const etat = decodeState(d[1]);
+    if (etat) return etat;
+  }
+  const s = h.match(/[#&]s=([^&]+)/); // ancien format
+  if (s) {
+    const etat = decodeStateV1(decodeURIComponent(s[1]));
+    if (etat) return etat;
+  }
+  const p = h.match(/[#&]p=([^&]+)/);
+  if (p) return reducer(initialState(), { type: "programme", id: decodeURIComponent(p[1]) });
+  return initialState();
+}

@@ -28,7 +28,15 @@ select { padding: 4px 6px; border: 1px solid var(--bord); border-radius: 6px; ba
 .horizon { display: flex; gap: 4px; align-items: center; font-size: 0.9rem; }
 .horizon button, .tabs button { border: 1px solid var(--bord); background: var(--surface); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .horizon button.on, .tabs button.on { background: var(--texte); color: #fff; border-color: var(--texte); }
-.tabs { display: flex; gap: 6px; margin: 10px 0 8px; }
+/* Navigation à deux niveaux : espaces (site public, coulisses), puis rangées d'onglets */
+.navigation { display: flex; flex-direction: column; gap: 6px; margin: 8px 0; }
+.espaces { display: flex; gap: 4px; border-bottom: 1px solid var(--bord); }
+.espaces button { background: none; border: none; border-bottom: 3px solid transparent; margin-bottom: -1px; padding: 4px 12px 6px; cursor: pointer; font-weight: 600; color: var(--texte-2); }
+.espaces button:hover { color: var(--texte); }
+.espaces button.on { color: var(--texte); border-bottom-color: var(--accent); }
+.espaces .espace-coulisses { margin-left: auto; font-weight: 500; }
+.tabs { display: flex; gap: 6px; align-items: center; }
+.rangee-titre { font-size: 0.78rem; color: var(--texte-2); min-width: 9.5em; text-transform: uppercase; letter-spacing: 0.03em; }
 .avertissement { font-size: 0.85rem; color: var(--texte-2); background: #fff8e6; border: 1px solid #f2d899; border-radius: 6px; padding: 6px 10px; }
 .muted { color: var(--texte-2); }
 
@@ -372,19 +380,20 @@ button.lien.saut { align-self: flex-start; }
 
 /* ── Téléphone ─────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
-  /* En-tête non collant ; seule la barre d'onglets reste en haut, sur une ligne qui défile */
+  /* En-tête non collant ; seule la navigation reste en haut, chaque rangée d'onglets sur une ligne qui défile */
   header.top { display: contents; }
   h1 { padding-top: 10px; }
   h1 small { display: none; }
-  .tabs { position: sticky; top: 0; z-index: 10; background: var(--fond); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none;
-    margin: 8px -8px 6px; padding: 6px 8px; border-bottom: 1px solid var(--bord); }
+  .navigation { position: sticky; top: 0; z-index: 10; background: var(--fond); margin: 8px -8px 6px; padding: 4px 8px 6px; border-bottom: 1px solid var(--bord); gap: 4px; }
+  .tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .rangee-titre { min-width: 0; flex: 0 0 auto; font-size: 0.7rem; }
   .tabs::-webkit-scrollbar { display: none; }
   .tabs button { flex: 0 0 auto; white-space: nowrap; }
-  #mesures, #resultats, .synthese-programme { scroll-margin-top: 64px; }
+  #mesures, #resultats, .synthese-programme { scroll-margin-top: 150px; }
   /* Champs : 16 px évitent le zoom automatique d'iOS */
   select, input[type="number"], input[type="text"] { font-size: 16px; }
   /* Cibles tactiles */
-  .tabs button, .horizon button, .synthese-liens button, .ajout button, .population-outils button, .bandeau-modifie button { min-height: 40px; }
+  .tabs button, .espaces button, .horizon button, .synthese-liens button, .ajout button, .population-outils button, .bandeau-modifie button { min-height: 40px; }
   .horizon { flex-wrap: wrap; }
   .horizon button { white-space: nowrap; padding: 4px 10px; }
   input[type="checkbox"] { width: 20px; height: 20px; }
@@ -404,3 +413,6 @@ button.lien.saut { align-self: flex-start; }
   .detail-menage .badge-methode { white-space: normal; }
   .detail-menage td:first-child { min-width: 8em; }
 }
+
+/* ── Renvois : élément visé mis en évidence quelques secondes ─────────────── */
+.cible-renvoi { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
