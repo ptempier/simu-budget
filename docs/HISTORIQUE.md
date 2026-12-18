@@ -499,5 +499,5 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 
 ## 18/12/2026 — Vérification de la base d'entreprises face au macro
 
-- Nouveau `scripts/verifier_entreprises.py` (service `verifier-entreprises`, pic 0,41 Go) : 277 comparaisons avec Ésane, la DGFiP, l'Urssaf et la CCSS, classées concordant / possible / à surveiller / improbable, sans rien masquer. Les chiffres calés et les écarts attendus par différence de champ sont signalés, avec le sens observé. S'y ajoutent des contrôles unitaires de bilans (liste locale) et une grille de fiabilité par secteur × catégorie.
+- Nouveau `scripts/verifier_entreprises.py` (service `verifier-entreprises`, pic 0,41 Go) : 277 comparaisons avec Ésane, la DGFiP, l'Urssaf et la CCSS, classées concordant (≤ 1 %) / similaire (≤ 10 %) / possible (≤ 25 %) / improbable (≤ 60 %) / erreur, sans rien masquer. Les chiffres calés et les écarts attendus par différence de champ sont signalés, avec le sens observé. S'y ajoutent des contrôles unitaires de bilans (liste locale) et une grille de fiabilité par secteur × catégorie.
 - Constat : CA, résultat courant, IS et C3S retombent sur le macro au total. L'EBE et le résultat net sont faussés par quatre bilans aberrants, et l'EBE est mal réparti entre secteurs. Base non modifiée pour l'instant.

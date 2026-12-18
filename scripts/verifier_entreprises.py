@@ -2,16 +2,17 @@
 
 Rien n'est masqué ni corrigé : chaque comparaison est imprimée et classée, y compris celles qui échouent pour une raison
 connue (différence de champ). Le classement porte sur l'écart relatif entre la base et la référence :
-  - concordant    : |écart| ≤ 10 %
-  - possible      : 10 % < |écart| ≤ 25 %
-  - à surveiller  : 25 % < |écart| ≤ 60 %
-  - improbable    : |écart| > 60 %, ou signes opposés
+  - concordant : |écart| ≤ 1 %
+  - similaire  : 1 % < |écart| ≤ 10 %
+  - possible   : 10 % < |écart| ≤ 25 %
+  - improbable : 25 % < |écart| ≤ 60 %
+  - erreur     : |écart| > 60 %, ou signes opposés
 Trois indications accompagnent chaque ligne, sans changer son classement :
   - « calé » : la base a été ajustée sur ce chiffre (base_entreprises.py), la concordance ne prouve rien ;
   - « écart attendu » : écart connu dû au champ ou au niveau (groupe ou société), dont on connaît le sens ; la ligne
     dit si l'écart observé va dans ce sens ;
   - « réserve » : différence de définition connue, sans sens prévisible (le texte est dans le JSON).
-La liste « à examiner en priorité » reprend, sans rien retirer du reste, les écarts improbables ou à surveiller,
+La liste « à examiner en priorité » reprend, sans rien retirer du reste, les écarts classés erreur ou improbable,
 non calés, pesant au moins 1 % de leur référence et non expliqués par un écart attendu dans le bon sens. Une
 synthèse donne la fiabilité de chaque case secteur × catégorie.
 La part de la case dans le total de la référence situe le poids de chaque écart.
@@ -43,8 +44,8 @@ AN = 2023
 SORTIE = f"{D}/verification_{AN}.json"
 C3S_CCSS = 5.228   # Md€, C3S perçue en 2024 (assiette 2023), CCSS
 
-SEUILS = [(0.10, "concordant"), (0.25, "possible"), (0.60, "à surveiller")]
-ORDRE = ["improbable", "à surveiller", "possible", "concordant"]
+SEUILS = [(0.01, "concordant"), (0.10, "similaire"), (0.25, "possible"), (0.60, "improbable")]
+ORDRE = ["erreur", "improbable", "possible", "similaire", "concordant"]
 
 lignes: list[dict] = []
 
@@ -54,11 +55,11 @@ def classer(base: float, ref: float) -> tuple[float | None, str]:
         return None, "non comparable"
     e = base / ref - 1
     if base * ref < 0:
-        return e, "improbable"
+        return e, "erreur"
     for s, nom in SEUILS:
         if abs(e) <= s:
             return e, nom
-    return e, "improbable"
+    return e, "erreur"
 
 
 def comparer(famille: str, indicateur: str, case: str, base: float, ref: float, unite: str, *, part: float | None = None,
@@ -68,7 +69,7 @@ def comparer(famille: str, indicateur: str, case: str, base: float, ref: float, 
     l = {"famille": famille, "indicateur": indicateur, "case": case, "base": base, "reference": ref, "unite": unite,
          "ecart": e, "statut": statut, "part_reference": part, "cale": cale,
          "attendu": attendu if sens else None, "reserve": None if sens else attendu, "sens_attendu": None}
-    if attendu and sens and e is not None and abs(e) > 0.10:
+    if attendu and sens and e is not None and abs(e) > 0.01:
         l["sens_attendu"] = bool(np.sign(e) == sens)
     lignes.append(l)
 
@@ -221,18 +222,18 @@ def anomalies(b: pd.DataFrame) -> list[dict]:
     """Bilans invraisemblables : règles simples, chacune avec son niveau. Rien n'est retiré de la base."""
     ca = b.chiffre_d_affaires.astype(float)
     regles = [
-        ("improbable", "montant au-delà de 50 Md€ (EBE ou résultat net)",
+        ("erreur", "montant au-delà de 50 Md€ (EBE ou résultat net)",
          (b.ebe.abs() > 5e10) | (b.resultat_net.abs() > 5e10)),
-        ("improbable", "EBE au-delà de 10 fois le CA (CA > 1 M€)", (ca > 1e6) & (b.ebe.abs() > 10 * ca)),
-        ("à surveiller", "EBE entre 2 et 10 fois le CA (CA > 1 M€)",
+        ("erreur", "EBE au-delà de 10 fois le CA (CA > 1 M€)", (ca > 1e6) & (b.ebe.abs() > 10 * ca)),
+        ("improbable", "EBE entre 2 et 10 fois le CA (CA > 1 M€)",
          (ca > 1e6) & (b.ebe.abs() > 2 * ca) & (b.ebe.abs() <= 10 * ca)),
-        ("à surveiller", "résultat d'exploitation supérieur à l'EBE de plus de 100 M€ (l'EBE est avant amortissements)",
+        ("improbable", "résultat d'exploitation supérieur à l'EBE de plus de 100 M€ (l'EBE est avant amortissements)",
          b.ebit - b.ebe > 1e8),
         ("possible", "résultat net au-delà de 20 fois le CA et de 100 M€ (holding, ou erreur)",
          (b.resultat_net.abs() > np.maximum(20 * ca, 1e8)) & (b.resultat_net.abs() <= 5e10)),
-        ("à surveiller", "poids supérieur à 3 pour une société de 500 salariés ou plus",
+        ("improbable", "poids supérieur à 3 pour une société de 500 salariés ou plus",
          b.tranche.isin(["41", "42", "51", "52", "53"]) & (b.w > 3)),
-        ("à surveiller", "société de 2 000 salariés ou plus sans CA et de poids supérieur à 1",
+        ("improbable", "société de 2 000 salariés ou plus sans CA et de poids supérieur à 1",
          b.tranche.isin(["51", "52", "53"]) & (ca <= 0) & (b.w > 1)),
     ]
     tot = {v: float((b[v] * b.w).sum()) for v in ["chiffre_d_affaires", "ebe", "resultat_net"]}
@@ -275,7 +276,7 @@ def marques(l) -> str:
 
 def a_examiner(l) -> bool:
     """Écart notable, indépendant du calage, pesant au moins 1 % de sa référence, et non expliqué par le champ."""
-    return (l["statut"] in ("improbable", "à surveiller") and not l["cale"] and (l["part_reference"] or 0) >= 0.01
+    return (l["statut"] in ("erreur", "improbable") and not l["cale"] and (l["part_reference"] or 0) >= 0.01
             and l["sens_attendu"] is not True)
 
 
@@ -293,7 +294,7 @@ def synthese_cases(excuser: bool = False):
         if sec == "total":
             continue
         s = l["statut"]
-        if excuser and l["sens_attendu"] is True and s in ("improbable", "à surveiller"):
+        if excuser and l["sens_attendu"] is True and s in ("erreur", "improbable"):
             s = "possible"
         if s == "non comparable":
             continue
