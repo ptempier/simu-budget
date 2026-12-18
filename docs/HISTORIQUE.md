@@ -485,3 +485,10 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - Déciles : bornes calculées hors ménages dont la personne de référence est étudiante (0,55 M), comme l'Insee. D1 11 451 → 11 966.
 - Actifs occupés sans revenu (0,29 M) : indépendants à revenu nul, 8,3 % des non-salariés, part publiée par l'Insee : pas un bug.
 - AAH : handicap tiré selon la situation au recensement (hypothèses), allocation calculée par OpenFisca, effectifs et dépense calés sur la DREES (1 352,8 milliers, 12 717 M€ ; avant calage 1,47 M et 16,1 Md€). RSA avant calage 1,95 → 1,58 M de foyers (des allocataires de l'AAH n'y ont plus droit). Déciles : D1 12 424, D2 15 632, D5 24 503, D9 47 314 (Insee 13 970 / 17 700 / 26 740 / 48 580) ; revenu disponible 44 771 € par ménage hors étudiants (ERFS 46 550). Références : dette 2032 de Retailleau 127,86 → 127,88 % du PIB, écarts de 0,04 point au plus.
+
+## 18/12/2026 — Chiffres DREES regroupés, effectifs par l'open data
+
+- Tous les chiffres DREES du précalcul (cibles de calage, non-recours, retraités, pensions, pension moyenne des cas types) sont regroupés dans `precalc/donnees/cibles_drees.json`, avec source, tableau et date de relecture (vue d'ensemble MS2025 relue le 17/12/2026 : tableau 2, page 5).
+- Effectifs du RSA, de l'AAH et de la prime d'activité fin 2023 téléchargés de l'open data DREES (jeu « Minima sociaux, RSA et prime d'activité », https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/) par `scripts/cibles_drees.py` (service `cibles-drees`, pic 45 Mo) : identiques au PDF. L'open data va jusqu'à fin 2025 (effectifs) mais ne donne les dépenses qu'en euros constants 2025 : les dépenses restent recopiées du PDF.
+- Résultats du précalcul inchangés.
+

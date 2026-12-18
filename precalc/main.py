@@ -18,29 +18,25 @@ SOURCES = {
                  "url": "https://www.insee.fr/fr/statistiques/8612453"},
     "insee_independants": {"titre": "Insee Première n° 2012 : revenus d'activité des non-salariés en 2022 (2 060 € par mois en moyenne)", "url": "https://www.insee.fr/fr/statistiques/8246378"},
     "insee_menages": {"titre": "Insee, ménages selon la structure familiale (RP 2023)", "url": "https://www.insee.fr/fr/statistiques/2381514"},
-    "drees_pf": {"titre": "DREES, Minima sociaux et prestations sociales, édition 2025, fiche 33 : les prestations familiales (tableaux 3 et 4)",
-                 "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2033%20-%20Les%20prestations%20familiales.pdf"},
+    "drees_pf": {"titre": P.DREES["prestationsFamiliales"]["source"], "url": P.DREES["prestationsFamiliales"]["url"]},
     "insee_salaires": {"titre": "Insee Première n° 2020 : salaires du secteur privé en 2023 (déciles)", "url": "https://www.insee.fr/fr/statistiques/8270416"},
     "insee_logement": {"titre": "Insee-SDES, statut d'occupation des résidences principales", "url": "https://www.insee.fr/fr/statistiques/2415555"},
     "insee_emploi": {"titre": "Insee, France portrait social 2025 : emploi (29,0 millions en 2024)", "url": "https://www.insee.fr/fr/statistiques/8612530"},
     "insee_actifs": {"titre": "Insee, France portrait social 2025 : population active (31,4 millions en 2024)", "url": "https://www.insee.fr/fr/statistiques/8612528"},
-    "drees_retraites": {"titre": "DREES, Les retraités et les retraites 2025, fiche 01 : 16,3 millions de retraités de droit direct vivant en France fin 2023",
-                        "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2001%20-%20Les%20effectifs%20de%20retrait%C3%A9s.pdf"},
+    "drees_retraites": {"titre": f"{P.DREES['retraites']['source']} : {str(P.DREES['retraites']['effectifDroitDirect']['valeur'] / 1e6).replace('.', ',')} "
+                                 f"millions de {P.DREES['retraites']['effectifDroitDirect']['detail']}",
+                        "url": P.DREES["retraites"]["effectifDroitDirect"]["url"]},
     "insee_smic": {"titre": "Insee, Emploi, chômage, revenus du travail, édition 2026, fiche Salaire minimum : 2,2 millions de salariés du privé (12,4 %) ont bénéficié de la revalorisation du 1er novembre 2024 (Dares, Acemo)",
                    "url": "https://www.insee.fr/fr/statistiques/8733087"},
-    "drees_ms": {"titre": "DREES, Minima sociaux et prestations sociales, édition 2025, vue d'ensemble (tableau des effectifs et dépenses 2023)",
-                 "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Vue%20d%27ensemble.pdf"},
+    "drees_ms": {"titre": P.DREES["minimaSociaux"]["source"], "url": P.DREES["minimaSociaux"]["url"]},
+    "drees_effectifs": {"titre": P.DREES["minimaSociaux"]["sourceEffectifs"]["source"], "url": P.DREES["minimaSociaux"]["sourceEffectifs"]["url"]},
 }
-RECOURS = {
-    "rsa": (0.65, {"titre": "DREES, Études et résultats n° 1370 : non-recours au RSA entre 33 % et 37 % fin 2021",
-                   "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021"}),
-    "ppa": (0.50, {"titre": "DREES, Études et résultats n° 1379 : non-recours à la prime d'activité entre 48 % et 52 % fin 2021",
-                   "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260708-non-recours-prime-dactivite-2021"}),
-}
-# DREES MS2025, vue d'ensemble : effectifs fin 2023 (milliers) et dépenses 2023 (M€).
-CIBLES_PRESTATIONS = {"rsa": (1849.7, 12218), "ppa": (4683.7, 10545), "aide_logement": (5871.2, 15624), "aah": (1352.8, 12717),
-# DREES MS2025, fiche 33, tableaux 3 (familles bénéficiaires fin 2023, milliers) et 4 (dépenses 2023, M€).
-                      "af": (4955, 13370), "cf": (872, 2437), "ars": (2962, 2107), "asf": (902, 3045), "paje_base": (1404, 2994)}
+# Chiffres DREES (donnees/cibles_drees.json) : taux de recours ; effectifs fin 2023 (milliers) et dépenses 2023 (M€) des
+# minima sociaux et aides au logement (vue d'ensemble) et des prestations familiales (fiche 33).
+RECOURS = {v: (d["recours"], {"titre": d["source"], "url": d["url"]}) for v, d in P.DREES["nonRecours"]["valeurs"].items()}
+CIBLES_PRESTATIONS = {v: (d["effectif"], d["depense"]) for bloc in ("minimaSociaux", "prestationsFamiliales")
+                      for v, d in P.DREES[bloc]["valeurs"].items() if "effectif" in d}
+DEPENSE_PF_DREES = P.DREES["minimaSociaux"]["valeurs"]["prestations_familiales_total"]["depense"] / 1000   # Md€
 
 
 def appliquer_recours(res: dict, masques: dict) -> dict:
@@ -87,7 +83,7 @@ def main():
         colonnes.append(((pop.type_menage == t) & (pop.mineurs > 0)).astype(float)); cibles.append(k * 1000 * facteur); noms.append(f"{t} avec mineurs")
     # Personnes : emploi et chômage BIT 2024 (Insee), retraités de droit direct résidant en France fin 2023 (DREES).
     for act, cible, nm in (("actif", 29022e3, "personnes en emploi"), ("chomeur", 31353e3 - 29022e3, "chômeurs BIT"),
-                           ("retraite", 16.3e6, "retraités")):
+                           ("retraite", P.DREES["retraites"]["effectifDroitDirect"]["valeur"], "retraités")):
         colonnes.append(np.bincount(pop.menage[pop.activite == act], minlength=n).astype(float)); cibles.append(cible); noms.append(nm)
     # Salariés du public : 5,5 M d'agents civils fin 2023 (Insee : FPE 2,3 M, FPT 2,0 M, FPH 1,2 M) ; militaires non comptés (à vérifier).
     colonnes.append(np.bincount(pop.menage[pop.public], minlength=n).astype(float)); cibles.append(5.5e6); noms.append("salariés du public")
@@ -123,7 +119,7 @@ def main():
     for v in ["af", "cf", "asf", "paje_base", "ars"]:
         print(f"    {v:10s} {float((poids * res[v]).sum()) / 1e9:6.2f} Md€, {float(poids[res[v] > 0].sum()) / 1e6:5.2f} M familles")
     pf = sum(float((poids * res[v]).sum()) for v in ["af", "cf", "asf", "paje_base", "ars"]) / 1e9
-    print(f"  prestations familiales modélisées (AF, CF, ASF, PAJE base, ARS) : {pf:.1f} Md€ (DREES, toutes PF : 34,1)")
+    print(f"  prestations familiales modélisées (AF, CF, ASF, PAJE base, ARS) : {pf:.1f} Md€ (DREES, toutes PF : {str(round(DEPENSE_PF_DREES, 1)).replace('.', ',')})")
 
     # Revenus du patrimoine (imputés hors OpenFisca, ERFS 2024) : ajoutés au revenu disponible, nets de prélèvements
     # sociaux, pour le niveau de vie, les déciles, les fiches ménages et le contrôle des loyers. Les leviers, calculés par
@@ -217,7 +213,7 @@ def main():
     lev["intervalles"] = intervalles_bootstrap(res, poids, pop, budgets)
     for k, v in lev["intervalles"].items():
         print(f"  IC 90 % {k:42s} {v['valeur']:8.2f}  [{v['bas']:.2f} ; {v['haut']:.2f}]")
-    lev["controleHorsCalage"] = {"prestationsFamilialesModelisees": round(pf, 2), "prestationsFamilialesDrees": 34.142, "loyers": ctrl_loyers}
+    lev["controleHorsCalage"] = {"prestationsFamilialesModelisees": round(pf, 2), "prestationsFamilialesDrees": DEPENSE_PF_DREES, "loyers": ctrl_loyers}
     meta = {
         "genere": datetime.date.today().isoformat(),
         "openfisca": version_openfisca(), "annee": P.ANNEE,

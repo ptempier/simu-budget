@@ -49,6 +49,7 @@ etape "Précalcul OpenFisca (cache : quelques secondes si rien n'a changé, ≈ 
 $DC --profile tools run --rm loyers
 $DC --profile tools run --rm non-salaries
 $DC --profile tools run --rm patrimoine-erfs
+$DC --profile tools run --rm cibles-drees
 $DC --profile tools run --rm precalc
 
 etape "Comparaison avec les fichiers versionnés"

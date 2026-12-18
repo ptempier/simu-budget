@@ -24,7 +24,7 @@ SMIC_BRUT = round(float(SMIC.smic_b_horaire(f"{ANNEE}-01-01")) * float(SMIC.nb_h
 SALAIRE_MEDIAN_BRUT = round(2183 * 1.04 / 0.78, 2)
 SALAIRE_P95_BRUT = round(5562 * 1.04 / 0.78, 2)
 # Pension brute mensuelle moyenne de droit direct, fin 2023 (DREES, Les retraités et les retraites, édition 2025).
-PENSION_MOYENNE_BRUTE = 1666.0
+PENSION_MOYENNE_BRUTE = json.loads((pathlib.Path(__file__).parent / "donnees" / "cibles_drees.json").read_text(encoding="utf-8"))["retraites"]["pensionDroitDirect2023"]["valeur"]
 LOYER_PRIVE, LOYER_HLM = 720.0, 430.0   # €/mois, hypothèses (population.py)
 
 SOURCES = [

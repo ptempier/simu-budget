@@ -89,6 +89,18 @@
   "octets": 37597,
   "sha256": "b10784dc78974db3ad630de50d7f3504e62eddba226a784368fd3a31f6f76547"
  },
+ "drees/minima-sociaux-donnees-nationales.xlsx": {
+  "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/minima_sociaux_donnees_nationales_par_dispositifxlsx",
+  "date": "2026-12-18",
+  "octets": 34056,
+  "sha256": "8d2fb90a60dec23fc711ea06e86c34ee4cfcfcfa5ecd60a343c8621ea903eb43"
+ },
+ "drees/rsa-prime-activite-donnees-nationales.xlsx": {
+  "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/rsa_et_prime_dactivite_donnees_nationalesxlsx",
+  "date": "2026-12-18",
+  "octets": 31355,
+  "sha256": "324369fc203d2a46888f03f3b25c20016cd398786778f86b0e6a2de3b50260cd"
+ },
  "entreprises/inpi/stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip": {
   "url": "https://data.inpi.fr (Mes accès SFTP RNE, compte personnel, téléchargement manuel)",
   "date": "2026-12-15",

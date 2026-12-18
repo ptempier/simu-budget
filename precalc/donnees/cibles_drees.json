@@ -1,0 +1,121 @@
+{
+ "note": "Chiffres DREES utilisés par le précalcul (precalc/main.py, population.py, cas_types.py). Les effectifs du RSA, de l'AAH et de la prime d'activité sont téléchargés de l'open data DREES par scripts/cibles_drees.py (service cibles-drees, voir minimaSociaux.sourceEffectifs). Les autres chiffres sont recopiés des publications PDF (le site de la DREES refuse les téléchargements scriptés ; l'open data ne donne les dépenses qu'en euros constants) : pour une nouvelle édition, relire chaque tableau cité et mettre à jour « verifie ».",
+ "minimaSociaux": {
+  "source": "Dépenses et effectif des aides au logement : DREES, Minima sociaux et prestations sociales, édition 2025, vue d'ensemble, tableau 2 « Nombre d’allocataires et dépenses d’allocations par prestation » (page 5 du PDF)",
+  "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Vue%20d%27ensemble.pdf",
+  "verifie": "2026-12-17",
+  "unites": "effectif : allocataires (ou foyers) fin 2023, en milliers ; depense : dépenses 2023, en M€",
+  "valeurs": {
+   "rsa": {
+    "effectif": 1849.7,
+    "depense": 12218
+   },
+   "ppa": {
+    "effectif": 4683.7,
+    "depense": 10545
+   },
+   "aide_logement": {
+    "effectif": 5871.2,
+    "depense": 15624
+   },
+   "aah": {
+    "effectif": 1352.8,
+    "depense": 12717
+   },
+   "prestations_familiales_total": {
+    "depense": 34142
+   }
+  },
+  "sourceEffectifs": {
+   "source": "DREES, open data, « Minima sociaux, RSA et prime d'activité » : allocataires au 31 décembre 2023, France (minima sociaux, données nationales par dispositif, tableau 2 ; RSA et prime d'activité, données nationales, tableau 1) ; téléchargé par scripts/cibles_drees.py",
+   "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/",
+   "fichiers": [
+    "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/minima_sociaux_donnees_nationales_par_dispositifxlsx",
+    "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/rsa_et_prime_dactivite_donnees_nationalesxlsx"
+   ],
+   "annee": 2023,
+   "variables": [
+    "aah",
+    "ppa",
+    "rsa"
+   ]
+  }
+ },
+ "prestationsFamiliales": {
+  "source": "DREES, Minima sociaux et prestations sociales, édition 2025, fiche 33 : les prestations familiales, tableaux 3 (familles bénéficiaires fin 2023) et 4 (dépenses 2023)",
+  "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2033%20-%20Les%20prestations%20familiales.pdf",
+  "verifie": null,
+  "unites": "effectif : familles bénéficiaires fin 2023, en milliers ; depense : dépenses 2023, en M€",
+  "valeurs": {
+   "af": {
+    "effectif": 4955,
+    "depense": 13370
+   },
+   "cf": {
+    "effectif": 872,
+    "depense": 2437
+   },
+   "ars": {
+    "effectif": 2962,
+    "depense": 2107
+   },
+   "asf": {
+    "effectif": 902,
+    "depense": 3045
+   },
+   "paje_base": {
+    "effectif": 1404,
+    "depense": 2994
+   }
+  }
+ },
+ "nonRecours": {
+  "unites": "taux de recours retenus (1 - non-recours, milieu de la fourchette publiée)",
+  "valeurs": {
+   "rsa": {
+    "recours": 0.65,
+    "source": "DREES, Études et résultats n° 1370 : non-recours au RSA entre 33 % et 37 % fin 2021",
+    "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021"
+   },
+   "ppa": {
+    "recours": 0.5,
+    "source": "DREES, Études et résultats n° 1379 : non-recours à la prime d'activité entre 48 % et 52 % fin 2021",
+    "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260708-non-recours-prime-dactivite-2021"
+   }
+  }
+ },
+ "retraites": {
+  "source": "DREES, Les retraités et les retraites, édition 2025",
+  "verifie": null,
+  "effectifDroitDirect": {
+   "valeur": 16300000,
+   "detail": "retraités de droit direct vivant en France fin 2023 (fiche 01)",
+   "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2001%20-%20Les%20effectifs%20de%20retrait%C3%A9s.pdf"
+  },
+  "pensionTotale2023": {
+   "femmes": 1580.0,
+   "hommes": 2118.0,
+   "detail": "fiche 05, tableau 1 : pension totale brute mensuelle moyenne (droit direct, droit dérivé, majoration), retraités résidant en France, fin 2023, €/mois",
+   "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf"
+  },
+  "distributionPensions2020": {
+   "femmes": {
+    "moyenne": 1174.0,
+    "partMoins1000": 0.49,
+    "partPlus3000": 0.03
+   },
+   "hommes": {
+    "moyenne": 1951.0,
+    "partMoins1000": 0.15,
+    "partPlus3000": 0.14
+   },
+   "detail": "fiche 05, tableau 1 (fin 2020, pension de droit direct brute hors majoration, €/mois) et texte du graphique 4 (parts à 1 000 € ou moins et au-dessus de 3 000 €)",
+   "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf"
+  },
+  "pensionDroitDirect2023": {
+   "valeur": 1666.0,
+   "detail": "pension brute moyenne de droit direct fin 2023, €/mois (cas types)",
+   "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/250731_PANORAMAS-retraites"
+  }
+ }
+}

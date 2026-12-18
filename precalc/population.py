@@ -59,12 +59,14 @@ FICHIER_NON_SALARIES = pathlib.Path(__file__).parent / "donnees" / "non_salaries
 ECART_FEMMES_NON_SALARIES = {"classiques": 0.31, "micro": 0.13, "partFemmesClassiques": 0.374}
 # Statut d'occupation au 1er janvier 2023 (Insee-SDES, https://www.insee.fr/fr/statistiques/2415555), en % (marges de calage).
 STATUT_OCCUPATION_2023 = {"proprietaire": 57.5, "locataire_hlm": 17.4, "locataire_vide": 22.9, "loge_gratuitement": 2.2}
-# Pensions (DREES, Les retraités et les retraites, édition 2025, fiche 05, https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2005%20-%20Le%20niveau%20des%20pensions.pdf).
-# Tableau 1 : pension totale brute mensuelle moyenne (droit direct, droit dérivé, majoration), retraités résidant en France, fin 2023.
-PENSION_TOTALE_2023 = {"femmes": 1580.0, "hommes": 2118.0}
-# Tableau 1, fin 2020 : pension de droit direct brute hors majoration ; texte du graphique 4 : part des retraités à 1 000 € ou moins
-# (49 % des femmes, 15 % des hommes) et au-dessus de 3 000 € (3 %, 14 %), fin 2020.
-DISTRIBUTION_PENSIONS_2020 = {"femmes": (1174.0, 0.49, 0.03), "hommes": (1951.0, 0.15, 0.14)}
+# Chiffres DREES recopiés des publications, avec leur source : donnees/cibles_drees.json (retraites, minima sociaux, non-recours).
+FICHIER_DREES = pathlib.Path(__file__).parent / "donnees" / "cibles_drees.json"
+DREES = json.loads(FICHIER_DREES.read_text(encoding="utf-8"))
+# Pensions (DREES, Les retraités et les retraites, édition 2025, fiche 05) : pension totale brute mensuelle moyenne fin 2023 ;
+# fin 2020 : pension de droit direct moyenne, part à 1 000 € ou moins et au-dessus de 3 000 €.
+PENSION_TOTALE_2023 = {s: DREES["retraites"]["pensionTotale2023"][s] for s in ("femmes", "hommes")}
+DISTRIBUTION_PENSIONS_2020 = {s: (d["moyenne"], d["partMoins1000"], d["partPlus3000"])
+                              for s, d in ((s, DREES["retraites"]["distributionPensions2020"][s]) for s in ("femmes", "hommes"))}
 # Apprentis : salaire minimum légal de première année en % du SMIC selon l'âge (Code du travail, art. D6222-26).
 APPRENTIS_PART_SMIC = [(18, 0.27), (21, 0.43), (26, 0.53), (200, 1.00)]
 
