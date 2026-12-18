@@ -152,14 +152,22 @@ def menages(m: dict, dec: dict, pa: dict):
              origine="imputé", attendu="l'Insee compte aussi les non-salariés à revenu nul ou déficitaire (environ 10 %)",
              sens=-1, source="Insee, non-salariés 2022")
     cho = np.asarray(P_["chomage"], float)
+    ch = jl(f"{DON}/cibles_chomage.json")
+    comparer("Emploi", "allocations chômage versées", "France", (wp * cho).sum() / 1e9, ch["allocations"]["milliardsEuros"],
+             "Md€", origine="calé", source="CAE, note n° 90")
+    comparer("Emploi", "personnes indemnisées", "France", wp[cho > 0].sum(), ch["unedic"]["indemnises"], "personnes",
+             origine="calé", source="Unédic, 4e trimestre 2025")
     base = jl(f"{DATA}/baseline-2025.json")
     comparer("Emploi", "allocations chômage versées", "France", (wp * cho).sum() / 1e9, base["depenses"]["chomage"], "Md€",
-             attendu="la dépense du moteur compte aussi l'ASS, la formation des chômeurs et la gestion", sens=-1,
-             source="référence 2025 du moteur")
-    comparer("Emploi", "personnes indemnisées", "France", wp[cho > 0].sum(),
-             next(c["cible"] for c in pa["calage"] if c["marge"] == "chômeurs BIT"), "personnes",
-             attendu="tous les chômeurs BIT ne sont pas indemnisés, et des indemnisés ne sont pas chômeurs BIT")
-
+             attendu="dépense totale de l'Unédic : allocations, plus cotisations de retraite complémentaire des "
+                     "allocataires, contributions à France Travail et gestion", sens=-1, source="référence 2025 du moteur")
+    act = np.asarray(P_["activite"])
+    s = cho > 0
+    a_act = s & (act == m["activites"].index("actif"))
+    comparer("Emploi", "part des indemnisés qui travaillent", "France", wp[a_act].sum() / wp[s].sum(),
+             (ch["unedic"]["netMoyen"]["sansActivite"] - ch["unedic"]["netMoyen"]["ensemble"])
+             / (ch["unedic"]["netMoyen"]["sansActivite"] - ch["unedic"]["netMoyen"]["avecActivite"]), "part", origine="imputé",
+             attendu="déduite des montants moyens Unédic (ensemble, sans activité, en cumul)", source="Unédic")
 
 def foyers(f: dict, cp: dict):
     w = np.asarray(f["poids"], float)

@@ -17,6 +17,8 @@ SOURCES = {
     "insee_fp": {"titre": "Insee Première n° 2065, 2066 et 2067 : salaires dans la fonction publique de l'État (2,3 millions d'agents civils), territoriale (2,0 millions) et hospitalière (1,2 million) en 2023",
                  "url": "https://www.insee.fr/fr/statistiques/8612453"},
     "insee_independants": {"titre": "Insee Première n° 2012 : revenus d'activité des non-salariés en 2022 (2 060 € par mois en moyenne)", "url": "https://www.insee.fr/fr/statistiques/8246378"},
+    "unedic": {"titre": P.CHOMAGE["unedic"]["source"], "url": P.CHOMAGE["unedic"]["url"]},
+    "cae_chomage": {"titre": P.CHOMAGE["allocations"]["source"], "url": P.CHOMAGE["allocations"]["url"]},
     "insee_menages": {"titre": "Insee, ménages selon la structure familiale (RP 2023)", "url": "https://www.insee.fr/fr/statistiques/2381514"},
     "drees_pf": {"titre": P.DREES["prestationsFamiliales"]["source"], "url": P.DREES["prestationsFamiliales"]["url"]},
     "insee_salaires": {"titre": "Insee Première n° 2020 : salaires du secteur privé en 2023 (déciles)", "url": "https://www.insee.fr/fr/statistiques/8270416"},
@@ -85,6 +87,10 @@ def main():
     for act, cible, nm in (("actif", 29022e3, "personnes en emploi"), ("chomeur", 31353e3 - 29022e3, "chômeurs BIT"),
                            ("retraite", P.DREES["retraites"]["effectifDroitDirect"]["valeur"], "retraités")):
         colonnes.append(np.bincount(pop.menage[pop.activite == act], minlength=n).astype(float)); cibles.append(cible); noms.append(nm)
+    # Assurance chômage : indemnisés (Unédic, 4e trimestre 2025) et allocations versées (CAE, 2025).
+    indemnise = pop.chomage_brut > 0
+    colonnes.append(np.bincount(pop.menage[indemnise], minlength=n).astype(float)); cibles.append(P.CHOMAGE["unedic"]["indemnises"]); noms.append("chômage indemnisés")
+    colonnes.append(np.bincount(pop.menage, weights=12 * pop.chomage_brut, minlength=n) / 1e9); cibles.append(P.CHOMAGE["allocations"]["milliardsEuros"]); noms.append("chômage Md€")
     # Salariés du public : 5,5 M d'agents civils fin 2023 (Insee : FPE 2,3 M, FPT 2,0 M, FPH 1,2 M) ; militaires non comptés (à vérifier).
     colonnes.append(np.bincount(pop.menage[pop.public], minlength=n).astype(float)); cibles.append(5.5e6); noms.append("salariés du public")
     # Salariés au SMIC : 2,2 M ont bénéficié directement de la revalorisation du 1er novembre 2024 (DARES, Acemo).

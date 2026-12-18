@@ -64,6 +64,8 @@ FICHIER_DREES = pathlib.Path(__file__).parent / "donnees" / "cibles_drees.json"
 DREES = json.loads(FICHIER_DREES.read_text(encoding="utf-8"))
 # Pensions (DREES, Les retraités et les retraites, édition 2025, fiche 05) : pension totale brute mensuelle moyenne fin 2023 ;
 # fin 2020 : pension de droit direct moyenne, part à 1 000 € ou moins et au-dessus de 3 000 €.
+# Assurance chômage (Unédic, 4e trimestre 2025 ; CAE, allocations 2025) : donnees/cibles_chomage.json.
+CHOMAGE = json.loads((pathlib.Path(__file__).parent / "donnees" / "cibles_chomage.json").read_text(encoding="utf-8"))
 PENSION_TOTALE_2023 = {s: DREES["retraites"]["pensionTotale2023"][s] for s in ("femmes", "hommes")}
 DISTRIBUTION_PENSIONS_2020 = {s: (d["moyenne"], d["partMoins1000"], d["partPlus3000"])
                               for s, d in ((s, DREES["retraites"]["distributionPensions2020"][s]) for s in ("femmes", "hommes"))}
@@ -79,7 +81,13 @@ HYP = {
     "anciennete_debut_age": 20, "part_micro_ns": 0.05, "plancher_sur_d1": 0.1,
     # Salariés du public selon le secteur (NA38) ; le calage ramène l'effectif aux 5,5 M d'agents civils (Insee).
     "part_public": {"OZ": 0.95, "PZ": 0.80, "QA": 0.70, "QB": 0.30},
-    "chomage_indemnise": 0.5, "chomage_mensuel": [700.0, 2200.0],
+    # Allocations chômage (voir allocations_chomage) : part des chômeurs du recensement indemnisés et part des salariés
+    # payés moins d'un SMIC dans l'année qui cumulent salaire et allocation (activité réduite) : hypothèses, choisies pour
+    # approcher les 2,7 M d'indemnisés de l'Unédic (dont 32 % en activité) une fois les chômeurs ramenés aux 2,33 M du BIT
+    # (avant calage, les chômeurs du recensement sont 55 % de trop, d'où 3,6 M d'indemnisés) ; le calage fait le reste.
+    # Dispersion log-normale des montants : ajustée sur la répartition Unédic (54 % sous 1 000 € nets, 7 % au-dessus
+    # de 2 000 €) ; 0,45 donne 56 % et 5 %.
+    "chomage_part_chomeurs": 0.78, "chomage_part_activite_reduite": 0.175, "chomage_sigma": 0.45,
     "revalorisation_pensions_2023_2025": 1.06,   # revalorisations de fin 2023 à 2025, base et complémentaires confondues (à vérifier)
     # Loyers (voir loyers_menages) : surface tirée uniformément dans la tranche du recensement (bornes extrêmes : hypothèses),
     # loyer au m² du département (RPLS pour le social ; Carte des loyers pour le privé : loyers d'annonce charges comprises,
@@ -345,6 +353,22 @@ def tirer_quantiles(u: np.ndarray, q: list[float], moyenne: float, plancher: flo
             mil = (bas + haut) / 2
             bas, haut = (mil, haut) if moy(mil) < moyenne else (bas, mil)
     return np.exp(np.interp(u, us, np.log(points(haut))))
+
+
+def allocations_chomage(rng, chomeur: np.ndarray, activite_reduite: np.ndarray) -> np.ndarray:
+    """Allocation chômage brute mensuelle (€) : chômeurs du recensement indemnisés avec la probabilité
+    chomage_part_chomeurs, salariés payés moins d'un SMIC dans l'année avec chomage_part_activite_reduite. Montant net
+    log-normal de moyenne Unédic (1 128 € sans activité, 856 € en cumul avec un salaire), porté en brut par le rapport
+    des allocations annuelles (CAE, 37 Md€) aux indemnisés (Unédic, 2,7 M) et au montant net moyen (1 040 €)."""
+    u, net = CHOMAGE["unedic"], CHOMAGE["unedic"]["netMoyen"]
+    brut_sur_net = CHOMAGE["allocations"]["milliardsEuros"] * 1e9 / (u["indemnises"] * 12) / net["ensemble"]
+    sig = HYP["chomage_sigma"]
+    p = len(chomeur)
+    tirage, z = rng.random(p), rng.standard_normal(p)
+    moyenne = np.where(chomeur, net["sansActivite"], net["avecActivite"])
+    montant = moyenne * np.exp(sig * z - sig ** 2 / 2) * brut_sur_net
+    indemnise = (chomeur & (tirage < HYP["chomage_part_chomeurs"])) | (~chomeur & activite_reduite & (tirage < HYP["chomage_part_activite_reduite"]))
+    return np.where(indemnise, montant, 0.0)
 
 
 def revenus_independants(independant, stat, naf, prof, cs1, age, sexe) -> np.ndarray:
@@ -642,7 +666,8 @@ def generer(n: int) -> Population:
     rev_ind = revenus_independants(independant, stat, d["NAF08"][ordre], d["PROF"][ordre], cs1, age, sexe) * 12 * HYP["evolution_revenus_2022_2025"]
 
     # ── Chômage, pensions.
-    cho = np.where((activite == "chomeur") & (rng.random(p) < HYP["chomage_indemnise"]), rng.uniform(*HYP["chomage_mensuel"], p), 0.0)
+    rng.random(p); rng.uniform(0, 1, p)      # gardent la place des anciens tirages du chômage dans le flux aléatoire
+    cho = allocations_chomage(np.random.default_rng(GRAINE + 6), activite == "chomeur", salarie & (sal < smic))
     # Pension totale (droit direct, réversion, majoration) : log-normale par sexe, moyenne DREES fin 2023 portée en 2025,
     # dispersion ajustée sur la distribution DREES fin 2020 (part à 1 000 € ou moins, part au-dessus de 3 000 €).
     sig_p = sigmas_pensions()

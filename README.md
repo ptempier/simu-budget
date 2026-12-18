@@ -21,7 +21,7 @@ docker compose --profile dev up dev                   # dev  : http://localhost:
 docker compose --profile test run --rm test           # typecheck + tests de non-régression
 docker compose --profile test run --rm test npm run test:update   # valider un changement volontaire des résultats
 docker compose --profile tools run --rm import-polradar   # réimporter les chiffrages annoncés (Polradar)
-scripts/verifier_reproductibilite.sh                  # régénérer toutes les données depuis leurs sources et comparer
+scripts/verifier_reproductibilite.sh                  # script maître : régénérer, vérifier, tester, compiler, comparer
 ./build_and_push.sh                                   # build + push vers le registry
 ```
 

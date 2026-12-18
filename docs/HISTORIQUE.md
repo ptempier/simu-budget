@@ -508,3 +508,15 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - `verifier_population.py` (service `verifier-population`, pic 0,12 Go) : 121 comparaisons du précalcul exporté avec les marges de calage (avant et après), l'ERFS, les comptes nationaux, l'IRCOM, la DREES, l'Insee (loyers, Filosofi, base tous salariés, non-salariés).
 - `verifier_depenses.py` (service `verifier-depenses`, pic 21 Mo) : 52 comparaisons de la référence 2025 et des données de dépenses avec Eurostat, l'Insee, le Sénat, le PLFSS, l'OFGL et le PLF.
 - Ces deux vérifications s'ajoutent, à titre informatif, à `verifier_reproductibilite.sh`. Les sorties JSON restent locales (`donnees-brutes/verifications`). Constats dans ETUDES.md, 1.3 ter.
+
+## 18/12/2026 — Allocations chômage du précalcul, script maître local
+
+- **Allocations chômage** : avant, seuls la moitié des chômeurs du recensement étaient indemnisés, avec un montant tiré uniformément entre 700 et 2 200 € (16,5 Md€, 0,96 M d'indemnisés). Désormais :
+  - **qui est indemnisé** : les chômeurs (78 %) et les salariés payés moins d'un SMIC dans l'année (17,5 %, activité réduite), par tirage (hypothèses) ;
+  - **montant** : log-normal de moyenne Unédic (1 128 € nets sans activité, 856 € en cumul), dispersion 0,45 ajustée sur la répartition Unédic, porté en brut par 37 Md€ / (2,7 M × 12) / 1 040 € ;
+  - **deux marges de calage** : 2,7 M d'indemnisés (Unédic, 4e trimestre 2025) et 37 Md€ d'allocations (CAE, 2025), dans `precalc/donnees/cibles_chomage.json` ;
+  - **résultats** : avant calage 3,56 M et 50,2 Md€ ; D1 12 424 → 12 637 € ;
+  - **références** : dette 2035 de Retailleau 129,06 → 129,09 % du PIB, RN 145,46 → 145,47.
+- **Vérification de la population** : la référence du chômage devient les 37 Md€ d'allocations et les 2,7 M d'indemnisés (calés). La dépense totale de l'Unédic (45,3 Md€) reste comme écart attendu.
+- **Script maître local** (`scripts/verifier_reproductibilite.sh`) : téléchargements, imports, OpenFisca, précalcul, vérifications (rapports `.log` et `.json` dans `donnees-brutes/verifications`), tests et compilation, puis comparaison. Option `--entreprises` pour reconstruire la base d'entreprises ; sa vérification tourne dès que la base existe. GitHub Actions reste inchangé.
+- La méthode comptait 27 marges de calage, il y en avait 34 : il y en a maintenant 36.

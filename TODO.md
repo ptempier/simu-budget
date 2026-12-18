@@ -98,7 +98,7 @@ D'après [l'analyse du moteur du 17/12/2026](docs/analyses/2026-12-17-moteur.md)
 
 ## 6. Études non branchées sur le moteur
 
-- **Vérifications face aux chiffres publiés** ([ETUDES.md](docs/ETUDES.md), 1.3 ter) : allocations chômage du précalcul (16,5 Md€, 0,96 M d'indemnisés) très en dessous ; foyers fiscaux −16 % et foyers salariés −28 % face à l'IRCOM ; bas des déciles −11 %.
+- **Vérifications face aux chiffres publiés** ([ETUDES.md](docs/ETUDES.md), 1.3 ter) : chômage corrigé (calé sur 2,7 M d'indemnisés et 37 Md€) ; RSA et prime d'activité plus loin de leurs cibles avant calage depuis ; foyers fiscaux −16 % et foyers salariés −28 % face à l'IRCOM ; bas des déciles −11 %.
 - **Base d'entreprises** ([ETUDES.md](docs/ETUDES.md), partie 2) : vérification face au macro en place (`verifier-entreprises`) : EBE et résultat net faussés par 4 bilans aberrants (corriger leur filtre puis recaler), EBE mal réparti entre secteurs ; classement de l'immobilier par la DGFiP (+117 % de CA, +169 % d'IS) à comprendre avant de corriger ; C3S de l'industrie (+30 %) non expliquée ; petits groupes éclatés (GLEIF) ; masse salariale à extraire du stock INPI (postes FY/FZ, 250/252 ; 389 Md€ couverts sur 703 Urssaf en 2023, calage par tranche de taille possible) ; rapports pays par pays (Taxplorer) à revoir au premier semestre 2027. Fiable par taille, pas par secteur.
 - **Dépenses publiques** ([ETUDES.md](docs/ETUDES.md), partie 3) : ODAC hors opérateurs à identifier (OPCO, AGS, FIPHFP, organismes de R-D et de tutelle de l'économie) ; montant national du FIR ; refonte des postes du moteur sur la nomenclature Insee seulement si la version légère montre ses limites.
 

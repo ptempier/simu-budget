@@ -78,9 +78,12 @@ Trois scripts partagent le même classement (`scripts/verification_commun.py`) :
 - **Pas de nouveau téléchargement** : les scripts relisent les fichiers exportés et les JSON du dépôt.
 
 **Population** (contrôles indépendants : 4 concordants, 33 similaires, 21 possibles, 11 improbables, 2 erreurs). Premiers constats :
-- **Allocations chômage** :
-  - 16,5 Md€ versés à 0,96 M de personnes, contre 45,3 Md€ de dépense du moteur et 2,33 M de chômeurs BIT ;
-  - l'écart va dans le sens attendu (ASS, formation, gestion), mais il est bien trop grand pour s'expliquer ainsi.
+- **Allocations chômage** (corrigé le 18/12/2026) :
+  - avant correction : 16,5 Md€ versés à 0,96 M de personnes, contre 37 Md€ d'allocations (CAE) et 2,7 M d'indemnisés (Unédic). Seuls la moitié des chômeurs du recensement étaient indemnisés, et aucun allocataire en activité réduite ;
+  - désormais : chômeurs du recensement et salariés payés moins d'un SMIC dans l'année indemnisés par tirage, montants selon l'Unédic, deux marges de calage (2,7 M, 37 Md€) ;
+  - avant calage, le modèle donne 3,6 M d'indemnisés et 50 Md€, parce que les chômeurs du recensement dépassent de 55 % le chômage BIT ;
+  - effet de bord : avant calage, le RSA (−30 % de foyers) et la prime d'activité (−46 %) s'éloignent de leurs cibles, et l'écart moyen aux marges passe de 12,8 à 15,7 % ;
+  - D1 de niveau de vie : 12 424 → 12 637 € ; revenu disponible par ménage hors étudiants : 44 817 → 45 012 €.
 - **Foyers fiscaux** :
   - 34,9 M contre 41,6 M (IRCOM), soit −16 % ;
   - foyers déclarant des salaires : −28 % ;

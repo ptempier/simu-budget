@@ -1,0 +1,20 @@
+{
+ "note": "Chiffres de l'assurance chômage utilisés par le précalcul (precalc/population.py, main.py) : imputation des allocations et marges de calage. Recopiés des pages citées, relues le 18/12/2026 ; le site de l'Unédic ne publie pas ces chiffres en données téléchargeables.",
+ "unedic": {
+  "source": "Unédic, « Le montant d'indemnisation chômage au 4e trimestre 2025 » (27 mai 2026), fichier national des allocataires : « Sur les 3,8 millions de personnes prises en charge par l'Assurance chômage au 4e trimestre 2025, 2,7 millions sont indemnisées » ; allocation mensuelle nette moyenne 1 040 € (1 128 € sans activité, 856 € en cumulant avec un salaire) ; 54 % sous 1 000 € nets, 7 % au-dessus de 2 000 €",
+  "url": "https://www.unedic.org/publications/le-montant-dindemnisation-chomage-au-4e-trimestre-2025",
+  "verifie": "2026-12-18",
+  "periode": "4e trimestre 2025",
+  "indemnises": 2700000,
+  "netMoyen": {"ensemble": 1040, "sansActivite": 1128, "avecActivite": 856},
+  "partNetSous1000": 0.54,
+  "partNetAuDessus2000": 0.07
+ },
+ "allocations": {
+  "source": "CAE, note n° 90 « Assurance chômage » (avril 2026), tableau 1 : 37 Md€ d'allocations en 2025",
+  "url": "https://cae-eco.fr/static/pdf/CAE090_Assurance-chomage_260414.pdf",
+  "verifie": null,
+  "annee": 2025,
+  "milliardsEuros": 37.0
+ }
+}

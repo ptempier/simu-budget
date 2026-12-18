@@ -3,7 +3,7 @@
   "openfisca": "177.1.7",
   "annee": 2025,
   "population": {
-    "version": "2a05368e5fd9",
+    "version": "042b03af09f8",
     "menages": 20000,
     "personnes": 43093,
     "foyers": 21862,
@@ -15,12 +15,12 @@
       6.0
     ],
     "converge": true,
-    "ecartMoyenAvantCalage": 0.1285,
+    "ecartMoyenAvantCalage": 0.1574,
     "partAuxBornes": 0.0,
     "rapportPoids": [
-      0.537,
-      0.952,
-      1.418
+      0.525,
+      0.935,
+      1.465
     ]
   },
   "sources": [
@@ -35,6 +35,14 @@
     {
       "titre": "Insee Première n° 2012 : revenus d'activité des non-salariés en 2022 (2 060 € par mois en moyenne)",
       "url": "https://www.insee.fr/fr/statistiques/8246378"
+    },
+    {
+      "titre": "Unédic, « Le montant d'indemnisation chômage au 4e trimestre 2025 » (27 mai 2026), fichier national des allocataires : « Sur les 3,8 millions de personnes prises en charge par l'Assurance chômage au 4e trimestre 2025, 2,7 millions sont indemnisées » ; allocation mensuelle nette moyenne 1 040 € (1 128 € sans activité, 856 € en cumulant avec un salaire) ; 54 % sous 1 000 € nets, 7 % au-dessus de 2 000 €",
+      "url": "https://www.unedic.org/publications/le-montant-dindemnisation-chomage-au-4e-trimestre-2025"
+    },
+    {
+      "titre": "CAE, note n° 90 « Assurance chômage » (avril 2026), tableau 1 : 37 Md€ d'allocations en 2025",
+      "url": "https://cae-eco.fr/static/pdf/CAE090_Assurance-chomage_260414.pdf"
     },
     {
       "titre": "Insee, ménages selon la structure familiale (RP 2023)",
@@ -87,39 +95,39 @@
   ],
   "leviers": {
     "plafond-aides": {
-      "fichier": "plafond-aides.eb34fc60fb.json",
+      "fichier": "plafond-aides.673d079178.json",
       "titre": "Plafond du total des aides sociales par adulte",
-      "octets": 8758
+      "octets": 8935
     },
     "aides-logement-loyer": {
-      "fichier": "aides-logement-loyer.833e268cab.json",
+      "fichier": "aides-logement-loyer.b50f6045f1.json",
       "titre": "Aides au logement plafonnées à un pourcentage du loyer",
-      "octets": 1394
+      "octets": 1401
     },
     "deciles": {
-      "fichier": "deciles.38983065e2.json",
+      "fichier": "deciles.21900db563.json",
       "titre": "Population par décile de niveau de vie",
-      "octets": 3870
+      "octets": 3867
     },
     "smic": {
-      "fichier": "smic.af3970ec39.json",
+      "fichier": "smic.0714327c9e.json",
       "titre": "Hausse du SMIC : budget des ménages",
-      "octets": 2719
+      "octets": 2715
     },
     "foyers-ir": {
-      "fichier": "foyers-ir.b5041de902.json",
+      "fichier": "foyers-ir.024a41a472.json",
       "titre": "Foyers fiscaux de la population (revenus imposables et parts calculés par OpenFisca)",
-      "octets": 768444
+      "octets": 767604
     },
     "csg-pensions": {
-      "fichier": "csg-pensions.326a43814a.json",
+      "fichier": "csg-pensions.3a0f97f4fe.json",
       "titre": "Pensions de retraite par taux de CSG et par décile",
-      "octets": 847
+      "octets": 838
     },
     "menages": {
-      "fichier": "menages.d7fb1fdf9d.json",
+      "fichier": "menages.651e641d7e.json",
       "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
-      "octets": 2443636
+      "octets": 2445476
     }
   }
 }
