@@ -179,7 +179,19 @@ Scripts : `scripts/telecharger.py entreprises` (manifeste daté `sources/manifes
 2. Immobilier (+117 %) : beaucoup de CA légitimement codé 68.20B (foncières de groupe, franchiseurs qui vivent des loyers de leurs franchisés comme McDonald's France), plus des sociétés HLM en partie exonérées d'IS et quelques codes douteux (START PEOPLE, intérim). Trouver comment la DGFiP classe ces sociétés avant de corriger quoi que ce soit.
 3. C3S de l'industrie (+30 %) : non expliqué ; la déduction des taxes sur les produits pétroliers (L651-5 CSS) ne pèse qu'environ 0,05 Md€.
 4. Groupes : GLEIF ne rattache que 11 227 sociétés françaises à une mère ; les petits groupes restent éclatés.
-5. Masse salariale : absente de l'extrait INPI (comptes complets), d'où pas de calage sur l'Urssaf. Les exonérations Urssaf par tranche de taille (77,4 Md€ d'allègements généraux en 2024) servent dès maintenant à répartir les allègements par taille.
+5. Masse salariale : absente de l'extrait INPI (comptes complets), d'où pas de calage sur l'Urssaf. Elle figure pourtant dans la liasse : postes FY (salaires) et FZ (charges sociales) des comptes complets, 250 et 252 des comptes simplifiés. Mesure du 18/12/2026 sur les bilans 2023 du parquet détaillé, rattachés à la tranche d'effectif Sirene :
+   - les salaires ne sont présents que dans 64 % des dépôts publics et 6 % des dépôts « partiellement confidentiels » ;
+   - total : 389 Md€, contre 703 Md€ pour l'Urssaf ;
+   - rapport à l'Urssaf par tranche : 0,31 (0 à 9 salariés), 0,36 (10 à 19), 0,46 (20 à 49), 0,64 à 0,72 (50 à 1 999), 0,54 (2 000 et plus) ;
+   - un calage par tranche est donc possible, en ajoutant ces postes à `inpi_comptes.py`.
+
+   Le parquet détaillé lui-même (Signaux Faibles sur data.gouv.fr) ne remplace pas le stock RNE téléchargé à la main, pour deux raisons :
+   - **montants plafonnés** : ils sont stockés en entiers 32 bits, donc bornés à ±2 147 483 647 €. En 2023, 645 montants sont plafonnés, dont le CA d'environ 560 grandes sociétés ;
+   - **impôt sous-évalué** : l'impôt atteint 24,7 Md€ contre 59,8 Md€ dans le stock. L'écart vient de six impôts de comptes consolidés (type K) plafonnés.
+
+   Hors de ces cas, les deux sources concordent : 97 % de montants identiques sur 684 000 bilans appariés.
+
+   Les exonérations Urssaf par tranche de taille (77,4 Md€ d'allègements généraux en 2024) servent dès maintenant à répartir les allègements par taille.
 6. Moteur : rendement d'un point d'IS à 2,57 Md€ (bénéfice taxé à 25 % : 256,8 Md€ en 2025, DGFiP) au lieu de 2,8 (proposé, non appliqué).
 
 

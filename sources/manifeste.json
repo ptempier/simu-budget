@@ -101,12 +101,82 @@
   "octets": 31355,
   "sha256": "324369fc203d2a46888f03f3b25c20016cd398786778f86b0e6a2de3b50260cd"
  },
+ "entreprises/DD_esane23m23ep_caracteristiques_taille.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/8611562/DD_esane23m23ep_caracteristiques_taille.xlsx",
+  "date": "2026-12-14",
+  "octets": 186994,
+  "sha256": "1bdb514e8d052d1837486d1711bcc89178c9fef501b04e3b3a986da975fb65e4",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/gleif/lei2.csv.zip": {
+  "url": "https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/18/1314560/20261218-0000-gleif-goldencopy-lei2-golden-copy.csv.zip",
+  "date": "2026-12-14",
+  "octets": 515742185,
+  "sha256": "b1fddff4d70f15a7c67d004df3000b9a58d0968deedbb336d5843cf95d99fd3d",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/gleif/rr.csv.zip": {
+  "url": "https://goldencopy.gleif.org/storage/golden-copy-files/2026/12/18/1314608/20261218-0000-gleif-goldencopy-rr-golden-copy.csv.zip",
+  "date": "2026-12-14",
+  "octets": 24638321,
+  "sha256": "a94421db350e2cbc7e127cf5b2f2a3d3b36a0a5946b1aa53ad18c1115e00c6f7",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
  "entreprises/inpi/stock_RNE_comptes_annuels_NIVEAU1_20260320_1400.zip": {
   "url": "https://data.inpi.fr (Mes accès SFTP RNE, compte personnel, téléchargement manuel)",
   "date": "2026-12-15",
   "octets": 4298343268,
   "sha256": "518c4d0b314726a331e538385085abc5d68f42945dedb427e6200a588d370321",
   "note": "Stock JSON des comptes annuels saisis non confidentiels (RNE). Licence de réutilisation des informations du RNE, INPI."
+ },
+ "entreprises/inpi_ratios_2021plus.parquet": {
+  "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/ratios_inpi_bce/exports/parquet?select=siren,date_cloture_exercice,chiffre_d_affaires,marge_brute,ebe,ebit,resultat_net,resultat_courant_avant_impots_sur_ca,type_bilan,confidentiality&where=date_cloture_exercice%3E%3D'2021-01-01'",
+  "date": "2026-12-14",
+  "octets": 103749545,
+  "sha256": "3430e1d675c68354a75969a19c9919091383145b2823b49d18ddf62022745763",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/is_dixiemes.xls": {
+  "url": "https://www.impots.gouv.fr/sites/default/files/media/9_statistiques/0_etudes_et_stats/1_statistiques/2_impots_professionnels/is/nid_25479_is_dixiemes_ca.xls",
+  "date": "2026-12-14",
+  "octets": 367104,
+  "sha256": "1a1aa1d8b78e020d2f838db3ce4ad7b61cf3c66f189bf108ba292f3013b9555a",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/n25480.xls": {
+  "url": "https://www.impots.gouv.fr/node/25480",
+  "date": "2026-12-14",
+  "octets": 375808,
+  "sha256": "a419432ea76133cdb0496b4f7a7b707ebdeb7d629e0b8974430fc280b08378e9",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/n25481.xls": {
+  "url": "https://www.impots.gouv.fr/node/25481",
+  "date": "2026-12-14",
+  "octets": 362496,
+  "sha256": "9da1b340c14dfe6450da0af5a95b5b0cd08108f80231c55dea7510afad8224a5",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/sirene_ul.parquet": {
+  "url": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075253/stock-stockunitelegale-parquet.parquet",
+  "date": "2026-12-14",
+  "octets": 721795292,
+  "sha256": "60bfb1f817f3778428f58c7d508c7da7abcc22aa1f332c0f78bb5517d4338392",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/urssaf_exos_tranche.csv": {
+  "url": "https://open.urssaf.fr/api/explore/v2.1/catalog/datasets/exos-secteur-prive-tranche-ent/exports/csv?delimiter=%3B",
+  "date": "2026-12-14",
+  "octets": 282283,
+  "sha256": "3746948e4bfb58e45c5927ba5049efd5d198f3985f738033414dfd62d413fe8c",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
+ },
+ "entreprises/urssaf_masse_tranche.csv": {
+  "url": "https://open.urssaf.fr/api/explore/v2.1/catalog/datasets/nombre-etab-effectifs-salaries-et-masse-salariale-secteur-prive-tranche-ent/exports/csv?delimiter=%3B",
+  "date": "2026-12-14",
+  "octets": 11683,
+  "sha256": "ed14cc24226ace81df266eab1cd40d598bcce6ad6b38c53772d451121f3feaec",
+  "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
  },
  "eurostat/gov_10a_exp": {
   "url": "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?geo=FR&sector=S13&unit=PC_GDP&cofog99=GF1002&na_item=TE&sinceTimePeriod=1999",

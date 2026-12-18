@@ -492,3 +492,7 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - Effectifs du RSA, de l'AAH et de la prime d'activité fin 2023 téléchargés de l'open data DREES (jeu « Minima sociaux, RSA et prime d'activité », https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/) par `scripts/cibles_drees.py` (service `cibles-drees`, pic 45 Mo) : identiques au PDF. L'open data va jusqu'à fin 2025 (effectifs) mais ne donne les dépenses qu'en euros constants 2025 : les dépenses restent recopiées du PDF.
 - Résultats du précalcul inchangés.
 
+## 18/12/2026 — Bilans INPI détaillés (Signaux Faibles) : étudiés, non retenus
+
+- Le parquet « Données financières détaillées des entreprises » (data.gouv.fr, 6,37 M de bilans, tous les postes de la liasse) concorde avec notre stock RNE pour 97 % des montants. Mais il stocke les montants en entiers 32 bits, plafonnés à 2,15 Md€ : le CA d'environ 560 grandes sociétés et six impôts de comptes consolidés sont faux. Le stock RNE reste donc la source, et le fichier n'est pas ajouté au téléchargement.
+- Masse salariale de la liasse (FY + FZ, 250 + 252) mesurée par tranche d'effectif Sirene : 389 Md€ de salaires contre 703 Md€ Urssaf en 2023, couverture de 31 % (moins de 10 salariés) à 72 % (250 à 1 999). Détails dans ETUDES.md, partie 2, point 5.
