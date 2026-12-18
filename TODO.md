@@ -98,6 +98,12 @@ D'après [l'analyse du moteur du 17/12/2026](docs/analyses/2026-12-17-moteur.md)
 
 ## 5. Interface
 
+0. **Réorganisation demandée par l'utilisateur (18/12/2026)**, à faire une fois les données corrigées :
+   - **navigation à deux niveaux** : un menu du haut sépare le site public des « coulisses » (outillage interne : Chiffrages Polradar, Hypothèses, Méthode & sources). Dans le site public, une ligne « Programmes » (Synthèse, Atelier, Comparer les programmes, Annoncé / simulé) et, en dessous, une ligne « Sources de données » (Ménages, Population, Dépenses publiques). Les liens partagés (`#o=…`) doivent continuer de marcher ;
+   - **tableaux triables** : cliquer sur un en-tête de colonne trie le tableau (Dépenses publiques : colonnes « État », sous-secteurs, fonctions, et colonnes des programmes, pour voir qui dépense plus ou moins) ; à généraliser aux autres tableaux ;
+   - **renvois partout (« drill down »)** : le principe apprécié de la Synthèse (un candidat → sa synthèse → « effet sur les ménages » → l'onglet Ménages au bon endroit) et de Population (une case → les ménages de la case) est à étendre aux autres pages ;
+   - **Population** : la liste des ménages d'une case est chargée d'éléments ; afficher tous les ménages par défaut, avec en haut deux ou trois filtres (tranche d'âge, statut d'occupation locataire / propriétaire, type de ménage, décile…) au lieu d'obliger à choisir une case d'abord.
+   Remplace P12 ci-dessous et la fusion des onglets proposée en 2.
 1. Restes de [l'analyse de l'interface](docs/analyses/2026-12-17-interface.md) : **P4** champs numériques à l'anglaise (« 3.4 ») ; **P12** dix onglets sur une ligne, « Atelier » peu parlant, onglets de référence à séparer ; **P13 / T15** page Méthode d'un seul bloc (≈ 7 900 px sur PC, 16 000 sur téléphone) : sections repliables et sommaire.
 2. Proposés par l'audit d'interface du 13/12/2026 : fusionner « Chiffrages Polradar » dans « Annoncé / simulé » et « Hypothèses » dans l'Atelier ou la Méthode ; numéroter les sources ; ARIA complet.
 3. Ergonomie (revue externe du 13/12/2026) : cartes de mesures groupées par catégorie, avec une recherche ; graphique d'impact limité aux 15 plus grosses mesures plus « autres » ; découpage du JavaScript (≈ 1 Mo ; seules les données de Dépenses sont chargées à la demande) ; moteur dans un Web Worker si les curseurs restent lents.
