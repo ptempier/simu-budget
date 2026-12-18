@@ -496,3 +496,8 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 
 - Le parquet « Données financières détaillées des entreprises » (data.gouv.fr, 6,37 M de bilans, tous les postes de la liasse) concorde avec notre stock RNE pour 97 % des montants. Mais il stocke les montants en entiers 32 bits, plafonnés à 2,15 Md€ : le CA d'environ 560 grandes sociétés et six impôts de comptes consolidés sont faux. Le stock RNE reste donc la source, et le fichier n'est pas ajouté au téléchargement.
 - Masse salariale de la liasse (FY + FZ, 250 + 252) mesurée par tranche d'effectif Sirene : 389 Md€ de salaires contre 703 Md€ Urssaf en 2023, couverture de 31 % (moins de 10 salariés) à 72 % (250 à 1 999). Détails dans ETUDES.md, partie 2, point 5.
+
+## 18/12/2026 — Vérification de la base d'entreprises face au macro
+
+- Nouveau `scripts/verifier_entreprises.py` (service `verifier-entreprises`, pic 0,41 Go) : 277 comparaisons avec Ésane, la DGFiP, l'Urssaf et la CCSS, classées concordant / possible / à surveiller / improbable, sans rien masquer. Les chiffres calés et les écarts attendus par différence de champ sont signalés, avec le sens observé. S'y ajoutent des contrôles unitaires de bilans (liste locale) et une grille de fiabilité par secteur × catégorie.
+- Constat : CA, résultat courant, IS et C3S retombent sur le macro au total. L'EBE et le résultat net sont faussés par quatre bilans aberrants, et l'EBE est mal réparti entre secteurs. Base non modifiée pour l'instant.

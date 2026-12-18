@@ -377,5 +377,18 @@ services:
       - ./donnees-brutes/entreprises:/d
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/base_entreprises.py"]
 
+  # 4. vérification de la base face à Ésane, DGFiP, Urssaf et CCSS (verification_2023.json, local)
+  verifier-entreprises:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 1g        # pic ≈ 0,41 Go mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./precalc:/precalc:ro
+      - ./donnees-brutes/entreprises:/d
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/verifier_entreprises.py"]
+
 volumes:
   precalc-cache:

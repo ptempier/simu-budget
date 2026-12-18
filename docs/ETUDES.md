@@ -173,6 +173,20 @@ Scripts : `scripts/telecharger.py entreprises` (manifeste daté `sources/manifes
 | IS déclaré (ligne HK ou 306 des comptes saisis INPI, 82 % des bilans appariés, le reste imputé par dixième) | 60,5 Md€ ; dernier dixième 48,9 Md€ | 61,6 Md€ IS net (50,7 au dernier dixième), DGFiP 2023 |
 | IS déclaré par secteur (comparé à l'IS net DGFiP, comme la ligne comptable) | industrie +5 %, commerce +1 %, santé-enseignement +1 % ; construction −24 %, services aux entreprises −23 %, information −50 %, finance −42 %, immobilier +169 % | DGFiP 2023, IS net par secteur |
 
+**Vérification face au macro** (18/12/2026, `scripts/verifier_entreprises.py`, service `verifier-entreprises`) :
+- **Méthode** : 277 comparaisons avec Ésane 2023 (secteur × catégorie : CA, EBE, résultat courant, résultat net, nombre), la DGFiP (IS 2023 par dixième et par secteur), l'Urssaf (entreprises employeuses par tranche) et la CCSS (C3S).
+- **Classement** : chaque écart est classé concordant (≤ 10 %), possible (≤ 25 %), à surveiller (≤ 60 %) ou improbable (au-delà, ou signes opposés). Rien n'est masqué. Chaque ligne indique si le chiffre est calé, et si l'écart est attendu par différence de champ et va dans le sens prévu.
+- **Contrôles unitaires** : bilans aux montants invraisemblables, poids élevés de grandes sociétés. La liste des SIREN reste locale (`donnees-brutes/entreprises/verification_2023.json`).
+- **Premiers résultats** :
+  - **Fiables** : CA total (+1 % face à Ésane), résultat courant total (−3 %), IS net total (−2 %, DGFiP), C3S (−3 %). PME de l'industrie, de la construction et du commerce : possibles.
+  - **EBE faux** : −2 438 Md€ au total contre 425. Quatre bilans dépassent 50 Md€ (−2 765 Md€ d'EBE à eux quatre). Le calage sur l'EBE Ésane des PME a donc été faussé par ces bilans.
+  - **EBE mal réparti entre secteurs**, même là où le total des ETI+GE est calé : industrie −64 %, commerce +119 %.
+  - **Résultat net** : +692 % (+1 884 Md€ dus aux quatre mêmes bilans), en plus des dividendes entre sociétés d'un même groupe.
+  - **Immobilier** : nombre, CA, EBE et IS 1,8 à 2,7 fois trop élevés.
+  - **Services aux entreprises (ETI+GE)** : résultat courant +292 %.
+  - **Entreprises employeuses** : −14 à −22 % de 20 salariés et plus face à l'Urssaf. C'est dans le sens attendu : l'Urssaf compte aussi les associations, et la tranche Sirene date parfois.
+- **Fiabilité par case** (pire statut du CA, de l'EBE et du résultat courant) : aucune case ETI+GE n'est fiable, sauf la santé-enseignement une fois les écarts attendus excusés. Les PME de l'industrie, de la construction et du commerce sont « possibles ».
+
 **Reste à faire, avec les essais déjà tentés** (résumé dans le TODO) :
 1. ~~IS réel~~ fait le 15/12/2026 (comptes saisis INPI). La ligne comptable est nette des crédits d'impôt (CIR) : on la compare à l'IS net DGFiP. Fiable par taille (total −2 %, dernier dixième −3 %), pas par secteur. Essais du 15/12/2026 : plafonner l'impôt exceptionnel des petites sociétés au-delà du poids 1 (99e centile par secteur × dixième) ne ramène l'immobilier que de +169 à +119 % et abîme les dixièmes 3 à 5 (−25 à −48 %) : abandonné. Reclasser l'impôt des filiales GLEIF dans le secteur de leur mère française (hypothèse de l'intégration fiscale) : industrie −1 %, mais services aux entreprises +34 % et immobilier encore +107 % (l'excès vient de petites sociétés immobilières hors GLEIF) : non concluant. L'immobilier a aussi un CA deux fois trop élevé à nombre de sociétés calé : c'est la pondération du secteur qui est en cause.
    Piste complémentaire : rapports pays par pays publics des groupes de plus de 750 M€ (directive UE 2021/2101), rassemblés par Taxplorer (EU Tax Observatory, https://www.taxplorer.eu/data/, CC BY-NC-ND). Au 24/11/2026, seulement 17 groupes à siège français pour l'exercice 2025 ; leurs premiers rapports sont dus au 31/12/2026. À revoir au premier semestre 2027.
