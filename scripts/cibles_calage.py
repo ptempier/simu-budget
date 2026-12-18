@@ -7,7 +7,7 @@ fichier ou page est téléchargé et inscrit au manifeste ; le script s'arrête 
   - menages : « Ménages selon la structure familiale » (xlsx, feuille « Figure 1 », dernière année du recensement) ;
   - statutOccupation : « Statut d'occupation des résidences principales » (Insee-SDES, xlsx), même année que les ménages ;
   - emploi : France, portrait social, fiche Emploi (xlsx, figure 1, ligne « Personnes en emploi », dernière année) ;
-  - fonctionPublique : Insee Première n° 2065, 2066 et 2067 (pages HTML : agents fin 2023 de chaque versant) ;
+  - fonctionPublique : Insee Première n° 2100, 2101 et 2102 (pages HTML : agents fin 2024 de chaque versant) ;
   - smic : fiche « Salaire minimum de croissance » (page HTML : salariés ayant bénéficié de la dernière revalorisation).
 """
 from __future__ import annotations
@@ -28,11 +28,11 @@ MENAGES = ("https://www.insee.fr/fr/statistiques/2381514", "https://www.insee.fr
 STATUT = ("https://www.insee.fr/fr/statistiques/2415555", "https://www.insee.fr/fr/statistiques/fichier/2415555/cond-logt-statut-occup.xlsx")
 EMPLOI = ("https://www.insee.fr/fr/statistiques/8612530", "https://www.insee.fr/fr/statistiques/fichier/8612530/FPORSOC25-F13.xlsx")
 FP = {  # versant : (page, phrase qui donne l'effectif en millions)
-    "etat": ("https://www.insee.fr/fr/statistiques/8612453",
+    "etat": ("https://www.insee.fr/fr/statistiques/8986474",
              r"Fin (\d{4}), la fonction publique de l.État \(FPE\) emploie en France ([\d,]+) millions? d.agents civils"),
-    "territoriale": ("https://www.insee.fr/fr/statistiques/8611947",
+    "territoriale": ("https://www.insee.fr/fr/statistiques/8984823",
                      r"Fin (\d{4}), ([\d,]+) millions? d.agents, y compris bénéficiaires de contrats aidés"),
-    "hospitaliere": ("https://www.insee.fr/fr/statistiques/8612479",
+    "hospitaliere": ("https://www.insee.fr/fr/statistiques/8986438",
                      r"Fin (\d{4}), ([\d,]+) millions? de personnes, y compris bénéficiaires de contrats aidés"),
 }
 SMIC = ("https://www.insee.fr/fr/statistiques/8733087",
@@ -123,7 +123,7 @@ def fonction_publique() -> dict:
             raise SystemExit(f"Fonction publique ({versant}) : phrase introuvable ; relire {url}")
         annees.add(int(m.group(1))); out[versant] = nombre(m.group(2)); phrases.append(f"« {m.group(0)} »")
     assert len(annees) == 1, annees
-    return {"source": "Insee Première n° 2065, 2066 et 2067 (salaires dans la fonction publique de l'État, territoriale et "
+    return {"source": "Insee Première n° 2100, 2101 et 2102 (salaires dans la fonction publique de l'État, territoriale et "
                       "hospitalière) : " + " ; ".join(phrases) + " (militaires non comptés)",
             "url": FP["etat"][0], "pages": [u for u, _ in FP.values()], "annee": annees.pop(), "unite": "millions",
             "agents": out, "total": round(sum(out.values()), 3)}

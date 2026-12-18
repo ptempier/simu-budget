@@ -309,22 +309,22 @@
   "sha256": "61c0877784e15906f44df49a99c8ba90bea9744da8b00a49cabbb61cdc63b912"
  },
  "insee/fonction-publique-etat.html": {
-  "url": "https://www.insee.fr/fr/statistiques/8612453",
+  "url": "https://www.insee.fr/fr/statistiques/8986474",
   "date": "2026-12-18",
-  "octets": 148298,
-  "sha256": "8f6c9736893f3546c2d922b1caf6edbd72b32b88300f7e42bc6d8674b0a078e5"
+  "octets": 150895,
+  "sha256": "0ae3d1fa00919d6ee797f59df3ed03a55009729e9e523d39f41aed89753ec1c1"
  },
  "insee/fonction-publique-hospitaliere.html": {
-  "url": "https://www.insee.fr/fr/statistiques/8612479",
+  "url": "https://www.insee.fr/fr/statistiques/8986438",
   "date": "2026-12-18",
-  "octets": 163287,
-  "sha256": "bd38620b0029c6047bdb3b5e9b700556467631d3e8b6f99b81a152fe6e7f6c04"
+  "octets": 159347,
+  "sha256": "4e8a2d3410b4cafed292640680ae89fa67c27fe1352cbf66d08b60821ea7fc30"
  },
  "insee/fonction-publique-territoriale.html": {
-  "url": "https://www.insee.fr/fr/statistiques/8611947",
+  "url": "https://www.insee.fr/fr/statistiques/8984823",
   "date": "2026-12-18",
-  "octets": 152856,
-  "sha256": "34e4a494aaaeb82240fa38ddbb4d3ea02e0c0e82bc00f0189bf5a2333457f20e"
+  "octets": 150618,
+  "sha256": "3d9001a09cff1dc9a5ba3a9ddf5cbc91139d506c06f882242b3651936fb452c0"
  },
  "insee/fporsoc25-emploi.xlsx": {
   "url": "https://www.insee.fr/fr/statistiques/fichier/8612530/FPORSOC25-F13.xlsx",

@@ -17,7 +17,8 @@ Seulement ce qui reste à faire, par chantier, du plus utile au moins utile dans
   3. C3S de la CCSS (5,228 Md€), écrite deux fois (`base_entreprises.py`, `verifier_entreprises.py`) ;
   4. paramètres de législation hors de `src/data/legislation` : assiette de CSG 0,9825 et taux 0,091 (`casTypes.ts`), plafond du quotient familial 1 791 (`ir-bareme.ts`).
 - Ne pas déplacer : les hypothèses réglables (`HYP`, curseurs du moteur) et les nomenclatures.
-- À arbitrer ensuite : éditions 2024 des Insee Première sur la fonction publique (n° 2101, 2102…) et statut d'occupation plus récent que l'année des ménages.
+- Fonction publique : éditions 2024 adoptées (Insee Première n° 2100 à 2102, 5,6 M d'agents fin 2024 au lieu de 5,5 M fin 2023) ; **précalcul à relancer** après les diagnostics en cours. À arbitrer : statut d'occupation plus récent que l'année des ménages.
+- Avant tout push (décision du 18/12/2026) : rapprocher les données de leurs cibles. Diagnostic en cours des marges à plus de 25 % avant calage (prime d'activité, aides au logement, AAH, ASF) : une cause commune d'abord, puis un dispositif à la fois. Règle des 25 % : pas pour l'instant.
 
 ## 1. Population du précalcul (couche ménages)
 
