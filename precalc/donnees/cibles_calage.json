@@ -1,0 +1,75 @@
+{
+ "note": "Marges de calage du précalcul publiées par l'Insee (precalc/population.py, main.py), téléchargées et lues par scripts/cibles_calage.py (au manifeste ; « lu » : date de lecture).",
+ "menages": {
+  "source": "Insee, « Ménages selon la structure familiale », recensement 2023, effectifs en milliers ; Champ : France hors Mayotte, population des ménages. Source : Insee, recensement de la population (RP) 1990 sondage au 1/4 - RP1999 à RP2023 exploitations complémentaires.",
+  "url": "https://www.insee.fr/fr/statistiques/2381514",
+  "fichier": "https://www.insee.fr/fr/statistiques/fichier/2381514/demo-couple-menage-struct.xlsx",
+  "annee": 2023,
+  "unite": "milliers",
+  "types": {
+   "homme_seul": 5440.0,
+   "femme_seule": 6784.9,
+   "couple_sans_enfant": 7799.6,
+   "couple_avec_enfants": 7162.5,
+   "monoparentale": 2965.0,
+   "complexes": 1122.7
+  },
+  "avecMineurs": {
+   "couple_avec_enfants": 5732.2,
+   "monoparentale": 1785.4,
+   "complexes": 336.9
+  },
+  "total": 31274.7,
+  "lu": "2026-12-18"
+ },
+ "statutOccupation": {
+  "source": "Insee-SDES, « Statut d'occupation des résidences principales », au 1er janvier 2023, en % ; Champ : France hors Mayotte, résidences principales. Sources : Insee-SDES, estimations annuelles du parc de logements.",
+  "url": "https://www.insee.fr/fr/statistiques/2415555",
+  "fichier": "https://www.insee.fr/fr/statistiques/fichier/2415555/cond-logt-statut-occup.xlsx",
+  "annee": 2023,
+  "unite": "%",
+  "parts": {
+   "proprietaire": 57.5,
+   "locataire_hlm": 17.4,
+   "locataire_vide": 22.9,
+   "loge_gratuitement": 2.2
+  },
+  "lu": "2026-12-18"
+ },
+ "emploi": {
+  "source": "Insee, France, portrait social (novembre 2025), fiche Emploi, figure 1 : personnes en emploi au sens du BIT en 2024, en milliers ; Champ : France, personnes vivant dans un logement ordinaire, âgées de 15 ans ou plus. Source : Insee, enquête Emploi 2024, séries longues sur le marché du travail.",
+  "url": "https://www.insee.fr/fr/statistiques/8612530",
+  "fichier": "https://www.insee.fr/fr/statistiques/fichier/8612530/FPORSOC25-F13.xlsx",
+  "annee": 2024,
+  "unite": "milliers",
+  "personnesEnEmploi": 29022.0,
+  "lu": "2026-12-18"
+ },
+ "fonctionPublique": {
+  "source": "Insee Première n° 2065, 2066 et 2067 (salaires dans la fonction publique de l'État, territoriale et hospitalière) : « Fin 2023, la fonction publique de l’État (FPE) emploie en France 2,3 millions d’agents civils » ; « Fin 2023, 2,0 millions d’agents, y compris bénéficiaires de contrats aidés » ; « Fin 2023, 1,2 million de personnes, y compris bénéficiaires de contrats aidés » (militaires non comptés)",
+  "url": "https://www.insee.fr/fr/statistiques/8612453",
+  "pages": [
+   "https://www.insee.fr/fr/statistiques/8612453",
+   "https://www.insee.fr/fr/statistiques/8611947",
+   "https://www.insee.fr/fr/statistiques/8612479"
+  ],
+  "annee": 2023,
+  "unite": "millions",
+  "agents": {
+   "etat": 2.3,
+   "territoriale": 2.0,
+   "hospitaliere": 1.2
+  },
+  "total": 5.5,
+  "lu": "2026-12-18"
+ },
+ "smic": {
+  "source": "Insee, Emploi, chômage, revenus du travail (édition 2026), fiche « Salaire minimum de croissance » : « 2,2 millions ont bénéficié directement de l’augmentation du Smic au 1 er novembre 2024, soit 12,4 % des salariés » (enquêtes Acemo de la Dares, secteur privé)",
+  "url": "https://www.insee.fr/fr/statistiques/8733087",
+  "revalorisation": "novembre 2024",
+  "unite": "millions",
+  "beneficiaires": 2.2,
+  "partSalaries": 0.124,
+  "lu": "2026-12-18"
+ }
+}

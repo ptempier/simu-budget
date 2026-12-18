@@ -550,3 +550,9 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - `src/engine/menages.ts` contenait des chiffres de données (RDB 2025, taux d'épargne, croissance des unités de consommation, cotisations des ménages rapportées à 450 Md€). Ils sont désormais calculés par `parametresMenages` à partir de `src/data/menages-insee.json` (Insee, déjà importé par script) et des cotisations de la référence, puis passés au moteur dans `Baseline.menages`.
 - Le dénominateur des cotisations était périmé : 450 Md€ au lieu des 446,3 de la référence. La part des ménages passe de 39,02 à 39,34 %.
 - Seule la part de la TVA payée par les ménages (60 %, Fipeco) reste recopiée, dans `src/data/menages/parametres.json`, avec la phrase exacte. L'ancienne attribution « d'après le CPO » ne figure pas dans la phrase de Fipeco : retirée.
+
+## 18/12/2026 — Marges de calage sorties du code
+
+- Nouveau `scripts/cibles_calage.py` (service `cibles-calage`, pic 54 Mo, appelé par le script maître) : télécharge et lit les types de ménages et ménages avec mineurs (recensement, xlsx), le statut d'occupation (Insee-SDES, xlsx, même année que les ménages), l'emploi (France, portrait social, xlsx), les agents des trois versants de la fonction publique (trois Insee Première, pages HTML) et les salariés au SMIC (fiche Salaire minimum, page HTML), et écrit `precalc/donnees/cibles_calage.json`.
+- `precalc/population.py` et `main.py` ne contiennent plus ces chiffres (types de ménages, total, statut d'occupation, 29 022 milliers, 5,5 M, 2,2 M, 5 732,2 et 1 785,4) : ils lisent le fichier. Valeurs identiques. Source « population active 31,4 M » retirée (plus utilisée depuis le passage au tableau BIT).
+- Reste écrit en dur côté site : `NB_MENAGES` (`src/data/index.ts`), le même total de ménages.

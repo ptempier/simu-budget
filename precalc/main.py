@@ -14,23 +14,20 @@ from openfisca_run import VARIABLES, VARIABLES_EMPLOI, VARIABLES_FISCALES, Cache
 MAX_MENAGES = 20_000
 SOURCES = {
     "insee_rp": P.SOURCE_RP,
-    "insee_fp": {"titre": "Insee Première n° 2065, 2066 et 2067 : salaires dans la fonction publique de l'État (2,3 millions d'agents civils), territoriale (2,0 millions) et hospitalière (1,2 million) en 2023",
-                 "url": "https://www.insee.fr/fr/statistiques/8612453"},
+    "insee_fp": {"titre": P.CALAGE["fonctionPublique"]["source"], "url": P.CALAGE["fonctionPublique"]["url"]},
     "insee_independants": {"titre": "Insee Première n° 2012 : revenus d'activité des non-salariés en 2022 (2 060 € par mois en moyenne)", "url": "https://www.insee.fr/fr/statistiques/8246378"},
     "unedic": {"titre": P.CHOMAGE["unedic"]["source"], "url": P.CHOMAGE["unedic"]["url"]},
     "cae_chomage": {"titre": P.CHOMAGE["allocations"]["source"], "url": P.CHOMAGE["allocations"]["url"]},
-    "insee_menages": {"titre": "Insee, ménages selon la structure familiale (RP 2023)", "url": "https://www.insee.fr/fr/statistiques/2381514"},
+    "insee_menages": {"titre": P.CALAGE["menages"]["source"], "url": P.CALAGE["menages"]["url"]},
     "drees_pf": {"titre": P.DREES["prestationsFamiliales"]["source"], "url": P.DREES["prestationsFamiliales"]["url"]},
     "insee_salaires": {"titre": "Insee Première n° 2020 : salaires du secteur privé en 2023 (déciles)", "url": "https://www.insee.fr/fr/statistiques/8270416"},
-    "insee_logement": {"titre": "Insee-SDES, statut d'occupation des résidences principales", "url": "https://www.insee.fr/fr/statistiques/2415555"},
-    "insee_emploi": {"titre": "Insee, France portrait social 2025 : emploi (29,0 millions en 2024)", "url": "https://www.insee.fr/fr/statistiques/8612530"},
+    "insee_logement": {"titre": P.CALAGE["statutOccupation"]["source"], "url": P.CALAGE["statutOccupation"]["url"]},
+    "insee_emploi": {"titre": P.CALAGE["emploi"]["source"], "url": P.CALAGE["emploi"]["url"]},
     "insee_bit": {"titre": P.CHOMAGE["bit"]["source"], "url": P.CHOMAGE["bit"]["url"]},
-    "insee_actifs": {"titre": "Insee, France portrait social 2025 : population active (31,4 millions en 2024)", "url": "https://www.insee.fr/fr/statistiques/8612528"},
     "drees_retraites": {"titre": f"{P.DREES['retraites']['source']} : {str(P.DREES['retraites']['effectifDroitDirect']['valeur'] / 1e6).replace('.', ',')} "
                                  f"millions de {P.DREES['retraites']['effectifDroitDirect']['detail']}",
                         "url": P.DREES["retraites"]["effectifDroitDirect"]["url"]},
-    "insee_smic": {"titre": "Insee, Emploi, chômage, revenus du travail, édition 2026, fiche Salaire minimum : 2,2 millions de salariés du privé (12,4 %) ont bénéficié de la revalorisation du 1er novembre 2024 (Dares, Acemo)",
-                   "url": "https://www.insee.fr/fr/statistiques/8733087"},
+    "insee_smic": {"titre": P.CALAGE["smic"]["source"], "url": P.CALAGE["smic"]["url"]},
     "drees_ms": {"titre": P.DREES["minimaSociaux"]["source"], "url": P.DREES["minimaSociaux"]["url"]},
     "drees_effectifs": {"titre": P.DREES["minimaSociaux"]["sourceEffectifs"]["source"], "url": P.DREES["minimaSociaux"]["sourceEffectifs"]["url"]},
 }
@@ -78,27 +75,29 @@ def main():
     res = appliquer_recours(res, masques)
 
     # Marges : types de ménages (Insee, complexes répartis) + effectifs et montants des 3 prestations (DREES).
-    facteur = P.MENAGES_TOTAL_2023 / sum(P.MENAGES_INSEE_2023.values())
+    facteur = P.MENAGES_TOTAL / sum(P.MENAGES_INSEE.values())
     colonnes, cibles, noms = [], [], []
-    for t, v in P.MENAGES_INSEE_2023.items():
+    for t, v in P.MENAGES_INSEE.items():
         colonnes.append((pop.type_menage == t).astype(float)); cibles.append(v * 1000 * facteur); noms.append(f"ménages {t}")
-    for t, k in (("couple_avec_enfants", 5732.2), ("monoparentale", 1785.4)):   # même tableau Insee : « dont avec enfant(s) de moins de 18 ans »
+    for t, k in P.CALAGE["menages"]["avecMineurs"].items():   # même tableau Insee : « dont avec enfant(s) de moins de 18 ans »
+        if t not in P.MENAGES_INSEE:
+            continue                                                    # ménages complexes avec mineurs : pas de type du modèle
         colonnes.append(((pop.type_menage == t) & (pop.mineurs > 0)).astype(float)); cibles.append(k * 1000 * facteur); noms.append(f"{t} avec mineurs")
-    # Personnes : emploi 2024 et chômage BIT 2025 (Insee), retraités de droit direct résidant en France fin 2023 (DREES).
-    for act, cible, nm in (("actif", 29022e3, "personnes en emploi"), ("chomeur", P.CHOMAGE["bit"]["total"] * 1e3, "chômeurs BIT"),
+    # Personnes : emploi et chômage BIT (Insee, enquête Emploi), retraités de droit direct (DREES).
+    for act, cible, nm in (("actif", P.CALAGE["emploi"]["personnesEnEmploi"] * 1e3, "personnes en emploi"), ("chomeur", P.CHOMAGE["bit"]["total"] * 1e3, "chômeurs BIT"),
                            ("retraite", P.DREES["retraites"]["effectifDroitDirect"]["valeur"], "retraités")):
         colonnes.append(np.bincount(pop.menage[pop.activite == act], minlength=n).astype(float)); cibles.append(cible); noms.append(nm)
     # Assurance chômage : indemnisés (Unédic, 4e trimestre 2025) et allocations versées (CAE, 2025).
     indemnise = pop.chomage_brut > 0
     colonnes.append(np.bincount(pop.menage[indemnise], minlength=n).astype(float)); cibles.append(P.CHOMAGE["unedic"]["indemnises"]); noms.append("chômage indemnisés")
     colonnes.append(np.bincount(pop.menage, weights=12 * pop.chomage_brut, minlength=n) / 1e9); cibles.append(P.CHOMAGE["allocations"]["milliardsEuros"]); noms.append("chômage Md€")
-    # Salariés du public : 5,5 M d'agents civils fin 2023 (Insee : FPE 2,3 M, FPT 2,0 M, FPH 1,2 M) ; militaires non comptés (à vérifier).
-    colonnes.append(np.bincount(pop.menage[pop.public], minlength=n).astype(float)); cibles.append(5.5e6); noms.append("salariés du public")
-    # Salariés au SMIC : 2,2 M ont bénéficié directement de la revalorisation du 1er novembre 2024 (DARES, Acemo).
-    colonnes.append(np.bincount(pop.menage[pop.au_smic], minlength=n).astype(float)); cibles.append(2.2e6); noms.append("salariés au SMIC")
-    for st, part in P.STATUT_OCCUPATION_2023.items():
+    # Salariés du public : agents civils des trois versants (Insee) ; militaires non comptés.
+    colonnes.append(np.bincount(pop.menage[pop.public], minlength=n).astype(float)); cibles.append(P.CALAGE["fonctionPublique"]["total"] * 1e6); noms.append("salariés du public")
+    # Salariés au SMIC : bénéficiaires directs de la dernière revalorisation (Dares, Acemo, via l'Insee).
+    colonnes.append(np.bincount(pop.menage[pop.au_smic], minlength=n).astype(float)); cibles.append(P.CALAGE["smic"]["beneficiaires"] * 1e6); noms.append("salariés au SMIC")
+    for st, part in P.STATUT_OCCUPATION.items():
         statut = np.where(pop.statut_logement == "locataire_meuble", "locataire_vide", pop.statut_logement)   # meublés : comptés avec le locatif privé
-        colonnes.append((statut == st).astype(float)); cibles.append(part / 100 * P.MENAGES_TOTAL_2023 * 1000); noms.append(f"logement {st}")
+        colonnes.append((statut == st).astype(float)); cibles.append(part / 100 * P.MENAGES_TOTAL * 1000); noms.append(f"logement {st}")
     for v, (eff, md) in CIBLES_PRESTATIONS.items():
         colonnes.append(res.get(f"{v}_n", (res[v] > 0).astype(float))); cibles.append(eff * 1000)
         noms.append(f"{v} {'allocataires' if f'{v}_n' in res else 'foyers'}")

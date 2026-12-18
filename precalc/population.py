@@ -23,13 +23,12 @@ FICHIER_LOYERS = pathlib.Path(__file__).parent / "donnees" / "loyers.json"   # s
 SOURCE_RP = {"titre": "Insee, recensement de la population 2021, fichier détail « Individus localisés à la région » (ménages tirés au sort, voir scripts/extrait_rp.py)",
              "url": "https://www.insee.fr/fr/statistiques/8205946"}
 
-# Insee, « Ménages selon la structure familiale », RP 2023, effectifs en milliers (marges de calage).
-# https://www.insee.fr/fr/statistiques/2381514 ; ménages complexes (1 122,7 k) répartis au prorata.
-MENAGES_INSEE_2023 = {
-    "homme_seul": 5440.0, "femme_seule": 6784.9, "couple_sans_enfant": 7799.6,
-    "couple_avec_enfants": 7162.5, "monoparentale": 2965.0,
-}
-MENAGES_TOTAL_2023 = 31274.7
+# Marges de calage publiées par l'Insee (types de ménages, statut d'occupation, emploi, fonction publique, SMIC) :
+# donnees/cibles_calage.json, téléchargé et lu par scripts/cibles_calage.py.
+CALAGE = json.loads((pathlib.Path(__file__).parent / "donnees" / "cibles_calage.json").read_text(encoding="utf-8"))
+# Ménages par type (recensement, en milliers) ; les ménages complexes sont répartis au prorata (voir main.py).
+MENAGES_INSEE = {k: v for k, v in CALAGE["menages"]["types"].items() if k != "complexes"}
+MENAGES_TOTAL = CALAGE["menages"]["total"]
 
 # Salaires du secteur privé en 2023 (Insee Première n° 2020, https://www.insee.fr/fr/statistiques/8270416).
 # Figure 3 : déciles du salaire mensuel net en EQTP ; bornes 0 et 100 % : hypothèses (SMIC net, plafond).
@@ -57,8 +56,8 @@ FICHIER_NON_SALARIES = pathlib.Path(__file__).parent / "donnees" / "non_salaries
 # Même publication (texte) : à secteur identique, les femmes gagnent 31 % de moins que les hommes (non-salariés classiques),
 # 13 % de moins (micro-entrepreneurs) ; part des femmes parmi les classiques : 37,4 % (tableau complémentaire 3).
 ECART_FEMMES_NON_SALARIES = {"classiques": 0.31, "micro": 0.13, "partFemmesClassiques": 0.374}
-# Statut d'occupation au 1er janvier 2023 (Insee-SDES, https://www.insee.fr/fr/statistiques/2415555), en % (marges de calage).
-STATUT_OCCUPATION_2023 = {"proprietaire": 57.5, "locataire_hlm": 17.4, "locataire_vide": 22.9, "loge_gratuitement": 2.2}
+# Statut d'occupation des résidences principales, même année que les ménages (Insee-SDES), en % (marges de calage).
+STATUT_OCCUPATION = CALAGE["statutOccupation"]["parts"]
 # Chiffres DREES recopiés des publications, avec leur source : donnees/cibles_drees.json (retraites, minima sociaux, non-recours).
 FICHIER_DREES = pathlib.Path(__file__).parent / "donnees" / "cibles_drees.json"
 DREES = json.loads(FICHIER_DREES.read_text(encoding="utf-8"))
@@ -192,8 +191,8 @@ PERSONNES = ["menage", "foyer", "role", "age", "sexe", "activite", "salaire_brut
 def version(n: int) -> str:
     code = (pathlib.Path(__file__).read_bytes() + FICHIER_RP.read_bytes() + FICHIER_LOYERS.read_bytes() + FICHIER_NON_SALARIES.read_bytes()
             + FICHIER_SALAIRES_BTS.read_bytes() + FICHIER_PATRIMOINE.read_bytes())
-    h = hashlib.sha256(code + json.dumps([n, GRAINE, HYP, MENAGES_INSEE_2023, QUANTILES_SALAIRE_NET_2023, SALAIRES_CS_2023,
-                                          STATUT_OCCUPATION_2023, PENSION_TOTALE_2023, DISTRIBUTION_PENSIONS_2020,
+    h = hashlib.sha256(code + json.dumps([n, GRAINE, HYP, MENAGES_INSEE, QUANTILES_SALAIRE_NET_2023, SALAIRES_CS_2023,
+                                          STATUT_OCCUPATION, PENSION_TOTALE_2023, DISTRIBUTION_PENSIONS_2020,
                                           ECART_FEMMES_NON_SALARIES], sort_keys=True).encode())
     return h.hexdigest()[:12]
 
@@ -642,7 +641,7 @@ def generer(n: int) -> Population:
     activite = np.select([tact == "11", tact == "12", tact == "21", tact == "22", (tact == "23") & (age >= 3)],
                          ["actif", "chomeur", "retraite", "etudiant", "etudiant"], "inactif")
     # Chômeurs du recensement ramenés au BIT par sexe et âge ; les autres passent inactifs (voir chomeurs_bit).
-    bit = chomeurs_bit(np.random.default_rng(GRAINE + 7), activite == "chomeur", sexe, age, MENAGES_TOTAL_2023 * 1000 / n)
+    bit = chomeurs_bit(np.random.default_rng(GRAINE + 7), activite == "chomeur", sexe, age, MENAGES_TOTAL * 1000 / n)
     activite = np.where((activite == "chomeur") & ~bit, "inactif", activite)
     salarie = (tact == "11") & (stat == "10")
     # Handicap (AAH) : tirage selon la situation au recensement (24 : au foyer ; 25 : autres inactifs), générateur à part.
@@ -720,7 +719,7 @@ def generer(n: int) -> Population:
     # ── Revenus du patrimoine : moyenne de la tranche d'âge de la personne de référence (ERFS 2024), répartie selon le revenu
     # et le statut de propriétaire (générateur à part : le reste du flux aléatoire est inchangé).
     age_ref = np.zeros(n, int); age_ref[menage[ref]] = age[ref]
-    poids = np.full(n, MENAGES_TOTAL_2023 * 1000 / n)
+    poids = np.full(n, MENAGES_TOTAL * 1000 / n)
     pat_m = patrimoine_menages(tranche_age_patrimoine(age_ref), st_m == "proprietaire", rev_m / uc_m, bruit_patrimoine(n), poids,
                                HYP["sigma_patrimoine"], HYP["correlation_patrimoine_revenu"], HYP["alpha_patrimoine"])
 

@@ -3,7 +3,7 @@
   "openfisca": "177.1.7",
   "annee": 2025,
   "population": {
-    "version": "e89b43e6abeb",
+    "version": "1f97978422d3",
     "menages": 20000,
     "personnes": 43093,
     "foyers": 21862,
@@ -29,7 +29,7 @@
       "url": "https://www.insee.fr/fr/statistiques/8205946"
     },
     {
-      "titre": "Insee Première n° 2065, 2066 et 2067 : salaires dans la fonction publique de l'État (2,3 millions d'agents civils), territoriale (2,0 millions) et hospitalière (1,2 million) en 2023",
+      "titre": "Insee Première n° 2065, 2066 et 2067 (salaires dans la fonction publique de l'État, territoriale et hospitalière) : « Fin 2023, la fonction publique de l’État (FPE) emploie en France 2,3 millions d’agents civils » ; « Fin 2023, 2,0 millions d’agents, y compris bénéficiaires de contrats aidés » ; « Fin 2023, 1,2 million de personnes, y compris bénéficiaires de contrats aidés » (militaires non comptés)",
       "url": "https://www.insee.fr/fr/statistiques/8612453"
     },
     {
@@ -45,7 +45,7 @@
       "url": "https://cae-eco.fr/static/pdf/CAE090_Assurance-chomage_260414.pdf"
     },
     {
-      "titre": "Insee, ménages selon la structure familiale (RP 2023)",
+      "titre": "Insee, « Ménages selon la structure familiale », recensement 2023, effectifs en milliers ; Champ : France hors Mayotte, population des ménages. Source : Insee, recensement de la population (RP) 1990 sondage au 1/4 - RP1999 à RP2023 exploitations complémentaires.",
       "url": "https://www.insee.fr/fr/statistiques/2381514"
     },
     {
@@ -57,11 +57,11 @@
       "url": "https://www.insee.fr/fr/statistiques/8270416"
     },
     {
-      "titre": "Insee-SDES, statut d'occupation des résidences principales",
+      "titre": "Insee-SDES, « Statut d'occupation des résidences principales », au 1er janvier 2023, en % ; Champ : France hors Mayotte, résidences principales. Sources : Insee-SDES, estimations annuelles du parc de logements.",
       "url": "https://www.insee.fr/fr/statistiques/2415555"
     },
     {
-      "titre": "Insee, France portrait social 2025 : emploi (29,0 millions en 2024)",
+      "titre": "Insee, France, portrait social (novembre 2025), fiche Emploi, figure 1 : personnes en emploi au sens du BIT en 2024, en milliers ; Champ : France, personnes vivant dans un logement ordinaire, âgées de 15 ans ou plus. Source : Insee, enquête Emploi 2024, séries longues sur le marché du travail.",
       "url": "https://www.insee.fr/fr/statistiques/8612530"
     },
     {
@@ -69,15 +69,11 @@
       "url": "https://www.insee.fr/fr/statistiques/2489498"
     },
     {
-      "titre": "Insee, France portrait social 2025 : population active (31,4 millions en 2024)",
-      "url": "https://www.insee.fr/fr/statistiques/8612528"
-    },
-    {
       "titre": "DREES, Les retraités et les retraites, édition 2025 : 16,3 millions de retraités de droit direct vivant en France fin 2023 (fiche 01)",
       "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-07/Fiche%2001%20-%20Les%20effectifs%20de%20retrait%C3%A9s.pdf"
     },
     {
-      "titre": "Insee, Emploi, chômage, revenus du travail, édition 2026, fiche Salaire minimum : 2,2 millions de salariés du privé (12,4 %) ont bénéficié de la revalorisation du 1er novembre 2024 (Dares, Acemo)",
+      "titre": "Insee, Emploi, chômage, revenus du travail (édition 2026), fiche « Salaire minimum de croissance » : « 2,2 millions ont bénéficié directement de l’augmentation du Smic au 1 er novembre 2024, soit 12,4 % des salariés » (enquêtes Acemo de la Dares, secteur privé)",
       "url": "https://www.insee.fr/fr/statistiques/8733087"
     },
     {

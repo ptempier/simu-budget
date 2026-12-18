@@ -9,7 +9,16 @@ Seulement ce qui reste à faire, par chantier, du plus utile au moins utile dans
 
 ## 0. En cours
 
-*(Rien en cours.)*
+**Sortir du code les chiffres de données (« magic numbers »)** : chaque chiffre publié va dans un JSON sourcé, lu par script quand la source se télécharge, recopié avec sa citation sinon.
+- Fait le 18/12/2026 : paramètres des ménages du moteur (`src/engine/menages.ts` → `Baseline.menages`) ; marges Insee du calage (`scripts/cibles_calage.py` → `precalc/donnees/cibles_calage.json`) ; chiffres du chômage (`scripts/cibles_chomage.py`).
+- Reste, dans cet ordre :
+  1. `NB_MENAGES` dans `src/data/index.ts` (même total de ménages que `cibles_calage.json`) ;
+  2. `precalc/population.py` : quantiles de salaires du privé, salaires par catégorie sociale, part du SMIC des apprentis, taux de prélèvements sur le patrimoine (0,172), écart femmes-hommes des non-salariés ;
+  3. `precalc/leviers.py` : déciles Insee 2024, SMIC net 2025 ;
+  4. C3S de la CCSS (5,228 Md€), écrite deux fois (`base_entreprises.py`, `verifier_entreprises.py`) ;
+  5. paramètres de législation hors de `src/data/legislation` : assiette de CSG 0,9825 et taux 0,091 (`casTypes.ts`), plafond du quotient familial 1 791 (`ir-bareme.ts`).
+- Ne pas déplacer : les hypothèses réglables (`HYP`, curseurs du moteur) et les nomenclatures.
+- À arbitrer ensuite : éditions 2024 des Insee Première sur la fonction publique (n° 2101, 2102…) et statut d'occupation plus récent que l'année des ménages.
 
 ## 1. Population du précalcul (couche ménages)
 
@@ -98,7 +107,7 @@ D'après [l'analyse du moteur du 17/12/2026](docs/analyses/2026-12-17-moteur.md)
 
 ## 6. Études non branchées sur le moteur
 
-- **Vérifications face aux chiffres publiés** ([ETUDES.md](docs/ETUDES.md), 1.3 ter) : verdict désormais sans calage (poids de sondage). À corriger à la source : chômeurs BIT +55 %, indemnisés +32 %, RSA −37 %, prime d'activité −39 %, aides au logement −32 %, AAH +26 %, ASF (foyers) +60 % ; foyers fiscaux −18 % et foyers salariés −25 % face à l'IRCOM. Le calage dégrade les déciles, les salaires déclarés et les loyers du privé.
+- **Vérifications face aux chiffres publiés** ([ETUDES.md](docs/ETUDES.md), 1.3 ter) : verdict sans calage (poids de sondage). Chômage corrigé (reclassement BIT). À corriger à la source : prime d'activité −44 % de foyers, aides au logement −27 %, AAH +26 %, ASF (foyers) +60 %, loyers (social Q4 −27 %, privé Q1 +27 %), foyers déclarant des salaires −27 % et foyers fiscaux −18 % face à l'IRCOM. Le calage dégrade les déciles, les salaires déclarés et les loyers du privé. **(à arbitrer)** règle proposée : ne caler une marge que si l'écart avant calage est au plus de 25 %.
 - **Base d'entreprises** ([ETUDES.md](docs/ETUDES.md), partie 2) : vérification face au macro en place (`verifier-entreprises`) : EBE et résultat net faussés par 4 bilans aberrants (corriger leur filtre puis recaler), EBE mal réparti entre secteurs ; classement de l'immobilier par la DGFiP (+117 % de CA, +169 % d'IS) à comprendre avant de corriger ; C3S de l'industrie (+30 %) non expliquée ; petits groupes éclatés (GLEIF) ; masse salariale à extraire du stock INPI (postes FY/FZ, 250/252 ; 389 Md€ couverts sur 703 Urssaf en 2023, calage par tranche de taille possible) ; rapports pays par pays (Taxplorer) à revoir au premier semestre 2027. Fiable par taille, pas par secteur.
 - **Dépenses publiques** ([ETUDES.md](docs/ETUDES.md), partie 3) : ODAC hors opérateurs à identifier (OPCO, AGS, FIPHFP, organismes de R-D et de tutelle de l'économie) ; montant national du FIR ; refonte des postes du moteur sur la nomenclature Insee seulement si la version légère montre ses limites.
 

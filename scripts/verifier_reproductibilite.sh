@@ -68,6 +68,7 @@ $DC --profile tools run --rm non-salaries
 $DC --profile tools run --rm patrimoine-erfs
 $DC --profile tools run --rm cibles-drees
 $DC --profile tools run --rm cibles-chomage
+$DC --profile tools run --rm cibles-calage
 $DC --profile tools run --rm precalc
 
 if [ "$ENTREPRISES" = 1 ]; then
