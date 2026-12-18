@@ -19,6 +19,7 @@ Seulement ce qui reste à faire, par chantier, du plus utile au moins utile dans
 - Ne pas déplacer : les hypothèses réglables (`HYP`, curseurs du moteur) et les nomenclatures.
 - Fonction publique : éditions 2024 adoptées (Insee Première n° 2100 à 2102, 5,6 M d'agents fin 2024 au lieu de 5,5 M fin 2023) ; **précalcul à relancer** après les diagnostics en cours. À arbitrer : statut d'occupation plus récent que l'année des ménages.
 - Avant tout push (décision du 18/12/2026) : rapprocher les données de leurs cibles. Diagnostic en cours des marges à plus de 25 % avant calage (prime d'activité, aides au logement, AAH, ASF) : une cause commune d'abord, puis un dispositif à la fois. Règle des 25 % : pas pour l'instant.
+- Ensuite, **salariés du public par versant** : aujourd'hui le statut public est tiré par secteur (NA38) avec quatre parts sans source (`HYP["part_public"]` : administration 95 %, enseignement 80 %, santé 70 %, hébergement médico-social 30 %), puis calé sur un seul total (5,6 M). Remplacer ces parts par des effectifs publiés (Insee, Siasp : effectifs par secteur ou par versant) et caler sur trois marges (État 2,3 M, territoriale 2,0 M, hospitalière 1,3 M), la correspondance secteur → versant n'étant qu'approchée. Utile pour le point d'indice et les salaires par décile. Corriger au passage le commentaire de `part_public` (« 5,5 M »).
 
 ## 1. Population du précalcul (couche ménages)
 
