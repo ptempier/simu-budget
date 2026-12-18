@@ -268,6 +268,8 @@ Chaque script de `scripts/` ou de `precalc/` a son service docker compose (profi
 | `loyers` | `scripts/loyers.py` | `precalc/donnees/loyers.json` | loyers au m² par département |
 | `non-salaries` | `scripts/non_salaries.py` | `precalc/donnees/non_salaries.json` | revenus des indépendants |
 | `salaires-bts` | `scripts/salaires_bts.py` | `precalc/donnees/salaires_bts.json` | salaires par profession (en cours) |
+| `cibles-drees` | `scripts/cibles_drees.py` | `precalc/donnees/cibles_drees.json` | effectifs RSA, AAH, prime d'activité (open data DREES) |
+| `cibles-chomage` | `scripts/cibles_chomage.py` | `precalc/donnees/cibles_chomage.json` | chômeurs BIT et halo par sexe et âge (Insee), indemnisés et montants (Unédic), allocations (CAE) ; pic ≈ 42 Mo |
 | `cas-types` | `precalc/cas_types.py` | `src/data/menages/cas-types.json` | 8 ménages types |
 | `precalc` | `precalc/main.py` | `public/precalc/` | précalcul OpenFisca |
 | `bench-openfisca` (profil `bench`) | `bench/openfisca/bench_openfisca.py` | — | banc d'essai (1 000, 3 000 et 10 000 ménages par défaut, jamais plus de 20 000) |

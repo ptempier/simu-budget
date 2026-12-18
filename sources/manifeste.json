@@ -17,6 +17,12 @@
   "octets": 389611,
   "sha256": "0f82420f8e7c0f2c65b04872578a3ef2daeba44cbb09d046608bdca2ee133a7a"
  },
+ "cae/note-90-assurance-chomage.pdf": {
+  "url": "https://cae-eco.fr/static/pdf/CAE090_Assurance-chomage_260414.pdf",
+  "date": "2026-12-18",
+  "octets": 444375,
+  "sha256": "2874c209e6606ec6ec1aca160f1dd676553de4b3e136512305eeb1ef852bdb3c"
+ },
  "data.economie.gouv.fr/liste-op-odac-27": {
   "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/liste-op-odac-27/exports/json",
   "date": "2026-12-15",
@@ -254,6 +260,12 @@
   "sha256": "ae6d7f6a50e2ce8ba1caa2ce74f9ede9f58a3b95e2fbecdba0afc9b8409ba523",
   "note": "inscrit après coup : fichier déjà présent, URL de la date d'inscription"
  },
+ "insee/chomage-sexe-age.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/2489498/marc-cho-nbr-taux-sexe-age-2.xlsx",
+  "date": "2026-12-18",
+  "octets": 37735,
+  "sha256": "8b20025baa15c1a7149fad066938a16fa1f7efc4d8a30e7ffb60d40f2d63531c"
+ },
  "insee/depenses-fonction-2025/T_3301_fr.xlsx": {
   "url": "https://www.insee.fr/fr/statistiques/fichier/8988847/T_3301_fr.xlsx",
   "date": "2026-12-15",
@@ -295,6 +307,12 @@
   "date": "2026-12-15",
   "octets": 55052,
   "sha256": "61c0877784e15906f44df49a99c8ba90bea9744da8b00a49cabbb61cdc63b912"
+ },
+ "insee/halo-chomage-sexe-age.xlsx": {
+  "url": "https://www.insee.fr/fr/statistiques/fichier/2437842/marc-cho-nbr-halo-sexe-age.xlsx",
+  "date": "2026-12-18",
+  "octets": 56016,
+  "sha256": "6ec788782f70260f1be48260c74d940b4fc5304ee110a3c74479261de16ca7dc"
  },
  "insee/liste-odac-sd2024.pdf": {
   "url": "https://www.insee.fr/fr/statistiques/fichier/8988934/Liste_ODAC_SD2024.pdf",
@@ -391,5 +409,11 @@
   "date": "2026-12-15",
   "octets": 2598217,
   "sha256": "d9e3aa5ef926d084415f7eeb60f0a6ee51568fe68aa2e632c87598d8888bcc0a"
+ },
+ "unedic/indemnisation-t4-2025.html": {
+  "url": "https://www.unedic.org/publications/le-montant-dindemnisation-chomage-au-4e-trimestre-2025",
+  "date": "2026-12-18",
+  "octets": 167502,
+  "sha256": "cd87ed1658e111f4c97ad0ff7eff704a2679bf2603af1849f94a1190ee5e08e2"
  }
 }

@@ -189,6 +189,19 @@ services:
       - ./sources:/sources
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/cibles_drees.py"]
 
+  # ── Chiffres du chômage (Insee BIT et halo, Unédic, CAE) : precalc/donnees/cibles_chomage.json ──
+  cibles-chomage:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 128m      # pic ≈ 42 Mo mesuré (openpyxl, pypdf)
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./precalc/donnees:/out
+      - ./sources:/sources
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/cibles_chomage.py"]
+
   # ── Salaires par profession (Insee, base tous salariés 2023, donnees-brutes/bts2023) : precalc/donnees/salaires_bts.json ──
   salaires-bts:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }

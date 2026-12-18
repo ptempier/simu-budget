@@ -538,3 +538,9 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - **Avant calage** : indemnisés 3,56 → 2,73 M ; allocations 50,2 → 37,6 Md€ ; RSA −30 % → −14 % de foyers, −37 % → −18 % en montant ; prime d'activité −46 % → −44 % ; écart moyen aux marges 15,7 → 11,0 %.
 - **Vérification** : les marges BIT, indemnisés et montants sont désormais marquées imputée ou ajustées (plus des contrôles indépendants). Restent à examiner : prime d'activité, aides au logement, AAH, ASF, loyers (social Q4, privé Q1), foyers déclarant des salaires.
 - **Références** : changements de dette de ±0,02 point de PIB au plus ; instantanés mis à jour.
+
+## 18/12/2026 — Chiffres du chômage téléchargés par script
+
+- Nouveau `scripts/cibles_chomage.py` (service `cibles-chomage`, pic 42 Mo, appelé par `verifier_reproductibilite.sh`) : télécharge les tableaux Insee (chômeurs BIT et halo par sexe et âge, xlsx), la page Unédic (indemnisés, montants moyens, répartition) et la note n° 90 du CAE (PDF), les inscrit au manifeste et met à jour `precalc/donnees/cibles_chomage.json`. Il s'arrête si une page ou un tableau change de forme. La date de lecture d'un bloc ne change qu'avec son contenu.
+- Seule la définition du chômage au recensement (fiche conseil Insee) reste une citation recopiée ; le précalcul n'en lit aucun chiffre.
+- Citation du CAE corrigée : le chiffre de 37 Md€ est en page 3 (« dépenses d'indemnisation chômage », renvoi à l'Unédic), pas dans un tableau 1. Valeurs inchangées.
