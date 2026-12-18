@@ -1,12 +1,16 @@
 {
- "note": "Chiffres de l'assurance chômage utilisés par le précalcul (precalc/population.py, main.py) : imputation des allocations et marges de calage. Recopiés des pages citées, relues le 18/12/2026 ; le site de l'Unédic ne publie pas ces chiffres en données téléchargeables.",
+ "note": "Chiffres de l'assurance chômage utilisés par le précalcul (precalc/population.py, main.py) : reclassement des chômeurs du recensement, imputation des allocations et marges de calage. Recopiés des pages citées, relues le 18/12/2026 ; le site de l'Unédic ne publie pas ces chiffres en données téléchargeables.",
  "unedic": {
   "source": "Unédic, « Le montant d'indemnisation chômage au 4e trimestre 2025 » (27 mai 2026), fichier national des allocataires : « Sur les 3,8 millions de personnes prises en charge par l'Assurance chômage au 4e trimestre 2025, 2,7 millions sont indemnisées » ; allocation mensuelle nette moyenne 1 040 € (1 128 € sans activité, 856 € en cumulant avec un salaire) ; 54 % sous 1 000 € nets, 7 % au-dessus de 2 000 €",
   "url": "https://www.unedic.org/publications/le-montant-dindemnisation-chomage-au-4e-trimestre-2025",
   "verifie": "2026-12-18",
   "periode": "4e trimestre 2025",
   "indemnises": 2700000,
-  "netMoyen": {"ensemble": 1040, "sansActivite": 1128, "avecActivite": 856},
+  "netMoyen": {
+   "ensemble": 1040,
+   "sansActivite": 1128,
+   "avecActivite": 856
+  },
   "partNetSous1000": 0.54,
   "partNetAuDessus2000": 0.07
  },
@@ -16,5 +20,68 @@
   "verifie": null,
   "annee": 2025,
   "milliardsEuros": 37.0
+ },
+ "recensement": {
+  "source": "Insee, fiche conseil du recensement « Activité – Emploi – Chômage » (version de juin 2026), 1.3 et 2.3.2 : chômeur au recensement = 15 à 70 ans, situation principale autre que l'emploi, ne travaille pas actuellement et « cherche un emploi » ; le bulletin ne permet pas « d'aborder par exemple les démarches actives de recherche d'emploi qui constituent un critère majeur de classement comme chômeur au sens du BIT » ; notion « sensiblement moins restrictive que celle de chômage au sens du BIT », taux « systématiquement supérieurs » (« de l'ordre de 2 à 3 points globalement au niveau national »)",
+  "url": "https://www.insee.fr/fr/statistiques/fichier/2383177/fiche-activite-emploi-chomage.pdf",
+  "verifie": "2026-12-18"
+ },
+ "bit": {
+  "source": "Insee, « Chômage selon le sexe et l'âge », données annuelles 2025 (enquête Emploi, paru le 25/03/2026), France, personnes vivant dans un logement ordinaire, actives",
+  "url": "https://www.insee.fr/fr/statistiques/2489498",
+  "verifie": "2026-12-18",
+  "annee": 2025,
+  "unite": "milliers",
+  "sexes": {
+   "1": "hommes",
+   "2": "femmes"
+  },
+  "tranches": [
+   [
+    15,
+    24
+   ],
+   [
+    25,
+    49
+   ],
+   [
+    50,
+    200
+   ]
+  ],
+  "chomeurs": {
+   "1": [
+    375,
+    637,
+    258
+   ],
+   "2": [
+    303,
+    633,
+    245
+   ]
+  },
+  "total": 2451
+ },
+ "halo": {
+  "source": "Insee, « Personnes dans le halo autour du chômage selon le sexe et l'âge », données annuelles 2025 (enquête Emploi, paru le 25/03/2026), France, personnes vivant dans un logement ordinaire, de 15 ans ou plus",
+  "url": "https://www.insee.fr/fr/statistiques/2437842",
+  "verifie": "2026-12-18",
+  "annee": 2025,
+  "unite": "milliers",
+  "personnes": {
+   "1": [
+    283,
+    366,
+    197
+   ],
+   "2": [
+    309,
+    541,
+    230
+   ]
+  },
+  "total": 1926
  }
 }

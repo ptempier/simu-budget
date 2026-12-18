@@ -24,6 +24,7 @@ SOURCES = {
     "insee_salaires": {"titre": "Insee Première n° 2020 : salaires du secteur privé en 2023 (déciles)", "url": "https://www.insee.fr/fr/statistiques/8270416"},
     "insee_logement": {"titre": "Insee-SDES, statut d'occupation des résidences principales", "url": "https://www.insee.fr/fr/statistiques/2415555"},
     "insee_emploi": {"titre": "Insee, France portrait social 2025 : emploi (29,0 millions en 2024)", "url": "https://www.insee.fr/fr/statistiques/8612530"},
+    "insee_bit": {"titre": P.CHOMAGE["bit"]["source"], "url": P.CHOMAGE["bit"]["url"]},
     "insee_actifs": {"titre": "Insee, France portrait social 2025 : population active (31,4 millions en 2024)", "url": "https://www.insee.fr/fr/statistiques/8612528"},
     "drees_retraites": {"titre": f"{P.DREES['retraites']['source']} : {str(P.DREES['retraites']['effectifDroitDirect']['valeur'] / 1e6).replace('.', ',')} "
                                  f"millions de {P.DREES['retraites']['effectifDroitDirect']['detail']}",
@@ -83,8 +84,8 @@ def main():
         colonnes.append((pop.type_menage == t).astype(float)); cibles.append(v * 1000 * facteur); noms.append(f"ménages {t}")
     for t, k in (("couple_avec_enfants", 5732.2), ("monoparentale", 1785.4)):   # même tableau Insee : « dont avec enfant(s) de moins de 18 ans »
         colonnes.append(((pop.type_menage == t) & (pop.mineurs > 0)).astype(float)); cibles.append(k * 1000 * facteur); noms.append(f"{t} avec mineurs")
-    # Personnes : emploi et chômage BIT 2024 (Insee), retraités de droit direct résidant en France fin 2023 (DREES).
-    for act, cible, nm in (("actif", 29022e3, "personnes en emploi"), ("chomeur", 31353e3 - 29022e3, "chômeurs BIT"),
+    # Personnes : emploi 2024 et chômage BIT 2025 (Insee), retraités de droit direct résidant en France fin 2023 (DREES).
+    for act, cible, nm in (("actif", 29022e3, "personnes en emploi"), ("chomeur", P.CHOMAGE["bit"]["total"] * 1e3, "chômeurs BIT"),
                            ("retraite", P.DREES["retraites"]["effectifDroitDirect"]["valeur"], "retraités")):
         colonnes.append(np.bincount(pop.menage[pop.activite == act], minlength=n).astype(float)); cibles.append(cible); noms.append(nm)
     # Assurance chômage : indemnisés (Unédic, 4e trimestre 2025) et allocations versées (CAE, 2025).

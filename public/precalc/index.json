@@ -3,7 +3,7 @@
   "openfisca": "177.1.7",
   "annee": 2025,
   "population": {
-    "version": "042b03af09f8",
+    "version": "e89b43e6abeb",
     "menages": 20000,
     "personnes": 43093,
     "foyers": 21862,
@@ -15,12 +15,12 @@
       6.0
     ],
     "converge": true,
-    "ecartMoyenAvantCalage": 0.1574,
+    "ecartMoyenAvantCalage": 0.1105,
     "partAuxBornes": 0.0,
     "rapportPoids": [
-      0.525,
-      0.935,
-      1.465
+      0.592,
+      0.931,
+      1.424
     ]
   },
   "sources": [
@@ -65,6 +65,10 @@
       "url": "https://www.insee.fr/fr/statistiques/8612530"
     },
     {
+      "titre": "Insee, « Chômage selon le sexe et l'âge », données annuelles 2025 (enquête Emploi, paru le 25/03/2026), France, personnes vivant dans un logement ordinaire, actives",
+      "url": "https://www.insee.fr/fr/statistiques/2489498"
+    },
+    {
       "titre": "Insee, France portrait social 2025 : population active (31,4 millions en 2024)",
       "url": "https://www.insee.fr/fr/statistiques/8612528"
     },
@@ -95,39 +99,39 @@
   ],
   "leviers": {
     "plafond-aides": {
-      "fichier": "plafond-aides.673d079178.json",
+      "fichier": "plafond-aides.ea40287c72.json",
       "titre": "Plafond du total des aides sociales par adulte",
-      "octets": 8935
+      "octets": 8952
     },
     "aides-logement-loyer": {
-      "fichier": "aides-logement-loyer.b50f6045f1.json",
+      "fichier": "aides-logement-loyer.4c37527f13.json",
       "titre": "Aides au logement plafonnées à un pourcentage du loyer",
-      "octets": 1401
+      "octets": 1396
     },
     "deciles": {
-      "fichier": "deciles.21900db563.json",
+      "fichier": "deciles.5c9c15131a.json",
       "titre": "Population par décile de niveau de vie",
-      "octets": 3867
+      "octets": 3863
     },
     "smic": {
-      "fichier": "smic.0714327c9e.json",
+      "fichier": "smic.6f60b8b7b7.json",
       "titre": "Hausse du SMIC : budget des ménages",
-      "octets": 2715
+      "octets": 2730
     },
     "foyers-ir": {
-      "fichier": "foyers-ir.024a41a472.json",
+      "fichier": "foyers-ir.b380390e28.json",
       "titre": "Foyers fiscaux de la population (revenus imposables et parts calculés par OpenFisca)",
-      "octets": 767604
+      "octets": 767491
     },
     "csg-pensions": {
-      "fichier": "csg-pensions.3a0f97f4fe.json",
+      "fichier": "csg-pensions.d7569eb761.json",
       "titre": "Pensions de retraite par taux de CSG et par décile",
-      "octets": 838
+      "octets": 844
     },
     "menages": {
-      "fichier": "menages.b1906bd2b8.json",
+      "fichier": "menages.d5d796fce0.json",
       "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
-      "octets": 2585584
+      "octets": 2585516
     }
   }
 }

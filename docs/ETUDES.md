@@ -82,23 +82,22 @@ Trois scripts partagent le même classement (`scripts/verification_commun.py`) :
 - Chaque contrôle est refait avec les poids calés, dans des familles « — après calage ». Ces lignes sont données pour information : elles ne comptent ni dans les contrôles indépendants ni dans la liste à examiner.
 - Les marges du calage elles-mêmes, mesurées avant calage, deviennent des contrôles indépendants.
 
-Résultat sans calage : 73 contrôles indépendants, dont 2 concordants, 37 similaires, 19 possibles, 14 improbables et 1 erreur. 13 lignes sont à examiner en priorité :
+Résultat sans calage, après le reclassement des chômeurs au BIT (voir plus bas) : 69 contrôles indépendants, dont 2 concordants, 37 similaires, 20 possibles, 9 improbables et 1 erreur. 8 lignes sont à examiner en priorité :
 
 | Contrôle (poids de sondage) | Modèle | Référence | Écart |
 |---|---|---|---|
-| Chômeurs BIT | 3,62 M | 2,33 M | +55 % |
-| Chômage indemnisé | 3,56 M | 2,70 M | +32 % |
-| Allocations chômage | 50,2 Md€ | 37,0 Md€ | +36 % |
-| RSA, foyers | 1,29 M | 1,85 M | −30 % |
-| RSA, montant | 7,7 Md€ | 12,2 Md€ | −37 % |
-| Prime d'activité, foyers | 2,55 M | 4,68 M | −46 % |
-| Prime d'activité, montant | 6,5 Md€ | 10,5 Md€ | −39 % |
-| Aides au logement, montant | 10,7 Md€ | 15,6 Md€ | −32 % |
-| AAH, montant | 16,0 Md€ | 12,7 Md€ | +26 % |
+| Prime d'activité, foyers | 2,62 M | 4,68 M | −44 % |
+| Prime d'activité, montant | 6,8 Md€ | 10,5 Md€ | −36 % |
+| Aides au logement, montant | 11,4 Md€ | 15,6 Md€ | −27 % |
+| AAH, montant | 16,1 Md€ | 12,7 Md€ | +26 % |
 | ASF, foyers (erreur) | 1,45 M | 0,90 M | +60 % |
-| Taux d'effort, parc social, 4e quartile | 8,1 % | 11,2 % | −28 % |
-| Part des indemnisés qui travaillent | 0,21 | 0,32 | −34 % |
-| Foyers déclarant des salaires | 19,8 M | 26,4 M | −25 % |
+| Taux d'effort, parc social, 4e quartile | 8,1 % | 11,2 % | −27 % |
+| Taux d'effort, parc privé, 1er quartile | 50,9 % | 40,1 % | +27 % |
+| Foyers déclarant des salaires | 19,2 M | 26,4 M | −27 % |
+
+**Chômage, avant et après reclassement** (sans calage) : chômeurs 3,62 → 2,45 M (BIT : 2,45 M, imputé), indemnisés 3,56 → 2,73 M (2,7 M), allocations 50,2 → 37,6 Md€ (37), RSA −30 → −14 % de foyers. Le recensement complet compte 3,71 M de chômeurs : l'excédent vient de sa définition (fiche conseil Insee : pas de question sur la recherche active ni la disponibilité), pas du tirage.
+
+Les chiffres ci-dessous datent d'avant le reclassement.
 
 Autres constats sans calage :
 - **Déciles de niveau de vie** : −3 à −7 %, tous similaires. Le calage les éloigne (−9 à −11 % de D1 à D4).

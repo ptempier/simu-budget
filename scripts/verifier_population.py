@@ -53,12 +53,22 @@ def jl(chemin: str) -> dict:
     return json.load(gzip.open(chemin) if chemin.endswith(".gz") else open(chemin))
 
 
+# Marges que la population vise déjà avant calage : leur concordance ne prouve rien.
+ORIGINE_MARGES = {
+    "chômeurs BIT": ("imputé", "chômeurs du recensement ramenés au tableau BIT par sexe et âge (population.chomeurs_bit)"),
+    "chômage indemnisés": ("ajusté", "parts indemnisées (chomage_part_*) déduites de cette cible"),
+    "chômage Md€": ("ajusté", "montants moyens Unédic portés en brut par cette cible"),
+}
+
+
 def calage(pa: dict):
-    """Marges du calage, mesurées par le précalcul avec les poids de sondage (avant calage) : contrôles indépendants."""
+    """Marges du calage, mesurées par le précalcul avec les poids de sondage (avant calage) : contrôles indépendants,
+    sauf celles que la population vise déjà (ORIGINE_MARGES)."""
     for c in pa["calage"]:
         u = "Md€" if c["marge"].endswith("Md€") else "nombre"
-        comparer(f"Marges du calage{SANS}", c["marge"], "France", c["avantCalage"], c["cible"], u,
-                 source="marges du calage (index.json)")
+        origine, note = ORIGINE_MARGES.get(c["marge"], (None, None))
+        comparer(f"Marges du calage{SANS}", c["marge"], "France", c["avantCalage"], c["cible"], u, origine=origine,
+                 attendu=note, source="marges du calage (index.json)")
 
 
 def controles(w: np.ndarray, m: dict, dec: dict, f: dict, cp: dict, pa: dict, apres: bool):
@@ -193,8 +203,8 @@ def controles(w: np.ndarray, m: dict, dec: dict, f: dict, cp: dict, pa: dict, ap
     s = cho > 0
     nm = chm["unedic"]["netMoyen"]
     cmp("Chômage", "part des indemnisés qui travaillent", "France", wp[s & (act == m["activites"].index("actif"))].sum()
-        / wp[s].sum(), (nm["sansActivite"] - nm["ensemble"]) / (nm["sansActivite"] - nm["avecActivite"]), "part",
-        attendu="déduite des montants moyens Unédic (ensemble, sans activité, en cumul)", source="Unédic")
+        / wp[s].sum(), (nm["sansActivite"] - nm["ensemble"]) / (nm["sansActivite"] - nm["avecActivite"]), "part", origine="ajusté",
+        attendu="déduite des montants moyens Unédic (ensemble, sans activité, en cumul) ; les parts indemnisées du modèle sont réglées sur elle", source="Unédic")
     pen_p = np.asarray(P_["pension"], float)
     # Retraités (16,3 M, DREES) : marge du calage, contrôlée plus haut.
 

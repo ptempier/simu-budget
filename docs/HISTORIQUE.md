@@ -530,3 +530,11 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
   - les marges du calage mesurées avant calage deviennent des contrôles indépendants ;
   - 167 comparaisons ; contrôles indépendants : 2 concordants, 37 similaires, 19 possibles, 14 improbables, 1 erreur ; 13 lignes à examiner (chômage, RSA, prime d'activité, aides au logement, AAH, ASF, foyers salariés).
 - **Constat** : sans calage, les déciles (−3 à −7 %), les salaires déclarés (−7 %) et les loyers du privé (+24 % au 1er quartile) sont plus proches des chiffres publiés qu'après calage (−11 %, −13 %, +38 %). Détail : ETUDES.md, 1.3 ter.
+
+## 18/12/2026 — Chômeurs du recensement ramenés au BIT
+
+- **Constat** (vérification sans calage) : 3,62 M de chômeurs dans l'échantillon contre 2,33 M au BIT (+55 %). Le recensement complet en compte autant (3,71 M) : l'écart vient de sa définition, plus large que le BIT (fiche conseil Insee « Activité – Emploi – Chômage », juin 2026). L'excédent est du côté des 25 ans ou plus et reste inférieur au halo autour du chômage dans chaque case sexe × âge.
+- **Correction** (`population.chomeurs_bit`) : dans chaque case sexe × âge, on garde au hasard autant de chômeurs que le tableau BIT 2025 de l'Insee (2,45 M) ; les autres deviennent inactifs. La marge du calage passe de 2,33 M (2024, actifs moins emploi) à 2,45 M (tableau 2025). Parts indemnisées : 78 % → 75 % des chômeurs, 17,5 % → 21 % des salariés sous un SMIC annuel.
+- **Avant calage** : indemnisés 3,56 → 2,73 M ; allocations 50,2 → 37,6 Md€ ; RSA −30 % → −14 % de foyers, −37 % → −18 % en montant ; prime d'activité −46 % → −44 % ; écart moyen aux marges 15,7 → 11,0 %.
+- **Vérification** : les marges BIT, indemnisés et montants sont désormais marquées imputée ou ajustées (plus des contrôles indépendants). Restent à examiner : prime d'activité, aides au logement, AAH, ASF, loyers (social Q4, privé Q1), foyers déclarant des salaires.
+- **Références** : changements de dette de ±0,02 point de PIB au plus ; instantanés mis à jour.

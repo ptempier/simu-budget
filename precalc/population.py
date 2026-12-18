@@ -81,13 +81,13 @@ HYP = {
     "anciennete_debut_age": 20, "part_micro_ns": 0.05, "plancher_sur_d1": 0.1,
     # Salariés du public selon le secteur (NA38) ; le calage ramène l'effectif aux 5,5 M d'agents civils (Insee).
     "part_public": {"OZ": 0.95, "PZ": 0.80, "QA": 0.70, "QB": 0.30},
-    # Allocations chômage (voir allocations_chomage) : part des chômeurs du recensement indemnisés et part des salariés
-    # payés moins d'un SMIC dans l'année qui cumulent salaire et allocation (activité réduite) : hypothèses, choisies pour
-    # approcher les 2,7 M d'indemnisés de l'Unédic (dont 32 % en activité) une fois les chômeurs ramenés aux 2,33 M du BIT
-    # (avant calage, les chômeurs du recensement sont 55 % de trop, d'où 3,6 M d'indemnisés) ; le calage fait le reste.
+    # Allocations chômage (voir allocations_chomage) : part des chômeurs (BIT, après reclassement) indemnisés et part des
+    # salariés payés moins d'un SMIC dans l'année qui cumulent salaire et allocation (activité réduite). Déduites, avant
+    # calage, des 2,7 M d'indemnisés de l'Unédic dont 32 % en activité (part tirée des montants moyens : voir
+    # verifier_population.py) : 1,84 M de chômeurs indemnisés sur 2,45 M, 0,86 M sur 4,2 M de salariés sous un SMIC annuel.
     # Dispersion log-normale des montants : ajustée sur la répartition Unédic (54 % sous 1 000 € nets, 7 % au-dessus
     # de 2 000 €) ; 0,45 donne 56 % et 5 %.
-    "chomage_part_chomeurs": 0.78, "chomage_part_activite_reduite": 0.175, "chomage_sigma": 0.45,
+    "chomage_part_chomeurs": 0.75, "chomage_part_activite_reduite": 0.21, "chomage_sigma": 0.45,
     "revalorisation_pensions_2023_2025": 1.06,   # revalorisations de fin 2023 à 2025, base et complémentaires confondues (à vérifier)
     # Loyers (voir loyers_menages) : surface tirée uniformément dans la tranche du recensement (bornes extrêmes : hypothèses),
     # loyer au m² du département (RPLS pour le social ; Carte des loyers pour le privé : loyers d'annonce charges comprises,
@@ -353,6 +353,22 @@ def tirer_quantiles(u: np.ndarray, q: list[float], moyenne: float, plancher: flo
             mil = (bas + haut) / 2
             bas, haut = (mil, haut) if moy(mil) < moyenne else (bas, mil)
     return np.exp(np.interp(u, us, np.log(points(haut))))
+
+
+def chomeurs_bit(rng, chomeur: np.ndarray, sexe: np.ndarray, age: np.ndarray, poids_personne: float) -> np.ndarray:
+    """Chômeurs au sens du BIT parmi les chômeurs du recensement. Le recensement classe chômeur toute personne sans emploi
+    qui dit chercher un emploi, sans vérifier la recherche active ni la disponibilité (fiche conseil Insee) : il en compte
+    3,7 M en 2021, contre 2,45 M au sens du BIT en 2025 (enquête Emploi). Dans chaque case sexe × âge du tableau Insee,
+    on garde au hasard autant de chômeurs que le BIT en compte (poids de sondage uniformes) ; les autres deviennent
+    inactifs : ils correspondent au halo autour du chômage (1,9 M en 2025), plus nombreux que l'excédent dans chaque
+    case. Hypothèse : à sexe et âge égaux, tous les chômeurs déclarés ont la même chance d'être chômeurs BIT."""
+    b = CHOMAGE["bit"]
+    garde = np.zeros(len(chomeur), bool)
+    for s, nombres in b["chomeurs"].items():
+        for (amin, amax), k in zip(b["tranches"], nombres):
+            idx = np.flatnonzero(chomeur & (sexe == int(s)) & (age >= amin) & (age <= amax))
+            garde[rng.permutation(idx)[:int(round(k * 1e3 / poids_personne))]] = True
+    return garde
 
 
 def allocations_chomage(rng, chomeur: np.ndarray, activite_reduite: np.ndarray) -> np.ndarray:
@@ -625,6 +641,9 @@ def generer(n: int) -> Population:
     # ── Activité.
     activite = np.select([tact == "11", tact == "12", tact == "21", tact == "22", (tact == "23") & (age >= 3)],
                          ["actif", "chomeur", "retraite", "etudiant", "etudiant"], "inactif")
+    # Chômeurs du recensement ramenés au BIT par sexe et âge ; les autres passent inactifs (voir chomeurs_bit).
+    bit = chomeurs_bit(np.random.default_rng(GRAINE + 7), activite == "chomeur", sexe, age, MENAGES_TOTAL_2023 * 1000 / n)
+    activite = np.where((activite == "chomeur") & ~bit, "inactif", activite)
     salarie = (tact == "11") & (stat == "10")
     # Handicap (AAH) : tirage selon la situation au recensement (24 : au foyer ; 25 : autres inactifs), générateur à part.
     part_aah = np.select([tact == "25", tact == "24", tact == "12", tact == "11"],
