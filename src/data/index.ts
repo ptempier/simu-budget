@@ -9,6 +9,7 @@ import casTypesJson from "./menages/cas-types.json";
 import consoQuintilesJson from "./menages/conso-quintiles.json";
 import menagesJson from "./menages-insee.json";
 import parametresMenagesJson from "./menages/parametres.json";
+import ciblesCalageJson from "../../precalc/donnees/cibles_calage.json";
 import historiqueJson from "./historique.json";
 import baselineJson from "./baseline-2025.json";
 import assiettesInseeJson from "./depenses/assiettes-insee.json";
@@ -52,8 +53,11 @@ export const CATALOGUE: MeasureInstance[] = measureInstanceSchema.array().parse(
 export const CAS_TYPES: DonneesCasTypes = casTypesSchema.parse(casTypesJson);
 /** Épargne et structure de consommation par quintile (Insee Focus n° 338). */
 export const CONSO_QUINTILES: DonneesConsoQuintiles = consoQuintilesSchema.parse(consoQuintilesJson);
-/** Nombre de ménages (Insee, recensement 2023 : 31 274 700). */
-export const NB_MENAGES = 31_274_700;
+/**
+ * Nombre de ménages (Insee, recensement) : même total que les marges du précalcul (precalc/donnees/cibles_calage.json,
+ * téléchargé par scripts/cibles_calage.py).
+ */
+export const NB_MENAGES = Math.round(ciblesCalageJson.menages.total * 1000);
 
 /** Services de micro-simulation à passer à project(). */
 export const SERVICES: Services = { ir: MICROSIM_IR, precalc: PRECALC.donnees };

@@ -10,13 +10,12 @@ Seulement ce qui reste à faire, par chantier, du plus utile au moins utile dans
 ## 0. En cours
 
 **Sortir du code les chiffres de données (« magic numbers »)** : chaque chiffre publié va dans un JSON sourcé, lu par script quand la source se télécharge, recopié avec sa citation sinon.
-- Fait le 18/12/2026 : paramètres des ménages du moteur (`src/engine/menages.ts` → `Baseline.menages`) ; marges Insee du calage (`scripts/cibles_calage.py` → `precalc/donnees/cibles_calage.json`) ; chiffres du chômage (`scripts/cibles_chomage.py`).
+- Fait le 18/12/2026 : paramètres des ménages du moteur (`src/engine/menages.ts` → `Baseline.menages`) ; marges Insee du calage (`scripts/cibles_calage.py` → `precalc/donnees/cibles_calage.json`) ; chiffres du chômage (`scripts/cibles_chomage.py`) ; `NB_MENAGES` du site, lu dans `cibles_calage.json`.
 - Reste, dans cet ordre :
-  1. `NB_MENAGES` dans `src/data/index.ts` (même total de ménages que `cibles_calage.json`) ;
-  2. `precalc/population.py` : quantiles de salaires du privé, salaires par catégorie sociale, part du SMIC des apprentis, taux de prélèvements sur le patrimoine (0,172), écart femmes-hommes des non-salariés ;
-  3. `precalc/leviers.py` : déciles Insee 2024, SMIC net 2025 ;
-  4. C3S de la CCSS (5,228 Md€), écrite deux fois (`base_entreprises.py`, `verifier_entreprises.py`) ;
-  5. paramètres de législation hors de `src/data/legislation` : assiette de CSG 0,9825 et taux 0,091 (`casTypes.ts`), plafond du quotient familial 1 791 (`ir-bareme.ts`).
+  1. `precalc/population.py` : quantiles de salaires du privé, salaires par catégorie sociale, part du SMIC des apprentis, taux de prélèvements sur le patrimoine (0,172), écart femmes-hommes des non-salariés ;
+  2. `precalc/leviers.py` : déciles Insee 2024, SMIC net 2025 ;
+  3. C3S de la CCSS (5,228 Md€), écrite deux fois (`base_entreprises.py`, `verifier_entreprises.py`) ;
+  4. paramètres de législation hors de `src/data/legislation` : assiette de CSG 0,9825 et taux 0,091 (`casTypes.ts`), plafond du quotient familial 1 791 (`ir-bareme.ts`).
 - Ne pas déplacer : les hypothèses réglables (`HYP`, curseurs du moteur) et les nomenclatures.
 - À arbitrer ensuite : éditions 2024 des Insee Première sur la fonction publique (n° 2101, 2102…) et statut d'occupation plus récent que l'année des ménages.
 

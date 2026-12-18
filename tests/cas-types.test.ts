@@ -15,6 +15,13 @@ function evaluer(mesures: ReturnType<typeof inst>[]) {
   });
 }
 
+describe("cas types : nombre de ménages", () => {
+  it("total Insee du recensement, lu dans les marges du précalcul", () => {
+    expect(NB_MENAGES).toBeGreaterThan(30e6);
+    expect(NB_MENAGES).toBeLessThan(33e6);
+  });
+});
+
 describe("cas types : données OpenFisca", () => {
   it("budgets cohérents : revenu disponible positif, pension nette sous la brute, grille SMIC croissante", () => {
     for (const c of CAS_TYPES.cas) {
