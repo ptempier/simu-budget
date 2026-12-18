@@ -8,6 +8,7 @@ import { md1, signe } from "../format";
 import { NEUTRE } from "../colors";
 import { useEtroit } from "../useEtroit";
 import { CAR_PAR_LIGNE, TickMultiligne, hauteurLigne } from "./ImpactChart";
+import { ThTri, useTri } from "./Triable";
 
 interface Props { state: UiState }
 
@@ -32,6 +33,7 @@ export function MenagesPanel({ state }: Props) {
   const [ouverts, setOuverts] = useState<Set<string>>(new Set());
   const [avecReglages, setAvecReglages] = useState(false);
   const etroit = useEtroit();
+  const tm = useTri<"label" | "reference" | "calcule" | "moyenne" | "total" | "quintile">();
   const annee = state.hyp.anneeDebut + 4;
   const programme = PROGRAMMES.find((p) => p.id === state.programmeId);
   const mesures = avecReglages ? state.mesures : (programme?.mesures ?? []);
@@ -121,16 +123,16 @@ export function MenagesPanel({ state }: Props) {
         <table className="table-menages">
           <thead>
             <tr>
-              <th>Ménage type</th>
-              <th title="Législation 2025, calcul OpenFisca-France">Revenu disponible 2025</th>
-              <th title="Mesures calculées sur le budget du ménage, et effet des taxes sur la consommation au prorata de sa consommation">Effet calculé</th>
-              <th title="Effet national sur le revenu des ménages des autres mesures, divisé par le nombre de ménages">Effets répartis en moyenne</th>
-              <th>Total</th>
-              <th title="Quintile de niveau de vie approché (revenu disponible par unité de consommation)">Quintile</th>
+              <ThTri t={tm} col="label">Ménage type</ThTri>
+              <ThTri t={tm} col="reference" aide="Législation 2025, calcul OpenFisca-France">Revenu disponible 2025</ThTri>
+              <ThTri t={tm} col="calcule" aide="Mesures calculées sur le budget du ménage, et effet des taxes sur la consommation au prorata de sa consommation">Effet calculé</ThTri>
+              <ThTri t={tm} col="moyenne" aide="Effet national sur le revenu des ménages des autres mesures, divisé par le nombre de ménages">Effets répartis en moyenne</ThTri>
+              <ThTri t={tm} col="total">Total</ThTri>
+              <ThTri t={tm} col="quintile" aide="Quintile de niveau de vie approché (revenu disponible par unité de consommation)">Quintile</ThTri>
             </tr>
           </thead>
           <tbody>
-            {res.resultats.map((r) => <LigneMenage key={r.cas.id} r={r} ouvert={ouverts.has(r.cas.id)} basculer={() => basculer(r.cas.id)} />)}
+            {tm.appliquer(res.resultats, (col, r) => (col === "label" ? r.cas.label : col === "reference" ? r.reference : col === "calcule" ? r.effetCalcule : col === "moyenne" ? r.effetMoyen : col === "total" ? r.effetCalcule + r.effetMoyen : r.quintile)).map((r) => <LigneMenage key={r.cas.id} r={r} ouvert={ouverts.has(r.cas.id)} basculer={() => basculer(r.cas.id)} />)}
           </tbody>
         </table>
         </div>
@@ -269,6 +271,7 @@ const EPARGNE_QUINTILES = CONSO_QUINTILES.quintiles.map((q) => q.tauxEpargne);
 function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstance[]; annee: YearResult; anneeDebut: number }) {
   // Foyers fiscaux (≈ 400 Ko) et CSG des pensions : chargés à l'ouverture de l'onglet.
   const [charges, setCharges] = useState(0);
+  const td = useTri(); // "label", "methode", "d0"…"d9", "total"
   useEffect(() => {
     chargerPrecalc(["foyers-ir", "csg-pensions"], lecteurHttp(import.meta.env.BASE_URL)).then(() => setCharges((x) => x + 1));
   }, []);
@@ -325,14 +328,14 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
         <table className="table-menages table-deciles">
           <thead>
             <tr>
-              <th>Mesure (€/mois par ménage)</th>
-              <th>Méthode</th>
-              {desc.deciles.map((_, d) => <th key={d}>D{d + 1}</th>)}
-              <th title="Md€ de 2025">Total</th>
+              <ThTri t={td} col="label">Mesure (€/mois par ménage)</ThTri>
+              <ThTri t={td} col="methode">Méthode</ThTri>
+              {desc.deciles.map((_, d) => <ThTri key={d} t={td} col={`d${d}`}>D{d + 1}</ThTri>)}
+              <ThTri t={td} col="total" aide="Md€ de 2025">Total</ThTri>
             </tr>
           </thead>
           <tbody>
-            {[...r.mesures].sort((a, b) => Math.abs(b.total) - Math.abs(a.total)).map((m) => (
+            {td.appliquer([...r.mesures].sort((a, b) => Math.abs(b.total) - Math.abs(a.total)), (col, m) => (col === "label" ? m.label : col === "methode" ? m.methode : col === "total" ? m.total : m.parDecile[Number(col.slice(1))])).map((m) => (
               <tr key={m.uid + m.methode + m.cle}>
                 <td>{m.label}</td>
                 <td><span className={`badge-methode ${m.methode === "calcule" ? "badge-cas" : "badge-conso"}`} title={m.cle}>{m.methode === "calcule" ? "calculé" : "au prorata"}</span></td>

@@ -4,6 +4,7 @@ import { md1 } from "../format";
 import { MicrosimMethode } from "./MicrosimMethode";
 import { PrecalcMethode } from "./PrecalcMethode";
 import { HistoriqueMethode } from "./HistoriqueMethode";
+import { ThTri, useTri } from "./Triable";
 
 export function MethodePanel() {
   return (
@@ -33,14 +34,8 @@ export function MethodePanel() {
 
       <h2>Données de référence {BASELINE.annee}</h2>
       <div className="deux-col">
-        <div className="table-wrap"><table>
-          <thead><tr><th>Recettes</th><th>Md€</th></tr></thead>
-          <tbody>{POSTES_RECETTES.map((p) => <tr key={p}><td>{LABELS_RECETTES[p]}</td><td>{md1(BASELINE.recettes[p])}</td></tr>)}</tbody>
-        </table></div>
-        <div className="table-wrap"><table>
-          <thead><tr><th>Dépenses (hors intérêts)</th><th>Md€</th></tr></thead>
-          <tbody>{POSTES_DEPENSES.map((p) => <tr key={p}><td>{LABELS_DEPENSES[p]}</td><td>{md1(BASELINE.depenses[p])}</td></tr>)}</tbody>
-        </table></div>
+        <TablePostes titre="Recettes" postes={POSTES_RECETTES.map((p) => [LABELS_RECETTES[p], BASELINE.recettes[p]])} />
+        <TablePostes titre="Dépenses (hors intérêts)" postes={POSTES_DEPENSES.map((p) => [LABELS_DEPENSES[p], BASELINE.depenses[p]])} />
       </div>
       <p>PIB {md1(BASELINE.pib)} · dette {md1(BASELINE.dette)} · intérêts {md1(BASELINE.interets)} · chômage {BASELINE.chomage} %</p>
 
@@ -73,5 +68,16 @@ export function MethodePanel() {
         consulté est envoyé, jamais le scénario ni les hypothèses choisis (la partie de l'adresse après « &amp;d= »).
       </p>
     </main>
+  );
+}
+
+/** Postes de recettes ou de dépenses de l'année de base (triable). */
+function TablePostes({ titre, postes }: { titre: string; postes: [string, number][] }) {
+  const t = useTri<"poste" | "md">();
+  return (
+    <div className="table-wrap"><table>
+      <thead><tr><ThTri t={t} col="poste">{titre}</ThTri><ThTri t={t} col="md">Md€</ThTri></tr></thead>
+      <tbody>{t.appliquer(postes, (col, [l, v]) => (col === "poste" ? l : v)).map(([l, v]) => <tr key={l}><td>{l}</td><td>{md1(v)}</td></tr>)}</tbody>
+    </table></div>
   );
 }

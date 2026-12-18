@@ -2,14 +2,18 @@ import { useMemo } from "react";
 import { CALAGE_A_JOUR, CALAGE_IR, CIBLES_IR, IRCOM, LEGISLATION_IR, VARIANTES_BAREME } from "../../data/microsim";
 import { controlesIR, type Controle } from "../../engine";
 import { num } from "../format";
+import { ThTri, useTri } from "./Triable";
+
+const ecartPct = (c: Controle) => (c.publie !== 0 ? (c.simule / c.publie - 1) * 100 : 0);
 
 function TableControles({ titre, lignes }: { titre: string; lignes: Controle[] }) {
+  const t = useTri<"lib" | "publie" | "simule" | "ecart">();
   return (
     <div className="table-wrap"><table className="controles">
-      <thead><tr><th>{titre}</th><th>Publié</th><th>Simulé</th><th>Écart</th><th>Source</th></tr></thead>
+      <thead><tr><ThTri t={t} col="lib">{titre}</ThTri><ThTri t={t} col="publie">Publié</ThTri><ThTri t={t} col="simule">Simulé</ThTri><ThTri t={t} col="ecart">Écart</ThTri><th>Source</th></tr></thead>
       <tbody>
-        {lignes.map((c) => {
-          const e = c.publie !== 0 ? (c.simule / c.publie - 1) * 100 : 0;
+        {t.appliquer(lignes, (col, c) => (col === "lib" ? c.libelle : col === "publie" ? c.publie : col === "simule" ? c.simule : ecartPct(c))).map((c) => {
+          const e = ecartPct(c);
           return (
             <tr key={c.libelle}>
               <td>{c.libelle}</td>

@@ -1,4 +1,5 @@
 import { useMemo, useState, type ReactNode } from "react";
+import { ThTri, useTri } from "./Triable";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BASELINE, PROGRAMMES, SERVICES } from "../../data";
 import { projeter } from "../projeter";
@@ -36,7 +37,7 @@ export function ComparePanel({ state, anneeFin, debut }: Props) {
   }, [choix, avecScenario, state.hyp, state.mesures, perimetre, enveloppes]);
 
   // Tri du tableau : "programme", une part (clé de PARTS ou "non-calcule"), ou une année (tri sur la dette).
-  const [tri, setTri] = useState<{ col: string; sens: 1 | -1 } | null>(null);
+  const t = useTri();
   const cle = (s: Serie, col: string): number | string | null => {
     if (col === "programme") return s.label;
     if (col === "non-calcule") return s.rep ? s.rep.partNonCalculee : null;
@@ -44,26 +45,8 @@ export function ComparePanel({ state, anneeFin, debut }: Props) {
     if (part) return s.rep ? part.valeur(s.rep) / s.rep.total : null;
     return s.proj.annees.find((x) => x.annee === Number(col))?.dettePct ?? null;
   };
-  const lignes = (() => {
-    if (!tri) return series;
-    return series
-      .map((s, i) => ({ s, i, k: cle(s, tri.col) }))
-      .sort((a, b) => {
-        if (a.k === null || b.k === null) return a.k === b.k ? a.i - b.i : a.k === null ? 1 : -1; // sans valeur : en bas
-        const d = typeof a.k === "number" && typeof b.k === "number" ? a.k - b.k : String(a.k).localeCompare(String(b.k), "fr");
-        return d !== 0 ? tri.sens * d : a.i - b.i;
-      })
-      .map((x) => x.s);
-  })();
-  // 1er clic : croissant ; 2e : décroissant ; 3e : ordre d'origine.
-  const cliquer = (col: string) => setTri((t) => (!t || t.col !== col ? { col, sens: 1 } : t.sens === 1 ? { col, sens: -1 } : null));
-  const th = (col: string, contenu: ReactNode, title?: string) => (
-    <th key={col} className="triable" title={title} aria-sort={tri?.col === col ? (tri.sens === 1 ? "ascending" : "descending") : "none"}>
-      <button type="button" onClick={() => cliquer(col)} title={`${title ? title + ". " : ""}Trier (cliquer encore pour inverser, une troisième fois pour revenir à l'ordre d'origine)`}>
-        {contenu}<span className="fleche">{tri?.col === col ? (tri.sens === 1 ? " ▲" : " ▼") : " ↕"}</span>
-      </button>
-    </th>
-  );
+  const lignes = t.appliquer(series, (col, s) => cle(s, col));
+  const th = (col: string, contenu: ReactNode, aide?: string) => <ThTri key={col} t={t} col={col} aide={aide}>{contenu}</ThTri>;
 
   const toggle = (id: string) => setChoix((c) => (c.includes(id) ? c.filter((x) => x !== id) : [...c, id]));
   // Années mises en avant : fin du quinquennat et horizon de la Commission (2036), les plus robustes ; puis tous les 5 ans,

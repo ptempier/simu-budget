@@ -5,6 +5,7 @@ import type { LigneComparaison, TypeChiffre } from "../../engine/annonces";
 import type { FamilleNonCalcule } from "../../engine/types";
 import type { UiState } from "../state";
 import { md1, signe, ton } from "../format";
+import { ThTri, useTri } from "./Triable";
 
 
 const TYPES: Record<TypeChiffre, { label: string; aide: string }> = {
@@ -30,6 +31,7 @@ function badge(l: LigneComparaison): { cls: string; label: string; aide: string;
   return { cls: `type-${l.type}`, ...TYPES[l.type], ordre: ORDRE_TYPES[l.type] };
 }
 
+const ORDRE_NIVEAUX: Niveau[] = ["ok", "a-verifier", "peu-plausible", "impossible"];
 type Colonne = "mesure" | "type" | "annonce" | "simule" | "ecart" | "source" | "raison";
 const ORDRE_TYPES: Record<TypeChiffre, number> = { calcule: 0, reconstitue: 1, "non-calcule": 5, "non-simule": 6 };
 const ecartDe = (l: LigneComparaison) => (l.annonce && l.simule !== null ? l.simule - l.annonce.montant : null);
@@ -42,38 +44,18 @@ const CLES: Record<Colonne, (l: LigneComparaison) => number | string | null> = {
   source: (l) => l.annonce?.source?.titre ?? l.sourceMesure?.titre ?? null,
   raison: (l) => l.raison || null,
 };
-/** Tri stable ; les lignes sans valeur restent en bas dans les deux sens. */
-function trier(lignes: LigneComparaison[], col: Colonne, sens: 1 | -1): LigneComparaison[] {
-  const cle = CLES[col];
-  return lignes
-    .map((l, i) => ({ l, i, k: cle(l) }))
-    .sort((a, b) => {
-      if (a.k === null || b.k === null) return a.k === b.k ? a.i - b.i : a.k === null ? 1 : -1;
-      const d = typeof a.k === "number" && typeof b.k === "number" ? a.k - b.k : String(a.k).localeCompare(String(b.k), "fr");
-      return d !== 0 ? sens * d : a.i - b.i;
-    })
-    .map((x) => x.l);
-}
-
 /** Pour chaque programme : chiffre publié par le candidat (ou une source tierce) et effet simulé, mesure par mesure. */
 export function AnnoncesPanel({ state }: { state: UiState }) {
   const [avecReglages, setAvecReglages] = useState(false);
-  const [tri, setTri] = useState<{ col: Colonne; sens: 1 | -1 } | null>(null);
+  const t = useTri<Colonne>();
+  const tv = useTri<"assiette" | "montant" | "annonce" | "part" | "niveau">();
   const programme = PROGRAMMES.find((p) => p.id === state.programmeId);
   const reference = state.programmeId === "reference";
   const mesures = avecReglages ? state.mesures : (programme?.mesures ?? []);
   const c = useMemo(() => comparerAnnonces(BASELINE, mesures, state.hyp, SERVICES), [mesures, state.hyp]);
   const brutes = c.lignes.filter((l) => l.annonce || l.simule !== null);
-  const lignes = tri ? trier(brutes, tri.col, tri.sens) : brutes;
-  // 1er clic : croissant ; 2e : décroissant ; 3e : ordre du programme.
-  const cliquer = (col: Colonne) => setTri((t) => (!t || t.col !== col ? { col, sens: 1 } : t.sens === 1 ? { col, sens: -1 } : null));
-  const th = (col: Colonne, label: string) => (
-    <th className="triable" aria-sort={tri?.col === col ? (tri.sens === 1 ? "ascending" : "descending") : "none"}>
-      <button type="button" onClick={() => cliquer(col)} title="Trier (cliquer encore pour inverser, une troisième fois pour revenir à l'ordre du programme)">
-        {label}<span className="fleche">{tri?.col === col ? (tri.sens === 1 ? " ▲" : " ▼") : " ↕"}</span>
-      </button>
-    </th>
-  );
+  const lignes = t.appliquer(brutes, (col, l) => CLES[col](l));
+  const th = (col: Colonne, label: string) => <ThTri t={t} col={col}>{label}</ThTri>;
   const sansChiffre = c.lignes.filter((l) => !l.annonce && l.simule === null);
   const nonCalcules = c.lignes.filter((l) => l.enabled && l.type === "non-calcule");
   const f = (x: number) => signe(x, md1);
@@ -207,9 +189,9 @@ export function AnnoncesPanel({ state }: { state: UiState }) {
           </p>
           <div className="table-wrap">
             <table>
-              <thead><tr><th>Assiette</th><th>Montant de l'assiette</th><th>Économies annoncées</th><th>Part</th><th>Lecture</th><th>Mesures</th></tr></thead>
+              <thead><tr><ThTri t={tv} col="assiette">Assiette</ThTri><ThTri t={tv} col="montant">Montant de l'assiette</ThTri><ThTri t={tv} col="annonce">Économies annoncées</ThTri><ThTri t={tv} col="part">Part</ThTri><ThTri t={tv} col="niveau">Lecture</ThTri><th>Mesures</th></tr></thead>
               <tbody>
-                {v.parAssiette.map((a) => (
+                {tv.appliquer(v.parAssiette, (col, a) => col === "assiette" ? a.label : col === "montant" ? a.montantAssiette : col === "annonce" ? a.annonce : col === "part" ? a.part : ORDRE_NIVEAUX.indexOf(a.niveau)).map((a) => (
                   <tr key={a.assiette}>
                     <td className="wrap">{a.source?.url ? <a href={a.source.url} target="_blank" rel="noreferrer">{a.label}</a> : a.label}</td>
                     <td>{md1(a.montantAssiette)}</td>

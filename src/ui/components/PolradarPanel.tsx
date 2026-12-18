@@ -3,6 +3,7 @@ import { PROGRAMMES } from "../../data";
 import { NATURES, PERIODES, POLRADAR, versMesure } from "../../data/polradar";
 import type { Action, UiState } from "../state";
 import { num } from "../format";
+import { ThTri, useTri } from "./Triable";
 
 export function PolradarPanel({ state, dispatch }: { state: UiState; dispatch: Dispatch<Action> }) {
   const programme = PROGRAMMES.find((p) => p.id === state.programmeId);
@@ -13,6 +14,7 @@ export function PolradarPanel({ state, dispatch }: { state: UiState; dispatch: D
   useEffect(() => setCandidat(candidatDuProgramme()), [state.programmeId]); // eslint-disable-line react-hooks/exhaustive-deps
   const [nature, setNature] = useState("");
   const [ajoutees, setAjoutees] = useState<string[]>([]);
+  const t = useTri<"label" | "nature" | "montant" | "periode" | "source">(); // le même tri pour chaque candidat
 
   const noms = useMemo(() => Object.fromEntries(POLRADAR.candidats.map((c) => [c.id, c])), []);
   const presents = useMemo(() => [...new Set(POLRADAR.budgets.map((b) => b.candidat))].sort((a, b) => a.localeCompare(b)), [noms]);
@@ -54,9 +56,9 @@ export function PolradarPanel({ state, dispatch }: { state: UiState; dispatch: D
         <section key={c} className="graphe large">
           <h3>{noms[c]?.nom ?? c} <small>{noms[c]?.organisation}</small></h3>
           <div className="table-wrap"><table className="polradar-table">
-            <thead><tr><th>Mesure</th><th>Nature</th><th>Montant</th><th>Période</th><th>Source</th><th /></tr></thead>
+            <thead><tr><ThTri t={t} col="label">Mesure</ThTri><ThTri t={t} col="nature">Nature</ThTri><ThTri t={t} col="montant">Montant</ThTri><ThTri t={t} col="periode">Période</ThTri><ThTri t={t} col="source">Source</ThTri><th /></tr></thead>
             <tbody>
-              {liste.filter((b) => b.candidat === c).map((b) => {
+              {t.appliquer(liste.filter((b) => b.candidat === c), (col, b) => (col === "label" ? b.label : col === "nature" ? NATURES[b.nature] ?? b.nature : col === "montant" ? b.euros : col === "periode" ? PERIODES[b.periode] ?? b.periode : b.source?.titre)).map((b) => {
                 const convertible = versMesure(b, "x") !== null;
                 const fait = ajoutees.includes(b.id) || dejaLa.has(`${noms[b.candidat]?.nom ?? b.candidat} — ${b.label}`);
                 return (

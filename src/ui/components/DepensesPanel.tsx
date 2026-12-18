@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { ThTri, useTri } from "./Triable";
 import { BASELINE, PROGRAMMES } from "../../data";
 import { GRANDES_FONCTIONS, TRANSVERSALES, libelleGrandeFonction, repartitionParFonction } from "../../engine";
 
@@ -95,6 +96,7 @@ export function DepensesPanel() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [annee, setAnnee] = useState("2025");
   const [choix, setChoix] = useState<{ s: string; f: string } | null>(null);
+  const tg = useTri(); // grille : "fonction", un sous-secteur ou "S13" (total)
 
   useEffect(() => {
     Promise.all([import("../../data/depenses/apu-cofog.json"), import("../../data/depenses/operateurs-2026.json"),
@@ -143,13 +145,13 @@ export function DepensesPanel() {
           <table className="grille-population grille-depenses">
             <thead>
               <tr>
-                <th scope="col">Fonction</th>
-                {SECTEURS.map((s) => <th key={s.id} scope="col" title={apu.secteurs[s.id]}>{s.court}</th>)}
-                <th scope="col">Total</th>
+                <ThTri t={tg} col="fonction">Fonction</ThTri>
+                {SECTEURS.map((s) => <ThTri key={s.id} t={tg} col={s.id} aide={apu.secteurs[s.id]}>{s.court}</ThTri>)}
+                <ThTri t={tg} col="S13">Total</ThTri>
               </tr>
             </thead>
             <tbody>
-              {FONCTIONS.map((f) => (
+              {tg.appliquer(FONCTIONS, (col, f) => (col === "fonction" ? libFonction(apu, f) : arbre[col]?.[f]?.consolide ?? 0)).map((f) => (
                 <tr key={f}>
                   <th scope="row">{libFonction(apu, f)}</th>
                   {SECTEURS.map((s) => {
@@ -201,7 +203,9 @@ export function DepensesPanel() {
 
 function Detail({ d, noeud, secteur, fonction, annee }: { d: Donnees; noeud: Noeud; secteur: string; fonction: string; annee: string }) {
   const { apu, ops } = d;
-  const sous = Object.entries(noeud.sous ?? {}).filter(([, n]) => n.non_consolide >= 0.005).sort((a, b) => b[1].non_consolide - a[1].non_consolide);
+  const ts = useTri<"lib" | "md">();
+  const sous = ts.appliquer(Object.entries(noeud.sous ?? {}).filter(([, n]) => n.non_consolide >= 0.005).sort((a, b) => b[1].non_consolide - a[1].non_consolide),
+    (col, [c, n]) => (col === "lib" ? libFonction(apu, c) : n.non_consolide));
   const natures = Object.entries(noeud.natures).filter(([, v]) => v >= 0.005).sort((a, b) => b[1] - a[1]);
   const maxNat = Math.max(...natures.map(([, v]) => v), 0.001);
   const nf = Number(fonction.slice(2));
@@ -216,7 +220,7 @@ function Detail({ d, noeud, secteur, fonction, annee }: { d: Donnees; noeud: Noe
         </p>
         {sous.length > 0 && (
           <div className="table-wrap"><table className="tableau-compact">
-            <thead><tr><th>Sous-fonction</th><th>Md€</th></tr></thead>
+            <thead><tr><ThTri t={ts} col="lib">Sous-fonction</ThTri><ThTri t={ts} col="md">Md€</ThTri></tr></thead>
             <tbody>
               {sous.map(([c, n]) => <tr key={c}><td>{libFonction(apu, c)}</td><td>{nf1(n.non_consolide)}</td></tr>)}
             </tbody>
@@ -242,7 +246,9 @@ function Detail({ d, noeud, secteur, fonction, annee }: { d: Donnees; noeud: Noe
 }
 
 function OrganismesNationaux({ ops, fonction }: { ops: Operateurs; fonction: number }) {
-  const liste = ops.operateurs.filter((o) => o.fonction === fonction && o.part_odac > 0).sort((a, b) => b.charges.total - a.charges.total);
+  const to = useTri<"nom" | "total" | "personnel" | "emplois">();
+  const liste = to.appliquer(ops.operateurs.filter((o) => o.fonction === fonction && o.part_odac > 0).sort((a, b) => b.charges.total - a.charges.total),
+    (col, o) => (col === "nom" ? o.nom : col === "total" ? o.charges.total : col === "personnel" ? o.charges.personnel : o.etpt_2026 ? o.etpt_2026.sous_plafond + o.etpt_2026.hors_plafond : null));
   const hors = ops.odac_hors_operateurs.filter((h) => h.fonction === fonction)
     .sort((a, b) => (b.inpi?.charges_exploitation_approx ?? 0) - (a.inpi?.charges_exploitation_approx ?? 0) || b.nombre - a.nombre);
   const pf = ops.recoupement.par_fonction.find((p) => p.fonction === fonction);
@@ -257,7 +263,7 @@ function OrganismesNationaux({ ops, fonction }: { ops: Operateurs; fonction: num
       )}
       {liste.length ? (
         <div className="table-wrap"><table className="tableau-compact">
-          <thead><tr><th>Opérateur</th><th>Charges (Md€)</th><th>dont personnel</th><th>Emplois</th></tr></thead>
+          <thead><tr><ThTri t={to} col="nom">Opérateur</ThTri><ThTri t={to} col="total">Charges (Md€)</ThTri><ThTri t={to} col="personnel">dont personnel</ThTri><ThTri t={to} col="emplois" aide="Emplois en équivalent temps plein travaillé, 2026">Emplois</ThTri></tr></thead>
           <tbody>
             {liste.map((o) => (
               <tr key={o.nom} title={`${o.mission}${o.part_odac < 1 ? ` ; ${Math.round(o.part_odac * 100)} % des membres classés ODAC` : ""}${o.fonction_source === "attribuée à la main" ? " ; fonction attribuée à la main" : ""}`}>
@@ -292,7 +298,8 @@ function OrganismesNationaux({ ops, fonction }: { ops: Operateurs; fonction: num
 
 function MissionsEtat({ etat, fonction }: { etat: Etat; fonction: number }) {
   const [ouverte, setOuverte] = useState<string | null>(null);
-  const liste = etat.missions.filter((m) => m.fonction === fonction);
+  const tm = useTri<"mission" | "cp">();
+  const liste = tm.appliquer(etat.missions.filter((m) => m.fonction === fonction), (col, m) => (col === "mission" ? m.mission : m.cp));
   return (
     <aside className="fiche-menage fiche-depenses">
       <h3>Missions du budget de l'État (exécution 2025)</h3>
@@ -303,7 +310,7 @@ function MissionsEtat({ etat, fonction }: { etat: Etat; fonction: number }) {
       </p>
       {liste.length ? (
         <div className="table-wrap"><table className="tableau-compact">
-          <thead><tr><th>Mission</th><th>Md€</th></tr></thead>
+          <thead><tr><ThTri t={tm} col="mission">Mission</ThTri><ThTri t={tm} col="cp">Md€</ThTri></tr></thead>
           <tbody>
             {liste.flatMap((m) => [
               <tr key={m.mission} className="cliquable" onClick={() => setOuverte(ouverte === m.mission ? null : m.mission)}>
@@ -333,7 +340,8 @@ const NIVEAUX_COLONNES: [string, string][] = [
 const SOCIAL_DEPARTEMENTS = ["Allocations RSA", "Allocations APA", "Allocations PCH", "Frais d'hébergement"];
 
 function NiveauxCollectivites({ coll, annee, fonction }: { coll: Collectivites; annee: string; fonction: number }) {
-  const niveaux = Object.entries(coll.niveaux).filter(([, n]) => n.annees[annee]);
+  const tn = useTri();
+  const niveaux = tn.appliquer(Object.entries(coll.niveaux).filter(([, n]) => n.annees[annee]), (col, [, n]) => (col === "niveau" ? n.libelle : n.annees[annee][col] ?? 0));
   const dep = coll.niveaux.departements?.annees[annee];
   return (
     <aside className="fiche-menage fiche-depenses">
@@ -345,7 +353,7 @@ function NiveauxCollectivites({ coll, annee, fonction }: { coll: Collectivites; 
       </p>
       {niveaux.length ? (
         <div className="table-wrap"><table className="tableau-compact">
-          <thead><tr><th>Niveau</th>{NIVEAUX_COLONNES.map(([, l]) => <th key={l}>{l}</th>)}</tr></thead>
+          <thead><tr><ThTri t={tn} col="niveau">Niveau</ThTri>{NIVEAUX_COLONNES.map(([c, l]) => <ThTri key={l} t={tn} col={c}>{l}</ThTri>)}</tr></thead>
           <tbody>
             {niveaux.map(([k, n]) => (
               <tr key={k}><td>{n.libelle}</td>{NIVEAUX_COLONNES.map(([c]) => <td key={c}>{nf1(n.annees[annee][c] ?? 0)}</td>)}</tr>
@@ -370,7 +378,9 @@ function NiveauxCollectivites({ coll, annee, fonction }: { coll: Collectivites; 
 
 function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
   const annees = Object.keys(secu.ondam).sort();
-  const branches = Object.entries(secu.branches_2025).filter(([b]) => !b.startsWith("Toutes"));
+  const tb = useTri<"branche" | "depenses" | "solde">();
+  const branches = tb.appliquer(Object.entries(secu.branches_2025).filter(([b]) => !b.startsWith("Toutes")), (col, [b, v]) => (col === "branche" ? b : v[col]));
+  const tso = useTri();
   const tot = secu.branches_2025["Toutes branches (hors transferts entre branches)"];
   return (
     <aside className="fiche-menage fiche-depenses">
@@ -383,9 +393,9 @@ function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
             protection sociale, et le fonds d'intervention régional versé par les agences régionales de santé.
           </p>
           <div className="table-wrap"><table className="tableau-compact">
-            <thead><tr><th>Sous-objectif</th>{annees.map((a) => <th key={a}>{a}</th>)}</tr></thead>
+            <thead><tr><ThTri t={tso} col="so">Sous-objectif</ThTri>{annees.map((a) => <ThTri key={a} t={tso} col={a}>{a}</ThTri>)}</tr></thead>
             <tbody>
-              {Object.keys(secu.ondam[annees[0]].sous_objectifs).map((so) => (
+              {tso.appliquer(Object.keys(secu.ondam[annees[0]].sous_objectifs), (col, so) => (col === "so" ? so : secu.ondam[col]?.sous_objectifs[so] ?? null)).map((so) => (
                 <tr key={so}><td>{so}</td>{annees.map((a) => <td key={a}>{nf1(secu.ondam[a].sous_objectifs[so] ?? 0)}</td>)}</tr>
               ))}
               <tr className="total"><td>Total</td>{annees.map((a) => <td key={a}>{nf1(secu.ondam[a].total)}</td>)}</tr>
@@ -400,7 +410,7 @@ function SecuriteSociale({ secu, fonction }: { secu: Secu; fonction: number }) {
             retraites complémentaires et les hôpitaux publics.
           </p>
           <div className="table-wrap"><table className="tableau-compact">
-            <thead><tr><th>Branche</th><th>Dépenses 2025</th><th>Solde 2025</th></tr></thead>
+            <thead><tr><ThTri t={tb} col="branche">Branche</ThTri><ThTri t={tb} col="depenses">Dépenses 2025</ThTri><ThTri t={tb} col="solde">Solde 2025</ThTri></tr></thead>
             <tbody>
               {branches.map(([b, v]) => <tr key={b}><td>{b}</td><td>{nf1(v.depenses)}</td><td>{nf1(v.solde)}</td></tr>)}
               {tot && <tr className="total"><td>Toutes branches (hors transferts entre elles)</td><td>{nf1(tot.depenses)}</td><td>{nf1(tot.solde)}</td></tr>}
@@ -466,6 +476,8 @@ function RecoupementAutres({ d }: { d: Donnees }) {
 function Recoupement({ ops }: { ops: Operateurs }) {
   const r = ops.recoupement;
   const horsOdac = ops.operateurs.filter((o) => o.part_odac === 0).sort((a, b) => b.charges.total - a.charges.total).slice(0, 6);
+  const tr = useTri<"lib" | "insee" | "ops" | "ecart">();
+  const parFonction = tr.appliquer(r.par_fonction, (col, p) => (col === "lib" ? p.libelle : col === "insee" ? p.insee_hors_investissement : col === "ops" ? p.operateurs_hors_amortissements : p.ecart));
   return (
     <section>
       <h2>Contrôle : opérateurs de l'État et comptes de l'Insee</h2>
@@ -476,9 +488,9 @@ function Recoupement({ ops }: { ops: Operateurs }) {
         compte aussi des organismes qui ne sont pas opérateurs.
       </p>
       <div className="table-wrap"><table className="tableau-compact">
-        <thead><tr><th>Fonction</th><th>Insee 2025, hors investissement</th><th>Opérateurs 2026, hors amortissements</th><th>Écart</th></tr></thead>
+        <thead><tr><ThTri t={tr} col="lib">Fonction</ThTri><ThTri t={tr} col="insee">Insee 2025, hors investissement</ThTri><ThTri t={tr} col="ops">Opérateurs 2026, hors amortissements</ThTri><ThTri t={tr} col="ecart">Écart</ThTri></tr></thead>
         <tbody>
-          {r.par_fonction.map((p) => (
+          {parFonction.map((p) => (
             <tr key={p.fonction}><td>{p.libelle}</td><td>{nf1(p.insee_hors_investissement)}</td><td>{nf1(p.operateurs_hors_amortissements)}</td><td>{nf1(p.ecart)}</td></tr>
           ))}
         </tbody>
@@ -499,6 +511,7 @@ const signe = (x: number) => (x > 0 ? "+" : x < 0 ? "−" : "") + nf1(Math.abs(x
 /** Dépenses annoncées par chaque programme 2027, rangées par fonction de l'Insee (chiffres publiés, Md€/an). */
 function ProgrammesParFonction() {
   const [sel, setSel] = useState<{ p: string; f: string } | null>(null);
+  const tp = useTri(); // "lib", "assiette" ou l'identifiant d'un programme
   const A = BASELINE.assiettesInsee;
   const progs = PROGRAMMES.filter((p) => p.election === 2027 && p.id !== "reference")
     .map((p) => ({ p, r: repartitionParFonction(p.mesures) }))
@@ -524,10 +537,10 @@ function ProgrammesParFonction() {
       <div className="grille-population-cadre">
         <table className="tableau-compact tableau-programmes">
           <thead>
-            <tr><th>Fonction</th><th>Dépense {A.annee}</th>{progs.map(({ p }) => <th key={p.id} title={`${p.candidat} : ${p.label}`}>{p.candidat ? p.candidat.split(" (")[0] : p.label}</th>)}</tr>
+            <tr><ThTri t={tp} col="lib">Fonction</ThTri><ThTri t={tp} col="assiette">Dépense {A.annee}</ThTri>{progs.map(({ p }) => <ThTri key={p.id} t={tp} col={p.id} aide={`${p.candidat} : ${p.label}`}>{p.candidat ? p.candidat.split(" (")[0] : p.label}</ThTri>)}</tr>
           </thead>
           <tbody>
-            {[...lignes, ["nonVentile", "Non ventilé"] as [string, string]].map(([f, lib]) => (
+            {[...tp.appliquer(lignes, (col, [f, lib]) => (col === "lib" ? lib : col === "assiette" ? A.assiettes[f] ?? 0 : valeur(progs.find((x) => x.p.id === col)!.r, f))), ["nonVentile", "Non ventilé"] as [string, string]].map(([f, lib]) => (
               <tr key={f}>
                 <td>{lib}</td>
                 <td className="muted">{f === "nonVentile" ? "" : nf1(A.assiettes[f] ?? 0)}</td>
@@ -579,6 +592,7 @@ function ProgrammesParFonction() {
 /** La France face à la zone euro et à quelques voisins, fonction par fonction (Eurostat, % du PIB). */
 function ComparaisonEurope({ eu }: { eu: Europe }) {
   const [ouverte, setOuverte] = useState<string | null>(null);
+  const te = useTri(); // "lib", un pays, "ecart"
   const an = String(eu.annee_reference);
   const v = eu.valeurs[an];
   const geos = Object.keys(eu.pays).filter((g) => v[g]);
@@ -609,10 +623,10 @@ function ComparaisonEurope({ eu }: { eu: Europe }) {
       <div className="grille-population-cadre">
         <table className="tableau-compact tableau-europe">
           <thead>
-            <tr><th>Fonction</th>{geos.map((g) => <th key={g} title={eu.pays[g]}>{g === "EU27_2020" ? "UE" : g === "EA20" ? "Zone euro" : eu.pays[g]}</th>)}<th>Écart France − zone euro (pt)</th><th>en Md€</th></tr>
+            <tr><ThTri t={te} col="lib">Fonction</ThTri>{geos.map((g) => <ThTri key={g} t={te} col={g} aide={eu.pays[g]}>{g === "EU27_2020" ? "UE" : g === "EA20" ? "Zone euro" : eu.pays[g]}</ThTri>)}<ThTri t={te} col="ecart">Écart France − zone euro (pt)</ThTri><ThTri t={te} col="ecart-md">en Md€</ThTri></tr>
           </thead>
           <tbody>
-            {grandes.flatMap((c) => [ligne(c), ...(ouverte === c ? Object.keys(v.FR ?? {}).filter((k) => k.length === 6 && k.startsWith(c)).map((k) => ligne(k, true)) : [])])}
+            {te.appliquer(grandes, (col, c) => (col === "lib" ? lib(c) : col === "ecart" || col === "ecart-md" ? ecart(c) : v[col]?.[c])).flatMap((c) => [ligne(c), ...(ouverte === c ? Object.keys(v.FR ?? {}).filter((k) => k.length === 6 && k.startsWith(c)).map((k) => ligne(k, true)) : [])])}
             {ligne("TOTAL")}
           </tbody>
         </table>

@@ -1,5 +1,6 @@
 import { PRECALC } from "../../data";
 import type { DetailPlafondAides } from "../../data/precalc";
+import { ThTri, useTri } from "./Triable";
 
 const nombre = (x: number) => (Math.abs(x) >= 1000 ? Math.round(x).toLocaleString("fr-FR") : x.toLocaleString("fr-FR", { maximumFractionDigits: 2 }));
 
@@ -52,19 +53,26 @@ export function PrecalcMethode() {
           </table></div>
         </>
       )}
-      {pa && (
-        <div className="table-wrap"><table className="tableau-compact">
-          <thead><tr><th>Marge de calage</th><th>Avant calage</th><th>Après</th><th>Cible</th></tr></thead>
-          <tbody>
-            {pa.calage.map((m) => (
-              <tr key={m.marge}><td>{m.marge}{m.horsCalage ? " (contrôle, hors calage)" : ""}</td><td>{nombre(m.avantCalage)}</td><td>{nombre(m.apresCalage)}</td><td>{nombre(m.cible)}</td></tr>
-            ))}
-          </tbody>
-        </table></div>
-      )}
+      {pa && <TableMarges calage={pa.calage} />}
       <ul>
         {idx.sources.map((s) => <li key={s.titre}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.titre}</a> : s.titre}</li>)}
       </ul>
     </>
+  );
+}
+
+/** Marges de calage : avant, après, cible (triable). */
+function TableMarges({ calage }: { calage: DetailPlafondAides["calage"] }) {
+  const t = useTri<"marge" | "avant" | "apres" | "cible">();
+  const lignes = t.appliquer(calage, (col, m) => (col === "marge" ? m.marge : col === "avant" ? m.avantCalage : col === "apres" ? m.apresCalage : m.cible));
+  return (
+    <div className="table-wrap"><table className="tableau-compact">
+      <thead><tr><ThTri t={t} col="marge">Marge de calage</ThTri><ThTri t={t} col="avant">Avant calage</ThTri><ThTri t={t} col="apres">Après</ThTri><ThTri t={t} col="cible">Cible</ThTri></tr></thead>
+      <tbody>
+        {lignes.map((m) => (
+          <tr key={m.marge}><td>{m.marge}{m.horsCalage ? " (contrôle, hors calage)" : ""}</td><td>{nombre(m.avantCalage)}</td><td>{nombre(m.apresCalage)}</td><td>{nombre(m.cible)}</td></tr>
+        ))}
+      </tbody>
+    </table></div>
   );
 }
