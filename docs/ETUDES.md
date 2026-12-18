@@ -65,6 +65,40 @@ Ce sont les plus grosses incertitudes sur les niveaux. Elles s'annulent en grand
 - **Lieu de vie** : seul le département sert, et seulement pour la zone APL (zone tirée au sort hors petite couronne). Le loyer ne dépend pas du lieu. Un loyer par département et par parc ne toucherait que la mesure RN « aides ≤ 90 % du loyer » (au plus environ 1 Md€) : remis à plus tard. *Fait depuis, le 15/12/2026 : loyer tiré du logement recensé et du département (METHODE.md, section 7.2).*
 - **Ordre proposé** : sur-échantillonnage, puis lot de biais (ASF et pension alimentaire, AAH, chômage BIT et indemnisé, mois travaillés), puis patrimoine avec calage IRCOM et queue haute, puis fonctionnaires titulaires.
 
+### 1.3 ter Vérifications face aux chiffres publiés (18/12/2026)
+
+Trois scripts partagent le même classement (`scripts/verification_commun.py`) :
+- `verifier_population.py` : précalcul exporté, 121 comparaisons ;
+- `verifier_depenses.py` : comptes publics et dépenses, 52 comparaisons ;
+- `verifier_entreprises.py` : partie 2.
+
+**Méthode**
+- **Classes** : concordant (≤ 1 %), similaire (≤ 10 %), possible (≤ 25 %), improbable (≤ 60 %), erreur (au-delà).
+- **Rien n'est masqué.** Chaque ligne indique son origine (calé, imputé, recopié, ajusté : la concordance ne prouve alors rien) et l'écart attendu avec son sens.
+- **Pas de nouveau téléchargement** : les scripts relisent les fichiers exportés et les JSON du dépôt.
+
+**Population** (contrôles indépendants : 4 concordants, 33 similaires, 21 possibles, 11 improbables, 2 erreurs). Premiers constats :
+- **Allocations chômage** :
+  - 16,5 Md€ versés à 0,96 M de personnes, contre 45,3 Md€ de dépense du moteur et 2,33 M de chômeurs BIT ;
+  - l'écart va dans le sens attendu (ASS, formation, gestion), mais il est bien trop grand pour s'expliquer ainsi.
+- **Foyers fiscaux** :
+  - 34,9 M contre 41,6 M (IRCOM), soit −16 % ;
+  - foyers déclarant des salaires : −28 % ;
+  - salaires déclarés : −14 %, alors qu'on attendait un modèle légèrement au-dessus (revenus 2025).
+- **Déciles de niveau de vie** : −11 % de D1 à D4, −3 à −8 % au-dessus.
+- **Taux d'effort du parc privé** : premier quartile à 56,6 % contre 40,1 %.
+- **Échantillon avant calage** :
+  - chômeurs +55 %, prime d'activité −39 %, ASF +60 % ;
+  - le calage corrige ces écarts, mais ils mesurent le réalisme du tirage.
+
+**Dépenses** (contrôles indépendants : 16 concordants, 20 similaires, 9 possibles, 1 improbable, 1 erreur, aucun à examiner en priorité). Constats :
+- **Cohérence** : le moteur, l'Insee et Eurostat concordent sur les totaux (dépenses, solde à −0,6 % de l'Insee, intérêts, COFOG 2024 par fonction).
+- **Écarts restants, tous dans le sens attendu par différence de champ** :
+  - aide internationale : 12,9 Md€ (APD) contre 5,3 (COFOG 01.2) ;
+  - opérateurs : −28 % face aux ODAC ;
+  - régimes de base de la Sécurité sociale : −17 % face à l'Insee ;
+  - OFGL : +13 % face à l'Insee non consolidé.
+
 ### 1.4 Trois mesures de l'impôt sur le revenu
 - Référence budgétaire : 95,0 Md€ (DGFiP 2025 : 94,9).
 - Micro-simulation du moteur (11 520 cellules IRCOM) : 90,8 Md€ (publié 91,25) ; foyers à 41 % : −48 % ; impôt des RFR 30 000 à 50 000 € : −26 %, 200 000 à 300 000 € : +29 %.

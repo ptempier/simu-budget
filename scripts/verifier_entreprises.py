@@ -1,20 +1,7 @@
 """Vérification de la base d'entreprises (base_2023.parquet) face aux données macro publiées.
 
-Rien n'est masqué ni corrigé : chaque comparaison est imprimée et classée, y compris celles qui échouent pour une raison
-connue (différence de champ). Le classement porte sur l'écart relatif entre la base et la référence :
-  - concordant : |écart| ≤ 1 %
-  - similaire  : 1 % < |écart| ≤ 10 %
-  - possible   : 10 % < |écart| ≤ 25 %
-  - improbable : 25 % < |écart| ≤ 60 %
-  - erreur     : |écart| > 60 %, ou signes opposés
-Trois indications accompagnent chaque ligne, sans changer son classement :
-  - « calé » : la base a été ajustée sur ce chiffre (base_entreprises.py), la concordance ne prouve rien ;
-  - « écart attendu » : écart connu dû au champ ou au niveau (groupe ou société), dont on connaît le sens ; la ligne
-    dit si l'écart observé va dans ce sens ;
-  - « réserve » : différence de définition connue, sans sens prévisible (le texte est dans le JSON).
-La liste « à examiner en priorité » reprend, sans rien retirer du reste, les écarts classés erreur ou improbable,
-non calés, pesant au moins 1 % de leur référence et non expliqués par un écart attendu dans le bon sens. Une
-synthèse donne la fiabilité de chaque case secteur × catégorie.
+Classement des écarts, origines (« calé ») et écarts attendus : voir verification_commun.py. Une synthèse donne
+en plus la fiabilité de chaque case secteur × catégorie.
 La part de la case dans le total de la référence situe le poids de chaque écart.
 
 Références (donnees-brutes/entreprises, téléchargées par telecharger.py entreprises, manifeste sources/manifeste.json) :
@@ -32,47 +19,18 @@ Sorties : donnees-brutes/entreprises/verification_2023.json (local, non versionn
 Usage : docker compose --profile tools run --rm verifier-entreprises
 """
 from __future__ import annotations
-import json, os, sys
+import os, sys
 import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from base_entreprises import lire_dgfip  # noqa: E402
+from verification_commun import ORDRE, comparer, ecrire, imprimer_comparaisons, lignes  # noqa: E402
 
 D = "/d"
 AN = 2023
 SORTIE = f"{D}/verification_{AN}.json"
 C3S_CCSS = 5.228   # Md€, C3S perçue en 2024 (assiette 2023), CCSS
-
-SEUILS = [(0.01, "concordant"), (0.10, "similaire"), (0.25, "possible"), (0.60, "improbable")]
-ORDRE = ["erreur", "improbable", "possible", "similaire", "concordant"]
-
-lignes: list[dict] = []
-
-
-def classer(base: float, ref: float) -> tuple[float | None, str]:
-    if ref is None or not np.isfinite(ref) or ref == 0 or base is None or not np.isfinite(base):
-        return None, "non comparable"
-    e = base / ref - 1
-    if base * ref < 0:
-        return e, "erreur"
-    for s, nom in SEUILS:
-        if abs(e) <= s:
-            return e, nom
-    return e, "erreur"
-
-
-def comparer(famille: str, indicateur: str, case: str, base: float, ref: float, unite: str, *, part: float | None = None,
-             cale: bool = False, attendu: str | None = None, sens: int = 0):
-    """sens : +1 si la base doit dépasser la référence (champ plus large), −1 si elle doit être en dessous, 0 sinon."""
-    e, statut = classer(base, ref)
-    l = {"famille": famille, "indicateur": indicateur, "case": case, "base": base, "reference": ref, "unite": unite,
-         "ecart": e, "statut": statut, "part_reference": part, "cale": cale,
-         "attendu": attendu if sens else None, "reserve": None if sens else attendu, "sens_attendu": None}
-    if attendu and sens and e is not None and abs(e) > 0.01:
-        l["sens_attendu"] = bool(np.sign(e) == sens)
-    lignes.append(l)
-
 
 # ---------------------------------------------------------------------------------------------------------- données
 def charger_base() -> pd.DataFrame:
@@ -250,36 +208,6 @@ def anomalies(b: pd.DataFrame) -> list[dict]:
 
 
 # -------------------------------------------------------------------------------------------------------- impression
-def ligne(l) -> str:
-    part = "" if l["part_reference"] is None else f" [{100 * l['part_reference']:4.1f} % de la réf.]"
-    b = "—" if l["base"] is None or not np.isfinite(l["base"]) else f"{l['base']:,.1f}"
-    r = "—" if l["reference"] is None or not np.isfinite(l["reference"]) else f"{l['reference']:,.1f}"
-    return (f"  {l['statut']:<14} {l['indicateur'][:32]:<32} {l['famille'][:6]:<6} {l['case']:<24} {b:>12} / {r:>12} "
-            f"{l['unite']:<11} {pct(l['ecart'])}{part}{marques(l)}")
-
-
-def pct(x):
-    return "    —" if x is None or not np.isfinite(x) else f"{100 * x:+5.0f} %"
-
-
-def marques(l) -> str:
-    m = []
-    if l["cale"]:
-        m.append("calé")
-    if l["attendu"]:
-        s = l["sens_attendu"]
-        m.append("écart attendu" + ("" if s is None else (", dans le sens attendu" if s else ", CONTRAIRE au sens attendu")))
-    if l["reserve"]:
-        m.append("réserve")
-    return f"  ({'; '.join(m)})" if m else ""
-
-
-def a_examiner(l) -> bool:
-    """Écart notable, indépendant du calage, pesant au moins 1 % de sa référence, et non expliqué par le champ."""
-    return (l["statut"] in ("erreur", "improbable") and not l["cale"] and (l["part_reference"] or 0) >= 0.01
-            and l["sens_attendu"] is not True)
-
-
 def synthese_cases(excuser: bool = False):
     """Fiabilité de chaque case secteur × catégorie : le pire statut du CA, de l'EBE et du résultat courant (Ésane).
     Le nombre (groupes contre sociétés) et le résultat net (dividendes) n'y entrent pas : ils sont listés plus haut.
@@ -309,39 +237,12 @@ def synthese_cases(excuser: bool = False):
     return {f"{k[0]} {k[1]}": v for k, v in out.items()}
 
 
-def imprimer(anom: list[dict]):
-    df = pd.DataFrame(lignes)
-    print(f"\n{len(df)} comparaisons ; par statut :", df.statut.value_counts().reindex(ORDRE + ["non comparable"]).fillna(0).astype(int).to_dict())
-    nc = df[~df.cale]
-    print("hors chiffres calés :", nc.statut.value_counts().reindex(ORDRE + ["non comparable"]).fillna(0).astype(int).to_dict())
-    prio = sorted((l for l in lignes if a_examiner(l)), key=lambda l: -abs(l["part_reference"] or 0))
-    print(f"\n=== À examiner en priorité ({len(prio)} lignes : écart notable, non calé, ≥ 1 % de la référence, non expliqué par le champ)")
-    for l in prio:
-        print(ligne(l))
-    for fam, g in df.groupby("famille", sort=False):
-        print(f"\n=== {fam}")
-        for l in (x for x in lignes if x["famille"] == fam):
-            print(ligne(l))
+def imprimer_anomalies(anom: list[dict]):
     print("\n=== Contrôles unitaires (rien n'est retiré de la base)")
     for a in anom:
         c = a["contribution_md"]
         print(f"  {a['statut']:<13} {a['regle']} : {a['bilans']} bilans, {a['societes_ponderees']:,.0f} sociétés pondérées ; "
               f"contribution CA {c['chiffre_d_affaires']:,.1f} Md€, EBE {c['ebe']:,.1f} Md€, résultat net {c['resultat_net']:,.1f} Md€")
-
-
-def propre(x):
-    """JSON strict : NaN et infinis → null, types numpy → types Python."""
-    if isinstance(x, dict):
-        return {k: propre(v) for k, v in x.items()}
-    if isinstance(x, (list, tuple)):
-        return [propre(v) for v in x]
-    if isinstance(x, (np.bool_, bool)):
-        return bool(x)
-    if isinstance(x, (np.integer,)):
-        return int(x)
-    if isinstance(x, (float, np.floating)):
-        return float(x) if np.isfinite(x) else None
-    return x
 
 
 def main():
@@ -351,12 +252,11 @@ def main():
     dgfip(b)
     urssaf(b)
     anom = anomalies(b)
-    imprimer(anom)
+    imprimer_comparaisons()
+    imprimer_anomalies(anom)
     cases = {"brute": synthese_cases(), "ecarts_attendus_excuses": synthese_cases(excuser=True)}
-    with open(SORTIE, "w") as f:
-        json.dump(propre({"annee": AN, "seuils": {n: s for s, n in SEUILS}, "comparaisons": lignes, "anomalies": anom, "fiabilite_cases": cases}),
-                  f, ensure_ascii=False, indent=1)
-    print(f"\nDétail (local, non versionné) : {SORTIE}")
+    ecrire(SORTIE, annee=AN, anomalies=anom, fiabilite_cases=cases)
+    print("(local, non versionné : contient des SIREN)")
 
 
 if __name__ == "__main__":

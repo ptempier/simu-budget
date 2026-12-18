@@ -390,5 +390,33 @@ services:
       - ./donnees-brutes/entreprises:/d
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/verifier_entreprises.py"]
 
+  # Vérification de la population exportée par le précalcul face aux chiffres publiés (population.json, local)
+  verifier-population:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 512m      # pic ≈ 0,12 Go mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./public/precalc:/p:ro
+      - ./precalc/donnees:/donnees:ro
+      - ./src/data:/data:ro
+      - ./donnees-brutes/verifications:/sortie
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/verifier_population.py"]
+
+  # Vérification des comptes publics du moteur et des données de dépenses face aux sources (depenses.json, local)
+  verifier-depenses:
+    build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
+    image: simu-budget-donnees:latest
+    profiles: [tools]
+    mem_limit: 256m      # pic ≈ 21 Mo mesuré
+    user: "${UID:-1000}:${GID:-1000}"
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./src/data:/data:ro
+      - ./donnees-brutes/verifications:/sortie
+    entrypoint: ["python", "-I", "-W", "ignore", "/scripts/verifier_depenses.py"]
+
 volumes:
   precalc-cache:

@@ -501,3 +501,10 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 
 - Nouveau `scripts/verifier_entreprises.py` (service `verifier-entreprises`, pic 0,41 Go) : 277 comparaisons avec Ésane, la DGFiP, l'Urssaf et la CCSS, classées concordant (≤ 1 %) / similaire (≤ 10 %) / possible (≤ 25 %) / improbable (≤ 60 %) / erreur, sans rien masquer. Les chiffres calés et les écarts attendus par différence de champ sont signalés, avec le sens observé. S'y ajoutent des contrôles unitaires de bilans (liste locale) et une grille de fiabilité par secteur × catégorie.
 - Constat : CA, résultat courant, IS et C3S retombent sur le macro au total. L'EBE et le résultat net sont faussés par quatre bilans aberrants, et l'EBE est mal réparti entre secteurs. Base non modifiée pour l'instant.
+
+## 18/12/2026 — Vérifications de la population et des dépenses face aux chiffres publiés
+
+- Classement commun dans `scripts/verification_commun.py` (concordant ≤ 1 %, similaire ≤ 10 %, possible ≤ 25 %, improbable ≤ 60 %, erreur ; origine calé / imputé / recopié / ajusté ; écarts attendus et leur sens). `verifier_entreprises.py` l'utilise désormais, avec des résultats inchangés.
+- `verifier_population.py` (service `verifier-population`, pic 0,12 Go) : 121 comparaisons du précalcul exporté avec les marges de calage (avant et après), l'ERFS, les comptes nationaux, l'IRCOM, la DREES, l'Insee (loyers, Filosofi, base tous salariés, non-salariés).
+- `verifier_depenses.py` (service `verifier-depenses`, pic 21 Mo) : 52 comparaisons de la référence 2025 et des données de dépenses avec Eurostat, l'Insee, le Sénat, le PLFSS, l'OFGL et le PLF.
+- Ces deux vérifications s'ajoutent, à titre informatif, à `verifier_reproductibilite.sh`. Les sorties JSON restent locales (`donnees-brutes/verifications`). Constats dans ETUDES.md, 1.3 ter.

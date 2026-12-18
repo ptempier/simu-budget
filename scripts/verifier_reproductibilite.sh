@@ -52,6 +52,11 @@ $DC --profile tools run --rm patrimoine-erfs
 $DC --profile tools run --rm cibles-drees
 $DC --profile tools run --rm precalc
 
+etape "Vérifications face aux chiffres publiés (informatives : écarts classés, rien ne bloque)"
+mkdir -p donnees-brutes/verifications
+$DC --profile tools run --rm verifier-population | sed -n '1,4p'
+$DC --profile tools run --rm verifier-depenses | sed -n '1,3p'
+
 etape "Comparaison avec les fichiers versionnés"
 CHEMINS="src/data public/precalc precalc/donnees tests/fixtures sources"
 if [ -z "$(git status --porcelain -- $CHEMINS)" ]; then
