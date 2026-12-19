@@ -18,6 +18,7 @@
 body { margin: 0; }
 a { color: #1b64be; }
 .app { max-width: 1600px; margin: 0 auto; padding: 0 16px 48px; }
+.pied { margin-top: 32px; padding-top: 12px; border-top: 1px solid var(--bord); text-align: right; font-size: 0.85rem; }
 .top { position: sticky; top: 0; z-index: 10; background: var(--fond); padding-top: 12px; border-bottom: 1px solid var(--bord); }
 h1 { margin: 0 0 8px; font-size: 1.4rem; }
 h1 small { font-weight: 400; color: var(--texte-2); font-size: 0.9rem; }

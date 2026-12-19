@@ -219,6 +219,9 @@ export function App() {
       {onglet === "hypotheses" && <HypothesesPanel state={state} dispatch={dispatch} />}
       {onglet === "methode" && <MethodePanel />}
       {onglet === "verifications" && <VerificationsPanel />}
+      <footer className="pied">
+        <a href="https://github.com/ptempier/simu-budget" target="_blank" rel="noreferrer">Code source et données sur GitHub</a>
+      </footer>
     </div>
     </FournisseurRenvoi>
   );
