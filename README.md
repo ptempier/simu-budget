@@ -48,3 +48,24 @@ Les données publiques du modèle (Insee, Eurostat, DGFiP, DREES, COR, Unédic, 
 | [docs/HISTORIQUE.md](docs/HISTORIQUE.md) | journal de ce qui a été fait, avec les chiffres avant → après |
 | [docs/ETUDES.md](docs/ETUDES.md) | études et diagnostics mesurés : sources d'imprécision, base d'entreprises, dépenses publiques |
 | [docs/analyses/](docs/analyses/) | analyses datées (moteur et interface du 17/12/2026), avec en tête ce qui en a été fait |
+
+## Licence
+
+Le projet est libre. Chaque licence impose de **citer le projet** et de **publier sous la même licence** toute version modifiée.
+
+| Partie | Licence | Fichier |
+|---|---|---|
+| Code (site, moteur, scripts, précalcul) | GNU AGPL v3 ou ultérieure | [LICENSE](LICENSE) |
+| Données produites par le projet (`src/data/`, `precalc/donnees/`, `public/`) | ODbL 1.0 | [LICENCES/ODbL-1.0.txt](LICENCES/ODbL-1.0.txt) |
+| Textes (documentation, notes de méthode, analyses) | CC BY-SA 4.0 | [LICENCES/CC-BY-SA-4.0.txt](LICENCES/CC-BY-SA-4.0.txt) |
+
+Avec l'AGPL, quiconque met en ligne une version modifiée du site doit en publier le code source. En application de l'article 7 b de l'AGPL, toute version modifiée qui affiche une interface doit garder une mention visible de l'origine du projet : « Simu-Budget », avec un lien vers https://github.com/ptempier/simu-budget.
+
+Les données de tiers gardent les conditions de leur producteur, et leur source est citée à chaque usage :
+- **Licence Ouverte 2.0** : Insee, DREES, CNAF, OFGL, DGFiP, data.economie.gouv.fr ;
+- **réutilisation libre en citant la source** : Eurostat ;
+- **CC0** : GLEIF ;
+- **ODbL 1.0**, d'où la même licence pour nos données : Polradar et Urssaf ;
+- **AGPL v3** : OpenFisca-France et OpenFisca-Core, utilisés par le précalcul.
+
+Les comptes annuels du RNE de l'INPI ne sont pas versionnés : le site n'en publie que des agrégats.

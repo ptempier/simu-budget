@@ -221,6 +221,7 @@ export function App() {
       {onglet === "verifications" && <VerificationsPanel />}
       <footer className="pied">
         <a href="https://github.com/ptempier/simu-budget" target="_blank" rel="noreferrer">Code source et données sur GitHub</a>
+        {" · "}code sous licence AGPL v3, données sous ODbL 1.0, textes sous CC BY-SA 4.0
       </footer>
     </div>
     </FournisseurRenvoi>
