@@ -111,7 +111,7 @@ HYP = {
     "patrimoine_debut_pareto": 0.95, "facteur_patrimoine_proprietaire": 2.0,
     # AAH : personnes de 20 à 64 ans déclarées en situation de handicap (taux d'incapacité de 80 %), tirées selon leur
     # situation au recensement (hypothèses, à vérifier) ; OpenFisca calcule l'allocation (ressources, déconjugalisation) et
-    # le calage aligne effectifs et dépenses sur la DREES (MS2025, vue d'ensemble : 1 352,8 milliers fin 2023, 12 717 M€).
+    # le calage aligne effectifs et dépenses sur la DREES (donnees/cibles_drees.json, fin 2025).
     "aah_part_autres_inactifs": 0.42, "aah_part_au_foyer": 0.08, "aah_part_chomeurs": 0.03, "aah_part_actifs": 0.025,
     "pension_alimentaire_part": 0.72, "pension_alimentaire_enfant": 190.0,   # parents isolés : part qui la perçoit, €/enfant/mois
 }

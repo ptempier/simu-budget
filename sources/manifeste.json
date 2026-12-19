@@ -23,6 +23,12 @@
   "octets": 444375,
   "sha256": "2874c209e6606ec6ec1aca160f1dd676553de4b3e136512305eeb1ef852bdb3c"
  },
+ "cnaf/s_ben_nat-2025.json": {
+  "url": "https://data.caf.fr/api/explore/v2.1/catalog/datasets/s_ben_nat/exports/json?select=dtreffre%2Cindfoy_ndural%2Cindmtt_ndural%2Cindfoy_af%2Cindmtt_af%2Cindfoy_cf%2Cindmtt_cf%2Cindfoy_asf%2Cindmtt_asf%2Cindfoy_ab%2Cindmtt_ab%2Cindfoy_ars%2Cindmtt_ars%2Cindmtt_ndurej%2Cindmtt_ndurpaje&where=dtreffre%3E%3D%222025-01-01%22+and+dtreffre%3C%222026-01-01%22",
+  "date": "2026-12-19",
+  "octets": 4492,
+  "sha256": "43700e62dce71d5e595e0c49fbb75ffaaf990c0a79c3a09dc1e62e50928cf43a"
+ },
  "data.economie.gouv.fr/liste-op-odac-27": {
   "url": "https://data.economie.gouv.fr/api/explore/v2.1/catalog/datasets/liste-op-odac-27/exports/json",
   "date": "2026-12-15",
@@ -94,6 +100,12 @@
   "date": "2026-12-15",
   "octets": 37597,
   "sha256": "b10784dc78974db3ad630de50d7f3504e62eddba226a784368fd3a31f6f76547"
+ },
+ "drees/minima-sociaux-donnees-depenses.xlsx": {
+  "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/minima_sociaux_donnees_de_depenses_par_dispositifxlsx",
+  "date": "2026-12-19",
+  "octets": 28134,
+  "sha256": "8cb3654b64d8c3a743aaf957ff9f810d5010ac6c3557f5df2fa3c5e04e20f083"
  },
  "drees/minima-sociaux-donnees-nationales.xlsx": {
   "url": "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/minima_sociaux_donnees_nationales_par_dispositifxlsx",

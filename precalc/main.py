@@ -29,10 +29,10 @@ SOURCES = {
                         "url": P.DREES["retraites"]["effectifDroitDirect"]["url"]},
     "insee_smic": {"titre": P.CALAGE["smic"]["source"], "url": P.CALAGE["smic"]["url"]},
     "drees_ms": {"titre": P.DREES["minimaSociaux"]["source"], "url": P.DREES["minimaSociaux"]["url"]},
-    "drees_effectifs": {"titre": P.DREES["minimaSociaux"]["sourceEffectifs"]["source"], "url": P.DREES["minimaSociaux"]["sourceEffectifs"]["url"]},
 }
-# Chiffres DREES (donnees/cibles_drees.json) : taux de recours ; effectifs fin 2023 (milliers) et dépenses 2023 (M€) des
-# minima sociaux et aides au logement (vue d'ensemble) et des prestations familiales (fiche 33).
+# Cibles (donnees/cibles_drees.json, scripts/cibles_drees.py) : taux de recours (DREES) ; effectifs fin 2025 (milliers) et
+# dépenses 2025 (M€) du RSA, de l'AAH et de la prime d'activité (DREES, tous régimes), des aides au logement et des
+# prestations familiales (CNAF, champ CAF).
 RECOURS = {v: (d["recours"], {"titre": d["source"], "url": d["url"]}) for v, d in P.DREES["nonRecours"]["valeurs"].items()}
 CIBLES_PRESTATIONS = {v: (d["effectif"], d["depense"]) for bloc in ("minimaSociaux", "prestationsFamiliales")
                       for v, d in P.DREES[bloc]["valeurs"].items() if "effectif" in d}
@@ -125,7 +125,7 @@ def main():
     for v in ["af", "cf", "asf", "paje_base", "ars"]:
         print(f"    {v:10s} {float((poids * res[v]).sum()) / 1e9:6.2f} Md€, {float(poids[res[v] > 0].sum()) / 1e6:5.2f} M familles")
     pf = sum(float((poids * res[v]).sum()) for v in ["af", "cf", "asf", "paje_base", "ars"]) / 1e9
-    print(f"  prestations familiales modélisées (AF, CF, ASF, PAJE base, ARS) : {pf:.1f} Md€ (DREES, toutes PF : {str(round(DEPENSE_PF_DREES, 1)).replace('.', ',')})")
+    print(f"  prestations familiales modélisées (AF, CF, ASF, PAJE base, ARS) : {pf:.1f} Md€ (CNAF, entretien et petite enfance : {str(round(DEPENSE_PF_DREES, 1)).replace('.', ',')})")
 
     # Revenus du patrimoine (imputés hors OpenFisca, ERFS 2024) : ajoutés au revenu disponible, nets de prélèvements
     # sociaux, pour le niveau de vie, les déciles, les fiches ménages et le contrôle des loyers. Les leviers, calculés par

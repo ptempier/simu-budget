@@ -1,73 +1,71 @@
 {
- "note": "Chiffres DREES utilisés par le précalcul (precalc/main.py, population.py, cas_types.py). Les effectifs du RSA, de l'AAH et de la prime d'activité sont téléchargés de l'open data DREES par scripts/cibles_drees.py (service cibles-drees, voir minimaSociaux.sourceEffectifs). Les autres chiffres sont recopiés des publications PDF (le site de la DREES refuse les téléchargements scriptés ; l'open data ne donne les dépenses qu'en euros constants) : pour une nouvelle édition, relire chaque tableau cité et mettre à jour « verifie ».",
+ "note": "Chiffres utilisés par le précalcul (precalc/main.py, population.py, cas_types.py) et le vérificateur. Les blocs minimaSociaux et prestationsFamiliales sont téléchargés (open data DREES et CNAF) par scripts/cibles_drees.py (service cibles-drees). Les blocs nonRecours et retraites sont recopiés des publications, avec leur citation : pour une nouvelle édition, relire chaque tableau cité.",
  "minimaSociaux": {
-  "source": "Dépenses et effectif des aides au logement : DREES, Minima sociaux et prestations sociales, édition 2025, vue d'ensemble, tableau 2 « Nombre d’allocataires et dépenses d’allocations par prestation » (page 5 du PDF)",
-  "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Vue%20d%27ensemble.pdf",
-  "verifie": "2026-12-17",
-  "unites": "effectif : allocataires (ou foyers) fin 2023, en milliers ; depense : dépenses 2023, en M€",
+  "source": "RSA, AAH, prime d'activité : DREES, open data « Minima sociaux, RSA et prime d'activité », France, allocataires au 31 décembre 2025 (données nationales par dispositif, tableau 2 ; RSA et prime d'activité, tableau 1) et dépenses 2025 (données de dépenses par dispositif, tableau 1 ; AAH compléments compris). Aides au logement : CNAF, open data s_ben_nat, champ CAF (MSA exclue), toutes aides y compris foyers et accession, foyers bénéficiaires en décembre 2025 et somme des montants mensuels 2025. Total des prestations familiales : CNAF, prestations d'entretien et de petite enfance, champ CAF. Téléchargé par scripts/cibles_drees.py",
+  "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/",
+  "unites": "effectif : allocataires (ou foyers) au 31 décembre 2025, en milliers ; depense : dépenses 2025, en M€ courants",
   "valeurs": {
    "rsa": {
-    "effectif": 1849.7,
-    "depense": 12218
-   },
-   "ppa": {
-    "effectif": 4683.7,
-    "depense": 10545
-   },
-   "aide_logement": {
-    "effectif": 5871.2,
-    "depense": 15624
+    "effectif": 1856.5,
+    "depense": 12634,
+    "source": "DREES"
    },
    "aah": {
-    "effectif": 1352.8,
-    "depense": 12717
+    "effectif": 1431.5,
+    "depense": 14556,
+    "source": "DREES"
+   },
+   "ppa": {
+    "effectif": 4726.1,
+    "depense": 10715,
+    "source": "DREES"
+   },
+   "aide_logement": {
+    "effectif": 5685.9,
+    "depense": 15957,
+    "source": "CNAF"
    },
    "prestations_familiales_total": {
-    "depense": 34142
+    "depense": 26898,
+    "source": "CNAF"
    }
   },
-  "sourceEffectifs": {
-   "source": "DREES, open data, « Minima sociaux, RSA et prime d'activité » : allocataires au 31 décembre 2023, France (minima sociaux, données nationales par dispositif, tableau 2 ; RSA et prime d'activité, données nationales, tableau 1) ; téléchargé par scripts/cibles_drees.py",
-   "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/",
-   "fichiers": [
-    "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/minima_sociaux_donnees_nationales_par_dispositifxlsx",
-    "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/rsa_et_prime_dactivite_donnees_nationalesxlsx"
-   ],
-   "annee": 2023,
-   "variables": [
-    "aah",
-    "ppa",
-    "rsa"
-   ]
-  }
+  "annee": 2025,
+  "urlCnaf": "https://data.caf.fr/explore/dataset/s_ben_nat/",
+  "fichiers": [
+   "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/minima_sociaux_donnees_nationales_par_dispositifxlsx",
+   "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/rsa_et_prime_dactivite_donnees_nationalesxlsx",
+   "https://data.drees.solidarites-sante.gouv.fr/api/explore/v2.1/catalog/datasets/336_minima-sociaux-rsa-et-prime-d-activite/attachments/minima_sociaux_donnees_de_depenses_par_dispositifxlsx",
+   "https://data.caf.fr/api/explore/v2.1/catalog/datasets/s_ben_nat/exports/json?select=dtreffre%2Cindfoy_ndural%2Cindmtt_ndural%2Cindfoy_af%2Cindmtt_af%2Cindfoy_cf%2Cindmtt_cf%2Cindfoy_asf%2Cindmtt_asf%2Cindfoy_ab%2Cindmtt_ab%2Cindfoy_ars%2Cindmtt_ars%2Cindmtt_ndurej%2Cindmtt_ndurpaje&where=dtreffre%3E%3D%222025-01-01%22+and+dtreffre%3C%222026-01-01%22"
+  ]
  },
  "prestationsFamiliales": {
-  "source": "DREES, Minima sociaux et prestations sociales, édition 2025, fiche 33 : les prestations familiales, tableaux 3 (familles bénéficiaires fin 2023) et 4 (dépenses 2023)",
-  "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2033%20-%20Les%20prestations%20familiales.pdf",
-  "verifie": null,
-  "unites": "effectif : familles bénéficiaires fin 2023, en milliers ; depense : dépenses 2023, en M€",
+  "source": "CNAF, open data « Toutes prestations : répartition des allocataires selon la prestation, national » (s_ben_nat), champ CAF (MSA exclue) : foyers bénéficiaires en décembre 2025 (ARS : mois du versement) et somme des montants mensuels 2025 ; téléchargé par scripts/cibles_drees.py",
+  "url": "https://data.caf.fr/explore/dataset/s_ben_nat/",
+  "unites": "effectif : foyers bénéficiaires 2025, en milliers ; depense : dépenses 2025, en M€ courants",
   "valeurs": {
    "af": {
-    "effectif": 4955,
-    "depense": 13370
+    "effectif": 4692.8,
+    "depense": 13535
    },
    "cf": {
-    "effectif": 872,
-    "depense": 2437
-   },
-   "ars": {
-    "effectif": 2962,
-    "depense": 2107
+    "effectif": 847.9,
+    "depense": 2529
    },
    "asf": {
-    "effectif": 902,
-    "depense": 3045
+    "effectif": 951.4,
+    "depense": 3269
    },
    "paje_base": {
-    "effectif": 1404,
-    "depense": 2994
+    "effectif": 1250.0,
+    "depense": 2839
+   },
+   "ars": {
+    "effectif": 2847.2,
+    "depense": 2138
    }
-  }
+  },
+  "annee": 2025
  },
  "nonRecours": {
   "unites": "taux de recours retenus (1 - non-recours, milieu de la fourchette publiée)",

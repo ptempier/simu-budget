@@ -122,8 +122,8 @@ def controles(w: np.ndarray, m: dict, dec: dict, f: dict, cp: dict, pa: dict, ap
     drees = jl(f"{DON}/cibles_drees.json")
     cmp("Prestations", "prestations familiales (5 modélisées)", "France", pf,
         drees["minimaSociaux"]["valeurs"]["prestations_familiales_total"]["depense"] / 1e3, "Md€",
-        attendu="seules AF, CF, ASF, PAJE de base et ARS sont modélisées (pas la PreParE, le CMG, l'AEEH…)", sens=-1,
-        source="DREES, minima sociaux 2025")
+        attendu="seules AF, CF, ASF, PAJE de base et ARS sont modélisées (pas la PreParE, le CMG, la prime de naissance…)", sens=-1,
+        source="CNAF, prestations d'entretien et de petite enfance 2025, champ CAF")
 
     # Loyers rapportés aux revenus (même formule que leviers.controle_loyers).
     cl = jl(f"{DON}/loyers.json")["cibles"]
