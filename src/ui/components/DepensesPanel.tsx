@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { ThTri, useTri } from "./Triable";
+import { Renvoi, RenvoiProgramme } from "../renvoi";
+import { idAncre } from "../navigation";
 import { BASELINE, PROGRAMMES } from "../../data";
 import { GRANDES_FONCTIONS, TRANSVERSALES, libelleGrandeFonction, repartitionParFonction } from "../../engine";
 
@@ -130,7 +132,7 @@ export function DepensesPanel() {
           Dépense des administrations publiques en {annee} : {md(total)}, ventilée par l'Insee entre les dix fonctions de la nomenclature
           internationale (CFAP/COFOG) et les quatre sous-secteurs. Les versements d'une administration à une autre (dotations de l'État aux
           collectivités, subventions aux opérateurs…) ne sont comptés qu'une fois, chez celle qui dépense en dernier : les cases s'additionnent.
-          Ce sont des comptes exhaustifs, pas un échantillon. Le moteur de simulation part du même total ({md(apu.recoupements.moteur_2025.baseline)} en
+          Ce sont des comptes exhaustifs, pas un échantillon. <Renvoi vers="methode" ancre="methode-reference" titre="Postes de recettes et de dépenses du moteur (Méthode, coulisses)">Le moteur de simulation</Renvoi> part du même total ({md(apu.recoupements.moteur_2025.baseline)} en
           2025) mais ne l'utilise pas encore à ce niveau de détail.
         </p>
         <div className="population-outils">
@@ -525,7 +527,7 @@ function ProgrammesParFonction() {
   const titre = (r: ReturnType<typeof repartitionParFonction>, f: string) =>
     (r.detail[f] ?? []).map((m) => `${signe(m.montant)} : ${m.label}`).join("\n");
   return (
-    <section>
+    <section id="depenses-programmes">
       <h2>Les programmes 2027 par fonction</h2>
       <p className="muted petit">
         Variation de dépense annoncée par chaque programme (Md€ par an, chiffres publiés ; « − » : économie, « + » : dépense nouvelle),
@@ -573,10 +575,15 @@ function ProgrammesParFonction() {
         const lib = [...lignes, ["nonVentile", "Non ventilé"] as [string, string]].find(([f]) => f === sel.f)?.[1] ?? sel.f;
         return (
           <div className="mesures-case" role="region" aria-live="polite">
-            <strong>{x.p.candidat ? x.p.candidat.split(" (")[0] : x.p.label} · {lib}</strong>{" "}
+            <strong><RenvoiProgramme id={x.p.id} titre="Synthèse de ce programme (le choisit en haut de page)">{x.p.candidat ? x.p.candidat.split(" (")[0] : x.p.label}</RenvoiProgramme> · {lib}</strong>{" "}
             <button type="button" className="lien" onClick={() => setSel(null)}>Fermer</button>
             <ul>
-              {(x.r.detail[sel.f] ?? []).map((m, i) => <li key={i}><span className="nombre">{signe(m.montant)}</span> {m.label}</li>)}
+              {(x.r.detail[sel.f] ?? []).map((m, i) => (
+                <li key={i}>
+                  <RenvoiProgramme id={x.p.id} vers="annonces" ancre={idAncre("annonce", m.uid)} className="discret nombre" titre="Chiffre annoncé et chiffre simulé (Annoncé / simulé)">{signe(m.montant)}</RenvoiProgramme>{" "}
+                  <RenvoiProgramme id={x.p.id} vers="simulation" ancre={idAncre("mesure", m.uid)} className="discret" titre="Régler cette mesure dans l'Atelier">{m.label}</RenvoiProgramme>
+                </li>
+              ))}
             </ul>
           </div>
         );

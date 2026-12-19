@@ -5,8 +5,11 @@ import { MicrosimMethode } from "./MicrosimMethode";
 import { PrecalcMethode } from "./PrecalcMethode";
 import { HistoriqueMethode } from "./HistoriqueMethode";
 import { ThTri, useTri } from "./Triable";
+import { Renvoi, useRenvoi } from "../renvoi";
+import { idAncre } from "../navigation";
 
 export function MethodePanel() {
+  const { ancre } = useRenvoi(); // modèle visé par un renvoi (carte de mesure) : ouvert d'emblée
   return (
     <main className="methode">
       <h2>Méthode</h2>
@@ -16,12 +19,12 @@ export function MethodePanel() {
         <li><strong>Mesures :</strong> chaque mesure est un module indépendant qui calcule son effet direct en Md€ sur un poste de recettes ou de dépenses. Les montants en euros de {BASELINE.annee} sont indexés sur le PIB nominal.</li>
         <li><strong>Rétroactions (désactivables) :</strong> chaque mesure est classée par type d'instrument : demande (dépenses courantes, impôts des ménages), offre (impôts et cotisations des entreprises) ou investissement public. Chaque nouvelle impulsion agit sur le PIB les années suivantes avec le multiplicateur dynamique de son instrument, tiré de l'OFCE (Revue n° 155, 2018, annexe) selon l'écart de production de l'année où la mesure prend effet (celui de la référence, qui se referme en 2030, plus une sous-activité supplémentaire réglable) : l'effet de demande s'éteint quand l'économie est à son potentiel, l'effet d'offre est faible au début mais durable, l'investissement public pèse le plus. Le chômage suit la loi d'Okun et les dépenses d'indemnisation suivent le chômage ; toutes les recettes suivent le PIB.</li>
         <li><strong>Dette :</strong> dette(t) = dette(t−1) − solde + ajustement stock-flux (trésorerie, prêts, primes d'émission : nul en projection, observé pour 2026 et les années passées). Le taux apparent converge vers le taux de marché au rythme du renouvellement des titres échus et des nouveaux emprunts. Le taux de marché part du taux à 10 ans actuel et rejoint linéairement un taux de long terme en 2055 (4 % dans le jeu central : 2 % réels et 2 % d'inflation, convention de la Commission), avec une prime de risque optionnelle au-delà d'un seuil d'endettement. La Commission fait monter les taux plus tôt (taux à terme) : sa charge d'intérêts atteint 5,3 % du PIB en 2036, contre 4,7 % ici à point de départ identique.</li>
-        <li><strong>Impôts calculés sur une assiette :</strong> le patrimoine (taxe Zucman, ISF, IFF), les impôts de production, les successions, les niches et la CSG sont chiffrés à partir de leurs assiettes publiques (ISF 2017, foyers au-delà de 100 M€, produits 2025 de la CVAE, de la CFE et de la C3S, flux hérité par fractile selon le CAE, 88,3 Md€ de niches, produit d'un point de CSG). Les comportements (évitement, rendement d'une suppression) sont des hypothèses réglables. Quand un candidat ne publie qu'un montant, les paramètres sont reconstitués à partir de ce montant : l'onglet « Annoncé / simulé » le signale.</li>
+        <li><strong>Impôts calculés sur une assiette :</strong> le patrimoine (taxe Zucman, ISF, IFF), les impôts de production, les successions, les niches et la CSG sont chiffrés à partir de leurs assiettes publiques (ISF 2017, foyers au-delà de 100 M€, produits 2025 de la CVAE, de la CFE et de la C3S, flux hérité par fractile selon le CAE, 88,3 Md€ de niches, produit d'un point de CSG). Les comportements (évitement, rendement d'une suppression) sont des hypothèses réglables. Quand un candidat ne publie qu'un montant, les paramètres sont reconstitués à partir de ce montant : l'onglet <Renvoi vers="annonces">« Annoncé / simulé »</Renvoi> le signale.</li>
         <li><strong>Modules par levier :</strong> les mesures que plusieurs candidats proposent passent par un même module. Allègements de cotisations : 75 Md€ en 2025, répartis par tranche de salaire, avec un effet sur l'emploi tiré des élasticités du rapport Bozio-Wasmer (supprimer tous les allègements détruirait ≈ 950 000 emplois, contre 980 000 ETP dans le rapport). Assurance chômage : chiffrages du CAE (note n° 90) par levier (durée, montant, plafond, affiliation), effets de comportement compris. Emploi public : effectifs et salaires par versant de la DGAFP. Arrêts maladie : 12,1 Md€ d'indemnités journalières (DREES) et chiffrage des jours de carence des agents publics par les inspections générales. Aides aux entreprises : catégories de la commission d'enquête du Sénat (subventions, dépenses fiscales, dépenses déclassées et TVA). Collectivités : 221 Md€ de dépenses de fonctionnement et 27 Md€ de DGF (OFGL), dont une baisse n'améliore le solde que pour la part non compensée par les collectivités. Un programme devient alors une liste de réglages de ces modules, comparables d'un candidat à l'autre.</li>
         <li><strong>Retraites par génération :</strong> le modèle suit, génération par génération, l'âge de départ de chaque type d'assuré (départs anticipés, puis âge auquel la durée requise est atteinte) sous la législation en vigueur (réforme de 2023 suspendue par la LFSS 2026 : 62 ans et 9 mois et 170 trimestres pour la génération 1964, 64 ans à partir de la génération 1969, tableau 1.4 du rapport du COR de juin 2026) et sous la réforme proposée. Les âges de départ viennent des taux de retraités par âge de la DREES (21 % avant 62 ans, 55,8 % à 62 ans, 95,2 % à 67 ans), les volumes des 781 000 départs annuels et de la pension moyenne de 1 666 € (DREES). Il retrouve le chiffrage de la réforme de 2023 (≈ 18 Md€ en 2030 pour 17,7 annoncés). 11 % des assurés partent à l'âge légal avec une décote (DREES, génération 1953) : la décote, la proratisation et un éventuel plancher de trimestres pour partir à l'âge légal sont calculés pour eux. Les personnes qui partent plus tard paient des cotisations si elles sont en emploi, ou touchent d'autres prestations sinon (hypothèses réglables).</li>
         <li><strong>Prestations calculées par OpenFisca :</strong> le plafond des aides sociales par adulte est calculé hors ligne par OpenFisca-France sur des ménages tirés du recensement (Insee, RP 2021), revenus imputés, calés sur l'Insee et la DREES (détail plus bas). Pour chaque taux de plafond, on écrête le total des prestations de chaque ménage, puis le navigateur interpole entre les points. L'effet est statique : ni retour à l'emploi, ni report vers d'autres aides. Les ménages sont calés sur 32 marges : types de ménages, emploi, chômage, retraités, salariés du public, salariés au SMIC, statut d'occupation (Insee, DREES) et prestations (DREES) ; le non-recours suit les taux publiés par la DREES.</li>
-        <li><strong>Lecture équitable :</strong> l'onglet Atelier affiche la part de l'effet des mesures qui vient de montants non calculés (repris de l'annonce), et le solde primaire qui stabiliserait la dette (effet « boule de neige » : quand le taux d'intérêt dépasse la croissance, la dette monte même à solde primaire nul). L'onglet Comparer permet de retirer les montants non calculés, d'ajouter les enveloppes non ventilées des candidats, ou d'afficher l'écart à la référence.</li>
-        <li><strong>Vraisemblance :</strong> dans l'onglet « Annoncé / simulé », chaque économie annoncée est rapportée à l'assiette qu'elle touche (indemnités journalières, allocations chômage, aides aux entreprises, collectivités, ou le poste de dépense visé), mesure par mesure et en cumul par programme. Au-delà de 15 % de l'assiette, l'économie est signalée « à vérifier » ; au-delà de 35 %, « peu plausible ». Ce sont des repères de lecture, pas des limites.</li>
+        <li><strong>Lecture équitable :</strong> l'onglet <Renvoi vers="simulation">Atelier</Renvoi> affiche la part de l'effet des mesures qui vient de montants non calculés (repris de l'annonce), et le solde primaire qui stabiliserait la dette (effet « boule de neige » : quand le taux d'intérêt dépasse la croissance, la dette monte même à solde primaire nul). L'onglet <Renvoi vers="comparer">Comparer</Renvoi> permet de retirer les montants non calculés, d'ajouter les enveloppes non ventilées des candidats, ou d'afficher l'écart à la référence.</li>
+        <li><strong>Vraisemblance :</strong> dans l'onglet <Renvoi vers="annonces">« Annoncé / simulé »</Renvoi>, chaque économie annoncée est rapportée à l'assiette qu'elle touche (indemnités journalières, allocations chômage, aides aux entreprises, collectivités, ou le poste de dépense visé), mesure par mesure et en cumul par programme. Au-delà de 15 % de l'assiette, l'économie est signalée « à vérifier » ; au-delà de 35 %, « peu plausible ». Ce sont des repères de lecture, pas des limites.</li>
         <li><strong>Crédibilité des chiffrages :</strong> les recettes nouvelles et les économies annoncées sont multipliées par un taux de réalisation, le même pour tous les candidats. Les baisses d'impôts et les dépenses nouvelles sont supposées certaines.</li>
       </ol>
       <h3>Limites</h3>
@@ -32,7 +35,7 @@ export function MethodePanel() {
         <li>Les programmes 2027 sont encore incomplets. Les sources de suivi sont hétérogènes et indiquées mesure par mesure.</li>
       </ul>
 
-      <h2>Données de référence {BASELINE.annee}</h2>
+      <h2 id="methode-reference">Données de référence {BASELINE.annee}</h2>
       <div className="deux-col">
         <TablePostes titre="Recettes" postes={POSTES_RECETTES.map((p) => [LABELS_RECETTES[p], BASELINE.recettes[p]])} />
         <TablePostes titre="Dépenses (hors intérêts)" postes={POSTES_DEPENSES.map((p) => [LABELS_DEPENSES[p], BASELINE.depenses[p]])} />
@@ -50,12 +53,12 @@ export function MethodePanel() {
       <HistoriqueMethode />
 
       <MicrosimMethode />
-      <h2>Prestations précalculées (OpenFisca)</h2>
+      <h2 id="methode-precalc">Prestations précalculées (OpenFisca)</h2>
       <PrecalcMethode />
 
-      <h2>Catalogue des modèles de mesures</h2>
+      <h2 id="methode-modeles">Catalogue des modèles de mesures</h2>
       {MEASURES.map((m) => (
-        <details key={m.id}>
+        <details key={m.id} id={idAncre("modele", m.id)} open={ancre === idAncre("modele", m.id) || undefined}>
           <summary><strong>{m.label}</strong> <small>({m.id}, incertitude {m.incertitude})</small></summary>
           <p>{m.description}</p>
           <ul>{m.sources.map((s, i) => <li key={i}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.titre}</a> : s.titre}</li>)}</ul>

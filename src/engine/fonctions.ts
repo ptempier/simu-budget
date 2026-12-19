@@ -101,9 +101,9 @@ export function estDepense(m: MeasureInstance): boolean {
  * Mesures actives, enveloppes comprises si demandé ; « nonVentile » regroupe les dépenses sans case.
  */
 export function repartitionParFonction(mesures: MeasureInstance[], opts: { enveloppes?: boolean } = {}):
-  { parFonction: Record<string, number>; nonVentile: number; total: number; detail: Record<string, { label: string; montant: number }[]> } {
+  { parFonction: Record<string, number>; nonVentile: number; total: number; detail: Record<string, { uid: string; label: string; montant: number }[]> } {
   const parFonction: Record<string, number> = {};
-  const detail: Record<string, { label: string; montant: number }[]> = {};
+  const detail: Record<string, { uid: string; label: string; montant: number }[]> = {};
   let nonVentile = 0;
   for (const m of mesures) {
     if (!estDepense(m)) continue;
@@ -115,7 +115,7 @@ export function repartitionParFonction(mesures: MeasureInstance[], opts: { envel
     const g = code === null ? "nonVentile" : grandeFonction(code);
     if (code === null) nonVentile += dep;
     else parFonction[g] = (parFonction[g] ?? 0) + dep;
-    (detail[g] ??= []).push({ label: m.label, montant: dep });
+    (detail[g] ??= []).push({ uid: m.uid, label: m.label, montant: dep });
   }
   const total = nonVentile + Object.values(parFonction).reduce((s, v) => s + v, 0);
   return { parFonction, nonVentile, total, detail };

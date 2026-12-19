@@ -1,5 +1,6 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { ThTri, useTri } from "./Triable";
+import { Renvoi, RenvoiProgramme } from "../renvoi";
 import { CartesianGrid, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { BASELINE, PROGRAMMES, SERVICES } from "../../data";
 import { projeter } from "../projeter";
@@ -149,9 +150,15 @@ export function ComparePanel({ state, anneeFin, debut }: Props) {
                 <tbody>
                   {lignes.map((s) => (
                     <tr key={s.id}>
-                      <td><span className="pastille" style={{ background: s.color }} /> {s.label}</td>
+                      <td><span className="pastille" style={{ background: s.color }} />{" "}
+                        {s.id === "scenario" ? <Renvoi vers="simulation" className="discret" titre="Mon scénario dans l'Atelier">{s.label}</Renvoi>
+                          : s.id === "reference" ? s.label
+                          : <RenvoiProgramme id={s.id} className="discret" titre="Synthèse de ce programme (le choisit en haut de page)">{s.label}</RenvoiProgramme>}
+                      </td>
                       {PARTS.map((c) => <td key={c.cle} className="part">{s.rep ? `${Math.round((c.valeur(s.rep) / s.rep.total) * 100)} %` : "—"}</td>)}
-                      <td className="part"><strong>{s.rep ? `${Math.round(s.rep.partNonCalculee * 100)} %` : "—"}</strong></td>
+                      <td className="part"><strong>{s.rep && s.id !== "scenario" && s.id !== "reference"
+                        ? <RenvoiProgramme id={s.id} vers="annonces" className="discret" titre="Montants non calculés, mesure par mesure (Annoncé / simulé)">{Math.round(s.rep.partNonCalculee * 100)} %</RenvoiProgramme>
+                        : s.rep ? `${Math.round(s.rep.partNonCalculee * 100)} %` : "—"}</strong></td>
                       {jalons.map((a) => {
                         const y = s.proj.annees.find((x) => x.annee === a)!;
                         const r = ref.annees.find((x) => x.annee === a)!;

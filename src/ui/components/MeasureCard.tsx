@@ -4,6 +4,8 @@ import { getMeasure, resolveParams } from "../../engine";
 import type { Action } from "../state";
 import { md1, num, signe } from "../format";
 import { IrDeciles } from "./IrDeciles";
+import { idAncre } from "../navigation";
+import { Renvoi, useRenvoi } from "../renvoi";
 
 const FIABILITE: Record<string, string> = {
   officiel: "programme officiel",
@@ -26,7 +28,10 @@ interface Props {
 export function MeasureCard({ m, origin, effet, anneeQuinquennat, anneeFin, dispatch, deplie = false }: Props) {
   const def = getMeasure(m.template);
   const params = resolveParams(m);
-  const [ouvert, setOuvert] = useState(false);
+  const ancreCarte = idAncre("mesure", m.uid);
+  const { ancre } = useRenvoi();
+  // Carte visée par un renvoi (Synthèse, Ménages, Annoncé / simulé…) : détails ouverts d'emblée.
+  const [ouvert, setOuvert] = useState(() => ancre === ancreCarte);
   const [regle, setRegle] = useState(deplie || !!m.perso);
   const modifie = origin !== undefined && JSON.stringify(m.params) !== JSON.stringify(origin);
   const politiques = def.params.filter((p) => p.nature !== "hypothese");
@@ -34,7 +39,7 @@ export function MeasureCard({ m, origin, effet, anneeQuinquennat, anneeFin, disp
   const chiffree = m.template !== "non-chiffree";
 
   return (
-    <div className={`carte ${m.enabled ? "" : "off"}`}>
+    <div className={`carte ${m.enabled ? "" : "off"}`} id={ancreCarte}>
       <div className="carte-tete">
         <label className="toggle">
           <input type="checkbox" checked={m.enabled} onChange={() => dispatch({ type: "toggle", uid: m.uid })} />
@@ -59,7 +64,7 @@ export function MeasureCard({ m, origin, effet, anneeQuinquennat, anneeFin, disp
       {!chiffree && <div className="effet muted">Non chiffrée, sans effet sur les calculs</div>}
       {m.annonce && (
         <div className="annonce-ligne" title={m.annonce.note}>
-          Chiffre annoncé : {signe(m.annonce.montant, md1)}/an
+          <Renvoi vers="annonces" ancre={idAncre("annonce", m.uid)} titre="Comparer au chiffre simulé (Annoncé / simulé)">Chiffre annoncé : {signe(m.annonce.montant, md1)}/an</Renvoi>
           {m.annonce.source && <> ({m.annonce.source.url ? <a href={m.annonce.source.url} target="_blank" rel="noreferrer">{m.annonce.source.titre}</a> : m.annonce.source.titre})</>}
         </div>
       )}
@@ -82,7 +87,7 @@ export function MeasureCard({ m, origin, effet, anneeQuinquennat, anneeFin, disp
 
       {ouvert && (
         <div className="details">
-          <p>{def.description}</p>
+          <p>{def.description} <small className="muted">Modèle : <Renvoi vers="methode" ancre={idAncre("modele", def.id)} titre="Fiche du modèle dans la méthode (coulisses)">{def.label}</Renvoi>.</small></p>
           {m.note && <p className="note">⚠ {m.note}</p>}
           {hypotheses.length > 0 && <h4>Hypothèses de chiffrage</h4>}
           {hypotheses.map((p) => (

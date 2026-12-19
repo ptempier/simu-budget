@@ -6,9 +6,11 @@ import type { Action, UiState } from "../state";
 import { PARTS } from "../natures";
 import { md1, num, pct, signe, ton } from "../format";
 
-export type OngletCible = "simulation" | "menages" | "annonces" | "comparer" | "methode";
+import { idAncre, type Onglet } from "../navigation";
+import { Renvoi } from "../renvoi";
+import { candidatPolradar } from "../liens";
 
-interface Props { state: UiState; dispatch: Dispatch<Action>; ouvrir: (o: OngletCible) => void }
+interface Props { state: UiState; dispatch: Dispatch<Action>; ouvrir: (o: Onglet, ancre?: string | null) => void }
 
 const an = (p: Projection, a: number) => p.annees.find((y) => y.annee === a)!;
 /** Écart en points, « ≈ 0 » sous le dixième (évite « −0 pt »). */
@@ -74,7 +76,7 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
       <section>
         <h2>Programmes 2027 : l'essentiel</h2>
         <p className="muted petit">
-          Programmes tels que publiés, hypothèses {state.presetId === "perso" ? "personnalisées" : state.presetId === "central" ? "centrales" : state.presetId === "prudent" ? "prudentes" : "optimistes"}.
+          Programmes tels que publiés, <Renvoi vers="hypotheses" titre="Voir et régler les hypothèses (coulisses)">hypothèses {state.presetId === "perso" ? "personnalisées" : state.presetId === "central" ? "centrales" : state.presetId === "prudent" ? "prudentes" : "optimistes"}</Renvoi>.
           Déficit en {fin} (fin du quinquennat) et écart de dette avec la référence en 2036. La barre colorée montre d'où vient l'effet des mesures : vert, calculé par le modèle ; ocre, reconstitué ; orange, bleu et rouge, montants repris des annonces.
         </p>
         <p className="invite">Cliquez sur un programme pour voir sa synthèse.</p>
@@ -99,9 +101,11 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
       {!programme || programme.id === "reference" ? (
         <section><p>Choisissez un programme ci-dessus (ou en haut de page) pour en voir la synthèse.</p></section>
       ) : (
-        <section className="synthese-programme" ref={synthese}>
+        <section className="synthese-programme" id="synthese-programme" ref={synthese}>
           <h2>{programme.label}</h2>
-          <p className="candidat">{programme.candidat} · <span className={`statut ${programme.statut}`}>{programme.statut}</span></p>
+          <p className="candidat">{programme.candidat} · <span className={`statut ${programme.statut}`}>{programme.statut}</span>
+            {candidatPolradar(programme) && <> · <Renvoi vers="chiffrages" titre="Montants publiés par le candidat, relevés par Polradar (coulisses)">ses chiffrages publiés</Renvoi></>}
+          </p>
           <p>{programme.description}</p>
           {programme.chiffrageAnnonce && <p className="chiffrage"><strong>Chiffrage annoncé ou publié :</strong> {programme.chiffrageAnnonce}</p>}
 
@@ -124,11 +128,12 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
                 </tbody>
               </table>
               </div>
-              <p className="muted petit">Écart avec la référence à politique inchangée, rétroactions macroéconomiques comprises. Au-delà de 2036, la dette dépend surtout des taux d'intérêt (onglet Comparer).</p>
+              <p className="muted petit">Écart avec la référence à politique inchangée, rétroactions macroéconomiques comprises. Au-delà de 2036, la dette dépend surtout des taux d'intérêt (<Renvoi vers="comparer">onglet Comparer</Renvoi>). <Renvoi vers="simulation" ancre="resultats">Trajectoire année par année (Atelier)</Renvoi>.</p>
             </div>
             <div>
               <h3>D'où viennent les chiffres</h3>
               {rep.total > 0.05 ? <BarreFiabilite rep={rep} legende /> : <p className="muted">Aucun effet chiffré.</p>}
+              {rep.total > 0.05 && <p className="petit"><Renvoi vers="annonces">Chaque mesure, ligne par ligne : annoncé, simulé et nature du chiffre</Renvoi></p>}
               {rep.partNonCalculee > 0.5 && <p className="alerte petit">Plus de la moitié de l'effet reprend les montants annoncés, sans vérification : le résultat reflète surtout les chiffres du candidat.</p>}
             </div>
           </div>
@@ -137,9 +142,9 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
           <ul className="top-mesures">
             {effets.top.map((x) => (
               <li key={x.uid}>
-                <span className="top-label">{x.label}</span>
+                <span className="top-label"><Renvoi vers="simulation" ancre={idAncre("mesure", x.uid)} className="discret" titre="Régler cette mesure dans l'Atelier">{x.label}</Renvoi></span>
                 <span className="top-barre"><span className={x.v >= 0 ? "pos-fond" : "neg-fond"} style={{ width: `${(Math.abs(x.v) / maxEffet) * 100}%` }} /></span>
-                <span className={`top-valeur ${x.v >= 0 ? "pos" : "neg"}`}>{signe(x.v, md1)}</span>
+                <span className={`top-valeur ${x.v >= 0 ? "pos" : "neg"}`}><Renvoi vers="annonces" ancre={idAncre("annonce", x.uid)} className="discret" titre="Chiffre annoncé et chiffre simulé de cette mesure (Annoncé / simulé)">{signe(x.v, md1)}</Renvoi></span>
               </li>
             ))}
             {effets.reste.n > 0 && (
@@ -151,8 +156,10 @@ export function SynthesePanel({ state, dispatch, ouvrir }: Props) {
           <div className="synthese-liens">
             <button onClick={() => ouvrir("simulation")}>Régler les mesures et les hypothèses (Atelier)</button>
             <button onClick={() => ouvrir("menages")}>Effet sur les ménages</button>
+            <button onClick={() => ouvrir("menages", "menages-deciles")}>Effet par décile de niveau de vie</button>
             <button onClick={() => ouvrir("annonces")}>Chiffres annoncés et simulés, ligne par ligne</button>
             <button onClick={() => ouvrir("comparer")}>Comparer avec les autres programmes</button>
+            <button onClick={() => ouvrir("depenses", "depenses-programmes")}>Ses dépenses par fonction (Dépenses publiques)</button>
           </div>
 
           <div className="limites">

@@ -20,6 +20,7 @@ import { MenagesPanel } from "./components/MenagesPanel";
 import { PopulationPanel } from "./components/PopulationPanel";
 import { DepensesPanel } from "./components/DepensesPanel";
 import { SynthesePanel } from "./components/SynthesePanel";
+import { FournisseurRenvoi, Renvoi, mettreEnVue, type Cible } from "./renvoi";
 import { ESPACES, ecrireAdresse, espaceDe, lireAdresse, premierOnglet, type Espace, type Onglet } from "./navigation";
 
 export function App() {
@@ -60,10 +61,11 @@ export function App() {
     const chercher = () => {
       const el = document.getElementById(ancre);
       if (el) {
-        el.scrollIntoView({ behavior: "smooth", block: "center" });
+        mettreEnVue(el);
         el.classList.add("cible-renvoi");
         minuterie = setTimeout(() => el.classList.remove("cible-renvoi"), 2500);
       } else if (essais++ < 40) minuterie = setTimeout(chercher, 100);
+      else window.scrollTo({ top: 0 }); // élément absent (mesure retirée, ligne filtrée) : haut de l'onglet
     };
     minuterie = setTimeout(chercher, 0);
     return () => clearTimeout(minuterie);
@@ -80,7 +82,20 @@ export function App() {
   const temporel = onglet === "simulation" || onglet === "comparer";
   const allerA = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
+  /** Renvoi vers un programme : le choisir remplace le scénario en cours, d'où la confirmation s'il a été modifié. */
+  const voirProgramme = (id: string, o: Onglet = "synthese", a: string | null = null) => {
+    if (id !== state.programmeId) {
+      const p = PROGRAMMES.find((x) => x.id === id);
+      const n = ecarts.total;
+      if (n > 0 && !window.confirm(`Ouvrir « ${p?.label ?? id} » remplace le programme en cours et efface vos réglages (${n} modification${n > 1 ? "s" : ""}). Continuer ?`)) return;
+      dispatch({ type: "programme", id });
+    }
+    ouvrir(o, a ?? (o === "synthese" ? "synthese-programme" : null));
+  };
+  const renvoi = { aller: (c: Cible) => ouvrir(c.onglet, c.ancre ?? null), voirProgramme, ancre };
+
   return (
+    <FournisseurRenvoi value={renvoi}>
     <div className="app">
       <header className="top">
         <h1>
@@ -169,6 +184,7 @@ export function App() {
               .map(([n, un, plusieurs]) => `${n} ${Number(n) > 1 ? plusieurs : un}`)
               .join(", ")}
             . Les résultats ne sont plus ceux du programme publié.
+            {onglet !== "simulation" && <> <Renvoi vers="simulation" ancre="mesures">Voir les mesures dans l'Atelier</Renvoi>.</>}
           </span>
           <button onClick={() => dispatch({ type: "programme", id: state.programmeId })}>Revenir au programme d'origine</button>
         </div>
@@ -202,5 +218,6 @@ export function App() {
       {onglet === "hypotheses" && <HypothesesPanel state={state} dispatch={dispatch} />}
       {onglet === "methode" && <MethodePanel />}
     </div>
+    </FournisseurRenvoi>
   );
 }

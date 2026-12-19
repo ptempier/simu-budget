@@ -8,6 +8,8 @@ import { CATALOGUE } from "../../data";
 import { projeter } from "../projeter";
 import type { Action, UiState } from "../state";
 import { MeasureCard } from "./MeasureCard";
+import { Renvoi } from "../renvoi";
+import { candidatPolradar } from "../liens";
 
 interface Props {
   state: UiState;
@@ -62,7 +64,10 @@ export function MeasurePanel({ state, dispatch, programme, baseline, voirResulta
       {programme && (
         <div className="programme-info">
           <h2>{programme.label}</h2>
-          <p className="candidat">{programme.candidat} · <span className={`statut ${programme.statut}`}>{programme.statut}</span></p>
+          <p className="candidat">{programme.candidat} · <span className={`statut ${programme.statut}`}>{programme.statut}</span>
+            {programme.id !== "reference" && <> · <Renvoi vers="synthese" ancre="synthese-programme">synthèse</Renvoi></>}
+            {candidatPolradar(programme) && <> · <Renvoi vers="chiffrages" titre="Montants publiés par le candidat, relevés par Polradar (coulisses)">chiffrages publiés</Renvoi></>}
+          </p>
           <p>{programme.description}</p>
           {programme.chiffrageAnnonce && <p className="chiffrage"><strong>Chiffrage annoncé ou publié :</strong> {programme.chiffrageAnnonce}</p>}
           {programme.sources.length > 0 && (

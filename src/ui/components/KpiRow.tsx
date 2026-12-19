@@ -1,5 +1,6 @@
 import { bouleDeNeige, type Projection, type RepartitionChiffres } from "../../engine";
 import { num, pct, signe, ton } from "../format";
+import { Renvoi } from "../renvoi";
 
 interface Props { proj: Projection; ref: Projection; annee: number; repartition?: RepartitionChiffres }
 
@@ -52,7 +53,8 @@ export function KpiRow({ proj, ref, annee, repartition }: Props) {
               .join(", ")}
           </>
         )})
-        {rp.partNonCalculee > 0.5 && " : le résultat reflète surtout les chiffres du candidat (onglet « Annoncé / simulé », ou périmètre réduit dans « Comparer »)"}.
+        {rp.partNonCalculee > 0.5 && <> : le résultat reflète surtout les chiffres du candidat (onglet <Renvoi vers="annonces">« Annoncé / simulé »</Renvoi>, ou périmètre réduit dans <Renvoi vers="comparer">« Comparer »</Renvoi>)</>}.
+        {rp.partNonCalculee <= 0.5 && <> <Renvoi vers="annonces" titre="Chaque mesure : chiffre annoncé, chiffre simulé et nature du chiffre">Détail par mesure</Renvoi>.</>}
       </p>
     )}
     </>

@@ -416,3 +416,9 @@ button.lien.saut { align-self: flex-start; }
 
 /* ── Renvois : élément visé mis en évidence quelques secondes ─────────────── */
 .cible-renvoi { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+/* Lien interne (bouton) : même allure qu'un lien, dans le texte comme dans un tableau */
+button.renvoi { background: none; border: none; padding: 0; margin: 0; font: inherit; color: #1b64be; cursor: pointer; text-align: inherit;
+  text-decoration: underline; text-decoration-color: rgba(27, 100, 190, 0.4); text-underline-offset: 2px; }
+button.renvoi:hover { text-decoration-color: currentColor; }
+button.renvoi.discret { color: inherit; text-decoration-style: dotted; text-decoration-color: var(--texte-2); }
+.liens-renvoi { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0; }

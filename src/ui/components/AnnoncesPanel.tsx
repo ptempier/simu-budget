@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import { BASELINE, PROGRAMMES, SERVICES } from "../../data";
 import { comparerAnnonces, controlerVraisemblance, SEUILS, type Niveau } from "../../engine";
 import type { LigneComparaison, TypeChiffre } from "../../engine/annonces";
@@ -6,6 +6,8 @@ import type { FamilleNonCalcule } from "../../engine/types";
 import type { UiState } from "../state";
 import { md1, signe, ton } from "../format";
 import { ThTri, useTri } from "./Triable";
+import { Renvoi } from "../renvoi";
+import { idAncre } from "../navigation";
 
 
 const TYPES: Record<TypeChiffre, { label: string; aide: string }> = {
@@ -67,7 +69,7 @@ export function AnnoncesPanel({ state }: { state: UiState }) {
     <main className="annonces">
       <div className="annonces-tete">
         <div>
-          <p><strong>{programme?.label}</strong> <span className="muted">(programme choisi en haut de page)</span></p>
+          <p><strong>{programme && programme.id !== "reference" ? <Renvoi vers="synthese" ancre="synthese-programme" titre="Synthèse de ce programme">{programme.label}</Renvoi> : programme?.label}</strong> <span className="muted">(programme choisi en haut de page)</span></p>
           <label title="Sans cette case : le programme tel que publié. Avec : les mesures et réglages en cours dans l'onglet Atelier (paramètres modifiés, mesures ajoutées ou retirées).">
             <input type="checkbox" checked={avecReglages} onChange={() => setAvecReglages(!avecReglages)} /> Avec mes réglages en cours
           </label>
@@ -97,9 +99,9 @@ export function AnnoncesPanel({ state }: { state: UiState }) {
             {lignes.map((l) => {
               const ecart = ecartDe(l);
               return (
-                <tr key={l.uid} className={l.enabled ? "" : "off"}>
+                <tr key={l.uid} id={idAncre("annonce", l.uid)} className={l.enabled ? "" : "off"}>
                   <td className="wrap">
-                    {l.label}
+                    <Renvoi vers="simulation" ancre={idAncre("mesure", l.uid)} className="discret" titre="Régler cette mesure dans l'Atelier">{l.label}</Renvoi>
                     {!l.enabled && <small> (désactivée par défaut : objectif non ventilé ou double compte)</small>}
                   </td>
                   <td>{(() => { const b = badge(l); return <span className={`type-chiffre ${b.cls}`} title={b.aide}>{b.label}</span>; })()}</td>
@@ -198,7 +200,7 @@ export function AnnoncesPanel({ state }: { state: UiState }) {
                     <td>{f(a.annonce)}</td>
                     <td>{pc(a.part)}</td>
                     <td><span className={`vraisemblance v-${a.niveau}`}>{NIVEAUX[a.niveau]}</span></td>
-                    <td className="wrap"><small>{a.uids.map((u) => mesures.find((m) => m.uid === u)?.label ?? u).join(" · ")}</small></td>
+                    <td className="wrap"><small>{a.uids.map((u, i) => <Fragment key={u}>{i > 0 && " · "}<Renvoi vers="annonces" ancre={idAncre("annonce", u)} className="discret" titre="Ligne de cette mesure dans le tableau ci-dessus">{mesures.find((m) => m.uid === u)?.label ?? u}</Renvoi></Fragment>)}</small></td>
                   </tr>
                 ))}
               </tbody>
@@ -207,7 +209,7 @@ export function AnnoncesPanel({ state }: { state: UiState }) {
         </figure>
       )}
       {sansChiffre.length > 0 && (
-        <p className="muted petit"><strong>Sans chiffrage annoncé ni simulation :</strong> {sansChiffre.map((l) => l.label).join(" · ")}</p>
+        <p className="muted petit"><strong>Sans chiffrage annoncé ni simulation :</strong> {sansChiffre.map((l, i) => <Fragment key={l.uid}>{i > 0 && " · "}<Renvoi vers="simulation" ancre={idAncre("mesure", l.uid)} className="discret" titre="Régler cette mesure dans l'Atelier">{l.label}</Renvoi></Fragment>)}</p>
       )}
     </main>
   );

@@ -9,6 +9,8 @@ import { NEUTRE } from "../colors";
 import { useEtroit } from "../useEtroit";
 import { CAR_PAR_LIGNE, TickMultiligne, hauteurLigne } from "./ImpactChart";
 import { ThTri, useTri } from "./Triable";
+import { Renvoi } from "../renvoi";
+import { idAncre } from "../navigation";
 
 interface Props { state: UiState }
 
@@ -77,7 +79,7 @@ export function MenagesPanel({ state }: Props) {
         <h2>Ménages types : effet sur le revenu disponible en {annee}</h2>
         <div className="annonces-tete">
           <div>
-            <p><strong>{programme?.label}</strong> <span className="muted">(programme choisi en haut de page)</span></p>
+            <p><strong>{programme && programme.id !== "reference" ? <Renvoi vers="synthese" ancre="synthese-programme" titre="Synthèse de ce programme">{programme.label}</Renvoi> : programme?.label}</strong> <span className="muted">(programme choisi en haut de page)</span></p>
             <label title="Sans cette case : le programme tel que publié. Avec : les mesures et réglages en cours dans l'onglet Atelier (paramètres modifiés, mesures ajoutées ou retirées).">
               <input type="checkbox" checked={avecReglages} onChange={() => setAvecReglages(!avecReglages)} /> Avec mes réglages en cours
             </label>
@@ -234,7 +236,7 @@ function LigneMenage({ r, ouvert, basculer }: { r: ResultatCas; ouvert: boolean;
                     <tbody>
                       {[...r.lignes].sort((a, b) => Math.abs(b.montant) - Math.abs(a.montant)).map((l) => (
                         <tr key={l.uid + l.methode}>
-                          <td>{l.label}</td>
+                          <td><Renvoi vers="simulation" ancre={idAncre("mesure", l.uid)} className="discret" titre="Régler cette mesure dans l'Atelier">{l.label}</Renvoi></td>
                           <td><span className={`badge-methode badge-${l.methode}`} title={METHODES[l.methode].titre}>{METHODES[l.methode].label}</span></td>
                           <td className={`num ${ton(l.montant)}`}>{signe(l.montant / 12, (v) => v.toLocaleString("fr-FR", { maximumFractionDigits: 2, minimumFractionDigits: 2 }))} €</td>
                         </tr>
@@ -280,7 +282,7 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
     description: desc, precalc: PRECALC.donnees, mesures: mesures.map((m) => ({ ...m, params: resolveParams(m) })),
     anneeDebut, annee, tauxEpargneQuintiles: EPARGNE_QUINTILES, ir: SERVICES.ir,
   }), [desc, mesures, anneeDebut, annee, charges]);
-  if (!desc || !r) return <section><h2>Par décile de niveau de vie</h2><p className="alerte">Données précalculées indisponibles{PRECALC.erreur ? ` : ${PRECALC.erreur}` : ""}.</p></section>;
+  if (!desc || !r) return <section id="menages-deciles"><h2>Par décile de niveau de vie</h2><p className="alerte">Données précalculées indisponibles{PRECALC.erreur ? ` : ${PRECALC.erreur}` : ""}.</p></section>;
 
   const parMethode = (meth: "calcule" | "prorata", d: number) => r.mesures.filter((m) => m.methode === meth).reduce((s, m) => s + m.parDecile[d], 0);
   const data = desc.deciles.map((_, d) => ({ label: `D${d + 1}`, calcule: parMethode("calcule", d) / 12, prorata: parMethode("prorata", d) / 12 }));
@@ -290,7 +292,7 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
   const idx = PRECALC.index;
 
   return (
-    <section>
+    <section id="menages-deciles">
       <h2>Par décile de niveau de vie, en {r.annee}</h2>
       <p className="muted petit">
         {idx?.population.menages.toLocaleString("fr-FR")} ménages tirés du recensement, revenus imputés, calés sur l'Insee et la DREES, budgets calculés par OpenFisca-France
@@ -337,7 +339,7 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
           <tbody>
             {td.appliquer([...r.mesures].sort((a, b) => Math.abs(b.total) - Math.abs(a.total)), (col, m) => (col === "label" ? m.label : col === "methode" ? m.methode : col === "total" ? m.total : m.parDecile[Number(col.slice(1))])).map((m) => (
               <tr key={m.uid + m.methode + m.cle}>
-                <td>{m.label}</td>
+                <td><Renvoi vers="simulation" ancre={idAncre("mesure", m.uid)} className="discret" titre="Régler cette mesure dans l'Atelier">{m.label}</Renvoi></td>
                 <td><span className={`badge-methode ${m.methode === "calcule" ? "badge-cas" : "badge-conso"}`} title={m.cle}>{m.methode === "calcule" ? "calculé" : "au prorata"}</span></td>
                 {m.parDecile.map((x, d) => <td key={d} className={`num ${Math.abs(x) < 6 ? "" : x > 0 ? "gain" : "perte"}`}>{mois(x)}</td>)}
                 <td className="num">{signe(m.total, md1)}</td>
@@ -362,7 +364,7 @@ function SectionDeciles({ mesures, annee, anneeDebut }: { mesures: MeasureInstan
         <details className="petit">
           <summary>{r.nonRepartis.length} mesure{r.nonRepartis.length > 1 ? "s" : ""} non répartie{r.nonRepartis.length > 1 ? "s" : ""} ({signe(nonReparti, md1)} sur le revenu des ménages)</summary>
           <p className="muted">Montants saisis sans module, ou mesures dont la population ne permet pas de savoir qui est concerné (âge, handicap, revenus du patrimoine…). Ils figurent dans la moyenne des ménages types ci-dessus.</p>
-          <ul>{[...r.nonRepartis].sort((a, b) => Math.abs(b.montant) - Math.abs(a.montant)).map((x) => <li key={x.uid}>{x.label} : {signe(x.montant, md1)}</li>)}</ul>
+          <ul>{[...r.nonRepartis].sort((a, b) => Math.abs(b.montant) - Math.abs(a.montant)).map((x) => <li key={x.uid}><Renvoi vers="simulation" ancre={idAncre("mesure", x.uid)} className="discret" titre="Régler cette mesure dans l'Atelier">{x.label}</Renvoi> : {signe(x.montant, md1)}</li>)}</ul>
         </details>
       )}
       <details className="petit">
