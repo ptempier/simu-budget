@@ -21,7 +21,8 @@ sans origine (contrôles indépendants), pesant au moins 1 % de leur référence
 un écart attendu allant dans le bon sens.
 """
 from __future__ import annotations
-import json, os
+import json, os, re
+from datetime import date
 from collections import Counter
 import numpy as np
 
@@ -132,10 +133,46 @@ def propre(x):
     return x
 
 
-def ecrire(chemin: str, **extra):
+def ecrire(chemin: str, *, publique: dict | None = None, **extra):
+    """Rapport local complet (chemin) ; avec publique, aussi la version publiée par le site (onglet « Vérifications »).
+
+    publique : {"chemin": …, "donnees": date ou description des données vérifiées, "source": mention des sources,
+    + champs agrégés à publier}. La version publique ne reprend que les seuils, les résumés et les comparaisons
+    (champs connus d'une ligne), jamais les extra du rapport local ; elle échoue si une clé ou une valeur ressemble à
+    un SIREN."""
     os.makedirs(os.path.dirname(chemin), exist_ok=True)
+    commun = {"seuils": {n: s for s, n in SEUILS}, "resume": compter(lignes),
+              "resume_independants": compter([l for l in lignes if not l["origine"]])}
     with open(chemin, "w") as f:
-        json.dump(propre({"seuils": {n: s for s, n in SEUILS}, **extra, "resume": compter(lignes),
-                          "resume_independants": compter([l for l in lignes if not l["origine"]]),
-                          "comparaisons": lignes}), f, ensure_ascii=False, indent=1)
+        json.dump(propre({**commun, **extra, "comparaisons": lignes}), f, ensure_ascii=False, indent=1)
     print(f"\nDétail : {chemin}")
+    if publique:
+        p = dict(publique)
+        cible = p.pop("chemin")
+        doc = propre({"genere": date.today().isoformat(), **p, **commun,
+                      "comparaisons": [{k: l[k] for k in CHAMPS_PUBLICS} for l in lignes]})
+        verifier_sans_siren(doc)
+        os.makedirs(os.path.dirname(cible), exist_ok=True)
+        with open(cible, "w") as f:
+            json.dump(doc, f, ensure_ascii=False, indent=1)
+        print(f"Version publique : {cible}")
+
+
+CHAMPS_PUBLICS = ("famille", "indicateur", "case", "base", "reference", "unite", "ecart", "statut", "part_reference",
+                  "origine", "attendu", "reserve", "sens_attendu", "source")
+SIREN = re.compile(r"(?<!\d)\d{9}(?!\d)")
+
+
+def verifier_sans_siren(x, ou: str = "") -> None:
+    """Lève une erreur si une clé, un texte ou un entier ressemble à un SIREN (9 chiffres) : rien d'individuel ne doit
+    être publié. Les nombres décimaux (agrégats) ne sont pas concernés."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if SIREN.search(str(k)):
+                raise ValueError(f"clé qui ressemble à un SIREN dans la version publique : {ou}/{k}")
+            verifier_sans_siren(v, f"{ou}/{k}")
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            verifier_sans_siren(v, f"{ou}[{i}]")
+    elif isinstance(x, str) and SIREN.search(x) or isinstance(x, int) and not isinstance(x, bool) and SIREN.fullmatch(str(abs(x))):
+        raise ValueError(f"valeur qui ressemble à un SIREN dans la version publique : {ou} = {x!r}")

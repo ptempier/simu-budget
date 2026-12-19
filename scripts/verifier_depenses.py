@@ -5,7 +5,8 @@ Lit seulement les fichiers déjà dans le dépôt (src/data), qui gardent chacun
 Eurostat COFOG, budget de l'État exécuté (Sénat), Sécurité sociale et ONDAM (Sénat, PLFSS), collectivités (OFGL),
 opérateurs de l'État (PLF). Classement des écarts, origines et écarts attendus : verification_commun.py.
 
-Sortie : donnees-brutes/verifications/depenses.json (local, non versionné).
+Sorties : donnees-brutes/verifications/depenses.json (local, non versionné) et public/verifications/depenses.json
+(version publiée : seuils, résumés, comparaisons).
 Usage : docker compose --profile tools run --rm verifier-depenses
 """
 from __future__ import annotations
@@ -16,6 +17,7 @@ from verification_commun import comparer, ecrire, imprimer_comparaisons  # noqa:
 
 DATA = "/data"
 SORTIE = "/sortie/depenses.json"
+PUBLIQUE = "/public/depenses.json"   # public/verifications : version lue par le site (onglet « Vérifications »)
 AN = "2025"
 
 
@@ -133,7 +135,8 @@ def main():
                   jl("depenses/operateurs-2026.json"))
     europe(apu, jl("depenses/europe-cofog.json"))
     imprimer_comparaisons()
-    ecrire(SORTIE, annee=int(AN))
+    ecrire(SORTIE, annee=int(AN), publique={"chemin": PUBLIQUE, "donnees": f"comptes {AN}", "annee": int(AN),
+                                            "source": "données de dépenses du dépôt (src/data) face à l'Insee, Eurostat, au Sénat, à l'OFGL et au PLF"})
 
 
 if __name__ == "__main__":

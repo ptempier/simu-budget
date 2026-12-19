@@ -15,11 +15,13 @@ Références (donnees-brutes/entreprises, téléchargées par telecharger.py ent
 Contrôles unitaires : bilans aux montants invraisemblables, poids élevés de grandes sociétés. Leur liste (SIREN) va
 dans un fichier local non versionné ; la sortie imprimée n'en donne que le nombre et le poids dans les totaux.
 
-Sorties : donnees-brutes/entreprises/verification_2023.json (local, non versionné).
+Sorties : donnees-brutes/entreprises/verification_2023.json (local, non versionné, contient des SIREN) et
+public/verifications/entreprises.json (version publiée : comparaisons agrégées seulement, sans SIREN ni nom).
 Usage : docker compose --profile tools run --rm verifier-entreprises
 """
 from __future__ import annotations
 import os, sys
+from datetime import date
 import numpy as np
 import pandas as pd
 
@@ -30,6 +32,7 @@ from verification_commun import ORDRE, comparer, ecrire, imprimer_comparaisons, 
 D = "/d"
 AN = 2023
 SORTIE = f"{D}/verification_{AN}.json"
+PUBLIQUE = "/public/entreprises.json"   # public/verifications : agrégats seulement, lue par le site
 C3S_CCSS = 5.228   # Md€, C3S perçue en 2024 (assiette 2023), CCSS
 
 # ---------------------------------------------------------------------------------------------------------- données
@@ -255,7 +258,13 @@ def main():
     imprimer_comparaisons()
     imprimer_anomalies(anom)
     cases = {"brute": synthese_cases(), "ecarts_attendus_excuses": synthese_cases(excuser=True)}
-    ecrire(SORTIE, annee=AN, anomalies=anom, fiabilite_cases=cases)
+    # Version publique : comparaisons agrégées (secteur × catégorie, dixièmes, tranches, totaux) seulement ; ni les
+    # contrôles unitaires (bilans aberrants), ni aucun SIREN ou nom de société (vérifié par ecrire).
+    base = os.path.getmtime(f"{D}/base_{AN}.parquet")
+    ecrire(SORTIE, annee=AN, anomalies=anom, fiabilite_cases=cases,
+           publique={"chemin": PUBLIQUE, "annee": AN,
+                     "donnees": f"comptes annuels {AN} ; base constituée le {date.fromtimestamp(base).isoformat()}",
+                     "source": "INPI, comptes annuels du RNE ; Insee, Sirene ; face à l'Insee (Ésane), la DGFiP (IS), l'Urssaf et la CCSS"})
     print("(local, non versionné : contient des SIREN)")
 
 

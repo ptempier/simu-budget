@@ -23,7 +23,8 @@ Références, toutes déjà dans le dépôt avec leur source :
   - salariés, Insee base tous salariés 2023 (precalc/donnees/salaires_bts.json.gz) ;
   - non-salariés, Insee 2022 (precalc/donnees/non_salaries.json).
 
-Sortie : donnees-brutes/verifications/population.json (local, non versionné).
+Sorties : donnees-brutes/verifications/population.json (local, non versionné) et public/verifications/population.json
+(version publiée : seuils, résumés, comparaisons).
 Usage : docker compose --profile tools run --rm verifier-population
 """
 from __future__ import annotations
@@ -37,6 +38,7 @@ P = "/p"            # public/precalc
 DON = "/donnees"    # precalc/donnees
 DATA = "/data"      # src/data
 SORTIE = "/sortie/population.json"
+PUBLIQUE = "/public/population.json"   # public/verifications : version lue par le site (onglet « Vérifications »)
 DOM = {"01", "02", "03", "04", "06"}
 SANS = ""                       # famille des contrôles faits avec les poids de sondage
 AVEC = " — après calage"        # famille des mêmes contrôles avec les poids calés (information)
@@ -258,8 +260,11 @@ def main():
                  origine="hors calage" if c.get("horsCalage") else "calé")
     controles(np.asarray(m["poids"], float), m, dec, f, cp, pa, apres=True)
     imprimer_comparaisons()
-    ecrire(SORTIE, precalcul=idx["genere"], population=idx["population"],
-           verdict="poids de sondage (avant calage) ; lignes « après calage » pour information")
+    verdict = "poids de sondage (avant calage) ; lignes « après calage » pour information"
+    ecrire(SORTIE, precalcul=idx["genere"], population=idx["population"], verdict=verdict,
+           publique={"chemin": PUBLIQUE, "donnees": idx["genere"], "precalcul": idx["genere"],
+                     "population": idx["population"], "verdict": verdict,
+                     "source": "précalcul OpenFisca (public/precalc) face aux chiffres publiés (Insee, DGFiP, DREES, Unédic)"})
 
 
 if __name__ == "__main__":

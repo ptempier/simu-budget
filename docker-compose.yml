@@ -403,7 +403,7 @@ services:
       - ./donnees-brutes/entreprises:/d
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/base_entreprises.py"]
 
-  # 4. vérification de la base face à Ésane, DGFiP, Urssaf et CCSS (verification_2023.json, local)
+  # 4. vérification de la base face à Ésane, DGFiP, Urssaf et CCSS (verification_2023.json, local ; agrégats dans public/verifications)
   verifier-entreprises:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
     image: simu-budget-donnees:latest
@@ -414,9 +414,10 @@ services:
       - ./scripts:/scripts:ro
       - ./precalc:/precalc:ro
       - ./donnees-brutes/entreprises:/d
+      - ./public/verifications:/public      # version publique (agrégats seulement)
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/verifier_entreprises.py"]
 
-  # Vérification de la population exportée par le précalcul face aux chiffres publiés (population.json, local)
+  # Vérification de la population exportée par le précalcul face aux chiffres publiés (population.json, local ; version publique dans public/verifications)
   verifier-population:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
     image: simu-budget-donnees:latest
@@ -429,9 +430,10 @@ services:
       - ./precalc/donnees:/donnees:ro
       - ./src/data:/data:ro
       - ./donnees-brutes/verifications:/sortie
+      - ./public/verifications:/public      # version publique, lue par l'onglet « Vérifications »
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/verifier_population.py"]
 
-  # Vérification des comptes publics du moteur et des données de dépenses face aux sources (depenses.json, local)
+  # Vérification des comptes publics du moteur et des données de dépenses face aux sources (depenses.json, local ; version publique dans public/verifications)
   verifier-depenses:
     build: { context: ., dockerfile: outils.Dockerfile, target: donnees }
     image: simu-budget-donnees:latest
@@ -442,6 +444,7 @@ services:
       - ./scripts:/scripts:ro
       - ./src/data:/data:ro
       - ./donnees-brutes/verifications:/sortie
+      - ./public/verifications:/public      # version publique, lue par l'onglet « Vérifications »
     entrypoint: ["python", "-I", "-W", "ignore", "/scripts/verifier_depenses.py"]
 
 volumes:
