@@ -19,6 +19,7 @@ import { AnnoncesPanel } from "./components/AnnoncesPanel";
 import { MenagesPanel } from "./components/MenagesPanel";
 import { PopulationPanel } from "./components/PopulationPanel";
 import { DepensesPanel } from "./components/DepensesPanel";
+import { VerificationsPanel } from "./components/VerificationsPanel";
 import { SynthesePanel } from "./components/SynthesePanel";
 import { FournisseurRenvoi, Renvoi, mettreEnVue, type Cible } from "./renvoi";
 import { ESPACES, ecrireAdresse, espaceDe, lireAdresse, premierOnglet, type Espace, type Onglet } from "./navigation";
@@ -217,6 +218,7 @@ export function App() {
       {onglet === "chiffrages" && <PolradarPanel state={state} dispatch={dispatch} />}
       {onglet === "hypotheses" && <HypothesesPanel state={state} dispatch={dispatch} />}
       {onglet === "methode" && <MethodePanel />}
+      {onglet === "verifications" && <VerificationsPanel />}
     </div>
     </FournisseurRenvoi>
   );

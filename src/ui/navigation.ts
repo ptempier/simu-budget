@@ -4,13 +4,13 @@
 export type Onglet =
   | "synthese" | "simulation" | "comparer" | "annonces"
   | "menages" | "population" | "depenses"
-  | "chiffrages" | "hypotheses" | "methode";
+  | "chiffrages" | "hypotheses" | "methode" | "verifications";
 
 export type Espace = "public" | "coulisses";
 
 export interface Rangee { titre: string; onglets: { id: Onglet; label: string }[] }
 
-/** Site public : les programmes, puis les sources de données. Coulisses : l'outillage (chiffrages bruts, hypothèses, méthode). */
+/** Site public : les programmes, puis les sources de données. Coulisses : l'outillage (chiffrages bruts, hypothèses, méthode, vérifications). */
 export const ESPACES: { id: Espace; label: string; aide: string; rangees: Rangee[] }[] = [
   {
     id: "public",
@@ -39,7 +39,7 @@ export const ESPACES: { id: Espace; label: string; aide: string; rangees: Rangee
   {
     id: "coulisses",
     label: "Coulisses",
-    aide: "Outillage : chiffrages bruts des candidats, hypothèses du moteur, méthode et sources",
+    aide: "Outillage : chiffrages bruts des candidats, hypothèses du moteur, méthode et sources, vérifications face aux chiffres publiés",
     rangees: [
       {
         titre: "Coulisses",
@@ -47,6 +47,7 @@ export const ESPACES: { id: Espace; label: string; aide: string; rangees: Rangee
           { id: "chiffrages", label: "Chiffrages Polradar" },
           { id: "hypotheses", label: "Hypothèses" },
           { id: "methode", label: "Méthode & sources" },
+          { id: "verifications", label: "Vérifications" },
         ],
       },
     ],

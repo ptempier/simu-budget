@@ -5,18 +5,18 @@ import { encodeState, etatDepuisAdresse, initialState, reducer } from "../src/ui
 const charger = (id: string) => reducer(initialState(), { type: "programme", id });
 
 describe("navigation à deux niveaux", () => {
-  it("dix onglets, chacun dans un seul espace et une seule rangée", () => {
+  it("onze onglets, chacun dans un seul espace et une seule rangée", () => {
     const ids = ONGLETS.map((o) => o.id);
-    expect(ids).toHaveLength(10);
-    expect(new Set(ids).size).toBe(10);
+    expect(ids).toHaveLength(11);
+    expect(new Set(ids).size).toBe(11);
   });
-  it("site public : Programmes puis Sources de données ; coulisses : Polradar, Hypothèses, Méthode", () => {
+  it("site public : Programmes puis Sources de données ; coulisses : Polradar, Hypothèses, Méthode, Vérifications", () => {
     const pub = ESPACES.find((e) => e.id === "public")!;
     expect(pub.rangees.map((r) => r.titre)).toEqual(["Programmes", "Sources de données"]);
     expect(pub.rangees[0].onglets.map((o) => o.id)).toEqual(["synthese", "simulation", "comparer", "annonces"]);
     expect(pub.rangees[1].onglets.map((o) => o.id)).toEqual(["menages", "population", "depenses"]);
     const coul = ESPACES.find((e) => e.id === "coulisses")!;
-    expect(coul.rangees.flatMap((r) => r.onglets.map((o) => o.id))).toEqual(["chiffrages", "hypotheses", "methode"]);
+    expect(coul.rangees.flatMap((r) => r.onglets.map((o) => o.id))).toEqual(["chiffrages", "hypotheses", "methode", "verifications"]);
     expect(espaceDe("methode")).toBe("coulisses");
     expect(espaceDe("population")).toBe("public");
     expect(premierOnglet("public")).toBe("synthese");
@@ -34,7 +34,8 @@ describe("adresses partagées", () => {
   it("onglet absent ou inconnu : la Synthèse", () => {
     expect(lireAdresse("").onglet).toBe("synthese");
     expect(lireAdresse("#p=lfi-2027").onglet).toBe("synthese");
-    expect(lireAdresse("#o=verifications").onglet).toBe("synthese");
+    expect(lireAdresse("#o=inexistant").onglet).toBe("synthese");
+    expect(lireAdresse("#o=verifications").onglet).toBe("verifications");
     expect(lireAdresse("#o=inconnu&d=abc").ancre).toBeNull();
   });
   it("aller-retour : onglet, ancre et scénario", () => {
