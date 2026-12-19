@@ -582,3 +582,11 @@ Avant calage (poids de sondage), avant → après :
 | ASF foyers | +60 % | +49,2 % | 0,95 M |
 
 Écart moyen aux marges avant calage 11,0 % → 7,7 % ; ménages aux bornes de poids : 0 %. Contrôles indépendants : 5 improbables (9 avant), 0 erreur. Goldens : ±0,01 point de PIB (RN, Retailleau).
+
+## 19/12/2026 — Onglet « Vérifications » dans les coulisses
+
+Demande du 18/12/2026 (TODO 5.0) : voir sur le site nos recoupements avec les chiffres publiés, et ce qu'on cherche à faire tendre vers zéro.
+- **Sortie publique des vérificateurs** : `ecrire(…, publique=…)` (`scripts/verification_commun.py`) écrit aussi `public/verifications/{population,depenses,entreprises}.json` : seuils, résumés, comparaisons, date de génération, date et source des données. Entreprises : comparaisons agrégées seulement (secteur × catégorie, dixièmes, tranches, totaux), mention « INPI, comptes annuels du RNE », ni contrôles unitaires ni SIREN ; le script échoue si un 9-chiffres apparaît dans une clé, un texte ou un entier. Volume `./public/verifications:/public` ajouté aux trois services, limites mémoire inchangées (pics mesurés : population 141 Mo pour 512 Mo, dépenses 21 Mo pour 256 Mo, entreprises 435 Mo pour 1 Go).
+- **Onglet « Vérifications »** (coulisses, 4e onglet, chargé à la demande) : par vérificateur, résumé par classe des contrôles indépendants (population : verdict sans calage), lignes « à examiner en priorité » (même règle que les scripts), tableau complet triable avec écart en %, classe (icône et nom, sans couleur), origine (« recopié » affiché « reprise d'une publication »), source, notes, filtres par famille, par classe et contrôles indépendants seulement ; population : écart après calage à côté, pour information. Renvois vers Population, Dépenses publiques ou la Méthode. Les liens partagés existants sont inchangés.
+- Chiffres du jour (contrôles indépendants) : population 69 (0 erreur, 5 improbables, 24 possibles, 37 similaires, 3 concordants ; 4 à examiner) ; dépenses 47 (1 erreur, 1 improbable, 9 possibles ; 0 à examiner) ; entreprises 246 (94 erreurs, 54 improbables, 30 non comparables).
+- Tests : schéma zod des trois fichiers, résumés recomptés, absence de SIREN, règle « à examiner », rendu de l'onglet (`tests/verifications.test.ts`).

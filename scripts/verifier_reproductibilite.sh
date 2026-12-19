@@ -99,6 +99,7 @@ else
   echo "entreprises : base absente (option --entreprises), non vérifiée"
 fi
 echo "Lignes à examiner en priorité : voir la section « À examiner en priorité » de chaque rapport dans $V."
+echo "Versions publiques (onglet « Vérifications ») réécrites dans public/verifications : hors comparaison ci-dessous (leur date change à chaque passage) ; git diff public/verifications pour voir si des écarts ont bougé."
 
 etape "Tests et compilation"
 $DC --profile test run --rm test sh -c "npm install --no-audit --no-fund --silent && npm run typecheck && npm test && npm run build"
