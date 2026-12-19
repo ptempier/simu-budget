@@ -1,11 +1,21 @@
 import type { Projection } from "../../engine";
 import { md, num, pct, ton } from "../format";
+import { ThTri, useTri } from "./Triable";
 
 interface Props { proj: Projection; ref: Projection; anneeFin: number }
 
+type Annee = Projection["annees"][number];
+type Col = "annee" | "pib" | "recettes" | "depenses" | "interets" | "deficit" | "dette" | "detteRef" | "chomage" | "taux";
+const CLES: Record<Col, (y: Annee, r: Annee) => number> = {
+  annee: (y) => y.annee, pib: (y) => y.pib, recettes: (y) => y.recettes, depenses: (y) => y.depensesPrimaires, interets: (y) => y.interets,
+  deficit: (y) => y.deficitPct, dette: (y) => y.dettePct, detteRef: (_y, r) => r.dettePct, chomage: (y) => y.chomage, taux: (y) => y.tauxApparent,
+};
+
 export function YearTable({ proj, ref, anneeFin }: Props) {
   const base = proj.annees[0].annee;
-  const lignes = proj.annees.filter((y) => y.annee <= anneeFin && ((y.annee - base) % 5 === 0 || y.annee === base + 2));
+  const t = useTri<Col>();
+  const refDe = (a: number) => ref.annees.find((x) => x.annee === a)!;
+  const lignes = t.appliquer(proj.annees.filter((y) => y.annee <= anneeFin && ((y.annee - base) % 5 === 0 || y.annee === base + 2)), (col, y) => CLES[col](y, refDe(y.annee)));
   return (
     <figure className="graphe large">
       <figcaption>Tableau tous les 5 ans, plus {base + 2} (Md€ courants et % du PIB)</figcaption>
@@ -13,8 +23,8 @@ export function YearTable({ proj, ref, anneeFin }: Props) {
         <table>
           <thead>
             <tr>
-              <th>Année</th><th>PIB</th><th>Recettes</th><th>Dépenses (hors intérêts)</th><th>Intérêts</th>
-              <th>Déficit</th><th>Dette</th><th>Dette (réf.)</th><th>Chômage</th><th>Taux apparent</th>
+              <ThTri t={t} col="annee">Année</ThTri><ThTri t={t} col="pib">PIB</ThTri><ThTri t={t} col="recettes">Recettes</ThTri><ThTri t={t} col="depenses">Dépenses (hors intérêts)</ThTri><ThTri t={t} col="interets">Intérêts</ThTri>
+              <ThTri t={t} col="deficit">Déficit</ThTri><ThTri t={t} col="dette">Dette</ThTri><ThTri t={t} col="detteRef">Dette (réf.)</ThTri><ThTri t={t} col="chomage">Chômage</ThTri><ThTri t={t} col="taux">Taux apparent</ThTri>
             </tr>
           </thead>
           <tbody>

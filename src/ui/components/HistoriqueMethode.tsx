@@ -4,8 +4,20 @@ import { BASELINE, HISTORIQUE } from "../../data";
 import { PRESETS, rejouerHistorique, soldePrimairePct } from "../../engine";
 import { OBSERVE, SCENARIO_COLOR } from "../colors";
 import { num, signe } from "../format";
+import { ThTri, useTri } from "./Triable";
 
 const DEPARTS = [2000, 2010, 2015, 2020];
+
+interface Ligne { annee: number; detteObs: number; detteMoteur: number; deficitObs: number; deficitMoteur: number; interetsObs: number; interetsMoteur: number; primaire: number }
+/** Tri du tableau : les colonnes « publié / moteur » se trient sur l'écart (moteur − publié). */
+const CLES = {
+  annee: (l: Ligne) => l.annee,
+  primaire: (l: Ligne) => l.primaire,
+  interets: (l: Ligne) => l.interetsMoteur - l.interetsObs,
+  deficit: (l: Ligne) => l.deficitMoteur - l.deficitObs,
+  dette: (l: Ligne) => l.detteMoteur - l.detteObs,
+};
+const TRI_ECART = "Trié sur l'écart moteur − publié";
 
 /**
  * Contrôle du moteur sur les années passées : on lui donne ce qui est observé (croissance, déflateur, taux à 10 ans,
@@ -15,7 +27,8 @@ export function HistoriqueMethode() {
   const [debut, setDebut] = useState(2015);
   const fin = BASELINE.annee;
   const rejeu = useMemo(() => rejouerHistorique(HISTORIQUE, debut, fin, PRESETS.central, BASELINE), [debut, fin]);
-  const lignes = rejeu.annees.map((y) => {
+  const t = useTri<keyof typeof CLES>(); // le tableau seulement : le graphique garde l'ordre des années
+  const lignes: Ligne[] = rejeu.annees.map((y) => {
     const o = HISTORIQUE.annees.find((a) => a.annee === y.annee)!;
     return {
       annee: y.annee,
@@ -57,10 +70,15 @@ export function HistoriqueMethode() {
       <div className="table-wrap">
         <table>
           <thead>
-            <tr><th>Année</th><th>Solde primaire observé</th><th>Intérêts : publiés / moteur</th><th>Déficit : publié / moteur</th><th>Dette : publiée / moteur</th></tr>
+            <tr>
+              <ThTri t={t} col="annee">Année</ThTri><ThTri t={t} col="primaire">Solde primaire observé</ThTri>
+              <ThTri t={t} col="interets" aide={TRI_ECART}>Intérêts : publiés / moteur</ThTri>
+              <ThTri t={t} col="deficit" aide={TRI_ECART}>Déficit : publié / moteur</ThTri>
+              <ThTri t={t} col="dette" aide={TRI_ECART}>Dette : publiée / moteur</ThTri>
+            </tr>
           </thead>
           <tbody>
-            {lignes.map((l) => (
+            {t.appliquer(lignes, (col, l) => CLES[col](l)).map((l) => (
               <tr key={l.annee}>
                 <td>{l.annee}</td>
                 <td>{signe(l.primaire, f1)}</td>
