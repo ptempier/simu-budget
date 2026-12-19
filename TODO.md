@@ -99,7 +99,12 @@ D'après [l'analyse du moteur du 17/12/2026](docs/analyses/2026-12-17-moteur.md)
 
 ## 5. Interface
 
-0. **Réorganisation demandée par l'utilisateur (18/12/2026)**, à faire une fois les données corrigées :
+0. **Réorganisation demandée par l'utilisateur (18/12/2026)**, à faire une fois les données corrigées.
+   **État au 19/12/2026 :** les quatre premiers points sont faits. Les renvois ont été passés en revue page par page : voir l'[inventaire](docs/analyses/2026-12-19-renvois.md), où chaque renvoi non fait a sa raison. Restent :
+   - les renvois « pas faits » de cet inventaire ;
+   - l'onglet « Vérifications ».
+
+   Demande d'origine :
    - **navigation à deux niveaux** : un menu du haut sépare le site public des « coulisses » (outillage interne : Chiffrages Polradar, Hypothèses, Méthode & sources). Dans le site public, une ligne « Programmes » (Synthèse, Atelier, Comparer les programmes, Annoncé / simulé) et, en dessous, une ligne « Sources de données » (Ménages, Population, Dépenses publiques). Les liens partagés (`#o=…`) doivent continuer de marcher ;
    - **tableaux triables** : cliquer sur un en-tête de colonne trie le tableau (Dépenses publiques : colonnes « État », sous-secteurs, fonctions, et colonnes des programmes, pour voir qui dépense plus ou moins) ; à généraliser aux autres tableaux ;
    - **renvois partout (« drill down »)** : le principe apprécié de la Synthèse (un candidat → sa synthèse → « effet sur les ménages » → l'onglet Ménages au bon endroit) et de Population (une case → les ménages de la case) est à étendre aux autres pages. Les deux exemples ne sont que des exemples : il faut **passer toute l'interface en revue** pour trouver chaque endroit où un renvoi vers une autre page (ou un autre endroit de la même page) aurait pu être fait et ne l'a pas été (un chiffre, un nom de mesure, de candidat, de dispositif, de fonction ou de source qui devrait mener à son détail) ;
