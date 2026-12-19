@@ -9,7 +9,7 @@ import population as P
 from calage import BORNES, caler
 from export import ecrire
 from leviers import aides_logement_loyer, controle_loyers, csg_pensions, deciles, description_deciles, foyers_ir, plafond_aides, smic, smic_budget, intervalles_bootstrap, menages_detail, unites_consommation
-from openfisca_run import VARIABLES, VARIABLES_EMPLOI, VARIABLES_FISCALES, Cache, calculer, version_openfisca
+from openfisca_run import VARIABLES, VARIABLES_EMPLOI, VARIABLES_FISCALES, Cache, calculer, version_openfisca, vers_menages
 
 MAX_MENAGES = 20_000
 SOURCES = {
@@ -33,20 +33,54 @@ SOURCES = {
 # Cibles (donnees/cibles_drees.json, scripts/cibles_drees.py) : taux de recours (DREES) ; effectifs fin 2025 (milliers) et
 # dépenses 2025 (M€) du RSA, de l'AAH et de la prime d'activité (DREES, tous régimes), des aides au logement et des
 # prestations familiales (CNAF, champ CAF).
-RECOURS = {v: (d["recours"], {"titre": d["source"], "url": d["url"]}) for v, d in P.DREES["nonRecours"]["valeurs"].items()}
+NON_RECOURS = P.DREES["nonRecours"]["valeurs"]
+RECOURS_SOURCES = [{"titre": NON_RECOURS["rsa"]["source"], "url": NON_RECOURS["rsa"]["url"]},
+                   {"titre": NON_RECOURS["ppa"]["parConfiguration"]["source"], "url": NON_RECOURS["ppa"]["parConfiguration"]["url"]}]
 CIBLES_PRESTATIONS = {v: (d["effectif"], d["depense"]) for bloc in ("minimaSociaux", "prestationsFamiliales")
                       for v, d in P.DREES[bloc]["valeurs"].items() if "effectif" in d}
 DEPENSE_PF_DREES = P.DREES["minimaSociaux"]["valeurs"]["prestations_familiales_total"]["depense"] / 1000   # Md€
 
 
-def appliquer_recours(res: dict, masques: dict) -> dict:
-    res = dict(res)
-    for v, m in masques.items():
-        perdu = np.where(m, 0.0, res[v])
-        res[v] = res[v] - perdu
-        res["revenu_disponible"] = res["revenu_disponible"] - perdu
-    return res
+def configuration_foyers(pop: P.Population) -> np.ndarray:
+    """Configuration familiale de chaque foyer, catégories du tableau 2 de l'ER 1379 (DREES)."""
+    adultes = np.bincount(pop.foyer[pop.role == "parent"], minlength=pop.n_foyers)
+    enfants = np.bincount(pop.foyer[pop.role == "enfant"], minlength=pop.n_foyers) > 0
+    premier = np.r_[True, pop.foyer[1:] != pop.foyer[:-1]]          # le demandeur, en tête de son foyer
+    femme = np.zeros(pop.n_foyers, bool)
+    femme[pop.foyer[premier]] = pop.sexe[premier] == 2
+    seul = np.where(femme, "femme", "homme")
+    return np.where(adultes >= 2, np.where(enfants, "couple_avec_enfants", "couple_sans_enfant"),
+                    np.where(enfants, np.char.add(seul, "_avec_enfants"), np.char.add(seul, "_sans_enfant")))
 
+
+def taux_recours(pop: P.Population) -> tuple[dict, dict]:
+    """Taux de recours de chaque foyer. RSA : taux unique publié (DREES, ER 1370). Prime d'activité : taux par
+    configuration familiale déduit du tableau 2 de l'ER 1379 (recourants / éligibles), porté au niveau des allocataires
+    CAF-MSA par le rapport allocataires en métropole / recourants de l'enquête (fin 2021), plafonné à 1."""
+    pc = NON_RECOURS["ppa"]["parConfiguration"]
+    r, nr = pc["foyers"]["recourants"], pc["foyers"]["nonRecourants"]
+    k = pc["allocatairesMetropole"]["valeur"] / r
+    par_config = {c: min(1.0, k * r * a / (r * a + nr * b)) for c, (a, b) in pc["compositionFamiliale"].items()}
+    config = configuration_foyers(pop)
+    return ({"rsa": np.full(pop.n_foyers, NON_RECOURS["rsa"]["recours"]),
+             "ppa": np.array([par_config[c] for c in config])}, par_config)
+
+
+def appliquer_recours(pop: P.Population, brut: dict, masques: dict) -> dict:
+    """Retire les prestations non demandées (par foyer) des prestations et du revenu disponible, puis ramène au ménage."""
+    brut = dict(brut)
+    for v, m in masques.items():
+        perdu = np.where(m, 0.0, brut[v])
+        brut[v] = brut[v] - perdu
+        brut["revenu_disponible"] = brut["revenu_disponible"] - np.bincount(pop.foyer_menage, weights=perdu, minlength=pop.n_menages)
+    return vers_menages(pop, brut)
+
+
+# Effectifs gardés hors du calage (contrôle seulement) : la population est statique (âge fixe, naissance au 15 juin), elle
+# compte les foyers payés au moins un mois dans l'année, alors que la cible compte ceux payés en décembre. Pour
+# l'allocation de base de la PAJE (enfants de moins de 3 ans), les entrées et sorties en cours d'année font que les deux
+# ne se comparent pas : le calage sur l'effectif et le montant à la fois ne converge pas (19/12/2026). Le montant reste calé.
+EFFECTIFS_HORS_CALAGE = {"paje_base"}
 
 HAUSSES_SMIC = [0.025, 0.05, 0.075, 0.10, 0.15, 0.20, 0.30]
 
@@ -58,21 +92,25 @@ def main():
     pop = P.generer(n)
     vpop = P.version(n)
     print(f"Population : {n} ménages, {len(pop.menage)} personnes (version {vpop}), OpenFisca-France {version_openfisca()}")
-    res = calculer(pop, vpop, Cache("/cache/openfisca.sqlite"))
+    brut = calculer(pop, vpop, Cache("/cache/openfisca.sqlite"), par_foyer=True)
 
-    # Non-recours : taux publiés par la DREES (fin 2021) appliqués par tirage au sort aux foyers éligibles.
-    # Les effectifs DREES de bénéficiaires restent des marges de calage : l'écart avant calage mesure le réalisme
+    # Non-recours : tirage au sort par foyer éligible, aux taux de recours publiés par la DREES (fin 2021).
+    # Les effectifs de bénéficiaires restent des marges de calage : l'écart avant calage mesure le réalisme
     # de la population. Les éligibles du modèle sont comparés aux éligibles estimés par la DREES.
     # Le revenu disponible d'OpenFisca suppose le recours : on en retire les prestations non demandées.
     rng = np.random.default_rng(P.GRAINE + 1)
+    taux_f, taux_ppa = taux_recours(pop)
+    poids_f = pop.poids[pop.foyer_menage]
     recours, eligibles, masques = {}, {}, {}
-    for v, (taux, src) in RECOURS.items():
-        eligibles[v] = round(float(pop.poids[res[v] > 0].sum()) / 1e6, 3)
-        masques[v] = rng.random(n) < taux
-        recours[v] = taux
-        print(f"Recours {v} : {eligibles[v]:.2f} M foyers éligibles (poids initiaux), recours {taux:.0%} ({src['titre']})")
-    res_avant_recours = res
-    res = appliquer_recours(res, masques)
+    for v, t in taux_f.items():
+        elig = brut[v] > 0
+        eligibles[v] = round(float(poids_f[elig].sum()) / 1e6, 3)
+        masques[v] = rng.random(pop.n_foyers) < t
+        recours[v] = round(float((poids_f * t)[elig].sum() / poids_f[elig].sum()), 3)
+        print(f"Recours {v} : {eligibles[v]:.2f} M foyers éligibles (poids initiaux), recours moyen {recours[v]:.0%}")
+    print("  prime d'activité, recours par configuration : " + ", ".join(f"{c} {x:.0%}" for c, x in taux_ppa.items()))
+    res_avant_recours = vers_menages(pop, brut)
+    res = appliquer_recours(pop, brut, masques)
 
     # Marges : types de ménages (Insee, complexes répartis) + effectifs et montants des 3 prestations (DREES).
     facteur = P.MENAGES_TOTAL / sum(P.MENAGES_INSEE.values())
@@ -98,9 +136,13 @@ def main():
     for st, part in P.STATUT_OCCUPATION.items():
         statut = np.where(pop.statut_logement == "locataire_meuble", "locataire_vide", pop.statut_logement)   # meublés : comptés avec le locatif privé
         colonnes.append((statut == st).astype(float)); cibles.append(part / 100 * P.MENAGES_TOTAL * 1000); noms.append(f"logement {st}")
+    hors_calage = []
     for v, (eff, md) in CIBLES_PRESTATIONS.items():
-        colonnes.append(res.get(f"{v}_n", (res[v] > 0).astype(float))); cibles.append(eff * 1000)
-        noms.append(f"{v} {'allocataires' if f'{v}_n' in res else 'foyers'}")
+        col, nm = res.get(f"{v}_n", (res[v] > 0).astype(float)), f"{v} {'allocataires' if v == 'aah' else 'foyers'}"
+        if v in EFFECTIFS_HORS_CALAGE:
+            hors_calage.append((nm, col, eff * 1000))
+        else:
+            colonnes.append(col); cibles.append(eff * 1000); noms.append(nm)
         colonnes.append(res[v] / 1e9); cibles.append(md / 1000); noms.append(f"{v} Md€")
     X, c = np.column_stack(colonnes), np.array(cibles)
     avant = X.T @ pop.poids
@@ -111,6 +153,10 @@ def main():
     for nm, a, b, ci in zip(noms, avant, apres, c):
         print(f"  {nm:28s} avant {a:14,.2f}  après {b:14,.2f}  cible {ci:14,.2f}")
         controles.append({"marge": nm, "avantCalage": round(float(a), 3), "apresCalage": round(float(b), 3), "cible": round(float(ci), 3)})
+    for nm, col, ci in hors_calage:
+        a, b = float(col @ pop.poids), float(col @ poids)
+        print(f"  {nm:28s} avant {a:14,.2f}  après {b:14,.2f}  cible {ci:14,.2f}  (hors calage)")
+        controles.append({"marge": nm, "avantCalage": round(a, 3), "apresCalage": round(b, 3), "cible": round(float(ci), 3), "horsCalage": True})
     rapport = poids / pop.poids
     aux_bornes = float(np.mean((rapport < BORNES[0] * 1.01) | (rapport > BORNES[1] * 0.99)))
     ecart_avant = float(np.mean(np.abs(avant / c - 1)))
@@ -174,7 +220,8 @@ def main():
     scenarios, budgets = [], []
     for h in HAUSSES_SMIC:
         pop_h = pop.avec_smic(h)
-        r_h = appliquer_recours(calculer(pop_h, f"{vpop}-smic{h}", cache, journal=lambda *_: None, variables=VARIABLES + VARIABLES_EMPLOI, hausse_smic=h), masques)
+        r_h = appliquer_recours(pop_h, calculer(pop_h, f"{vpop}-smic{h}", cache, journal=lambda *_: None, variables=VARIABLES + VARIABLES_EMPLOI,
+                                                hausse_smic=h, par_foyer=True), masques)
         sal_h = np.bincount(pop_h.menage, weights=pop_h.salaire_brut * 12, minlength=n)
         touches = np.bincount(pop_h.menage, weights=(pop_h.salaire_brut > pop.salaire_brut + 0.01).astype(float), minlength=n)
         scenarios.append((h, r_h, sal_h, touches))
@@ -225,7 +272,7 @@ def main():
         "openfisca": version_openfisca(), "annee": P.ANNEE,
         "population": {"version": vpop, "menages": n, "personnes": int(len(pop.menage)), "foyers": pop.n_foyers, "graine": P.GRAINE},
         "calage": {"bornes": list(BORNES), "converge": ok, **realisme},
-        "sources": list(SOURCES.values()) + [src for _, src in RECOURS.values()],
+        "sources": list(SOURCES.values()) + RECOURS_SOURCES,
     }
     rp = P.lire_rp(n)
     region = np.empty(n, dtype=object); ref_rp = rp["LPRM"] == "1"

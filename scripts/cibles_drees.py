@@ -67,6 +67,17 @@ def bloc_france(lignes, titre):
     return lignes_annees(lignes, debut + 1, arret=titre)
 
 
+def bloc_champ(lignes, titre, champ):
+    """Bloc dont le titre contient `titre` et dont la ligne « Champ » qui le suit vaut exactement `champ`."""
+    texte = lambda r: " ".join(str(x) for x in r if x is not None).strip()
+    for i, r in enumerate(lignes):
+        if titre in texte(r) and not texte(r).startswith("Tableau"):
+            ligne_champ = next((texte(x) for x in lignes[i + 1:] if texte(x).startswith("Champ")), "")
+            if ligne_champ.rstrip(" .") == f"Champ : {champ}":
+                return lignes_annees(lignes, i + 1, arret=titre)
+    raise SystemExit(f"bloc « {titre} », champ « {champ} » introuvable : mise en page changée ?")
+
+
 def lignes_annees(lignes, debut, arret=None):
     """À partir de la ligne `debut` : première ligne d'années, puis les lignes de données jusqu'aux notes."""
     entete = next(r for r in lignes[debut:] if len(colonnes_annees(r)) >= 3)
@@ -80,11 +91,11 @@ def lignes_annees(lignes, debut, arret=None):
     return out
 
 
-def valeur(bloc, debut_libelle):
+def valeur(bloc, debut_libelle, annee=ANNEE):
     lib = debut_libelle if debut_libelle in bloc else next(k for k in bloc if k.startswith(debut_libelle))
-    v = bloc[lib][ANNEE]
+    v = bloc[lib][annee]
     if not isinstance(v, (int, float)):
-        raise SystemExit(f"{lib} : pas de valeur numérique pour {ANNEE} ({v!r}) : mise en page changée ?")
+        raise SystemExit(f"{lib} : pas de valeur numérique pour {annee} ({v!r}) : mise en page changée ?")
     return float(v), lib
 
 
@@ -101,7 +112,12 @@ def cnaf_mensuel():
 
 def main():
     minima = bloc_france(feuille("drees/minima-sociaux-donnees-nationales.xlsx", URL_MINIMA, "Tableau 2"), "Nombre d'allocataires")
-    rsa_ppa = bloc_france(feuille("drees/rsa-prime-activite-donnees-nationales.xlsx", URL_RSA_PPA, "Tableau 1"), "Nombre d'allocataires")
+    t1 = feuille("drees/rsa-prime-activite-donnees-nationales.xlsx", URL_RSA_PPA, "Tableau 1")
+    rsa_ppa = bloc_france(t1, "Nombre d'allocataires")
+    # Allocataires de la prime d'activité en métropole à la date de l'étude du non-recours (ER 1379 : fin 2021) :
+    # rapportés aux recourants de l'enquête, ils donnent le facteur qui passe des taux de l'enquête aux allocataires.
+    nr = json.load(open(SORTIE, encoding="utf-8"))["nonRecours"]["valeurs"]["ppa"]["parConfiguration"]
+    ppa_metro, _ = valeur(bloc_champ(t1, "Nombre d'allocataires", "France métropolitaine"), "Prime d'activité", nr["annee"])
     lignes_dep = feuille("drees/minima-sociaux-donnees-depenses.xlsx", URL_DEPENSES, "Tableau 1")
     unite = " ".join(str(x) for r in lignes_dep[:4] for x in r if x is not None)
     if f"euros constants {ANNEE}" not in unite:
@@ -128,9 +144,22 @@ def main():
     ms["valeurs"] = {}
     for v, ((eff, lib_e), (dep, lib_d)) in drees.items():
         ms["valeurs"][v] = {"effectif": round(eff / 1000, 1), "depense": round(dep), "source": "DREES"}
-    ms["valeurs"]["aide_logement"] = {"effectif": round(cnaf["aide_logement"][0] / 1000, 1),
-                                      "depense": round(cnaf["aide_logement"][1]), "source": "CNAF"}
+    # Aides au logement : le modèle n'a que des locataires en logement ordinaire ; foyers et accession retirés (parts DREES
+    # 2023, bloc champAidesLogement, recopié de la fiche 34).
+    ch = d["champAidesLogement"]
+    e = ch["effectifs"]
+    part_eff = e["locataires"] / (e["locataires"] + e["residentsEnFoyer"] + e["accedants"])
+    ms["valeurs"]["aide_logement"] = {"effectif": round(cnaf["aide_logement"][0] * part_eff / 1000, 1),
+                                      "depense": round(cnaf["aide_logement"][1] * ch["depenses"]["partLocataires"]),
+                                      "source": "CNAF, locataires (parts DREES 2023)",
+                                      "toutesAides": {"effectif": round(cnaf["aide_logement"][0] / 1000, 1),
+                                                      "depense": round(cnaf["aide_logement"][1])}}
     ms["valeurs"]["prestations_familiales_total"] = {"depense": round(total_pf), "source": "CNAF"}
+    d["nonRecours"]["valeurs"]["ppa"]["parConfiguration"]["allocatairesMetropole"] = {
+        "valeur": round(ppa_metro / 1000, 1), "unite": "milliers, au 31 décembre",
+        "source": f"DREES, open data, RSA et prime d'activité, données nationales, tableau 1, champ France métropolitaine, "
+                  f"fin {nr['annee']} ; téléchargé par scripts/cibles_drees.py", "url": JEU}
+    print(f"prime d'activité, métropole fin {nr['annee']} : {ppa_metro:,.0f} allocataires")
     pf["valeurs"] = {k: {"effectif": round(e / 1000, 1), "depense": round(m)} for k, (e, m) in cnaf.items() if k != "aide_logement"}
 
     ms["annee"] = pf["annee"] = ANNEE
@@ -139,9 +168,9 @@ def main():
     ms["source"] = (f"RSA, AAH, prime d'activité : DREES, open data « Minima sociaux, RSA et prime d'activité », France, "
                     f"allocataires au 31 décembre {ANNEE} (données nationales par dispositif, tableau 2 ; RSA et prime "
                     f"d'activité, tableau 1) et dépenses {ANNEE} (données de dépenses par dispositif, tableau 1 ; AAH "
-                    f"compléments compris). Aides au logement : CNAF, open data s_ben_nat, champ CAF (MSA exclue), toutes "
-                    f"aides y compris foyers et accession, foyers bénéficiaires en décembre {ANNEE} et somme des montants "
-                    f"mensuels {ANNEE}. Total des prestations familiales : CNAF, prestations d'entretien et de petite enfance, "
+                    f"compléments compris). Aides au logement : CNAF, open data s_ben_nat, champ CAF (MSA exclue), foyers "
+                    f"bénéficiaires en décembre {ANNEE} et somme des montants mensuels {ANNEE}, ramenés aux locataires "
+                    f"(hors foyers et accession) par les parts DREES 2023 (bloc champAidesLogement). Total des prestations familiales : CNAF, prestations d'entretien et de petite enfance, "
                     f"champ CAF. Téléchargé par scripts/cibles_drees.py")
     ms["url"] = JEU
     ms["urlCnaf"] = JEU_CNAF

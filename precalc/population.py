@@ -147,6 +147,7 @@ class Population:
     public: np.ndarray               # salarié du public (bool)
     cadre: np.ndarray                # cadre (CS 3, bool)
     handicap: np.ndarray             # en situation de handicap, taux d'incapacité de 80 % (bool) : AAH
+    colocataire: np.ndarray          # ami, pensionnaire ou sous-locataire hors noyau (bool) : paie sa part du loyer
 
     @property
     def n_foyers(self) -> int:
@@ -185,7 +186,7 @@ class Population:
 
 
 PERSONNES = ["menage", "foyer", "role", "age", "sexe", "activite", "salaire_brut", "chomage_brut", "retraite_brute", "revenu_independant",
-             "pension_alimentaire", "quotite", "public", "cadre", "handicap"]
+             "pension_alimentaire", "quotite", "public", "cadre", "handicap", "colocataire"]
 
 
 def version(n: int) -> str:
@@ -605,8 +606,10 @@ def generer(n: int) -> Population:
     sexe = d["SEXE"].astype(int)
 
     # ── Familles et foyers : noyau (référence, conjoint, enfants de moins de 25 ans, petits-enfants et autres mineurs),
-    # puis un foyer par autre adulte.
-    noyau = np.isin(lprm, ["1", "2"]) | ((lprm == "3") & (age < 25)) | (~np.isin(lprm, ["1", "2", "3"]) & (age < 18))
+    # puis un foyer par autre adulte. Les enfants de 18 à 24 ans en emploi forment leur propre foyer (ils ne sont pas à
+    # charge de leurs parents pour la prime d'activité : même hypothèse que la DREES, ER 1379 et MS2025 fiche 30).
+    jeune_en_emploi = (lprm == "3") & (age >= 18) & (age < 25) & (tact == "11")
+    noyau = np.isin(lprm, ["1", "2"]) | ((lprm == "3") & (age < 25) & ~jeune_en_emploi) | (~np.isin(lprm, ["1", "2", "3"]) & (age < 18))
     role = np.where(np.isin(lprm, ["1", "2"]) | ~noyau, "parent", "enfant")
     foyer = np.zeros(p, int); f = -1
     foyer_menage = []
@@ -624,6 +627,9 @@ def generer(n: int) -> Population:
     tp, na38, cs1 = d["TP"][ordre], d["NA38"][ordre], d["CS1"][ordre]
     region, dept = d["REGION"][ordre], d["DEPT"][ordre]
     stocd, noyau = d["STOCD"][ordre], noyau[ordre]
+    # Colocataires : amis (LPRM 7), pensionnaires et sous-locataires (LPRM 8) hors noyau, chacun son foyer ; ils paient
+    # leur part du loyer et ont droit à une aide au logement sur cette part (hypothèse : part au prorata des adultes).
+    colocataire = ~noyau & np.isin(lprm, ["7", "8"])
     surf, nbpi, typl = d["SURF"][ordre], d["NBPI"][ordre], d["TYPL"][ordre]
 
     # ── Type de ménage (définition Insee : enfants de tout âge) et mineurs du noyau.
@@ -724,4 +730,4 @@ def generer(n: int) -> Population:
                                HYP["sigma_patrimoine"], HYP["correlation_patrimoine_revenu"], HYP["alpha_patrimoine"])
 
     return Population(n, tm, mineurs, poids, st_m, loyer_m, zone_m.astype(str), foyer_menage, pat_m, age_ref, menage, foyer, role, age, sexe, activite,
-                      sal, cho, ret, rev_ind, pension_alimentaire, quot, public, cs1 == "3", handicap)
+                      sal, cho, ret, rev_ind, pension_alimentaire, quot, public, cs1 == "3", handicap, colocataire)

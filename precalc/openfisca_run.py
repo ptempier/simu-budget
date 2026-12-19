@@ -48,11 +48,28 @@ class Cache:
         self.db.commit()
 
 
+def menages_openfisca(pop: Population):
+    """Logements au sens d'OpenFisca : chaque ménage de la population, dont chaque colocataire est détaché dans un ménage
+    à part avec sa part du loyer (prorata des adultes ; colocation déclarée à OpenFisca). Renvoie le ménage OpenFisca de
+    chaque personne, le ménage de la population de chaque ménage OpenFisca, la part du loyer et l'indicateur de colocation."""
+    coloc = pop.colocataire
+    n_col = int(coloc.sum())
+    om = pop.menage.copy()
+    om[coloc] = pop.n_menages + np.arange(n_col)
+    vers = np.r_[np.arange(pop.n_menages), pop.menage[coloc]].astype(int)
+    adultes = np.maximum(pop.n_adultes, 1).astype(float)
+    n_col_m = np.bincount(pop.menage[coloc], minlength=pop.n_menages)
+    part = np.r_[(adultes - n_col_m) / adultes, 1.0 / adultes[pop.menage[coloc]]]
+    en_coloc = np.r_[n_col_m > 0, np.ones(n_col, bool)]
+    return om, vers, part, en_coloc
+
+
 def _simulation(tbs, pop: Population, rfr: np.ndarray | None = None):
     from openfisca_core.simulation_builder import SimulationBuilder
-    n, p = pop.n_menages, len(pop.menage)
+    p = len(pop.menage)
+    om, vers, part, en_coloc = menages_openfisca(pop)
     ids = [f"i{k}" for k in range(p)]
-    grp = [f"m{k}" for k in range(n)]
+    grp = [f"m{k}" for k in range(len(vers))]
     fgrp = [f"f{k}" for k in range(pop.n_foyers)]
     sb = SimulationBuilder()
     sb.create_entities(tbs)
@@ -66,9 +83,10 @@ def _simulation(tbs, pop: Population, rfr: np.ndarray | None = None):
     noyau[np.isin(pop.foyer, pop.foyer[premier_m])] = True
     roles_fam = np.where(pop.role == "enfant", "enfant", np.where(premier_f, "demandeur", "conjoint"))
     roles_ff = np.where(pop.role == "enfant", "personne_a_charge", np.where(premier_f, "declarant_principal", "conjoint"))
-    roles_men = np.where(premier_m, "personne_de_reference", np.where(~noyau, "autre", np.where(pop.role == "enfant", "enfant", "conjoint")))
+    roles_men = np.where(premier_m | pop.colocataire, "personne_de_reference",
+                         np.where(~noyau, "autre", np.where(pop.role == "enfant", "enfant", "conjoint")))
     for cle, roles, ids_g, rattache in (("famille", roles_fam, fgrp, pop.foyer), ("foyer_fiscal", roles_ff, fgrp, pop.foyer),
-                                        ("menage", roles_men, grp, pop.menage)):
+                                        ("menage", roles_men, grp, om)):
         ent = sb.declare_entity(cle, ids_g)
         sb.join_with_persons(ent, [ids_g[m] for m in rattache], list(roles))
     sim = sb.build(tbs)
@@ -88,9 +106,10 @@ def _simulation(tbs, pop: Population, rfr: np.ndarray | None = None):
             sim.set_input("activite", per, pop.activite)
             # Public : contractuels (cotisations du privé, sans allègements généraux) ; titulaires non distingués (à vérifier).
             sim.set_input("categorie_salarie", per, np.where(pop.public, "public_non_titulaire", np.where(pop.cadre, "prive_cadre", "prive_non_cadre")))
-            sim.set_input("statut_occupation_logement", per, pop.statut_logement)
-            sim.set_input("loyer", per, pop.loyer)
-            sim.set_input("zone_apl", per, pop.zone_apl)
+            sim.set_input("statut_occupation_logement", per, pop.statut_logement[vers])
+            sim.set_input("loyer", per, pop.loyer[vers] * part)
+            sim.set_input("zone_apl", per, pop.zone_apl[vers])
+            sim.set_input("coloc", per, en_coloc)
             sim.set_input("handicap", per, pop.handicap)
             sim.set_input("taux_incapacite", per, np.where(pop.handicap, 0.8, 0.0))
     for an in (ANNEE - 2, ANNEE - 1, ANNEE):   # indépendants : bénéfices imposables (régime réel, BIC)
@@ -145,12 +164,15 @@ def _calculer_lot(sous_pop: Population, hausse_smic: float, variables: list[str]
     messages = []
     t0 = time.perf_counter()
     sim = _simulation_rfr(tbs, sous_pop, messages.append)
+    vers = menages_openfisca(sous_pop)[1]
     vals = {}
     for v in variables:
         t = time.perf_counter()
         periode = tbs.variables[v].definition_period
-        val = sim.calculate(v, str(ANNEE)) if str(periode) == "year" else sim.calculate_add(v, str(ANNEE))
-        vals[v] = (np.asarray(val, dtype=np.float64), time.perf_counter() - t)
+        val = np.asarray(sim.calculate(v, str(ANNEE)) if str(periode) == "year" else sim.calculate_add(v, str(ANNEE)), dtype=np.float64)
+        if tbs.variables[v].entity.key == "menage":   # colocataires détachés : retour au ménage de la population
+            val = np.bincount(vers, weights=val, minlength=sous_pop.n_menages)
+        vals[v] = (val, time.perf_counter() - t)
     del sim
     return vals, messages, time.perf_counter() - t0
 
@@ -190,24 +212,48 @@ def calculer(pop: Population, version_pop: str, cache: Cache, journal=print, var
     brut = {v: np.concatenate(x) for v, x in out.items()}
     if par_foyer:
         return brut
+    return vers_menages(pop, brut)
+
+
+def vers_menages(pop: Population, brut: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Résultats par foyer (familles, foyers fiscaux) ou par personne ramenés au ménage, avec l'effectif de foyers (ou
+    de personnes pour l'AAH) bénéficiaires de chaque prestation, variable `<nom>_n`."""
     res = par_menage(pop, brut)
+    for v in ("rsa", "ppa", "aide_logement", "af", "cf", "asf", "paje_base", "ars"):
+        if v in brut and len(brut[v]) == pop.n_foyers:
+            res[f"{v}_n"] = np.bincount(pop.foyer_menage, weights=(aides_logement_versees(pop, brut[v]) if v == "aide_logement" else brut[v]) > 0,
+                                        minlength=pop.n_menages).astype(float)
     if "aah" in res and len(res["aah"]) == len(pop.menage) != pop.n_menages:   # AAH individuelle : somme et effectif par ménage
         res["aah_n"] = np.bincount(pop.menage, weights=(res["aah"] > 0).astype(float), minlength=pop.n_menages)
         res["aah"] = np.bincount(pop.menage, weights=res["aah"], minlength=pop.n_menages)
     return res
 
 
-def par_menage(pop: Population, res: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
-    """Variables des familles et foyers fiscaux sommées par ménage (individus et ménages inchangés). Une aide au
-    logement par logement : celle de la famille du noyau ; les familles hébergées n'en reçoivent pas (loyer non partagé)."""
-    nf = pop.n_foyers
+def aides_logement_versees(pop: Population, al: np.ndarray) -> np.ndarray:
+    """Aide au logement par foyer : celle du noyau et des colocataires (calculée sur leur part du loyer) ; les autres
+    familles hébergées (enfants de 25 ans ou plus, ascendants, jeunes en emploi…) ne paient pas de loyer : rien."""
     noyau_f = np.r_[True, pop.foyer_menage[1:] != pop.foyer_menage[:-1]]
+    coloc_f = np.zeros(pop.n_foyers, bool)
+    coloc_f[pop.foyer[pop.colocataire]] = True
+    return np.where(noyau_f | coloc_f, al, 0.0)
+
+
+def par_menage(pop: Population, res: dict[str, np.ndarray]) -> dict[str, np.ndarray]:
+    """Variables des familles et foyers fiscaux sommées par ménage (individus et ménages inchangés). Aides au logement :
+    voir aides_logement_versees ; celles qu'OpenFisca calcule pour les autres familles hébergées (sur le loyer entier)
+    sont retirées aussi du revenu disponible du ménage, qui les comptait."""
+    nf = pop.n_foyers
     out = {}
     for v, x in res.items():
         if len(x) == nf and nf != pop.n_menages and nf != len(pop.menage):
             if v == "aide_logement":
-                x = np.where(noyau_f, x, 0.0)
+                retiree = x - aides_logement_versees(pop, x)
+                x = x - retiree
+                if "revenu_disponible" in res:
+                    out["revenu_disponible"] = res["revenu_disponible"] - np.bincount(pop.foyer_menage, weights=retiree, minlength=pop.n_menages)
             x = np.bincount(pop.foyer_menage, weights=x, minlength=pop.n_menages)
+        if v == "revenu_disponible" and v in out:
+            continue
         out[v] = x
     return out
 

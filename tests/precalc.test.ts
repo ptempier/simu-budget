@@ -17,7 +17,7 @@ describe("données OpenFisca précalculées", () => {
     expect(PRECALC.index!.leviers["plafond-aides"].fichier).toMatch(/^plafond-aides\.[0-9a-f]{10}\.json$/);
   });
   it("le calage retrouve chaque marge (Insee, DREES) à 0,5 % près", () => {
-    for (const m of detail().calage) expect(Math.abs(m.apresCalage / m.cible - 1), m.marge).toBeLessThan(0.005);
+    for (const m of detail().calage.filter((x) => !x.horsCalage)) expect(Math.abs(m.apresCalage / m.cible - 1), m.marge).toBeLessThan(0.005);
   });
   it("population réaliste : écart moyen avant calage < 25 %, moins de 5 % des ménages aux bornes de poids", () => {
     const r = detail().realisme!;

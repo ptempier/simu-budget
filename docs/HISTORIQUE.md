@@ -557,3 +557,28 @@ Base d'entreprises (bilans INPI + Sirene calés sur la DGFiP, IS déclaré) et o
 - `precalc/population.py` et `main.py` ne contiennent plus ces chiffres (types de ménages, total, statut d'occupation, 29 022 milliers, 5,5 M, 2,2 M, 5 732,2 et 1 785,4) : ils lisent le fichier. Valeurs identiques. Source « population active 31,4 M » retirée (plus utilisée depuis le passage au tableau BIT).
 - `NB_MENAGES` du site (`src/data/index.ts`) est lu dans le même fichier : un seul total de ménages pour le précalcul et le site.
 - Fonction publique : passage aux éditions 2024 (Insee Première n° 2100, 2101, 2102 : 2,3 M d'agents civils dans l'État, 2,0 M dans la territoriale, 1,3 M dans l'hospitalière fin 2024), plus proches de l'année simulée. Marge « salariés du public » : 5,5 → 5,6 M.
+
+## 19/12/2026 — Cibles 2025 et corrections du diagnostic des aides (1 à 5)
+
+Diagnostic : [analyses/2026-12-18-diagnostic-aides.md](analyses/2026-12-18-diagnostic-aides.md) ; années des sources : [analyses/2026-12-19-annees-donnees.md](analyses/2026-12-19-annees-donnees.md).
+- **Cibles 2025** (`scripts/cibles_drees.py`) : RSA, AAH, prime d'activité (open data DREES, effectifs fin 2025 et dépenses 2025) ; aides au logement et prestations familiales (open data CNAF `s_ben_nat`, champ CAF). Plus aucune dépense recopiée d'un PDF.
+- **Aides au logement ramenées aux locataires** : foyers et accession retirés par les parts DREES 2023 (fiche 34) : cible 5,18 M foyers et 14,9 Md€ (toutes aides CAF : 5,69 M, 16,0 Md€).
+- **Comptage par foyer** : effectifs des prestations comptés par foyer (`<prestation>_n`), plus par ménage ; non-recours tiré par foyer.
+- **Recours à la prime d'activité par configuration familiale** (ER 1379, tableau 2, × 1,39 = allocataires CAF-MSA en métropole fin 2021 / recourants de l'enquête) : de 53 % (homme seul avec enfants) à 99 % (mère isolée) ; 67 % en moyenne.
+- **Jeunes de 18 à 24 ans en emploi** : leur propre foyer.
+- **Colocataires** (LPRM 7 et 8) : ménage OpenFisca à part avec leur part du loyer, aide au logement versée. Bug corrigé : l'aide qu'OpenFisca calcule pour les autres familles hébergées (sur le loyer entier) était retirée de la variable « aides au logement » mais restait dans le revenu disponible du ménage.
+- **Effectif de l'allocation de base de la PAJE hors calage** (contrôle seulement) : population statique contre stock de décembre, le calage ne convergeait pas ; le montant reste calé.
+
+Avant calage (poids de sondage), avant → après :
+
+| Marge | Avant | Après | Cible (nouvelle) |
+|---|---|---|---|
+| PPA foyers | −44 % | −12,4 % | 4,73 M |
+| PPA Md€ | −36 % | −2,9 % | 10,7 |
+| AL foyers | −22 % | −5,4 % | 5,18 M |
+| AL Md€ | −27 % | −22,2 % | 14,9 |
+| AAH Md€ | +26 % | +9,7 % | 14,6 |
+| RSA Md€ | | −19,3 % | 12,6 |
+| ASF foyers | +60 % | +49,2 % | 0,95 M |
+
+Écart moyen aux marges avant calage 11,0 % → 7,7 % ; ménages aux bornes de poids : 0 %. Contrôles indépendants : 5 improbables (9 avant), 0 erreur. Goldens : ±0,01 point de PIB (RN, Retailleau).

@@ -1,12 +1,12 @@
 {
-  "genere": "2026-12-18",
+  "genere": "2026-12-19",
   "openfisca": "177.1.7",
   "annee": 2025,
   "population": {
-    "version": "1f97978422d3",
+    "version": "b38cd0ac667b",
     "menages": 20000,
     "personnes": 43093,
-    "foyers": 21862,
+    "foyers": 22553,
     "graine": 20251213
   },
   "calage": {
@@ -15,12 +15,12 @@
       6.0
     ],
     "converge": true,
-    "ecartMoyenAvantCalage": 0.1105,
+    "ecartMoyenAvantCalage": 0.0769,
     "partAuxBornes": 0.0,
     "rapportPoids": [
-      0.592,
-      0.931,
-      1.424
+      0.648,
+      1.004,
+      1.274
     ]
   },
   "sources": [
@@ -29,8 +29,8 @@
       "url": "https://www.insee.fr/fr/statistiques/8205946"
     },
     {
-      "titre": "Insee Première n° 2065, 2066 et 2067 (salaires dans la fonction publique de l'État, territoriale et hospitalière) : « Fin 2023, la fonction publique de l’État (FPE) emploie en France 2,3 millions d’agents civils » ; « Fin 2023, 2,0 millions d’agents, y compris bénéficiaires de contrats aidés » ; « Fin 2023, 1,2 million de personnes, y compris bénéficiaires de contrats aidés » (militaires non comptés)",
-      "url": "https://www.insee.fr/fr/statistiques/8612453"
+      "titre": "Insee Première n° 2100, 2101 et 2102 (salaires dans la fonction publique de l'État, territoriale et hospitalière) : « Fin 2024, la fonction publique de l’État (FPE) emploie en France 2,3 millions d’agents civils » ; « Fin 2024, 2,0 millions d’agents, y compris bénéficiaires de contrats aidés » ; « Fin 2024, 1,3 million de personnes, y compris bénéficiaires de contrats aidés » (militaires non comptés)",
+      "url": "https://www.insee.fr/fr/statistiques/8986474"
     },
     {
       "titre": "Insee Première n° 2012 : revenus d'activité des non-salariés en 2022 (2 060 € par mois en moyenne)",
@@ -49,8 +49,8 @@
       "url": "https://www.insee.fr/fr/statistiques/2381514"
     },
     {
-      "titre": "DREES, Minima sociaux et prestations sociales, édition 2025, fiche 33 : les prestations familiales, tableaux 3 (familles bénéficiaires fin 2023) et 4 (dépenses 2023)",
-      "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2033%20-%20Les%20prestations%20familiales.pdf"
+      "titre": "CNAF, open data « Toutes prestations : répartition des allocataires selon la prestation, national » (s_ben_nat), champ CAF (MSA exclue) : foyers bénéficiaires en décembre 2025 (ARS : mois du versement) et somme des montants mensuels 2025 ; téléchargé par scripts/cibles_drees.py",
+      "url": "https://data.caf.fr/explore/dataset/s_ben_nat/"
     },
     {
       "titre": "Insee Première n° 2020 : salaires du secteur privé en 2023 (déciles)",
@@ -77,11 +77,7 @@
       "url": "https://www.insee.fr/fr/statistiques/8733087"
     },
     {
-      "titre": "Dépenses et effectif des aides au logement : DREES, Minima sociaux et prestations sociales, édition 2025, vue d'ensemble, tableau 2 « Nombre d’allocataires et dépenses d’allocations par prestation » (page 5 du PDF)",
-      "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Vue%20d%27ensemble.pdf"
-    },
-    {
-      "titre": "DREES, open data, « Minima sociaux, RSA et prime d'activité » : allocataires au 31 décembre 2023, France (minima sociaux, données nationales par dispositif, tableau 2 ; RSA et prime d'activité, données nationales, tableau 1) ; téléchargé par scripts/cibles_drees.py",
+      "titre": "RSA, AAH, prime d'activité : DREES, open data « Minima sociaux, RSA et prime d'activité », France, allocataires au 31 décembre 2025 (données nationales par dispositif, tableau 2 ; RSA et prime d'activité, tableau 1) et dépenses 2025 (données de dépenses par dispositif, tableau 1 ; AAH compléments compris). Aides au logement : CNAF, open data s_ben_nat, champ CAF (MSA exclue), foyers bénéficiaires en décembre 2025 et somme des montants mensuels 2025, ramenés aux locataires (hors foyers et accession) par les parts DREES 2023 (bloc champAidesLogement). Total des prestations familiales : CNAF, prestations d'entretien et de petite enfance, champ CAF. Téléchargé par scripts/cibles_drees.py",
       "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/"
     },
     {
@@ -89,45 +85,45 @@
       "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021"
     },
     {
-      "titre": "DREES, Études et résultats n° 1379 : non-recours à la prime d'activité entre 48 % et 52 % fin 2021",
-      "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260708-non-recours-prime-dactivite-2021"
+      "titre": "DREES, Études et résultats n° 1379 (juillet 2026), tableau 2 « Caractéristiques des foyers recourants et non-recourants à la prime d'activité au dernier trimestre 2021, selon la fourchette haute du taux de non-recours », p. 5, lignes « Nombre de foyers (en milliers) » et « Composition familiale » (en %) ; champ : France métropolitaine, ménages en logement ordinaire, appariement ERFS-DRM 2021",
+      "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ER1379_Non-recours_PA.pdf"
     }
   ],
   "leviers": {
     "plafond-aides": {
-      "fichier": "plafond-aides.ea40287c72.json",
+      "fichier": "plafond-aides.37764dc725.json",
       "titre": "Plafond du total des aides sociales par adulte",
-      "octets": 8952
+      "octets": 8927
     },
     "aides-logement-loyer": {
-      "fichier": "aides-logement-loyer.4c37527f13.json",
+      "fichier": "aides-logement-loyer.b1f987e603.json",
       "titre": "Aides au logement plafonnées à un pourcentage du loyer",
-      "octets": 1396
+      "octets": 1408
     },
     "deciles": {
-      "fichier": "deciles.5c9c15131a.json",
+      "fichier": "deciles.291adcca14.json",
       "titre": "Population par décile de niveau de vie",
-      "octets": 3863
+      "octets": 3862
     },
     "smic": {
-      "fichier": "smic.6f60b8b7b7.json",
+      "fichier": "smic.7b7f0eb97e.json",
       "titre": "Hausse du SMIC : budget des ménages",
-      "octets": 2730
+      "octets": 2718
     },
     "foyers-ir": {
-      "fichier": "foyers-ir.b380390e28.json",
+      "fichier": "foyers-ir.669d9980fa.json",
       "titre": "Foyers fiscaux de la population (revenus imposables et parts calculés par OpenFisca)",
-      "octets": 767491
+      "octets": 789741
     },
     "csg-pensions": {
-      "fichier": "csg-pensions.d7569eb761.json",
+      "fichier": "csg-pensions.cc25806424.json",
       "titre": "Pensions de retraite par taux de CSG et par décile",
-      "octets": 844
+      "octets": 842
     },
     "menages": {
-      "fichier": "menages.d5d796fce0.json",
+      "fichier": "menages.4a41ff0357.json",
       "titre": "Ménages de la population (recensement 2021, revenus imputés, OpenFisca 2025)",
-      "octets": 2585516
+      "octets": 2587797
     }
   }
 }

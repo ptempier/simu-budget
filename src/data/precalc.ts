@@ -33,7 +33,7 @@ const plafondAidesSchema = z.object({
     parDecile: z.array(z.array(z.number()).length(10)).optional(),
   })),
   sources: z.array(sourceSchema),
-  calage: z.array(z.object({ marge: z.string(), avantCalage: z.number(), apresCalage: z.number(), cible: z.number() })),
+  calage: z.array(z.object({ marge: z.string(), avantCalage: z.number(), apresCalage: z.number(), cible: z.number(), horsCalage: z.boolean().optional() })),
   recours: z.record(z.string(), z.number()).optional(),
   eligiblesModele: z.record(z.string(), z.number()).optional(),
   realisme: z.object({ ecartMoyenAvantCalage: z.number(), partAuxBornes: z.number(), rapportPoids: z.array(z.number()) }).optional(),

@@ -1,7 +1,7 @@
 {
  "note": "Chiffres utilisés par le précalcul (precalc/main.py, population.py, cas_types.py) et le vérificateur. Les blocs minimaSociaux et prestationsFamiliales sont téléchargés (open data DREES et CNAF) par scripts/cibles_drees.py (service cibles-drees). Les blocs nonRecours et retraites sont recopiés des publications, avec leur citation : pour une nouvelle édition, relire chaque tableau cité.",
  "minimaSociaux": {
-  "source": "RSA, AAH, prime d'activité : DREES, open data « Minima sociaux, RSA et prime d'activité », France, allocataires au 31 décembre 2025 (données nationales par dispositif, tableau 2 ; RSA et prime d'activité, tableau 1) et dépenses 2025 (données de dépenses par dispositif, tableau 1 ; AAH compléments compris). Aides au logement : CNAF, open data s_ben_nat, champ CAF (MSA exclue), toutes aides y compris foyers et accession, foyers bénéficiaires en décembre 2025 et somme des montants mensuels 2025. Total des prestations familiales : CNAF, prestations d'entretien et de petite enfance, champ CAF. Téléchargé par scripts/cibles_drees.py",
+  "source": "RSA, AAH, prime d'activité : DREES, open data « Minima sociaux, RSA et prime d'activité », France, allocataires au 31 décembre 2025 (données nationales par dispositif, tableau 2 ; RSA et prime d'activité, tableau 1) et dépenses 2025 (données de dépenses par dispositif, tableau 1 ; AAH compléments compris). Aides au logement : CNAF, open data s_ben_nat, champ CAF (MSA exclue), foyers bénéficiaires en décembre 2025 et somme des montants mensuels 2025, ramenés aux locataires (hors foyers et accession) par les parts DREES 2023 (bloc champAidesLogement). Total des prestations familiales : CNAF, prestations d'entretien et de petite enfance, champ CAF. Téléchargé par scripts/cibles_drees.py",
   "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/",
   "unites": "effectif : allocataires (ou foyers) au 31 décembre 2025, en milliers ; depense : dépenses 2025, en M€ courants",
   "valeurs": {
@@ -21,9 +21,13 @@
     "source": "DREES"
    },
    "aide_logement": {
-    "effectif": 5685.9,
-    "depense": 15957,
-    "source": "CNAF"
+    "effectif": 5177.3,
+    "depense": 14888,
+    "source": "CNAF, locataires (parts DREES 2023)",
+    "toutesAides": {
+     "effectif": 5685.9,
+     "depense": 15957
+    }
    },
    "prestations_familiales_total": {
     "depense": 26898,
@@ -68,7 +72,7 @@
   "annee": 2025
  },
  "nonRecours": {
-  "unites": "taux de recours retenus (1 - non-recours, milieu de la fourchette publiée)",
+  "unites": "rsa.recours : taux de recours retenu (1 - non-recours, milieu de la fourchette publiée) ; ppa.parConfiguration : composition familiale des recourants et non-recourants (ER 1379), d'où un taux par configuration (precalc/main.py, taux_recours)",
   "valeurs": {
    "rsa": {
     "recours": 0.65,
@@ -76,9 +80,51 @@
     "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260506-non-recours-au-rsa-fin-2021"
    },
    "ppa": {
-    "recours": 0.5,
     "source": "DREES, Études et résultats n° 1379 : non-recours à la prime d'activité entre 48 % et 52 % fin 2021",
-    "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260708-non-recours-prime-dactivite-2021"
+    "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/etudes-et-resultats/260708-non-recours-prime-dactivite-2021",
+    "parConfiguration": {
+     "annee": 2021,
+     "source": "DREES, Études et résultats n° 1379 (juillet 2026), tableau 2 « Caractéristiques des foyers recourants et non-recourants à la prime d'activité au dernier trimestre 2021, selon la fourchette haute du taux de non-recours », p. 5, lignes « Nombre de foyers (en milliers) » et « Composition familiale » (en %) ; champ : France métropolitaine, ménages en logement ordinaire, appariement ERFS-DRM 2021",
+     "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2026-07/ER1379_Non-recours_PA.pdf",
+     "verifie": "2026-12-19",
+     "foyers": {
+      "recourants": 3203,
+      "nonRecourants": 3426
+     },
+     "compositionFamiliale": {
+      "femme_avec_enfants": [
+       16,
+       6
+      ],
+      "homme_avec_enfants": [
+       2,
+       3
+      ],
+      "femme_sans_enfant": [
+       26,
+       20
+      ],
+      "homme_sans_enfant": [
+       24,
+       33
+      ],
+      "couple_avec_enfants": [
+       23,
+       26
+      ],
+      "couple_sans_enfant": [
+       9,
+       12
+      ]
+     },
+     "note": "compositionFamiliale : [part parmi les recourants, part parmi les non-recourants], en %. Taux de recours par configuration = recourants / (recourants + non-recourants), multiplié par allocataires CAF-MSA en métropole / recourants de l'enquête (écart entre allocataires et recourants de l'enquête non expliqué par la DREES : hypothèse, à vérifier), plafonné à 1.",
+     "allocatairesMetropole": {
+      "valeur": 4458.7,
+      "unite": "milliers, au 31 décembre",
+      "source": "DREES, open data, RSA et prime d'activité, données nationales, tableau 1, champ France métropolitaine, fin 2021 ; téléchargé par scripts/cibles_drees.py",
+      "url": "https://data.drees.solidarites-sante.gouv.fr/explore/dataset/336_minima-sociaux-rsa-et-prime-d-activite/"
+     }
+    }
    }
   }
  },
@@ -114,6 +160,22 @@
    "valeur": 1666.0,
    "detail": "pension brute moyenne de droit direct fin 2023, €/mois (cas types)",
    "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-documents-de-reference/250731_PANORAMAS-retraites"
+  }
+ },
+ "champAidesLogement": {
+  "annee": 2023,
+  "note": "Le modèle ne simule que les logements ordinaires loués : la cible des aides au logement (CNAF, toutes aides) est ramenée aux locataires, hors résidents en foyer et accédants à la propriété, par les parts de 2023.",
+  "url": "https://drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2034%20-%20Les%20aides%20au%20logement.pdf",
+  "verifie": "2026-12-19",
+  "effectifs": {
+   "source": "DREES, Minima sociaux et prestations sociales, édition 2025, fiche 34, graphique 3 « Évolution du nombre d'allocataires des aides au logement, selon le statut vis-à-vis du logement, depuis 2016 », 2023, en milliers ; champ : régime général, France, au 31 décembre",
+   "locataires": 5222,
+   "residentsEnFoyer": 389,
+   "accedants": 124
+  },
+  "depenses": {
+   "source": "DREES, Minima sociaux et prestations sociales, édition 2025, fiche 34, tableau 1 « Dépenses annuelles et montant mensuel moyen par foyer allocataire d'une aide au logement, depuis 2010 », part des dépenses destinée aux locataires, 2023",
+   "partLocataires": 0.933
   }
  }
 }

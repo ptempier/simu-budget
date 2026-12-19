@@ -254,7 +254,8 @@ def main():
     controles(np.asarray(m["poidsInitiaux"], float), m, dec, f, cp, pa, apres=False)
     for c in pa["calage"]:
         u = "Md€" if c["marge"].endswith("Md€") else "nombre"
-        comparer(f"Marges du calage{AVEC}", c["marge"], "France", c["apresCalage"], c["cible"], u, origine="calé")
+        comparer(f"Marges du calage{AVEC}", c["marge"], "France", c["apresCalage"], c["cible"], u,
+                 origine="hors calage" if c.get("horsCalage") else "calé")
     controles(np.asarray(m["poids"], float), m, dec, f, cp, pa, apres=True)
     imprimer_comparaisons()
     ecrire(SORTIE, precalcul=idx["genere"], population=idx["population"],

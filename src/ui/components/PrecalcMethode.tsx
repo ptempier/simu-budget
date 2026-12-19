@@ -19,8 +19,9 @@ export function PrecalcMethode() {
       </p>
       {pa?.recours && (
         <p>
-          Non-recours : parmi les foyers éligibles, ceux qui demandent la prestation sont tirés au sort au taux publié par la DREES
-          (RSA {Math.round(pa.recours.rsa * 100)} %, prime d'activité {Math.round(pa.recours.ppa * 100)} %).
+          Non-recours : parmi les foyers éligibles, ceux qui demandent la prestation sont tirés au sort aux taux publiés par la DREES
+          (RSA {Math.round(pa.recours.rsa * 100)} % ; prime d'activité {Math.round(pa.recours.ppa * 100)} % en moyenne, selon la
+          configuration familiale du foyer, portés au nombre d'allocataires).
           {pa.eligiblesModele && <> Foyers éligibles dans le modèle avant calage : RSA {nombre(pa.eligiblesModele.rsa)} M, prime d'activité {nombre(pa.eligiblesModele.ppa)} M (DREES, fin 2021, métropole : 1,5 à 1,7 M et 6,6 à 7,1 M).</>}
         </p>
       )}
@@ -56,7 +57,7 @@ export function PrecalcMethode() {
           <thead><tr><th>Marge de calage</th><th>Avant calage</th><th>Après</th><th>Cible</th></tr></thead>
           <tbody>
             {pa.calage.map((m) => (
-              <tr key={m.marge}><td>{m.marge}</td><td>{nombre(m.avantCalage)}</td><td>{nombre(m.apresCalage)}</td><td>{nombre(m.cible)}</td></tr>
+              <tr key={m.marge}><td>{m.marge}{m.horsCalage ? " (contrôle, hors calage)" : ""}</td><td>{nombre(m.avantCalage)}</td><td>{nombre(m.apresCalage)}</td><td>{nombre(m.cible)}</td></tr>
             ))}
           </tbody>
         </table></div>
