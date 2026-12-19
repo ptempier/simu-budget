@@ -1,15 +1,17 @@
 import { useEffect, useMemo, useState } from "react";
 import { chargerPrecalc, lecteurHttp, PRECALC } from "../../data/precalc";
 import type { MenagesDetail } from "../../engine/types";
+import { OCCUPATIONS, SANS_FILTRE, TRANCHES_AGE, TYPES_INSEE, filtreActif, filtrerMenages, ligneDe, personnesDe, type Filtres, type Lignes, type Occupation, type TrancheAge } from "../population";
+import { Renvoi, mettreEnVue } from "../renvoi";
 
 /**
  * Onglet « Population » : les ménages du précalcul (recensement 2021, revenus imputés, OpenFisca 2025),
- * en grille type de ménage × décile de niveau de vie ; un clic sur une case liste ses ménages, un clic sur un ménage
- * ouvre sa fiche. Les cases qui reposent sur moins de SEUIL ménages de l'échantillon sont hachurées.
+ * en grille type de ménage × décile de niveau de vie, puis la liste de tous les ménages, filtrable (type, décile,
+ * âge de la personne de référence, statut d'occupation). Un clic sur une case filtre la liste sur ses ménages ; un clic
+ * sur un ménage ouvre sa fiche. Les cases qui reposent sur moins de SEUIL ménages de l'échantillon sont hachurées.
  */
 const SEUIL = 30;
 const LISTE_PAS = 40;
-const TYPES_INSEE = ["Homme seul", "Femme seule", "Couple sans enfant", "Couple avec enfants", "Famille monoparentale"];
 const LOGEMENT: Record<string, string> = {
   proprietaire: "propriétaire", locataire_hlm: "locataire HLM", locataire_vide: "locataire (privé)",
   locataire_meuble: "locataire (meublé)", loge_gratuitement: "logé gratuitement",
@@ -24,23 +26,6 @@ const euros = (x: number) => `${nf0.format(x)} €`;
 const mois = (x: number) => `${nf0.format(Math.round(x / 12))} €`;
 const partPct = (x: number) => `${x.toLocaleString("fr-FR", { maximumFractionDigits: x < 0.1 ? 3 : 1 })} %`;
 
-type Lignes = "detail" | "insee";
-
-/** Ligne de la grille de chaque ménage : 11 types détaillés, ou les 5 types de l'Insee (sexe de la personne seule). */
-function ligneDe(m: MenagesDetail, i: number, lignes: Lignes): number {
-  const t = m.type[i];
-  if (lignes === "detail") return t;
-  if (t <= 1) return m.personnes.sexe[m.debut[i]] === 1 ? 0 : 1;
-  if (t <= 3) return 2;
-  if (t <= 7) return 3;
-  return 4;
-}
-
-/** Personnes du ménage i (indices dans les colonnes de personnes). */
-function personnesDe(m: MenagesDetail, i: number): number[] {
-  const fin = i + 1 < m.debut.length ? m.debut[i + 1] : m.personnes.lien.length;
-  return Array.from({ length: fin - m.debut[i] }, (_, k) => m.debut[i] + k);
-}
 
 /** Résumé d'une ligne : composition, âges des enfants, logement, région. */
 function resume(m: MenagesDetail, i: number): string {
@@ -57,6 +42,7 @@ function resume(m: MenagesDetail, i: number): string {
   return `${s} ; ${LOGEMENT[m.statutsLogement[m.logement[i]]] ?? ""}, ${m.regions[m.region[i]] ?? "région inconnue"}`;
 }
 
+
 export function PopulationPanel() {
   const [charge, setCharge] = useState(0);
   useEffect(() => {
@@ -64,7 +50,7 @@ export function PopulationPanel() {
   }, []);
   const m = PRECALC.donnees.menages;
   const [lignes, setLignes] = useState<Lignes>("detail");
-  const [caseChoisie, setCase] = useState<{ l: number; d: number } | null>(null);
+  const [filtres, setFiltres] = useState<Filtres>(SANS_FILTRE);
   const [menage, setMenage] = useState<number | null>(null);
   const [nListe, setNListe] = useState(LISTE_PAS);
 
@@ -86,28 +72,31 @@ export function PopulationPanel() {
     return { poids, nb, total, max, maxPoids };
   }, [m, lignes, charge]);
 
-  const liste = useMemo(() => {
-    if (!m || !caseChoisie) return [];
-    const r: number[] = [];
-    for (let i = 0; i < m.poids.length; i++) if (m.decile[i] === caseChoisie.d && ligneDe(m, i, lignes) === caseChoisie.l) r.push(i);
-    // Par niveau de vie, pas par poids : le calage donne des poids plus faibles aux locataires du privé (plus nombreux
-    // au recensement de 2021 qu'en 2023), qu'un tri par poids repoussait hors des premiers ménages affichés.
-    return r.sort((a, b) => m.niveauVie[a] - m.niveauVie[b]);
-  }, [m, caseChoisie, lignes]);
+  const liste = useMemo(() => (m ? filtrerMenages(m, filtres, lignes) : []), [m, filtres, lignes, charge]);
 
   if (!m || !grille) {
     return <section><h2>Population</h2><p className="muted">{PRECALC.erreur ? `Données indisponibles : ${PRECALC.erreur}` : "Chargement des ménages (≈ 0,6 Mo)…"}</p></section>;
   }
   const bornes = PRECALC.donnees.deciles?.bornes;
-  const choisir = (l: number, d: number) => { setCase({ l, d }); setMenage(null); setNListe(LISTE_PAS); };
+  const filtrer = (f: Partial<Filtres>) => { setFiltres((x) => ({ ...x, ...f })); setMenage(null); setNListe(LISTE_PAS); };
+  /** Clic sur une case : filtre la liste sur ce type et ce décile (un second clic retire ces deux filtres). */
+  const choisir = (l: number, d: number) => {
+    const deja = filtres.type === l && filtres.decile === d;
+    filtrer({ type: deja ? null : l, decile: deja ? null : d });
+    const liste = document.getElementById("population-liste");
+    if (!deja && liste) mettreEnVue(liste, true);
+  };
   const auHasard = () => {
     let u = Math.random() * grille.total;
     let i = 0;
     for (; i < m.poids.length - 1 && u > m.poids[i]; i++) u -= m.poids[i];
-    setCase({ l: ligneDe(m, i, lignes), d: m.decile[i] });
+    // Filtres réduits à la case du ménage tiré, pour qu'il figure dans la liste
+    setFiltres({ ...SANS_FILTRE, type: ligneDe(m, i, lignes), decile: m.decile[i] });
     setNListe(Number.MAX_SAFE_INTEGER);
     setMenage(i);
   };
+  const poidsListe = liste.reduce((s, i) => s + m.poids[i], 0);
+  const libDecile = (d: number) => `D${d + 1}${bornes ? ` (${d === 0 ? `sous ${euros(bornes[0])}` : d === 9 ? `au-dessus de ${euros(bornes[8])}` : `${euros(bornes[d - 1])} à ${euros(bornes[d])}`} par an)` : ""}`;
 
   return (
     <>
@@ -115,14 +104,15 @@ export function PopulationPanel() {
         <h2>La population du modèle</h2>
         <p className="muted petit">
           {nf0.format(m.poids.length)} ménages tirés du recensement de 2021 (Insee) ; chacun représente environ {nf0.format(grille.total / m.poids.length)} ménages
-          ({(grille.total / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} millions au total, après calage sur l'Insee et la DREES). La composition des ménages, l'âge, l'activité
+          ({(grille.total / 1e6).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} millions au total, après <Renvoi vers="methode" ancre="methode-precalc" titre="Marges de calage, non-recours et sources (Méthode, coulisses)">calage sur l'Insee et la DREES</Renvoi>). La composition des ménages, l'âge, l'activité
           et le logement sont ceux du recensement ; les revenus sont imputés et les prestations et l'impôt calculés par OpenFisca-France (législation 2025).
           Chaque case donne la part des ménages qui ont ce type et ce niveau de vie ; hachurées, les cases qui reposent sur moins de {SEUIL} ménages de l'échantillon.
+          Cliquer sur une case filtre la liste des ménages, plus bas.
         </p>
         <div className="population-outils">
           <label>
             Lignes :{" "}
-            <select value={lignes} onChange={(e) => { setLignes(e.target.value as Lignes); setCase(null); setMenage(null); }}>
+            <select value={lignes} onChange={(e) => { setLignes(e.target.value as Lignes); filtrer({ type: null }); }}>
               <option value="detail">11 types détaillés</option>
               <option value="insee">5 types de l'Insee</option>
             </select>
@@ -150,13 +140,14 @@ export function PopulationPanel() {
                     const part = (100 * w) / grille.total;
                     const intensite = Math.round((85 * w) / grille.max);
                     const fragile = grille.nb[l][d] < SEUIL;
-                    const on = caseChoisie?.l === l && caseChoisie.d === d;
+                    const on = filtres.type === l && filtres.decile === d;
                     return (
                       <td key={d}>
                         <button
                           className={`case-pop${fragile ? " fragile" : ""}${on ? " on" : ""}${intensite > 50 ? " fonce" : ""}`}
                           style={{ background: `color-mix(in srgb, var(--accent) ${intensite}%, white)` }}
                           onClick={() => choisir(l, d)}
+                          aria-pressed={on}
                           aria-label={`${lab}, décile ${d + 1} : ${partPct(part)} des ménages, ${grille.nb[l][d]} ménages de l'échantillon`}
                           title={`${partPct(part)} des ménages (${nf0.format(w)}), ${grille.nb[l][d]} ménages de l'échantillon${fragile ? " : peu fiable" : ""}`}
                         >
@@ -184,21 +175,51 @@ export function PopulationPanel() {
         </p>
       </section>
 
-      {caseChoisie && (
-        <section className="population-detail">
+      <section className="population-liste" id="population-liste">
+        <h2>Les ménages{filtreActif(filtres) ? " retenus par les filtres" : ""}</h2>
+        <div className="population-outils filtres-population" role="group" aria-label="Filtres de la liste des ménages">
+          <label>
+            Type de ménage{" "}
+            <select value={filtres.type ?? ""} onChange={(e) => filtrer({ type: e.target.value === "" ? null : Number(e.target.value) })}>
+              <option value="">tous</option>
+              {labels.map((lab, l) => <option key={lab} value={l}>{lab}</option>)}
+            </select>
+          </label>
+          <label>
+            Décile de niveau de vie{" "}
+            <select value={filtres.decile ?? ""} onChange={(e) => filtrer({ decile: e.target.value === "" ? null : Number(e.target.value) })}>
+              <option value="">tous</option>
+              {Array.from({ length: 10 }, (_, d) => <option key={d} value={d}>{libDecile(d)}</option>)}
+            </select>
+          </label>
+          <label title="Âge de la personne de référence du ménage">
+            Âge{" "}
+            <select value={filtres.age ?? ""} onChange={(e) => filtrer({ age: e.target.value === "" ? null : (e.target.value as TrancheAge) })}>
+              <option value="">tous</option>
+              {TRANCHES_AGE.map((t) => <option key={t.id} value={t.id}>{t.label}</option>)}
+            </select>
+          </label>
+          <label>
+            Logement{" "}
+            <select value={filtres.occupation ?? ""} onChange={(e) => filtrer({ occupation: e.target.value === "" ? null : (e.target.value as Occupation) })}>
+              <option value="">tous</option>
+              {OCCUPATIONS.map((o) => <option key={o.id} value={o.id}>{o.label}</option>)}
+            </select>
+          </label>
+          {filtreActif(filtres) && <button type="button" className="lien" onClick={() => filtrer(SANS_FILTRE)}>Retirer les filtres</button>}
+        </div>
+        <div className="population-detail">
           <div>
-            <h2>{labels[caseChoisie.l]}, décile {caseChoisie.d + 1}</h2>
-            <p className="muted petit">
-              {partPct((100 * grille.poids[caseChoisie.l][caseChoisie.d]) / grille.total)} des ménages ({nf0.format(grille.poids[caseChoisie.l][caseChoisie.d])}),
-              représentés par {liste.length} ménage{liste.length > 1 ? "s" : ""} de l'échantillon
-              {liste.length < SEUIL && " : trop peu pour une moyenne fiable"}, du niveau de vie le plus bas au plus haut. La barre montre combien de ménages français chacun représente.
+            <p className="muted petit" aria-live="polite">
+              {nf0.format(liste.length)} ménage{liste.length > 1 ? "s" : ""} de l'échantillon, représentant {partPct((100 * poidsListe) / grille.total)} des ménages ({nf0.format(poidsListe)})
+              {liste.length > 0 && liste.length < SEUIL && " : trop peu pour une moyenne fiable"}, du niveau de vie le plus bas au plus haut. La barre montre combien de ménages français chacun représente.
             </p>
             <ul className="liste-menages">
               {liste.slice(0, nListe).map((i) => (
                 <li key={i}>
-                  <button className={i === menage ? "on" : ""} onClick={() => setMenage(i)}>
+                  <button className={i === menage ? "on" : ""} aria-pressed={i === menage} onClick={() => setMenage(i)}>
                     <span className="resume">{resume(m, i)}</span>
-                    <span className="niveau">{mois(m.niveauVie[i])} par mois et par unité de consommation</span>
+                    <span className="niveau">{mois(m.niveauVie[i])} par mois et par unité de consommation · D{m.decile[i] + 1}</span>
                     <span className="barre-poids" aria-hidden="true"><span style={{ width: `${(100 * m.poids[i]) / grille.maxPoids}%` }} /></span>
                     <span className="poids">représente {nf0.format(m.poids[i])} ménages ({partPct((100 * m.poids[i]) / grille.total)})</span>
                   </button>
@@ -208,8 +229,8 @@ export function PopulationPanel() {
             {liste.length > nListe && <button onClick={() => setNListe((x) => x + LISTE_PAS)}>Afficher {Math.min(LISTE_PAS, liste.length - nListe)} de plus</button>}
           </div>
           {menage !== null && <FicheMenage m={m} i={menage} total={grille.total} />}
-        </section>
-      )}
+        </div>
+      </section>
     </>
   );
 }
@@ -283,7 +304,7 @@ function FicheMenage({ m, i, total }: { m: MenagesDetail; i: number; total: numb
           Non-recours : ce ménage aurait droit à{" "}
           {[m.rsaNonDemande[i] > 0 && `${mois(m.rsaNonDemande[i])} de RSA`, m.ppaNonDemandee[i] > 0 && `${mois(m.ppaNonDemandee[i])} de prime d'activité`].filter(Boolean).join(" et ")}{" "}
           par mois, mais n'en fait pas la demande. Le simulateur tire au sort les ménages qui ne demandent pas leurs droits, aux taux de non-recours
-          estimés par la DREES : c'est un tirage, pas une observation de ce ménage.
+          estimés par la DREES : c'est un tirage, pas une observation de ce ménage (<Renvoi vers="methode" ancre="methode-precalc" titre="Taux de non-recours et marges de calage (Méthode, coulisses)">méthode</Renvoi>).
         </p>
       )}
     </aside>
