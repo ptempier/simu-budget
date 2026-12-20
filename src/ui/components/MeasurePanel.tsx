@@ -2,7 +2,7 @@ import { useEffect, useState, type Dispatch } from "react";
 
 interface EffetMarginal { dette: number; direct: number }
 const TAILLE_PAQUET = 8;
-import type { Baseline, MeasureInstance, Programme } from "../../engine";
+import type { Baseline, Categorie, MeasureInstance, Programme } from "../../engine";
 import { MEASURES, defaultParams, getMeasure } from "../../engine";
 import { CATALOGUE } from "../../data";
 import { projeter } from "../projeter";
@@ -89,34 +89,95 @@ export function MeasurePanel({ state, dispatch, programme, baseline, voirResulta
   );
 }
 
+/** Grands thèmes du menu d'ajout, dans l'ordre d'affichage. */
+const THEMES: { id: Categorie; label: string }[] = [
+  { id: "fiscalite", label: "Impôts et taxes" },
+  { id: "retraites", label: "Retraites" },
+  { id: "secu", label: "Santé et Sécurité sociale" },
+  { id: "social", label: "Prestations sociales et logement" },
+  { id: "travail", label: "Travail et emploi" },
+  { id: "etat", label: "État, fonction publique et collectivités" },
+  { id: "defense", label: "Défense et international" },
+  { id: "autre", label: "Autres" },
+];
+/** « international » rejoint la défense ; les dépenses ciblées du catalogue sont rangées selon leur poste. */
+const THEME_DE: Partial<Record<Categorie, Categorie>> = { international: "defense" };
+const THEME_POSTE: Record<string, Categorie> = { ukraine: "defense", defense: "defense", aideInternationale: "defense", ame: "secu" };
+
+interface Choix { valeur: string; label: string; theme: Categorie }
+
+/** Texte cherché : nom de la mesure et nom de son thème (« retraite » trouve aussi l'indexation des pensions). */
+const texteCherche = (c: Choix) => normaliser(`${c.label} ${THEMES.find((t) => t.id === c.theme)!.label}`);
+
+function choixPossibles(): Choix[] {
+  const theme = (c: Categorie) => THEME_DE[c] ?? c;
+  return [
+    ...CATALOGUE.map((c) => ({
+      valeur: `cat:${c.uid}`,
+      label: c.label,
+      theme: THEME_POSTE[String(c.params.poste)] ?? theme(getMeasure(c.template).categorie),
+    })),
+    ...MEASURES.map((m) => ({ valeur: `tpl:${m.id}`, label: `${m.label} (à paramétrer)`, theme: theme(m.categorie) })),
+  ];
+}
+
+/** Minuscules sans accents, pour une recherche tolérante. */
+const normaliser = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 function AddMeasure({ dispatch }: { dispatch: Dispatch<Action> }) {
   const [choix, setChoix] = useState("");
-  const ajouter = () => {
-    if (!choix) return;
+  const [recherche, setRecherche] = useState("");
+  const tous = choixPossibles();
+  const mots = normaliser(recherche).split(/\s+/).filter(Boolean);
+  const trouves = tous.filter((c) => mots.every((m) => texteCherche(c).includes(m)));
+  const ajouter = (valeur = choix) => {
+    if (!valeur) return;
     const uid = `perso-${Date.now().toString(36)}`;
     let mesure: MeasureInstance;
-    if (choix.startsWith("cat:")) {
-      const c = CATALOGUE.find((x) => x.uid === choix.slice(4))!;
+    if (valeur.startsWith("cat:")) {
+      const c = CATALOGUE.find((x) => x.uid === valeur.slice(4))!;
       mesure = { ...c, uid, perso: true, params: { ...defaultParams(getMeasure(c.template)), ...c.params } };
     } else {
-      const def = getMeasure(choix.slice(4));
+      const def = getMeasure(valeur.slice(4));
       mesure = { uid, template: def.id, label: def.label, enabled: true, params: defaultParams(def), perso: true };
     }
     dispatch({ type: "add", mesure });
     setChoix("");
+    setRecherche("");
+  };
+  const filtrer = (texte: string) => {
+    setRecherche(texte);
+    // Un seul résultat : il est présélectionné ; un choix devenu invisible est oublié.
+    const m = normaliser(texte).split(/\s+/).filter(Boolean);
+    const restants = tous.filter((c) => m.every((x) => texteCherche(c).includes(x)));
+    if (restants.length === 1) setChoix(restants[0].valeur);
+    else if (!restants.some((c) => c.valeur === choix)) setChoix("");
   };
   return (
     <div className="ajout">
-      <select value={choix} onChange={(e) => setChoix(e.target.value)}>
-        <option value="">+ Ajouter une mesure…</option>
-        <optgroup label="Mesures prêtes à l'emploi">
-          {CATALOGUE.map((c) => <option key={c.uid} value={`cat:${c.uid}`}>{c.label}</option>)}
-        </optgroup>
-        <optgroup label="Modèles à paramétrer">
-          {MEASURES.map((m) => <option key={m.id} value={`tpl:${m.id}`}>{m.label}</option>)}
-        </optgroup>
-      </select>
-      <button onClick={ajouter} disabled={!choix}>Ajouter</button>
+      <label className="ajout-titre" htmlFor="ajout-recherche">Ajouter une mesure</label>
+      <input
+        id="ajout-recherche"
+        type="search"
+        placeholder="Rechercher (ex. TVA, retraite, défense)…"
+        value={recherche}
+        onChange={(e) => filtrer(e.target.value)}
+        onKeyDown={(e) => { if (e.key === "Enter" && trouves.length === 1) ajouter(trouves[0].valeur); }}
+      />
+      <div className="ajout-ligne">
+        <select value={choix} onChange={(e) => setChoix(e.target.value)} aria-label="Mesure à ajouter">
+          <option value="">{recherche ? `${trouves.length} mesure${trouves.length > 1 ? "s" : ""} trouvée${trouves.length > 1 ? "s" : ""}…` : "Choisir une mesure…"}</option>
+          {THEMES.map((t) => {
+            const liste = trouves.filter((c) => c.theme === t.id);
+            return liste.length > 0 && (
+              <optgroup key={t.id} label={t.label}>
+                {liste.map((c) => <option key={c.valeur} value={c.valeur}>{c.label}</option>)}
+              </optgroup>
+            );
+          })}
+        </select>
+        <button onClick={() => ajouter()} disabled={!choix}>Ajouter</button>
+      </div>
     </div>
   );
 }

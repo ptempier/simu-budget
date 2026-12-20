@@ -84,7 +84,9 @@ button.lien.danger { color: var(--neg); }
 .details h4 { margin: 8px 0 2px; font-size: 0.82rem; }
 .details ul { margin: 2px 0; padding-left: 18px; }
 .note { background: #fff8e6; padding: 4px 6px; border-radius: 4px; }
-.ajout { display: flex; gap: 6px; }
+.ajout { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.ajout-titre { font-weight: 600; }
+.ajout-ligne { display: flex; gap: 6px; }
 .ajout select { flex: 1; min-width: 0; }
 .vide { color: var(--texte-2); font-size: 0.88rem; }
 
