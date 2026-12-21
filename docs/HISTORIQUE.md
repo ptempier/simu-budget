@@ -644,3 +644,15 @@ Veille du jour : un sous-agent par candidat, en lecture seule ; constats détail
 - **LFI, plan outre-mer** : 2 Md€ par an (melenchon2027.fr, 10/12/2026), montant fixé.
 
 Dette 2050 (central), avant → après : Attal 215,4 → 265,0 % ; LFI 278,9 → 281,6 % ; Retailleau 139,0 → 134,8 % ; RN 231,4 → 231,0 %. 455 tests verts.
+
+## 21/12/2026 — Attal : ventilation des 150 Md€ d'économies
+
+Le livret du 2/12/2026 (p. 20-21) détaille les 150 Md€ en 17 lignes : 20 Md€ « dès l'été 2027 », 32 Md€ au budget 2028, 98 Md€ de « réformes structurelles (économies cumulées sur la période 2029-2032) ». L'enveloppe désactivée (« non ventilée ») est remplacée par ces lignes, toutes actives et sourcées par la page 21.
+
+- **Lecture retenue** : 150 Md€ = niveau d'économies atteint en 2032 (20 + 32 + 98, « total effort quinquennat »), chaque bloc gardant son niveau ensuite. Montants en euros de l'année du bloc (2027, 2028, 2032). Montée en charge : 1 an, 2 ans et 6 ans à partir de 2027, faute de date de début dans le moteur, donc un peu trop tôt pour les deux derniers blocs (noté sur les lignes).
+- **Montant fixé** (gel de crédits) : gel des enveloppes 2027 (17) et année blanche de l'État et de ses opérateurs (10).
+- **Non calculable** (objectif sans levier) : arrêts maladie et transports sanitaires (3 + 3), efficacité de la santé (5 + 15), dépense locale (5), train de vie de l'État (22), dépenses sociales (16), mille-feuille (12), fraudes (8, tout en dépense faute de partage), durée du travail (5), taux d'emploi (5).
+- **Lignes existantes** : l'assurance chômage passe de 5 à 13 Md€ (1 en 2028 et 12 sur 2029-2032 ; la page 17 ne cite que 5 Md€, la part qui finance le droit au brut). L'année blanche reste calculée par le module d'indexation des retraites (≈ 7,4 Md€) avec l'annonce de 8 Md€ pour toutes les prestations : rien n'est ajouté pour les autres prestations. Les 100 000 postes restent calculés, avec l'annonce de 3 Md€.
+- Le financement du droit au brut (p. 17 : gel de l'État 15, mille-feuille 7 à 10, chômage 5, gel des prestations 5 à 10) est inclus dans ces 150 Md€ : il n'est pas ajouté à part.
+
+Dette 2050 (central) d'Attal : 265,0 → 163,5 % du PIB. Les économies non calculables gardent la part de réalisation des hypothèses. 455 tests verts.

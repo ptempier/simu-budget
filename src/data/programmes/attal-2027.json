@@ -5,8 +5,12 @@
   "candidat": "Gabriel Attal",
   "statut": "provisoire",
   "description": "Programme publié sur le site de campagne (256 mesures), complété par des analyses de presse.",
-  "chiffrageAnnonce": "Lettre d'octobre 2026 : 150 Md€ d'économies sur le quinquennat, dont deux tiers sur les dépenses sociales, sans chiffrage séparé de chaque réforme (Polradar : « enveloppe non ventilée »).",
+  "chiffrageAnnonce": "Livret programme, p. 20-21 : 150 Md€ d'économies sur le quinquennat, ventilés en 17 lignes (20 Md€ dès l'été 2027, 32 Md€ au budget 2028, 98 Md€ de réformes structurelles sur 2029-2032). Déficit sous 3 % avant 2032, équilibre en 2037. Le droit au brut (environ 40 Md€) est financé par une partie de ces économies (p. 17).",
   "sources": [
+    {
+      "titre": "Gabriel Attal — livret programme (2/12/2026)",
+      "url": "https://doc.attal.app/programme.pdf"
+    },
     {
       "titre": "Gabriel Attal — lettre et plan de finances publiques (15/10/2026)",
       "url": "https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques"
@@ -43,10 +47,18 @@
         "annees": 1
       },
       "fiabilite": "presse",
-      "note": "L'année blanche vise aussi les prestations sociales : seule la partie retraites est chiffrée ici.",
+      "note": "Livret p. 21 : « année blanche sur les prestations sociales », 8 Md€ en 2028, petites retraites protégées. Seule la partie retraites est calculée : elle donne déjà environ 7,4 Md€, presque tout le montant annoncé. Les autres prestations ne sont pas comptées à part, pour ne pas dépasser l'annonce.",
       "source": {
         "titre": "franceinfo — « Zéro déficit en 2037 » : les mesures de Gabriel Attal (03/07/2026)",
         "url": "https://www.franceinfo.fr/politique/gabriel-attal/zero-deficit-en-2037-gabriel-attal-devoile-une-serie-de-mesures-pour-retablir-les-finances-publiques-en-vue-de-la-presidentielle_8091860.html"
+      },
+      "annonce": {
+        "montant": 8,
+        "anneeEuros": 2028,
+        "source": {
+          "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+          "url": "https://doc.attal.app/programme.pdf"
+        }
       }
     },
     {
@@ -62,6 +74,14 @@
       "source": {
         "titre": "Gabriel Attal — lettre aux Français, plan de finances publiques (15/10/2026)",
         "url": "https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques"
+      },
+      "annonce": {
+        "montant": 3,
+        "anneeEuros": 2032,
+        "source": {
+          "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+          "url": "https://doc.attal.app/programme.pdf"
+        }
       }
     },
     {
@@ -140,23 +160,256 @@
       "chiffrage": "montant-fixe"
     },
     {
-      "uid": "attal27-economies",
+      "uid": "attal27-gel-2027",
       "template": "depense-ciblee",
-      "label": "150 Md€ d'économies sur le quinquennat (non ventilées)",
-      "enabled": false,
+      "label": "Coup d'arrêt aux dépenses et gel des enveloppes budgétaires (été 2027)",
+      "enabled": true,
       "params": {
-        "montant": -30,
+        "montant": -17,
         "poste": "autres",
-        "rampe": 5
+        "rampe": 1,
+        "anneeEuros": 2027
       },
       "fonction": null,
       "fiabilite": "officiel",
-      "note": "Désactivée par défaut, comme tout objectif non ventilé. Lu ici comme un cumul de 150 Md€ sur 5 ans, soit environ 30 Md€/an en rythme de croisière. Si on le lit comme un niveau atteint en fin de mandat, régler −150.",
       "source": {
-        "titre": "Gabriel Attal — lettre et plan de finances publiques (15/10/2026)",
-        "url": "https://attalpresident.fr/actualites/gabriel-attal-lettre-aux-francais-plan-finances-publiques"
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
       },
-      "enveloppe": true,
+      "note": "Bloc « dès l'été 2027 » (20 Md€). Montant fixé : gel de crédits d'un montant donné. Lu comme le niveau atteint en 2032 : 20 Md€ dès 2027, 32 de plus en 2028, 98 de plus sur 2029-2032, total 150 (« total effort quinquennat »). Le livret dit « économies cumulées sur la période 2029-2032 » pour le 3e bloc : si c'était une somme sur 4 ans, le niveau de 2032 serait plus bas.",
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "attal27-arrets-2027",
+      "template": "depense-ciblee",
+      "label": "Reprise en main des arrêts maladie et des transports sanitaires (2027)",
+      "enabled": true,
+      "params": {
+        "montant": -3,
+        "poste": "sante",
+        "rampe": 1,
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « dès l'été 2027 » (20 Md€). Non calculable : objectif sans levier précisé.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-annee-blanche-etat",
+      "template": "depense-ciblee",
+      "label": "Année blanche pour l'État et ses opérateurs, hors école et régalien (2028)",
+      "enabled": true,
+      "params": {
+        "montant": -10,
+        "poste": "autres",
+        "rampe": 2,
+        "anneeEuros": 2028
+      },
+      "fonction": null,
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « budget 2028 » (32 Md€). Montée en charge sur 2 ans : la moitié est comptée dès 2027, un an plus tôt que le livret. Montant fixé : gel de crédits d'un montant donné.",
+      "chiffrage": "montant-fixe"
+    },
+    {
+      "uid": "attal27-sante-2028",
+      "template": "depense-ciblee",
+      "label": "Efficacité de la dépense de santé (2028)",
+      "enabled": true,
+      "params": {
+        "montant": -5,
+        "poste": "sante",
+        "rampe": 2,
+        "anneeEuros": 2028
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « budget 2028 » (32 Md€). Montée en charge sur 2 ans : la moitié est comptée dès 2027, un an plus tôt que le livret. Non calculable : objectif sans levier précisé.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-depense-locale",
+      "template": "depense-ciblee",
+      "label": "Maîtrise de la dépense publique locale (2028)",
+      "enabled": true,
+      "params": {
+        "montant": -5,
+        "poste": "autres",
+        "rampe": 2,
+        "anneeEuros": 2028
+      },
+      "fonction": null,
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « budget 2028 » (32 Md€). Montée en charge sur 2 ans : la moitié est comptée dès 2027, un an plus tôt que le livret. Non calculable : objectif sans levier précisé. Le module collectivités n'est pas utilisé : le livret ne donne ni rythme ni baisse de dotation.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-arrets-2028",
+      "template": "depense-ciblee",
+      "label": "Responsabilisation des assurés : arrêts maladie et transports sanitaires (2028)",
+      "enabled": true,
+      "params": {
+        "montant": -3,
+        "poste": "sante",
+        "rampe": 2,
+        "anneeEuros": 2028
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « budget 2028 » (32 Md€). Montée en charge sur 2 ans : la moitié est comptée dès 2027, un an plus tôt que le livret. Non calculable : objectif sans levier précisé.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-train-de-vie",
+      "template": "depense-ciblee",
+      "label": "Train de vie de l'État et de ses opérateurs, hors école et régalien",
+      "enabled": true,
+      "params": {
+        "montant": -22,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fonction": null,
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « réformes structurelles 2029-2032 » (98 Md€), niveau de 2032. Montée en charge linéaire dès 2027 (le moteur ne sait pas décaler le début) : les premières années sont un peu trop favorables. Non calculable : objectif sans levier précisé.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-depenses-sociales",
+      "template": "depense-ciblee",
+      "label": "Frein à la progression des dépenses et prestations sociales",
+      "enabled": true,
+      "params": {
+        "montant": -16,
+        "poste": "social",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « réformes structurelles 2029-2032 » (98 Md€), niveau de 2032. Montée en charge linéaire dès 2027 (le moteur ne sait pas décaler le début) : les premières années sont un peu trop favorables. Non calculable : objectif sans levier précisé.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-sante-2032",
+      "template": "depense-ciblee",
+      "label": "Efficacité de la dépense de santé (2029-2032)",
+      "enabled": true,
+      "params": {
+        "montant": -15,
+        "poste": "sante",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « réformes structurelles 2029-2032 » (98 Md€), niveau de 2032. Montée en charge linéaire dès 2027 (le moteur ne sait pas décaler le début) : les premières années sont un peu trop favorables. Non calculable : objectif sans levier précisé.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-mille-feuille",
+      "template": "depense-ciblee",
+      "label": "Fin des doublons administratifs et du mille-feuille territorial",
+      "enabled": true,
+      "params": {
+        "montant": -12,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fonction": null,
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « réformes structurelles 2029-2032 » (98 Md€), niveau de 2032. Montée en charge linéaire dès 2027 (le moteur ne sait pas décaler le début) : les premières années sont un peu trop favorables. Non calculable : objectif sans levier précisé. Le livret parle aussi de 7,5 Md€ par la suppression d'une strate administrative (p. 69).",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-fraudes",
+      "template": "depense-ciblee",
+      "label": "Lutte contre les fraudes sociales et fiscales",
+      "enabled": true,
+      "params": {
+        "montant": -8,
+        "poste": "autres",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fonction": null,
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « réformes structurelles 2029-2032 » (98 Md€), niveau de 2032. Montée en charge linéaire dès 2027 (le moteur ne sait pas décaler le début) : les premières années sont un peu trop favorables. Non calculable : objectif sans levier précisé. Partage entre fraude sociale (dépense) et fiscale (recette) non donné : tout est compté en dépense.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-duree-travail",
+      "template": "depense-ciblee",
+      "label": "Hausse de la durée effective de travail au cours de la vie",
+      "enabled": true,
+      "params": {
+        "montant": -5,
+        "poste": "retraites",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « réformes structurelles 2029-2032 » (98 Md€), niveau de 2032. Montée en charge linéaire dès 2027 (le moteur ne sait pas décaler le début) : les premières années sont un peu trop favorables. Non calculable : objectif sans levier précisé. Aucun âge ni durée de cotisation n'est donné.",
+      "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-emploi",
+      "template": "depense-ciblee",
+      "label": "Retour au travail et hausse du taux d'emploi",
+      "enabled": true,
+      "params": {
+        "montant": -5,
+        "poste": "social",
+        "rampe": 6,
+        "anneeEuros": 2032
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Bloc « réformes structurelles 2029-2032 » (98 Md€), niveau de 2032. Montée en charge linéaire dès 2027 (le moteur ne sait pas décaler le début) : les premières années sont un peu trop favorables. Non calculable : objectif sans levier précisé.",
       "chiffrage": "non-calculable"
     },
     {
@@ -211,26 +464,28 @@
     {
       "uid": "attal27-chomage",
       "template": "depense-ciblee",
-      "label": "Réforme de l'assurance chômage (5 Md€)",
+      "label": "Réforme de l'assurance chômage et incitation à la reprise du travail",
       "enabled": true,
       "params": {
-        "montant": -5,
+        "montant": -13,
         "poste": "chomage",
-        "rampe": 3
+        "rampe": 6,
+        "anneeEuros": 2032
       },
       "fiabilite": "officiel",
       "source": {
-        "titre": "Gabriel Attal — programme, finances publiques : « Réformer l'assurance chômage et réaliser cinq milliards d'économies »",
-        "url": "https://attalpresident.fr/programme/thematiques/finances-publiques"
+        "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+        "url": "https://doc.attal.app/programme.pdf"
       },
       "annonce": {
-        "montant": 5,
+        "montant": 13,
+        "anneeEuros": 2032,
         "source": {
-          "titre": "Gabriel Attal — programme, finances publiques : « Réformer l'assurance chômage et réaliser cinq milliards d'économies »",
-          "url": "https://attalpresident.fr/programme/thematiques/finances-publiques"
+          "titre": "Gabriel Attal — livret programme (2/12/2026), p. 20-21 « 150 Md€ d'économies sur le quinquennat »",
+          "url": "https://doc.attal.app/programme.pdf"
         }
       },
-      "note": "Non calculable : leviers non précisés par le candidat. Montant annoncé repris tel quel (fait partie des 150 Md€, enveloppe désactivée). Le module assurance chômage n'est pas utilisé : régler la durée des droits serait notre choix, pas celui du candidat.",
+      "note": "Non calculable : objectif chiffré, leviers partiels (durée maximale des droits, affiliation, p. 33). Livret p. 21 : 1 Md€ en 2028 puis 12 Md€ sur 2029-2032, niveau de 2032. La page 17 ne cite que 5 Md€ (part qui finance le droit au brut). Montée en charge linéaire dès 2027.",
       "chiffrage": "non-calculable"
     },
     {

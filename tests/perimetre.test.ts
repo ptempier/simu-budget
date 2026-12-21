@@ -23,7 +23,7 @@ describe("périmètre de comparaison", () => {
   });
   it("les enveloppes connues sont marquées et désactivées par défaut", () => {
     const env = PROGRAMMES.flatMap((p) => p.mesures.filter((m) => m.enveloppe));
-    expect(env.map((m) => m.uid).filter((u) => !u.startsWith("rn27-2031-")).sort()).toEqual(["attal27-economies", "ep27-eco-etat", "ep27-eco-sociales", "rn27-baisse-impots"]);
+    expect(env.map((m) => m.uid).filter((u) => !u.startsWith("rn27-2031-")).sort()).toEqual(["ep27-eco-etat", "ep27-eco-sociales", "rn27-baisse-impots"]);
     expect(env.filter((m) => m.uid.startsWith("rn27-2031-")).length).toBe(10);
     expect(env.every((m) => !m.enabled)).toBe(true);
   });
