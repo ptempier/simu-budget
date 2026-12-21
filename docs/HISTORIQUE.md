@@ -600,3 +600,5 @@ Question de l'utilisateur : la hausse des taux quand la dette augmente est-elle 
 - 4 tests du mécanisme (`tests/trajectoire.test.ts`) : coefficients, taux plus haut quand la dette dépasse le seuil, boucle de rétroaction, rien sous le seuil.
 
 Dette 2050 (central), avant → après : référence 210,5 → 229,1 % ; RN 212,8 → 232,1 % ; LFI 249,0 → 278,4 % ; Retailleau 129,9 → 136,0 %. Dette 2035 : +1,1 à +1,5 point selon les programmes. Prudent, référence 2050 : 291,9 → 305,3 %. 450 tests verts.
+
+Recherche complémentaire du même jour : Laubach (≈ 4 points de base, taux américains), Rachel et Summers (3 à 4), Trésor (≈ 1, écart France-Allemagne rapporté aux OAT) confirment la fourchette ; réglages inchangés, sources ajoutées à la Méthode et au code.

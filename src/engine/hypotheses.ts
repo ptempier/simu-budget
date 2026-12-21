@@ -10,7 +10,11 @@ import type { Hypotheses } from "./types";
  *
  * Prime de risque : un point de dette en plus relève l'écart de taux de « près de 3 points de base » en zone euro
  * (2000-2019), dans une fourchette de 2 à 7 selon les études, et davantage au-delà de 100 % du PIB : Pamies, Carnot et
- * Pătărău (2021), European Economy Discussion Paper 141, p. 15-16. La Commission retient 0,06 × (dette − 90 %) dans
+ * Pătărău (2021), European Economy Discussion Paper 141, p. 15-16. Recoupements : ≈ 4 points de base sur les taux
+ * longs américains (Laubach, Réserve fédérale, FEDS 2003-12, p. 14) ; +1,5 à 2 points de taux réel pour une dette des
+ * économies avancées passée de 18 à 68 % du PIB, soit 3 à 4 points de base par point (Rachel et Summers, Brookings 2019,
+ * p. 8) ; ≈ 1 point de base sur l'écart France-Allemagne rapporté au stock d'OAT, par simple corrélation (Trésor, rapport
+ * sur la dette des administrations publiques, annexe au PLF 2027, p. 32). La Commission retient 0,06 × (dette − 90 %) dans
  * son scénario de tension financière (Debt Sustainability Monitor 2025, p. 37 et 47), mais pendant un an seulement :
  * appliqué chaque année, il ferait dépasser 600 % du PIB en 2050 à certains programmes. Le seuil part de la dette de
  * l'année de base, pas de 90 % : les taux saisis sont ceux du marché, qui rémunèrent déjà la dette actuelle.
