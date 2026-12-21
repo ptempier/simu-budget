@@ -116,6 +116,15 @@ D'après [l'analyse du moteur du 17/12/2026](docs/analyses/2026-12-17-moteur.md)
 5. « Mon profil » dans l'onglet Ménages (saisie libre d'un ménage).
 6. Export et import du scénario en JSON (prévu au plan initial ; aujourd'hui seulement le lien partagé).
 7. Mode sombre.
+8. **Téléphone (audit Playwright du 21/12/2026, Pixel 7 et iPhone 14 ; 79 % des visites viennent d'un téléphone d'après GoatCounter).** Aucun débordement de page ni erreur JavaScript. À corriger, dans cet ordre :
+   1. Champ de recherche « Ajouter une mesure » (`type="search"`) sous 16 px : Safari iOS zoome à la saisie. Ajouter `input[type="search"]` à la règle des 16 px.
+   2. **« Annoncé / simulé »** : lignes du tableau ≈ 130 px de haut pour une ligne de texte (page de 13 écrans) ; colonne « Annoncé » coupée au bord sans indice de défilement ; textes superposés dans les lignes de total (« deux côtés » sur « +33,8 Md », « (mesures actives) » sur « non calculé ») ; grand blanc dans le tableau « Vraisemblance ».
+   3. **Vocabulaire du tableau « Vraisemblance »** (commentaire Reddit du 21/12/2026 : « 13 Md€ d'économie au lieu de 69 » pour l'IS de LFI) : « économies annoncées » se lit comme un impôt en moins, et « Montant de l'assiette : 69 Md€ » comme une annonce. Renommer en « gains annoncés pour le solde public (économies ou recettes en plus) » et « produit actuel » / « dépense actuelle ».
+   4. Rangées d'onglets coupées (« Comparer les programm… », « Dépenses p… ») : défilement horizontal sans indice visuel (dégradé ou flèche).
+   5. Tableaux larges (Comparer, Dépenses, Vérifications, Ménages) : les chiffres sont hors écran, seule la première colonne reste fixe ; dans « Comparer », le tableau comparatif ne montre que la colonne « calculé ».
+   6. Atelier : réglages (programme, hypothèses, horizon, « depuis ») ≈ la moitié du premier écran ; page de 14 écrans, liste des mesures tout en bas. Réglages repliables, mesures plus accessibles.
+   7. Cibles tactiles sous 32 px : renvois dans le texte, boutons de tri des en-têtes, cases à cocher (20 px).
+   Après correction : refaire les captures (script `scripts/audit-mobile.mjs`) et un contrôle sur un vrai téléphone, depuis l'application Reddit.
 
 ## 6. Études non branchées sur le moteur
 
