@@ -1,4 +1,5 @@
 import type { Baseline, FamilleNonCalcule, Hypotheses, MeasureInstance, Services, Source } from "./types";
+import { montantParBeneficiaire } from "./measures/_util";
 import { echelleNominale, project } from "./projection";
 import { getMeasure } from "./registry";
 
@@ -25,7 +26,7 @@ export function annonceMesure(m: MeasureInstance, echelleDe?: (annee: number) =>
   const v = m.params.montant;
   const brut: Annonce | null = m.annonce
     ? { ...m.annonce, implicite: false }
-    : signe && typeof v === "number"
+    : signe && typeof v === "number" && !montantParBeneficiaire(m.params)
       ? { montant: signe * v, implicite: true, source: m.source, anneeEuros: typeof m.params.anneeEuros === "number" ? m.params.anneeEuros : undefined }
       : null;
   if (!brut || !echelleDe || !brut.anneeEuros) return brut;
@@ -44,7 +45,8 @@ export type TypeChiffre = "non-calcule" | "reconstitue" | "calcule" | "non-simul
 
 export function typeChiffre(m: MeasureInstance): TypeChiffre {
   if (m.template === "non-chiffree") return "non-simule";
-  if (MONTANT_SAISI[m.template]) return "non-calcule";
+  // Coût unitaire × effectif : le montant est calculé à partir de ces deux chiffres, chacun sourcé dans la mesure.
+  if (MONTANT_SAISI[m.template]) return montantParBeneficiaire(m.params) ? "calcule" : "non-calcule";
   return m.parametres === "reconstitues" ? "reconstitue" : "calcule";
 }
 

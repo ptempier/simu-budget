@@ -66,3 +66,20 @@ export function interpoler(xs: number[], ys: number[], x: number): number {
 export function conversionEuros(montant: number, anneeEuros: number, ctx: Pick<YearContext, "echelleDe">): number {
   return ctx.echelleDe ? montant / ctx.echelleDe(anneeEuros) : montant;
 }
+
+/**
+ * Mode « coût unitaire × effectif » des modèles génériques (dépense ciblée, impôt ou taxe) : montant par bénéficiaire
+ * et par an (€) × nombre de bénéficiaires (milliers), en Md€. 0 si l'un des deux manque : la mesure garde son montant saisi.
+ */
+export function montantParBeneficiaire(p: Params): number {
+  const c = p.coutUnitaire, e = p.effectif;
+  return typeof c === "number" && typeof e === "number" ? c * e * 1e-6 : 0;
+}
+
+/** Paramètres du mode « coût unitaire × effectif », partagés par les deux modèles génériques. */
+export function paramsParBeneficiaire(quoi: string): ParamDef[] {
+  return [
+    { id: "coutUnitaire", label: `Ou bien : ${quoi} par bénéficiaire et par an`, unite: "€", min: -20000, max: 20000, pas: 10, defaut: 0, nature: "politique", aide: "S'ajoute au montant annuel : laisser celui-ci à 0. Le montant vaut alors ce chiffre × le nombre de bénéficiaires, chacun avec sa source" },
+    { id: "effectif", label: "Nombre de bénéficiaires par an", unite: "milliers", min: 0, max: 70000, pas: 1, defaut: 0, nature: "hypothese", aide: "Effectif concerné (élèves, étudiants, embauches…), à sourcer dans la note de la mesure" },
+  ];
+}

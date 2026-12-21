@@ -83,6 +83,7 @@ describe("annonces : nature du chiffre simulé", () => {
   });
   it("typage et total des seules mesures calculées", () => {
     expect(typeChiffre(inst("recette-ciblee", { montant: 1 }))).toBe("non-calcule");
+    expect(typeChiffre(inst("recette-ciblee", { montant: 0, coutUnitaire: 1000, effectif: 50 }))).toBe("calcule");
     expect(typeChiffre(inst("impot-patrimoine", {}))).toBe("calcule");
     expect(typeChiffre({ ...inst("droits-succession", {}), parametres: "reconstitues" })).toBe("reconstitue");
     const lfi = PROGRAMMES.find((p) => p.id === "lfi-2027")!;
@@ -106,5 +107,25 @@ describe("programmes ventilés : cohérence avec les totaux publiés", () => {
     const rendus = annonces("retailleau-2027", (m) => (annonceMesure(m)?.montant ?? 0) < 0 && m.template !== "depense-ciblee");
     expect(eco).toBeCloseTo(197, 6);
     expect(rendus).toBeCloseTo(-51, 6);
+  });
+});
+
+describe("modèles génériques : coût unitaire × effectif", () => {
+  const dep = (params: MeasureInstance["params"]) =>
+    Object.values(getMeasure("depense-ciblee").apply(resolveParams(inst("depense-ciblee", params)), ctx(0)).depenses ?? {}).reduce((a, b) => a + (b ?? 0), 0);
+  it("dépense : 800 € × 400 000 bénéficiaires = 0,32 Md€, ajouté au montant saisi", () => {
+    expect(dep({ coutUnitaire: 800, effectif: 400, poste: "autres" })).toBeCloseTo(0.32, 9);
+    expect(dep({ montant: 1, coutUnitaire: 800, effectif: 400, poste: "autres" })).toBeCloseTo(1.32, 9);
+  });
+  it("impôt : 1 000 € × 50 000 redevables = 0,05 Md€ ; sans effectif, le montant saisi seul compte", () => {
+    const sans = effet("recette-ciblee", { montant: 0, coutUnitaire: 1000, poste: "autresImpots" }, 0);
+    expect(sans).toBe(0);
+    const avec = effet("recette-ciblee", { montant: 0, coutUnitaire: 1000, effectif: 50, poste: "autresImpots" }, 0);
+    expect(avec).toBeGreaterThan(0);
+    expect(avec).toBeLessThanOrEqual(0.05 + 1e-12); // réduit par la part des recettes nouvelles réellement perçue
+  });
+  it("en mode unitaire, le montant (0) n'est pas pris pour le chiffre annoncé", () => {
+    expect(annonceMesure(inst("depense-ciblee", { montant: 0, coutUnitaire: 800, effectif: 400 }))).toBeNull();
+    expect(annonceMesure(inst("depense-ciblee", { montant: 2 }))!.montant).toBe(-2);
   });
 });
