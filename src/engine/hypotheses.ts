@@ -7,11 +7,18 @@ import type { Hypotheses } from "./types";
  * décalé de ±0,3 point par an dans les jeux prudent et optimiste.
  * Les écarts portent sur la conjoncture (croissance, taux) et sur la crédibilité
  * des chiffrages (recettes nouvelles, économies), appliquée à tous les programmes.
+ *
+ * Prime de risque : un point de dette en plus relève l'écart de taux de « près de 3 points de base » en zone euro
+ * (2000-2019), dans une fourchette de 2 à 7 selon les études, et davantage au-delà de 100 % du PIB : Pamies, Carnot et
+ * Pătărău (2021), European Economy Discussion Paper 141, p. 15-16. La Commission retient 0,06 × (dette − 90 %) dans
+ * son scénario de tension financière (Debt Sustainability Monitor 2025, p. 37 et 47), mais pendant un an seulement :
+ * appliqué chaque année, il ferait dépasser 600 % du PIB en 2050 à certains programmes. Le seuil part de la dette de
+ * l'année de base, pas de 90 % : les taux saisis sont ceux du marché, qui rémunèrent déjà la dette actuelle.
  */
 const commun = {
   inflation: 2, // déflateur du PIB : cible de la BCE, retenue par la Commission à long terme (DSM 2025, Ageing Report 2024)
   maturiteMoyenne: 8.5,
-  seuilDette: 120,
+  ecartSeuilDette: 0, // la prime part de la dette de l'année de base : les taux de marché saisis intègrent déjà l'écart de taux actuel
   macroActif: true,
   ecartProduction: 0, // sous-activité en plus de l'écart de production de la référence (multiplicateurs OFCE, Revue de l'OFCE n° 155)
   multiplicateurEchelle: 1,
@@ -32,7 +39,7 @@ export const PRESETS: Record<"prudent" | "central" | "optimiste", Hypotheses> = 
     ajustementCroissance: -0.3,
     tauxMarginal: 3.8,
     tauxLongTerme: 4.4,
-    sensibiliteTauxDette: 0.04,
+    sensibiliteTauxDette: 0.04, // milieu de la fourchette 2-7 points de base, effet durable (Pamies et al. 2021) ; le 0,06 de la Commission est un choc d'un an
     realisationRecettesNouvelles: 0.6,
     realisationEconomies: 0.6,
   },
@@ -41,7 +48,7 @@ export const PRESETS: Record<"prudent" | "central" | "optimiste", Hypotheses> = 
     ajustementCroissance: 0,
     tauxMarginal: 3.4,
     tauxLongTerme: 4,
-    sensibiliteTauxDette: 0.02,
+    sensibiliteTauxDette: 0.03, // effet moyen estimé en zone euro, 2000-2019 (Pamies et al. 2021)
     realisationRecettesNouvelles: 0.8,
     realisationEconomies: 0.8,
   },
@@ -50,7 +57,7 @@ export const PRESETS: Record<"prudent" | "central" | "optimiste", Hypotheses> = 
     ajustementCroissance: 0.3,
     tauxMarginal: 3.0,
     tauxLongTerme: 3.6,
-    sensibiliteTauxDette: 0,
+    sensibiliteTauxDette: 0.02, // bas de la fourchette de la littérature, 2 à 7 points de base (Pamies et al. 2021)
     realisationRecettesNouvelles: 1,
     realisationEconomies: 1,
   },
@@ -64,8 +71,8 @@ export const HYP_LABELS: Record<keyof Hypotheses, { label: string; unite?: strin
   tauxMarginal: { label: "Taux d'emprunt à 10 ans aujourd'hui (nouvelles émissions, avec 2 % d'inflation)", unite: "%", min: 0, max: 8, pas: 0.1 },
   tauxLongTerme: { label: "Taux d'emprunt à long terme (atteint en 2055, avec 2 % d'inflation)", unite: "%", min: 0, max: 8, pas: 0.1 },
   maturiteMoyenne: { label: "Maturité moyenne de la dette", unite: "ans", min: 2, max: 15, pas: 0.5 },
-  sensibiliteTauxDette: { label: "Prime de risque par point de dette au-delà du seuil", unite: "pt", min: 0, max: 0.2, pas: 0.01 },
-  seuilDette: { label: "Seuil de dette déclenchant la prime de risque", unite: "% PIB", min: 60, max: 200, pas: 5 },
+  sensibiliteTauxDette: { label: "Prime de risque : hausse du taux des nouveaux emprunts par point de dette au-delà du seuil", unite: "pt", min: 0, max: 0.2, pas: 0.01 },
+  ecartSeuilDette: { label: "Seuil de la prime de risque : points de dette au-delà de celle de 2025", unite: "pt de PIB", min: -30, max: 60, pas: 5 },
   macroActif: { label: "Rétroactions macroéconomiques" },
   ecartProduction: { label: "Sous-activité en plus de la référence (multiplicateurs OFCE ; la référence se referme en 2030)", unite: "% PIB", min: -4, max: 0, pas: 0.25 },
   multiplicateurEchelle: { label: "Facteur appliqué aux multiplicateurs", min: 0, max: 2, pas: 0.1 },

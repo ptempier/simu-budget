@@ -590,3 +590,13 @@ Demande du 18/12/2026 (TODO 5.0) : voir sur le site nos recoupements avec les ch
 - **Onglet « Vérifications »** (coulisses, 4e onglet, chargé à la demande) : par vérificateur, résumé par classe des contrôles indépendants (population : verdict sans calage), lignes « à examiner en priorité » (même règle que les scripts), tableau complet triable avec écart en %, classe (icône et nom, sans couleur), origine (« recopié » affiché « reprise d'une publication »), source, notes, filtres par famille, par classe et contrôles indépendants seulement ; population : écart après calage à côté, pour information. Renvois vers Population, Dépenses publiques ou la Méthode. Les liens partagés existants sont inchangés.
 - Chiffres du jour (contrôles indépendants) : population 69 (0 erreur, 5 improbables, 24 possibles, 37 similaires, 3 concordants ; 4 à examiner) ; dépenses 47 (1 erreur, 1 improbable, 9 possibles ; 0 à examiner) ; entreprises 246 (94 erreurs, 54 improbables, 30 non comparables).
 - Tests : schéma zod des trois fichiers, résumés recomptés, absence de SIREN, règle « à examiner », rendu de l'onglet (`tests/verifications.test.ts`).
+
+## 21/12/2026 — Prime de risque sourcée
+
+Question de l'utilisateur : la hausse des taux quand la dette augmente est-elle prise en compte ? Oui : la charge d'intérêts suit la dette, et une prime de risque s'ajoute aux nouveaux emprunts. Mais son coefficient (0 / 0,02 / 0,04) et son seuil (120 % du PIB) n'avaient pas de source.
+
+- Coefficients : optimiste 0,02, central 0,03, prudent 0,04 point de taux par point de dette, d'après Pamies, Carnot et Pătărău (2021, European Economy DP 141) : près de 3 points de base en moyenne, fourchette de 2 à 7. Le 0,06 de la Commission (DSM 2025, scénario de tension) n'est pas retenu en prudent : c'est un choc d'un an, et appliqué chaque année il menait la dette 2050 de la référence à 404 % du PIB (Mélenchon 2022 : 714 %).
+- Seuil : la dette de l'année de base (115,7 %) au lieu de 120 % écrits en dur. Nouvelle hypothèse `ecartSeuilDette` (points au-delà, 0 par défaut) à la place de `seuilDette` ; les anciens liens qui la réglaient l'ignorent.
+- 4 tests du mécanisme (`tests/trajectoire.test.ts`) : coefficients, taux plus haut quand la dette dépasse le seuil, boucle de rétroaction, rien sous le seuil.
+
+Dette 2050 (central), avant → après : référence 210,5 → 229,1 % ; RN 212,8 → 232,1 % ; LFI 249,0 → 278,4 % ; Retailleau 129,9 → 136,0 %. Dette 2035 : +1,1 à +1,5 point selon les programmes. Prudent, référence 2050 : 291,9 → 305,3 %. 450 tests verts.

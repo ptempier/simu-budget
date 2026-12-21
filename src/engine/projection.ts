@@ -146,6 +146,8 @@ export function project(baseline: Baseline, scenario: Scenario, horizon = HORIZO
   const recettesBase = somme(baseline.recettes);
   const depensesBase = somme(baseline.depenses);
   const solde0 = recettesBase - depensesBase - baseline.interets;
+  /** Dette de l'année de base (% du PIB) : point de départ de la prime de risque. */
+  const dettePctBase = (baseline.dette / baseline.pib) * 100;
   const annees: YearResult[] = [
     {
       annee: baseline.annee,
@@ -286,7 +288,8 @@ export function project(baseline: Baseline, scenario: Scenario, horizon = HORIZO
     const tauxMarche = traj.tauxMarche
       ? interpoler(traj.tauxMarche, annee)
       : hyp.tauxMarginal + (hyp.tauxLongTerme - hyp.tauxMarginal) * avancement + (piAn * 100 - INFLATION_TAUX);
-    const prime = hyp.sensibiliteTauxDette * Math.max(0, prev.dettePct - hyp.seuilDette);
+    // Prime de risque : au-delà de la dette de l'année de base (déjà rémunérée par les taux de marché saisis) plus l'écart choisi.
+    const prime = hyp.sensibiliteTauxDette * Math.max(0, prev.dettePct - (dettePctBase + hyp.ecartSeuilDette));
     const tauxMarginal = (tauxMarche + prime) / 100;
     const tauxApparent =
       prevision?.interetsPct !== undefined

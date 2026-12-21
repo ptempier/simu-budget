@@ -128,3 +128,35 @@ describe("année des euros des montants annoncés", () => {
     expect(l.annonce!.montant).toBeCloseTo(10 / echelleNominale(BASELINE, central, 2032), 6);
   });
 });
+
+describe("prime de risque (Pamies et al. 2021 ; Commission, DSM 2025)", () => {
+  const relance = [{ uid: "r", template: "depense-ciblee", label: "relance", enabled: true, params: { montant: 60, poste: "defense" } }];
+  const dettePctBase = (BASELINE.dette / BASELINE.pib) * 100;
+  const avec = (hyp: Partial<typeof central>, mesures = relance) => project(BASELINE, { mesures, hyp: { ...central, ...hyp } });
+
+  it("coefficients sourcés et ordonnés : optimiste 0,02 < central 0,03 < prudent 0,04 ; seuil à la dette de l'année de base", () => {
+    expect([PRESETS.optimiste.sensibiliteTauxDette, central.sensibiliteTauxDette, PRESETS.prudent.sensibiliteTauxDette]).toEqual([0.02, 0.03, 0.04]);
+    for (const p of Object.values(PRESETS)) expect(p.ecartSeuilDette).toBe(0);
+  });
+
+  it("plus de dette ⇒ taux apparent plus élevé : la prime s'ajoute aux nouveaux emprunts au-delà de la dette de 2025", () => {
+    const sans = avec({ sensibiliteTauxDette: 0 });
+    const prime = avec({});
+    expect(an(prime, 2035).dettePct).toBeGreaterThan(dettePctBase);
+    expect(an(prime, 2035).tauxApparent).toBeGreaterThan(an(sans, 2035).tauxApparent);
+    expect(an(prime, 2035).dettePct).toBeGreaterThan(an(sans, 2035).dettePct);
+  });
+
+  it("boucle de rétroaction : la prime creuse davantage l'écart de dette dû à un déficit supplémentaire", () => {
+    const ecart = (hyp: Partial<typeof central>) => an(avec(hyp), 2045).dettePct - an(avec(hyp, []), 2045).dettePct;
+    expect(ecart({})).toBeGreaterThan(ecart({ sensibiliteTauxDette: 0 }));
+    expect(ecart({ sensibiliteTauxDette: 0.06 })).toBeGreaterThan(ecart({}));
+  });
+
+  it("sous le seuil, pas de prime : un seuil relevé de 60 points l'annule sur dix ans", () => {
+    const loin = avec({ ecartSeuilDette: 60 });
+    const sans = avec({ sensibiliteTauxDette: 0 });
+    expect(an(loin, 2035).dettePct).toBeLessThan(dettePctBase + 60);
+    expect(an(loin, 2035).tauxApparent).toBeCloseTo(an(sans, 2035).tauxApparent, 10);
+  });
+});

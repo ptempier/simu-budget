@@ -113,7 +113,7 @@ export interface Hypotheses {
   tauxLongTerme: number; // % : taux des nouvelles émissions à long terme
   maturiteMoyenne: number; // années
   sensibiliteTauxDette: number; // pt de taux par pt de dette/PIB au-delà du seuil
-  seuilDette: number; // % du PIB
+  ecartSeuilDette: number; // points de dette/PIB au-delà de la dette de l'année de base où commence la prime
   macroActif: boolean;
   ecartProduction: number; // % du PIB potentiel (≤ 0) : choisit la ligne des multiplicateurs OFCE (distinct de l'écart de référence)
   multiplicateurEchelle: number; // facteur appliqué à tous les multiplicateurs (1 = valeurs OFCE)
