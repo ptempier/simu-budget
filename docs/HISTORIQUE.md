@@ -608,3 +608,10 @@ Recherche complémentaire du même jour : Laubach (≈ 4 points de base, taux am
 - **Niches fiscales** : la TVA réduite en restauration (4,2 Md€) et l'abattement de 10 % sur les pensions (4,7 Md€) ne se règlent plus dans le module niches. Elles se règlent dans « TVA sur une classe de produits » et dans le barème de l'IR, plus fins. On ne peut plus les supprimer deux fois dans l'Atelier. Le bloc « autres niches » reste à 47,65 Md€, donc le chiffrage LFI ne change pas.
 - **Carrières longues (RN 2027, Le Pen 2022)** : elles étaient marquées « à calculer » alors que le module retraites les calcule déjà (départs anticipés deux ans avant l'âge légal). Elles sont ramenées à 0 et affichées « sans effet », comme les autres doubles comptes.
 - **Compensation carbone (RN) et contrats aidés, service civique et SNU (Retailleau)** passent de « à calculer » à « montant fixé » : ce sont des crédits budgétaires.
+
+## 21/12/2026 — Carburants : tarifs 2025, volumes DGEC, kérosène des vols intérieurs
+
+- **Tarifs** : depuis le 1er août 2025, le tarif national d'accise inclut les anciennes majorations régionales : gazole 60,75 et SP95-E10 67,50 c€/l (guide 2026 de la fiscalité des énergies, p. 24 et 37), au lieu de 59,40 et 66,29. Le retour « au niveau de 2017 » du RN garde l'écart avec 2017 (−6,33 et −3,22 c€/l), soit 54,42 et 64,28. Hypothèse : les majorations régionales étaient les mêmes en 2017.
+- **Volumes** : ventes 2025 de la DGEC (France continentale, relues dans le PDF) au lieu des chiffres Ufip relayés par l'AFP : gazole 31,58 Mm³, essences 14,66 Mm³ (E10, SP95, SP98 ; l'E85, au tarif réduit, à part).
+- **Kérosène des vols intérieurs (PS)** : la ligne passe de « à calculer » (300 M€ repris de la question écrite n° 89260, 2016, au tarif de 33 €/hl) à « calculé ». Nouveau paramètre du module carburants. Volume déduit des 1,5 Mt de CO₂ de 2024 (DGAC) avec 3,16 t de CO₂ par tonne et 0,8 kg/l (hypothèses usuelles, à vérifier ; même rapport que dans la réponse de 2016), taxé à 72,56 €/hl : ≈ 0,43 Md€, sans baisse du trafic.
+- Effet : dette 2050 du RN −0,1 point, du PS −0,2 point. 455 tests verts.

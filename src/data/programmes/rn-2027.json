@@ -1407,8 +1407,8 @@
       "label": "TICPE ramenée à son niveau de 2017",
       "enabled": true,
       "params": {
-        "tarifGazole": 53.07,
-        "tarifEssence": 63.07
+        "tarifGazole": 54.42,
+        "tarifEssence": 64.28
       },
       "fiabilite": "officiel",
       "source": {
@@ -1424,7 +1424,7 @@
         "note": "Chiffré pour 2027 seulement dans l'annexe ; le coût est en fait permanent.",
         "anneeEuros": 2027
       },
-      "note": "Retour aux tarifs de 2017 : gazole 59,40 → 53,07 c€/l, essence E10 66,29 → 63,07 (E5 : même écart). Appliqué aux livraisons 2025 (Ufip), TVA comprise sur la part des ménages. L'annexe du RN ne chiffre la mesure qu'en 2027 (3,9 Md€) ; le simulateur la garde permanente."
+      "note": "Retour aux tarifs de 2017 : gazole 53,07 et essence E10 63,07 c€/l hors majorations régionales, contre 59,40 et 66,29 de 2018 à juillet 2025. Depuis août 2025, le tarif national inclut ces majorations (60,75 et 67,50) : on garde le même écart (−6,33 et −3,22), soit 54,42 et 64,28. Appliqué aux ventes 2025 (DGEC), TVA comprise sur la part des ménages. L'annexe du RN ne chiffre la mesure qu'en 2027 (3,9 Md€) ; le simulateur la garde permanente."
     },
     {
       "uid": "rn27-prime-d-activite-pour-les-etudiants-qui-",

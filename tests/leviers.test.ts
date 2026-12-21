@@ -176,11 +176,18 @@ describe("modules sur assiette : cotisation, TICPE, transferts", () => {
     expect(apply("cotisation-salaires", { taux: 1 }, 0).recettes!.cotisations! / ctx(0).scale).toBeCloseTo(7.391, 6);
     expect(apply("cotisation-salaires", { taux: 1, partPublique: 0 }, 0).recettes!.cotisations).toBeCloseTo(0, 9);
   });
-  it("TICPE au niveau de 2017 : ≈ 2,5 Md€ d'accise et ≈ 0,3 Md€ de TVA en moins", () => {
-    const e = apply("ticpe-carburants", { tarifGazole: 53.07, tarifEssence: 63.07 }, 0);
-    expect(e.recettes!.autresImpots! / ctx(0).scale).toBeCloseTo(-(6.33 * 32 + 3.22 * 15.6) / 100, 6);
-    expect(e.recettes!.tva! / ctx(0).scale).toBeCloseTo((-(6.33 * 32 + 3.22 * 15.6) / 100) * 0.2 * 0.6, 6);
+  it("TICPE au niveau de 2017 : ≈ 2,5 Md€ d'accise et ≈ 0,3 Md€ de TVA en moins (volumes DGEC 2025)", () => {
+    const e = apply("ticpe-carburants", { tarifGazole: 54.42, tarifEssence: 64.28 }, 0);
+    const accise = -(6.33 * 31.584 + 3.22 * 14.664) / 100;
+    expect(e.recettes!.autresImpots! / ctx(0).scale).toBeCloseTo(accise, 6);
+    expect(e.recettes!.tva! / ctx(0).scale).toBeCloseTo(accise * 0.2 * 0.6, 6);
     expect(apply("ticpe-carburants", {}, 0).recettes!.autresImpots).toBeCloseTo(0, 9);
+  });
+  it("kérosène des vols intérieurs : 1,5 Mt de CO₂ ≈ 0,59 Mm³, ≈ 0,43 Md€ au tarif de 72,56 €/hl, sans TVA", () => {
+    const e = apply("ticpe-carburants", { kerosene: 100 }, 0);
+    expect(e.recettes!.autresImpots! / ctx(0).scale).toBeCloseTo((1.5 / 3.16 / 0.8) * 0.7256, 9);
+    expect(e.recettes!.autresImpots! / ctx(0).scale).toBeCloseTo(0.43, 2);
+    expect(e.recettes!.tva).toBeCloseTo(0, 9);
   });
   it("taxe de 14 % sur les transferts : 14 % de 11,2 Md€, moins l'évitement", () => {
     expect(apply("taxe-transferts", { taux: 14 }, 0).recettes!.autresImpots! / ctx(0).scale).toBeCloseTo(0.14 * 11.22 * 0.7, 6);

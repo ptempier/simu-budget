@@ -311,18 +311,40 @@ export const MASSE_SALARIALE_PRIVEE = {
 } as const;
 
 /**
- * Carburants routiers : tarifs de TICPE (accise) en centimes par litre, gelés à leur niveau de 2018 depuis l'abandon
- * de la trajectoire carbone (2019), et livraisons 2025 en millions de m³ (France entière, Ufip).
+ * Carburants : tarifs d'accise (ex-TICPE) en c€/l et volumes vendus en 2025 en millions de m³ (1 Mm³ = 1 milliard de litres).
+ * - Tarifs actuels : depuis le 1er août 2025, le tarif national inclut les anciennes majorations régionales (guide 2026).
+ * - Tarifs 2017 : tarifs nationaux de l'époque, hors majorations régionales. Pour revenir « au niveau de 2017 », on garde
+ *   l'écart entre 2017 et 2018-2025 (gazole −6,33, E10 −3,22 c€/l), appliqué au tarif actuel : hypothèse que les
+ *   majorations régionales, désormais incluses, étaient les mêmes en 2017.
+ * - Volumes : ventes en France continentale (DGEC). Essences = SP95-E10 + SP95 + SP98 (l'E85, au tarif réduit, à part).
  */
 export const CARBURANTS = {
-  tarifs: { 2017: { gazole: 53.07, essence: 63.07 }, actuel: { gazole: 59.4, essence: 66.29 } }, // essence = SP95-E10 (E5 : 65,07 → 68,29, même écart)
-  volumes: { gazole: 32.0, essence: 15.6 }, // Mm³ 2025
+  tarifs: {
+    2017: { gazole: 53.07, essence: 63.07 },
+    horsMajorations: { gazole: 59.4, essence: 66.29 }, // 2018 – juillet 2025, hors majorations régionales
+    actuel: { gazole: 60.75, essence: 67.5 }, // depuis le 1er août 2025
+  },
+  volumes: { gazole: 31.584, essence: 14.664 }, // Mm³ 2025 : gazole B7-B10 31 583 740 m³ ; E10 9 502 747 + SP95 1 930 528 + SP98 3 230 369
   tva: 0.2,
+  /**
+   * Kérosène des vols intérieurs en métropole, exonéré d'accise pour l'aviation commerciale (art. L. 312-58).
+   * Aucun volume n'est publié : il est déduit des émissions de CO₂ (DGAC, 1,5 Mt en 2024), avec 3,16 t de CO₂ par tonne
+   * de carburéacteur et 0,8 kg par litre (HYPOTHÈSES, valeurs usuelles, à vérifier). Recoupement : la réponse à la question
+   * écrite n° 89260 (2016) donnait ≈ 276 M€ au tarif de 33 €/hl, soit ≈ 0,84 Mm³ pour ≈ 2,1 Mt de CO₂ (DGAC 2019), le même
+   * rapport que celui retenu ici. L'outre-mer (2,6 Mt de CO₂, vols radiaux compris) n'est pas compté.
+   */
+  kerosene: { co2InterieurMetropole: 1.5, tCo2ParTonne: 3.16, kgParLitre: 0.8, tarif: 72.56 }, // tarif normal, c€/l
   sources: [
     { titre: "Legifiscal : tarifs de TICPE en c€/l — 2017 : gazole 53,07, E5 65,07, E10 63,07 ; 2018 : 59,40, 68,29, 66,29 (trajectoire carbone abandonnée en 2019, tarifs gelés au niveau de 2018)", url: "https://www.legifiscal.fr/actualites-fiscales/1955-mesures-court-terme-fiscalite-carburant.html" },
-    { titre: "AFP / Connaissance des énergies (16/01/2026), d'après l'Ufip : livraisons 2025 de 47,5 Mm³, dont gazole 32 Mm³ et essences 15,6 Mm³", url: "https://www.connaissancedesenergies.org/afp/france-la-consommation-de-carburants-en-baisse-en-2025-le-diesel-en-recul-mais-toujours-dominant-260115" },
+    { titre: "Ministère, Guide 2026 sur la fiscalité des énergies : tarif « autres régions » dans toutes les régions depuis le 1er août 2025 (p. 24) ; gazole B7 60,75, SP95-E10 67,50, carburéacteurs 72,56 €/hl (annexe 3, p. 37)", url: "https://www.ecologie.gouv.fr/sites/default/files/documents/Guide%202026%20sur%20fiscalit%C3%A9%20des%20%C3%A9nergies%202026.pdf" },
+    { titre: "DGEC, enquête annuelle sur la distribution de carburants en France continentale en 2025, p. 1 : gazole (B7, B10) 31 583 740 m³ ; SP95-E10 9 502 747 ; SP98 3 230 369 ; SP95 1 930 528", url: "https://www.ecologie.gouv.fr/sites/default/files/documents/La%20distribution%20p%C3%A9troli%C3%A8re%20en%20France%20continentale%20en%202025.pdf" },
+    { titre: "DGAC, Les émissions gazeuses liées au trafic aérien en France en 2024, p. 2 : trafic intérieur métropole 1,5 Mt de CO₂ ; métropole/outre-mer et outre-mer/outre-mer 2,6 Mt", url: "https://www.ecologie.gouv.fr/sites/default/files/documents/Bilan_emissions_CO2_transport_aerien_2024.pdf" },
+    { titre: "Assemblée nationale, réponse à la question écrite n° 89260 (JO du 15/11/2016) : surcoût proche de 300 M€ pour les vols intérieurs métropolitains (276 M€), calculé avec 33 € par hectolitre", url: "https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE89260.pdf" },
   ] as Source[],
 } as const;
+
+/** Volume de kérosène des vols intérieurs en métropole (Mm³), déduit des émissions de CO₂. */
+export const VOLUME_KEROSENE_INTERIEUR = CARBURANTS.kerosene.co2InterieurMetropole / CARBURANTS.kerosene.tCo2ParTonne / CARBURANTS.kerosene.kgParLitre;
 
 /** Envois de fonds des travailleurs depuis la France (balance des paiements, revenus secondaires). */
 export const ENVOIS_FONDS = {

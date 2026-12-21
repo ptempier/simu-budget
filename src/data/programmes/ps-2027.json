@@ -248,26 +248,32 @@
     },
     {
       "uid": "ps27-aviation",
-      "template": "recette-ciblee",
+      "template": "ticpe-carburants",
       "label": "Fin de l'exonération de taxe sur le carburant des vols intérieurs",
       "enabled": true,
       "params": {
-        "montant": 0.3,
-        "poste": "autresImpots"
+        "kerosene": 100
       },
       "fiabilite": "officiel",
       "source": {
         "titre": "Glucksmann & Jadot — livret « révolution écologique » (09/11/2026)",
         "url": "https://glucks2027.fr/wp-content/uploads/2026/11/livret_progr_revolution_ecologique_2027.pdf"
       },
-      "note": "Livret : fin des exonérations fiscales sur le carburant des vols intérieurs dès les 100 premiers jours, hausse de la taxe sur les billets d'avion. Montant : chiffrage du ministère, ≈300 M€ pour les vols intérieurs métropolitains (QE 89260 ; autant pour l'outre-mer, non retenu faute de précision). Hausse de la taxe sur les billets non chiffrée.",
+      "note": "Livret : fin des exonérations fiscales sur le carburant des vols intérieurs dès les 100 premiers jours, hausse de la taxe sur les billets d'avion. Calculé : kérosène des vols intérieurs métropolitains (≈ 0,59 Mm³, déduits des 1,5 Mt de CO₂ de 2024, DGAC) taxé au tarif normal de 72,56 €/hl, sans baisse du trafic. Le chiffre de 2016 (≈ 300 M€) reposait sur 33 €/hl. Outre-mer et hausse de la taxe sur les billets non chiffrées.",
       "references": [
         {
           "titre": "Assemblée nationale, réponse ministérielle à la question écrite n° 89260 : ≈300 M€ pour les vols intérieurs métropolitains, ≈300 M€ outre-mer",
           "url": "https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE89260.pdf"
         }
       ],
-      "chiffrage": "a-calculer"
+      "annonce": {
+        "montant": 0.3,
+        "source": {
+          "titre": "Assemblée nationale, réponse ministérielle à la question écrite n° 89260 : ≈300 M€ pour les vols intérieurs métropolitains, ≈300 M€ outre-mer",
+          "url": "https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE89260.pdf"
+        },
+        "note": "Chiffrage du ministère en 2016, au tarif de 33 €/hl : ≈ 276 M€ pour les vols intérieurs métropolitains (autant pour l'outre-mer, non retenu)."
+      }
     },
     {
       "uid": "ps27-defense-ue",
