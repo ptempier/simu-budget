@@ -656,3 +656,23 @@ Le livret du 2/12/2026 (p. 20-21) détaille les 150 Md€ en 17 lignes : 20 Md�
 - Le financement du droit au brut (p. 17 : gel de l'État 15, mille-feuille 7 à 10, chômage 5, gel des prestations 5 à 10) est inclus dans ces 150 Md€ : il n'est pas ajouté à part.
 
 Dette 2050 (central) d'Attal : 265,0 → 163,5 % du PIB. Les économies non calculables gardent la part de réalisation des hypothèses. 455 tests verts.
+
+## 21/12/2026 — Veille des programmes, lot 2 (fort impact, mesures rendues calculables)
+
+Un sous-agent par candidat, qui modifie seulement le fichier de son candidat ; leviers de module et tests ajoutés ensuite. Sources relues par les agents (pages et PDF du candidat, rapports publics), dates et pages dans les notes des lignes.
+
+**Moteur**
+- `cotisation-salaires` : levier « assiette » (tout le salaire, ou dans la limite du plafond de la Sécurité sociale : 83 % de la masse salariale, COR 2016, à vérifier pour 2025).
+- `droits-succession` : levier « successions en ligne directe exonérées » (53 % des droits de succession, Cour des comptes 2024, annexe 7, données 2018 du Trésor).
+- Champ `montantEstime` : un montant saisi calculé par le simulateur, et non par le candidat, n'est plus repris comme montant annoncé.
+
+**Programmes**
+- **Attal** : défense à 3 % du PIB en 2032 et 3,5 % en 2035 (livret p. 29), écart à la référence lu au sens OTAN (2,05 % en 2025), +43,4 Md€ de 2025 en 2035 (montant estimé). Chômage : les réglages publiés (8 mois d'affiliation, 15 mois au plus, décret de 2024 abandonné) rapporteraient 3 à 5 Md€ selon le CAE (note 90), contre 13 annoncés ; ligne inchangée, levier « période de référence » à créer.
+- **PS** : simulateur de campagne monsalaire.glucks2027.fr. SMIC brut +7,5 % au 1/9/2027 (calculé) ; la baisse de CSG ne fait qu'≈ 84 € au SMIC, pas de double compte. Barème de CSG par tranche de SMIC noté, ligne toujours reconstituée (15 Md€). Enseignants : 6 Md€/an (à calculer, Polradar d'après franceinfo, à vérifier).
+- **RN** : contribution à l'UE (à calculer : PSR-UE 2027 30,9 Md€, retours 16,4 Md€, Sénat), outre-mer (≈ 3 Md€ cumulés d'ici 2032, cohérent avec la ligne), nouvelle ligne non chiffrée pour la capitalisation (12 Md€/an pris sur PEEC, FNAL et formation : jusqu'à 12 Md€ de recettes publiques en moins si le fonds est hors des administrations publiques). Aucun montant changé.
+- **LFI** : garantie d'autonomie libellée « volet jeunes » (le budget ne chiffre que lui) ; AAH au SMIC (≈ 10 Md€) et ASPA au seuil de pauvreté (≈ 2,7 Md€ au moins) ajoutées désactivées, hors budget publié ; 100 % Sécu non chiffré (les frais de gestion économisés ne sont pas du solde public) ; pôle bancaire : 200 Md€/an hors administrations publiques.
+- **Lisnard** : suppression des droits de succession en ligne directe (calculée, −8,5 Md€), de l'IFI (module patrimoine, −2,3 Md€) et des droits de mutation (−16,7 Md€, OFGL, montant estimé, lecture à vérifier) ; enseignants +2 Md€ et handicap +1 Md€ (montants fixés).
+- **Philippe** : enseignants +20 % (calculé, coût unitaire × effectif, ≈ 6,7 Md€) ; RSA −30 % d'allocataires (−3,7 Md€, montant estimé, non calculable) ; allocation de 350 € dès le premier enfant et heures au-delà de 35 h non chiffrées ; carence privée sans effet direct sur le solde.
+- **Retailleau** : cotisation de 1 % sous plafond (calculée, ≈ 6,1 Md€) ; RIA à calculer (barème publié, précalcul OpenFisca nécessaire).
+
+Dette 2050 (central), avant → après : Attal 163,5 → 202,8 % ; Lisnard 248,7 → 290,8 % ; PS 224,3 → 232,9 % ; Philippe 194,3 → 198,2 % ; Retailleau 134,8 → 135,9 % ; LFI 281,6 et RN 231,0 inchangés. 458 tests verts.

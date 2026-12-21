@@ -193,7 +193,7 @@
         "titre": "Polradar : alléger l'impôt des parents de jeunes enfants",
         "url": "https://polradar.fr/mesures/philippe-social-impot-jeunes-enfants/"
       },
-      "note": "Non simulable : la population synthétique ne connaît pas l'âge des enfants."
+      "note": "Non simulable : la population synthétique ne connaît pas l'âge des enfants. Page Famille (màj 18/11/2026, https://www.edouardphilippe.fr/programme/famille) : classes moyennes « du 4e au 6e décile et au début du 7e » exonérées les trois premières années de l'enfant ; familles plus aisées qui travaillent : réduction de 3 000 € par an sur la même période. Coût non publié."
     },
     {
       "uid": "ep27-chomage",
@@ -226,22 +226,102 @@
         "titre": "Édouard Philippe — programme Comptes publics : « Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat »",
         "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
       },
-      "note": "Fait partie du quart « État et collectivités » (enveloppe désactivée)."
+      "note": "Fait partie du quart « État et collectivités » (enveloppe désactivée). Page Comptes publics (màj 18/11/2026) : un départ en retraite sur trois non remplacé dans les « fonctions de bureau » (gains de l'IA), « personne ne sera licencié » ; une trentaine d'agences et d'opérateurs fusionnés, supprimés ou privatisés (France Travail privatisé, CESE supprimé), sans montant."
     },
     {
       "uid": "ep27-carence",
       "template": "arrets-maladie",
-      "label": "Trois jours de carence pour tous (fonction publique)",
+      "label": "Trois jours de carence pour tous, privé comme public (calculé pour la fonction publique)",
       "enabled": true,
       "params": {
         "carenceFP": 3
       },
       "fiabilite": "officiel",
       "source": {
-        "titre": "Édouard Philippe — programme Comptes publics : « trois jours de carence pour tous »",
+        "titre": "Édouard Philippe — programme Comptes publics (màj 18/11/2026) : « instaurer trois jours de carence pour tous, dans le privé comme dans le public » ; même phrase page Travail",
         "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
       },
-      "note": "Calculé pour la fonction publique (1 → 3 jours : 289 M€, inspections générales). Dans le privé, la carence de 3 jours existe déjà mais est souvent compensée par l'employeur : la rendre d'ordre public n'est pas chiffrée."
+      "note": "Calculé pour la fonction publique (1 → 3 jours : 289 M€, inspections générales). Dans le privé, la Sécurité sociale ne verse déjà rien les 3 premiers jours ; la mesure viserait la carence compensée par les employeurs (conventions, prévoyance), hors administrations publiques. Effet direct nul sur le solde public, seul un effet de comportement (moins d'arrêts courts, donc moins d'IJ au-delà de 3 jours) jouerait : non chiffré, aucune donnée sourcée retenue."
+    },
+    {
+      "uid": "ep27-rsa",
+      "template": "depense-ciblee",
+      "label": "RSA : 30 % d'allocataires en moins (suivi individuel, métiers en tension, lutte contre les abus)",
+      "enabled": true,
+      "params": {
+        "montant": -3.7,
+        "poste": "social",
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "non-calculable",
+      "source": {
+        "titre": "Édouard Philippe — programme Comptes publics (màj 18/11/2026) : « diminuer de 30 % le nombre d'allocataires du RSA en intensifiant le suivi individuel »",
+        "url": "https://www.edouardphilippe.fr/programme/comptes-publics"
+      },
+      "references": [
+        {
+          "titre": "DREES, Minima sociaux et prestations de solidarité, édition 2025, fiche 07, tableau 1 (p. 79) : RSA, 1 849 700 allocataires fin 2023, 12 218 M€ de dépenses en 2023 (prime de Noël comprise), 549 € par allocataire et par mois",
+          "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2007%20-%20Les%20d%C3%A9penses%20d%27allocations.pdf"
+        }
+      ],
+      "note": "Non calculable : objectif de résultat sans levier chiffrable, aucune économie annoncée par le candidat. Montant déduit : 30 % × 12,2 Md€ de RSA (DREES, 2023) ≈ 3,7 Md€, en supposant que les sortants touchaient l'allocation moyenne (à vérifier). Brut : les sortants vers l'emploi toucheront souvent la prime d'activité (non déduite). Dépense surtout départementale. Fait partie des 75 Md€ sociaux (enveloppe désactivée) : pas de double compte. Échéance non précisée, montée en charge sur 5 ans par hypothèse. Montant estimé par le simulateur, non chiffré par le candidat : il n'apparaît pas comme montant annoncé.",
+      "montantEstime": true
+    },
+    {
+      "uid": "ep27-enseignants",
+      "template": "depense-ciblee",
+      "label": "Salaire des enseignants augmenté de 20 % en moyenne sur le quinquennat",
+      "enabled": true,
+      "params": {
+        "montant": 0,
+        "coutUnitaire": 7420,
+        "effectif": 898,
+        "poste": "fonctionPublique",
+        "rampe": 5
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme École (màj 18/11/2026) : « Augmenter de 20 % en moyenne le salaire des enseignants pendant le quinquennat »",
+        "url": "https://www.edouardphilippe.fr/programme/ecole"
+      },
+      "references": [
+        {
+          "titre": "Institut Montaigne, chiffrage du programme Ensemble ! 2022 (« revaloriser les salaires des enseignants de 10 % ») : 898 400 enseignants du primaire et du secondaire (754 900 du public à 3 155 € bruts mensuels, 143 500 du privé sous contrat à 2 764 €, bilans sociaux 2020-2021) ; +10 % sans contrepartie = 3,33 Md€ par an, pensions non comprises",
+          "url": "https://www.institutmontaigne.org/presidentielle-2022/legislatives-2022/ensemble/revaloriser-les-salaires-des-enseignants-de-10"
+        },
+        {
+          "titre": "Econostrum (25/08/2026) : selon le ministère, +308 € nets par mois (+13,4 %) de la rentrée 2020 à janvier 2024 ; DEPP : 3 090 € nets par mois en moyenne en 2024",
+          "url": "https://econostrum.info/edouard-philippe-augmente-20-salaire-enseignants/"
+        }
+      ],
+      "note": "Calculé : 20 % du salaire brut moyen (7 420 € par an et par enseignant) × 898 400 enseignants, soit ≈ 6,7 Md€ par an au terme du quinquennat (le double du chiffrage Montaigne pour 10 %). Sous-estimé : salaires de 2019-2020 (+13,4 % net de 2020 à janvier 2024 selon le ministère), cotisations employeur et pensions non comptées ; à l'inverse, les cotisations, la CSG et l'IR des enseignants reviennent en partie aux administrations. Le candidat dit la financer par la baisse du nombre d'élèves, sans montant : non déduite. Coût non chiffré par le candidat."
+    },
+    {
+      "uid": "ep27-heures-35h",
+      "template": "non-chiffree",
+      "label": "Heures au-delà de 35 h sans impôt ni cotisations salariales, au-delà de 37 h sans cotisations patronales (accord d'entreprise)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme Travail (màj 18/11/2026) : « les heures au-delà de 35 heures seront exonérées d'impôt et de cotisations salariales » ; « l'entreprise ne paiera plus de cotisations patronales au-delà de la 37e heure »",
+        "url": "https://www.edouardphilippe.fr/programme/travail"
+      },
+      "note": "Non chiffré par le candidat (seul exemple : plus de 1 000 € par an pour un salarié au SMIC faisant 2 h de plus par semaine), ni plafond ni coût. Réservé aux entreprises qui allongent la durée du travail après accord interne. Les heures supplémentaires sont déjà exonérées d'IR (2,25 Md€, niche « heures supplémentaires » des Voies et moyens) et en partie de cotisations salariales : le coût dépend de la levée du plafond et du volume d'heures au-delà de 37 h, pour lequel aucune donnée n'est retenue dans le modèle."
+    },
+    {
+      "uid": "ep27-allocation-familiale",
+      "template": "non-chiffree",
+      "label": "Allocation familiale unique de 350 € par mois dès le premier enfant, dégressive avec le revenu",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Édouard Philippe — programme Famille (màj 18/11/2026) : « Verser une allocation familiale de 350 € par mois dès le premier enfant » ; « Elle atteindra 350 € pour les plus modestes et sera dégressive avec le revenu »",
+        "url": "https://www.edouardphilippe.fr/programme/famille"
+      },
+      "note": "Non chiffrable : seul le montant maximal est publié (350 € par mois pour les plus modestes), sans barème de dégressivité, sans seuil de revenu, sans dire si le montant dépend du nombre d'enfants. Elle remplace « des aides aujourd'hui trop complexes et trop éparpillées », non nommées : le coût net dépend des prestations supprimées. Coût et date non publiés."
     }
   ]
 }

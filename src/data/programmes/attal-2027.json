@@ -485,8 +485,14 @@
           "url": "https://doc.attal.app/programme.pdf"
         }
       },
-      "note": "Non calculable : objectif chiffré, leviers partiels (durée maximale des droits, affiliation, p. 33). Livret p. 21 : 1 Md€ en 2028 puis 12 Md€ sur 2029-2032, niveau de 2032. La page 17 ne cite que 5 Md€ (part qui finance le droit au brut). Montée en charge linéaire dès 2027.",
-      "chiffrage": "non-calculable"
+      "note": "Non calculable : objectif chiffré, leviers partiels (durée maximale des droits, affiliation, p. 33). Livret p. 21 : 1 Md€ en 2028 puis 12 Md€ sur 2029-2032, niveau de 2032. La page 17 ne cite que 5 Md€ (part qui finance le droit au brut). Montée en charge linéaire dès 2027. Ces deux réglages reprennent le décret de 2024 abandonné (8 mois sur 20 mois) : selon le CAE (note n° 90, avril 2026, p. 10), raccourcir la période de référence de 24 à 20 mois ramène la durée maximale de 18 à 15 mois et fait l'essentiel du rendement ; la hausse de l'affiliation de 6 à 8 mois rapporte environ 0,45 à 0,5 Md€ (tableau 1). Le module ne sait pas encore chiffrer le plafond de 15 mois.",
+      "chiffrage": "non-calculable",
+      "references": [
+        {
+          "titre": "CAE, note n° 90 « Mesurer l'efficacité de l'assurance chômage » (avril 2026), p. 10-11 et tableau 1",
+          "url": "https://cae-eco.fr/static/pdf/CAE090_Assurance-chomage_260414.pdf"
+        }
+      ]
     },
     {
       "uid": "attal27-droit-au-brut",
@@ -535,6 +541,32 @@
         "url": "https://doc.attal.app/programme.pdf"
       },
       "note": "Montant fixé : 2,5 Md€ par an. Les 4 Md€ d'économies liées à la baisse du nombre d'élèves qui les financent ne sont pas ajoutés : la ventilation des 150 Md€ (p. 21) reste à intégrer."
+    },
+    {
+      "uid": "attal27-defense",
+      "template": "depense-ciblee",
+      "label": "Budget de la défense porté à 3 % du PIB en 2032, puis 3,5 % en 2035",
+      "enabled": true,
+      "params": {
+        "montant": 43.4,
+        "poste": "defense",
+        "rampe": 9,
+        "anneeEuros": 2025
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "montant-fixe",
+      "source": {
+        "titre": "Gabriel Attal — livret « Prenons un temps d'avance » (2/12/2026), p. 29 : « Porter le budget de la défense à 3 % du PIB d'ici 2032, puis à 3,5 % en 2035 »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "references": [
+        {
+          "titre": "OTAN, « Defence Expenditure of NATO Countries (2014-2025) » (données au 3/6/2025), tableau 1 : France 61 780 M€ en 2025 (estimation) ; tableau 3 : 2,05 % du PIB ; définition OTAN, pensions comprises",
+          "url": "https://nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf"
+        }
+      ],
+      "note": "Écart à la référence seulement. La cible est lue au sens de l'OTAN (hypothèse : le livret ne précise pas la définition) : 2,05 % du PIB en 2025 (61,8 Md€, pensions comprises), contre 50,5 Md€ (1,69 %) pour le budget des armées de la référence, qui reste à part constante du PIB. Écart de 1,45 point de PIB en 2035, soit 43,4 Md€ de 2025 (PIB 2025 : 2 991 Md€), en montée linéaire sur 9 ans de 2027 à 2035 : 28,9 Md€ (0,97 point) en 2032 pour 0,95 visé. À vérifier : la trajectoire de la LPM actualisée n'est pas dans la référence, donc l'écart compte aussi la hausse déjà votée au-delà de 2027 ; si la cible était au sens du budget des armées (hors pensions), l'écart serait plus grand. Exclu du plan de 150 Md€ (économies « hors école et régalien », p. 21). Montant calculé par le simulateur à partir de la cible en % du PIB : il n'apparaît pas comme montant annoncé.",
+      "montantEstime": true
     }
   ]
 }

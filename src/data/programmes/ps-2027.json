@@ -173,7 +173,7 @@
     {
       "uid": "ps27-csg",
       "template": "csg-taux",
-      "label": "Baisse des prélèvements sur les salaires jusqu'à 3 SMIC (15 Md€)",
+      "label": "CSG progressive sur les salaires jusqu'à 4 000 € net au 1er septembre 2027 (15 Md€)",
       "enabled": true,
       "params": {
         "activite": -1.24,
@@ -187,32 +187,54 @@
           "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
         }
       },
-      "note": "Les 15 Md€ des héritages sont affectés à la baisse des « prélèvements sur les salaires jusqu'à trois fois le Smic ». L'instrument (CSG ou cotisations salariales) et la dégressivité ne sont pas publiés : approché par 1,24 point de CSG sur tous les revenus d'activité (12,1 Md€ le point). Une partie revient en impôt sur le revenu.",
+      "note": "Barème publié dans le simulateur de campagne (code de la page, consulté le 21/12/2026) : la CSG déductible (6,8 % de 98,25 % du brut) devient progressive, 2,6 % jusqu'à 1,4 SMIC, 8,1 % de 1,4 à 1,6, 9,1 % de 1,6 à 2,2, 9,3 % de 2,2 à 3 SMIC (SMIC de 12,31 € de l'heure, seuils sur l'assiette) ; la part non déductible (2,4 %) et la CRDS ne changent pas ; inchangé au-dessus de 4 000 € net par mois. Gain de CSG ≈ 84 € par mois au SMIC, ≈ 108 € au plus vers 1,4 SMIC, puis décroissant (Polradar et la presse citent 85 à 150 €/mois, revenu disponible compris). La prime d'activité est « recalibrée avec un objectif de coût global constant » (sans montant). Coût non publié par la campagne : les 15 Md€ sont le produit attendu de la réforme des héritages qui la finance (équipe de campagne, presse). Le module ne sait pas cibler une plage de salaires : approché par 1,24 point de CSG sur tous les revenus d'activité (12,1 Md€ le point). Une partie revient en impôt sur le revenu. Jadot a parlé de « 100 € par mois pour tous les salaires » (Sud Radio, 16/11/2026, non vu).",
       "parametres": "reconstitues",
       "source": {
         "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
         "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
-      }
+      },
+      "references": [
+        {
+          "titre": "Raphaël Glucksmann — simulateur de campagne « Mon salaire avec Glucksmann » (engagement salarial et méthodologie, consulté le 21/12/2026)",
+          "url": "https://monsalaire.glucks2027.fr/"
+        },
+        {
+          "titre": "Polradar — « Baisser progressivement la CSG sur les salaires » (v4, vérifiée le 06/12/2026)",
+          "url": "https://polradar.fr/mesures/glucksmann-csg-salaires/"
+        }
+      ]
     },
     {
       "uid": "ps27-smic",
       "template": "smic",
-      "label": "SMIC à 1 600 € net en 2 ans",
+      "label": "SMIC à 1 700 € net au 1er septembre 2027 (hausse du brut, avec la baisse de CSG)",
       "enabled": true,
       "params": {
-        "hausse": 2.5,
+        "hausse": 7.5,
         "anneesMontee": 2
       },
-      "fiabilite": "presse",
+      "fiabilite": "officiel",
       "source": {
-        "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026)",
-        "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
+        "titre": "Raphaël Glucksmann — simulateur de campagne « Mon salaire avec Glucksmann » (engagement salarial et méthodologie, consulté le 21/12/2026)",
+        "url": "https://monsalaire.glucks2027.fr/"
       },
-      "note": "1 600 € net en deux ans. Le SMIC net est à 1 502 € au 1er janvier 2027 (annonce du Premier ministre, Public Sénat) : +6,5 % en nominal, dont ≈4 points viendraient de la revalorisation automatique sur deux ans (inflation à 2 %). Coup de pouce au-delà de la référence ≈2,5 %. L'ancienne valeur (+11 %) partait du SMIC de 2025.",
+      "note": "Objectif de 1 700 € net par mois au SMIC au 1er septembre 2027, CSG comprise (non-cadre à temps plein). Le simulateur de campagne porte le SMIC brut à 2 040,65 € par mois (SMIC de juin 2026, 12,31 € de l'heure, × 1,093) ; la baisse de CSG, comptée dans ps27-csg, apporte ≈ 84 € de net au SMIC (85 € selon le candidat sur franceinfo), le reste vient du brut. Le SMIC est à 12,51 € brut (1 897,35 € brut, 1 501,94 € net) depuis le 1er décembre 2026 : 2 040,65 € brut font +7,55 %, arrondis à 7,5 %. Pas de revalorisation au 1er janvier 2027 selon une seule source (à vérifier au Journal officiel) : si elle a lieu, elle est à retrancher. Montée en charge sur 2 ans (entrée en vigueur en septembre 2027). Pas de double compte avec ps27-csg : ici la seule hausse du brut. L'ancien réglage (+2,5 %, 1 600 € net en deux ans) venait de L'Essentiel de l'Éco (sept. 2026).",
       "references": [
+        {
+          "titre": "Service-public.fr (26/11/2026) — SMIC au 1er décembre 2026 : 12,51 € brut de l'heure, 1 897,35 € brut et 1 501,94 € net par mois (décret n° 2026-1082 du 25/11/2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/actualites/A17008"
+        },
+        {
+          "titre": "Polradar — « Viser 1 700 euros nets par mois au SMIC avec la hausse du salaire minimum et la baisse de la CSG » (v2, vérifiée le 09/12/2026) : 85 €/mois de gain dû à la seule CSG au SMIC (franceinfo, non vu)",
+          "url": "https://polradar.fr/mesures/glucksmann-revaloriser-smic-1700-net/"
+        },
         {
           "titre": "Public Sénat — « Raphaël Glucksmann met 200 milliards sur la table » (09/11/2026) : SMIC à 1 502 € net, CEPIC à 5 %, 200 Md€ engagés par l'ensemble des administrations",
           "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique"
+        },
+        {
+          "titre": "L'Essentiel de l'Éco — « Raphaël Glucksmann est-il vraiment de gauche ? » (sept. 2026) : ancien objectif de 1 600 € net en deux ans",
+          "url": "https://lessentieldeleco.fr/8543-raphael-glucksmann-est-il-vraiment-de-gauche/"
         }
       ]
     },
@@ -305,16 +327,36 @@
     },
     {
       "uid": "ps27-enseignants",
-      "template": "non-chiffree",
-      "label": "Revalorisation continue du salaire de tous les enseignants sur 5 ans",
+      "template": "depense-ciblee",
+      "label": "Salaire de tous les enseignants relevé d'au moins 10 % sur le quinquennat (6 Md€)",
       "enabled": true,
-      "params": {},
+      "params": {
+        "montant": 6,
+        "poste": "fonctionPublique",
+        "anneeEuros": 2027,
+        "rampe": 5
+      },
       "fiabilite": "presse",
       "source": {
-        "titre": "Votons 2027 — programme de Raphaël Glucksmann (mesures citées d'après le programme de Place publique)",
-        "url": "https://votons-2027.fr/candidats/glucksmann/programme"
+        "titre": "Polradar — « Relever d'au moins 10 % le salaire de tous les enseignants » (v4, vérifiée le 09/12/2026), d'après franceinfo « Nos services publics » (12/11/2026, 17:34-18:13) : +10 % pour tous sur le quinquennat, jusqu'à +25 % selon le parcours, 6 Md€",
+        "url": "https://polradar.fr/mesures/glucksmann-revaloriser-salaire-enseignants-10-25/"
       },
-      "note": "Ni montant ni calendrier publiés."
+      "note": "Coût annoncé par le candidat : 6 Md€, « par an » selon la presse (août 2026), sans période selon Polradar (à vérifier sur la vidéo). Retenu comme coût annuel au terme du quinquennat, atteint en 5 ans : +10 % pour tous coûtent à eux seuls ≈ 3,3 Md€ par an (Montaigne, salaires 2020-2021, pensions non comprises), le reste couvrirait les hausses selon le parcours (jusqu'à +25 %). Le module point-indice vise tous les agents publics, pas seulement les enseignants : montant saisi.",
+      "chiffrage": "a-calculer",
+      "references": [
+        {
+          "titre": "franceinfo — « Nos services publics » avec Raphaël Glucksmann (12/11/2026), passage à 17:34 (vidéo non vue : à vérifier)",
+          "url": "https://www.youtube.com/watch?v=UTdHJUoZyPk&t=1054s"
+        },
+        {
+          "titre": "Stéphane Larue (30/08/2026) — « Glucksmann promet + 10 % de salaire pour tous les enseignants à la veille de la rentrée » : au moins 10 %, jusqu'à 25 % en milieu de carrière, « 6 milliards d'euros par an »",
+          "url": "https://stephanelarue.com/?p=201034"
+        },
+        {
+          "titre": "Institut Montaigne, chiffrage Ensemble ! 2022 : +10 % pour 898 400 enseignants = 3,33 Md€ par an, pensions non comprises",
+          "url": "https://www.institutmontaigne.org/presidentielle-2022/legislatives-2022/ensemble/revaloriser-les-salaires-des-enseignants-de-10"
+        }
+      ]
     }
   ],
   "chiffrageAnnonce": "Livret de novembre 2026 : 200 Md€ d'argent public pour la transition sur 5 ans ; contribution exceptionnelle (CEPIC) de 5 % sur les patrimoines de plus de 100 M€, prélevée une fois, annoncée à 50 Md€ ; objectif affiché de stabiliser la dette à l'horizon 2032. Réforme des héritages chiffrée à 15 Md€ par l'équipe de campagne, affectée à la baisse des prélèvements sur les salaires. Aucun tableau budgétaire d'ensemble publié."

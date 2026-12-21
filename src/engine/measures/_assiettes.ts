@@ -134,6 +134,9 @@ export const PRODUCTION = {
  */
 export const SUCCESSIONS = {
   dmtg: 21.2, // droits de mutation à titre gratuit 2025 (successions 16,1 + donations 5,1)
+  successions: 16.1,
+  /** Part des droits de succession payée en ligne directe (enfants) : 7,1 sur 13,4 Md€ (Cour des comptes 2024, annexe 7, données 2018). */
+  partLigneDirecte: 7.1 / 13.4,
   flux: 400, // transmissions annuelles, hypothèse entre 300 (CAE, 2021) et 464 Md€ (Institut Montaigne, 2025)
   fractiles: [
     { id: "P90-95", part: 0.176, taux: 0.055 },
@@ -148,6 +151,7 @@ export const SUCCESSIONS = {
     { titre: "CAE, note n° 69 « Repenser l'héritage » (déc. 2021)", url: "https://www.cae-eco.fr/" },
     { titre: "DMTG 2025 : 21,2 Md€ (PLF 2026, Voies et moyens)", url: "https://www.budget.gouv.fr/documentation/documents-budgetaires" },
     { titre: "Institut Montaigne : 464 Md€ transmis en 2025" },
+    { titre: "Cour des comptes, « Les droits de succession » (juin 2024, publié en sept. 2024), annexe n° 7, p. 92 : droits payés par les enfants 7,1 Md€ sur 13,4 Md€ (microsimulation du Trésor, 2018)", url: "https://www.vie-publique.fr/files/rapport/pdf/295513.pdf" },
   ] as Source[],
 } as const;
 
@@ -304,9 +308,12 @@ export const COLLECTIVITES = {
 /** Masse salariale du secteur privé soumise à cotisations : 726 Md€ en 2024 (Urssaf), + 1,8 % en 2025. */
 export const MASSE_SALARIALE_PRIVEE = {
   montant: 739.1, // Md€ 2025 = 726 × 1,018
+  /** Part de la masse salariale sous le plafond de la Sécurité sociale (COR, 2016 ; à vérifier pour 2025). */
+  partSousPlafond: 0.83,
   sources: [
     { titre: "Urssaf (18/09/2025), via Legisocial : masse salariale du secteur privé soumise à cotisations 726 Md€ en 2024 (+ 3,3 %)", url: "https://www.legisocial.fr/la-matinale/2025-09-24.html" },
     { titre: "Sénat, avis n° 747 (2025-2026) : masse salariale du secteur privé + 1,8 % en 2025", url: "https://www.senat.fr/rap/a25-747/a25-7473.html" },
+    { titre: "COR, séance du 20/12/2018, document n° 9, p. 5 : en 2016, l'assiette sous plafond représente 83 % des rémunérations totales des salariés relevant de la CNAV", url: "https://www.cor-retraites.fr/sites/default/files/2019-06/doc-4390.pdf" },
   ] as Source[],
 } as const;
 

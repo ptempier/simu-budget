@@ -339,6 +339,8 @@ export interface MeasureInstance {
    * avant comportements. L'écart avec l'annonce ne mesure alors que les hypothèses de comportement.
    */
   parametres?: "publies" | "reconstitues";
+  /** Montant saisi estimé par le simulateur (le candidat ne l'a pas chiffré) : il n'est pas repris comme montant annoncé. */
+  montantEstime?: boolean;
   /**
    * Pour un montant non calculé (recette ou dépense ciblée), pourquoi il n'est pas calculé :
    * - "a-calculer" : un module pourrait le calculer (assiette publique, paramètre connu), pas encore fait ;

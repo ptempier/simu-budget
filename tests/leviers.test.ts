@@ -361,3 +361,28 @@ describe("retraites : législation de référence (suspension, LFSS 2026)", () =
     expect(vsSusp).toBeLessThan(vs2023);
   });
 });
+
+import { MASSE_SALARIALE_PRIVEE, SUCCESSIONS } from "../src/engine/measures/_assiettes";
+
+describe("leviers du lot 2 de la veille (21/12/2026)", () => {
+  it("cotisation dans la limite du plafond de la Sécurité sociale : part sous plafond de la masse salariale", () => {
+    const m = getMeasure("cotisation-salaires")!;
+    const tot = m.apply({ taux: 1, assiette: "totale", partPublique: 100, rampe: 1 }, ctx()).recettes!.cotisations!;
+    const pla = m.apply({ taux: 1, assiette: "plafonnee", partPublique: 100, rampe: 1 }, ctx()).recettes!.cotisations!;
+    expect(tot).toBeCloseTo(MASSE_SALARIALE_PRIVEE.montant / 100, 6);
+    expect(pla / tot).toBeCloseTo(MASSE_SALARIALE_PRIVEE.partSousPlafond, 6);
+  });
+  it("successions en ligne directe exonérées : part des enfants dans les droits de succession, sans évitement", () => {
+    const m = getMeasure("droits-succession")!;
+    const r = m.apply({ cible: "top1", tauxEffectif: 0, assiette: "aucun", ligneDirecte: "exonerees", flux: 400, evitement: 25, rampe: 1 }, ctx()).recettes!.autresImpots!;
+    expect(r).toBeCloseTo(-SUCCESSIONS.successions * SUCCESSIONS.partLigneDirecte, 6);
+    expect(r).toBeCloseTo(-8.53, 1);
+  });
+  it("un montant estimé par le simulateur n'est pas repris comme montant annoncé", () => {
+    const base = inst("depense-ciblee", { montant: -3.7, poste: "social" });
+    expect(annonceMesure(base)?.montant).toBeCloseTo(3.7, 6);
+    expect(annonceMesure({ ...base, montantEstime: true })).toBeNull();
+    const estimes = PROGRAMMES.flatMap((p) => p.mesures.filter((x) => x.montantEstime)).map((x) => x.uid).sort();
+    expect(estimes).toEqual(["attal27-defense", "ep27-rsa", "lfi27-aah-smic", "lfi27-aspa-seuil", "ln27-dmto"]);
+  });
+});

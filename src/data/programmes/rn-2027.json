@@ -66,7 +66,7 @@
         "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
         "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
       },
-      "note": "Le module fait partir les départs anticipés deux ans avant l'âge légal : le retour à 62 ans ramène donc les carrières longues à 60 ans, comme le propose le RN. Le plancher de 160 trimestres oblige les assurés qui partiraient à 62 ans avec décote à attendre d'avoir 160 trimestres : le modèle n'en tire que 0,3 Md€ en 2032, contre 5,8 annoncés, car peu d'assurés partant avec décote ont moins de 160 trimestres à 62 ans. Le contre-budget 2027 inscrit pour la première année 1,9 Md€ de coût et 3 Md€ d'économies (« réparation du système de retraite actuel ») : non ajoutés ici pour ne pas compter deux fois les retraites. Décote : 2,5 % par trimestre manquant (10 % par année), dans la limite de 50 % (soit 20 trimestres, comme aujourd'hui), d'après la page retraites du 24/11/2026.",
+      "note": "Le module fait partir les départs anticipés deux ans avant l'âge légal : le retour à 62 ans ramène donc les carrières longues à 60 ans, comme le propose le RN. Le plancher de 160 trimestres oblige les assurés qui partiraient à 62 ans avec décote à attendre d'avoir 160 trimestres : le modèle n'en tire que 0,3 Md€ en 2032, contre 5,8 annoncés, car peu d'assurés partant avec décote ont moins de 160 trimestres à 62 ans. Le contre-budget 2027 inscrit pour la première année 1,9 Md€ de coût et 3 Md€ d'économies (« réparation du système de retraite actuel ») : non ajoutés ici pour ne pas compter deux fois les retraites. Décote : 2,5 % par trimestre manquant (10 % par année), dans la limite de 50 % (soit 20 trimestres, comme aujourd'hui), d'après la page retraites du 24/11/2026. Page du 24/11/2026 : l'âge du premier emploi stable (six mois à temps plein) définit « de nouvelles catégories » de départ (« qui a commencé tôt part un peu plus tôt »), taux plein automatique maintenu à 67 ans, au moins 160 trimestres ; les cinq paliers de 60 à 62 ans (160 à 168 trimestres) rapportés par la presse ne sont pas détaillés par le parti : le module, qui fait partir tous les départs anticipés au même âge (60 ans ici), ne les porte pas. Indexation « de toutes les pensions pendant cinq ans » : c'est la règle de la référence (revalorisation sur l'inflation), donc sans coût en plus. Majoration pour trois enfants portée de 10 à 12 % pour les mères en 2028 : non chiffrée par le parti, faible d'ici 2032 car elle ne touche que les nouvelles pensions (non ajoutée).",
       "annonce": {
         "montant": -12.8,
         "source": {
@@ -127,6 +127,19 @@
         "anneeEuros": 2032,
         "note": "Gains attribués par le RN aux paramètres de la réforme, en 2032."
       }
+    },
+    {
+      "uid": "rn27-capitalisation",
+      "template": "non-chiffree",
+      "label": "Pilier de retraite par capitalisation obligatoire (au moins 12 Md€ par an)",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Marine Le Pen — « Marine Le Pen présente sa réforme pour réparer le système de retraites » (24/11/2026) : « au moins 12 milliards d'euros par an »",
+        "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
+      },
+      "note": "Financé par des cotisations patronales réorientées (« le 1 % logement, le FNAL, et la moitié de la contribution à la formation professionnelle ») et par les 25 Md€ du Fonds de réserve pour les retraites ; géré par la Caisse des dépôts. Non chiffré : l'effet sur le solde dépend du classement du fonds. S'il est hors administrations publiques (comptes individuels), les APU perdent les recettes réorientées (le FNAL finance les APL, la contribution formation finance France compétences) sans économie en face, soit jusqu'à ≈ 12 Md€/an de déficit en plus ; s'il est dans les APU, comme le FRR, l'effet est nul. Le versement du FRR est une opération financière, sans effet sur le solde. À vérifier."
     },
     {
       "uid": "rn27-iff",
@@ -948,7 +961,14 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "non-calculable"
+      "chiffrage": "a-calculer",
+      "note": "Levier précis : contribution nette plafonnée à 5 Md€ (contre-budget, oct. 2026 ; 6 Md€ au meeting de Reims du 25/11/2026, oral, non retenu). Les 8,9 Md€ supposent une contribution nette de ≈ 13,9 Md€ en 2027. Référence : PSR-UE 2027 de 30,9 Md€ (PLF 2027, art. 55) moins 16,4 Md€ de retours (2025), soit ≈ 14,5 Md€ hors droits de douane (comptés à part dans la ligne « restitution des droits de douane ») : le plafond rapporterait ≈ 9,5 Md€ (8,5 avec 6 Md€), proche du chiffre RN. Montant gardé tel quel : aucun module ne porte la contribution à l'UE, et la baisse suppose l'accord des autres États membres (non modélisé).",
+      "references": [
+        {
+          "titre": "Sénat, rapport général n° 156 (2026-2027) sur le PLF 2027, tome II, fasc. 2 « Affaires européennes » (19/11/2026) : PSR-UE 2027 de 30 906 M€ (p. 3) ; retours 2025 de 16,4 Md€ hors plan de relance (p. 4) ; solde net 2025 de −9,5 Md€, méthode comptable (p. 20)",
+          "url": "https://www.senat.fr/rap/l26-156-22/l26-156-221.pdf"
+        }
+      ]
     },
     {
       "uid": "rn27-restitution-a-la-france-de-sa-part-des-d",
@@ -1606,7 +1626,14 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "montant-fixe"
+      "chiffrage": "montant-fixe",
+      "note": "Montant du contre-budget gardé (0,6 Md€/an). Le texte du 27/11/2026 annonce +10 % de « l'effort de l'État », « près de 3 milliards d'euros supplémentaires d'ici 2032 » (« sur le quinquennat » selon Bardella, cité par LCP, à vérifier), soit ≈ 0,6 Md€/an sur 5 ans : cohérent avec la ligne. La base des 10 % n'est pas donnée (10 % de l'effort global de l'État, ≈ 28 Md€, ferait ≈ 2,8 Md€ par an : à vérifier). Les 22 → 40 Md€/an prêtés au RN par la presse (Mayotte, 12/12/2026) ne sont pas repris : pas de source écrite du parti.",
+      "references": [
+        {
+          "titre": "Marine Le Pen — « La France au grand large : une vision pour l'Outre-mer » (27/11/2026) : « L'effort de l'État sera relevé de 10 %, soit près de 3 milliards d'euros supplémentaires d'ici 2032 »",
+          "url": "https://marinelepen.com/actualites/la-france-au-grand-large-une-vision-pour-loutre-mer"
+        }
+      ]
     },
     {
       "uid": "rn27-permis-de-conduire-gratuit-pour-les-jeun",

@@ -359,16 +359,51 @@
     },
     {
       "uid": "ln27-enseignants",
-      "template": "non-chiffree",
-      "label": "Salaires des enseignants augmentés de 20 % (établissements autonomes, nouveaux enseignants contractuels)",
+      "template": "depense-ciblee",
+      "label": "Rémunérations des enseignants augmentées (20 % en cinq ans, au moins 2 Md€ par an)",
       "enabled": true,
-      "params": {},
-      "fiabilite": "presse",
-      "source": {
-        "titre": "Europe 1 (28/10/2026), vers 8 min 45 : la journaliste cite « j'augmenterai de 20 % les enseignants », le candidat ne le dément pas",
-        "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=525s"
+      "params": {
+        "montant": 2,
+        "poste": "fonctionPublique",
+        "rampe": 5,
+        "anneeEuros": 2026
       },
-      "note": "Coût non chiffré par le candidat."
+      "fiabilite": "officiel",
+      "chiffrage": "montant-fixe",
+      "source": {
+        "titre": "Nouvelle Énergie — « Dans Valeurs actuelles, David Lisnard détaille sa révolution éducative » (18/12/2026) : baisse du nombre d'élèves ≈ 6 Md€ d'économies à l'horizon 2032 à encadrement constant, « environ un milliard au handicap et au moins deux milliards au reste de la réforme, notamment aux rémunérations »",
+        "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/"
+      },
+      "references": [
+        {
+          "titre": "Nouvelle Énergie — « Quelles sont les propositions de David Lisnard pour l'école ? » (mis à jour le 11/12/2026) : « une augmentation de 20 % des rémunérations en cinq ans, conditionnée à une réorganisation profonde »",
+          "url": "https://www.unenouvelleenergie.fr/questions/quelles-sont-les-propositions-de-david-lisnard-pour-l-ecole/"
+        },
+        {
+          "titre": "Europe 1 (28/10/2026), vers 8 min 45 : la journaliste cite « j'augmenterai de 20 % les enseignants », le candidat ne le dément pas",
+          "url": "https://www.youtube.com/watch?v=V0hnH-5xAFw&t=525s"
+        }
+      ],
+      "note": "Montant fixé par le candidat : « au moins deux milliards » par an quand les économies de la baisse démographique seront à plein régime (2032), pour « le reste de la réforme, notamment aux rémunérations » ; montée en charge sur 5 ans (hypothèse). Les ≈ 6 Md€ d'économies liées à la baisse du nombre d'élèves qui les financent ne sont pas ajoutés : la référence fait déjà baisser la dépense d'éducation avec la démographie (Ageing Report), et les suppressions de postes recoupent les 450 000 postes. Une hausse de 20 % de toute la masse salariale enseignante coûterait bien plus que 2 Md€ : la hausse semble limitée (nouveaux contractuels, conditions de réorganisation), à vérifier."
+    },
+    {
+      "uid": "ln27-handicap",
+      "template": "depense-ciblee",
+      "label": "Handicap : prise en charge de 20 000 enfants de plus (places en IME)",
+      "enabled": true,
+      "params": {
+        "montant": 1,
+        "poste": "sante",
+        "rampe": 5,
+        "anneeEuros": 2026
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "montant-fixe",
+      "source": {
+        "titre": "Nouvelle Énergie — « Dans Valeurs actuelles, David Lisnard détaille sa révolution éducative » (18/12/2026) : baisse du nombre d'élèves ≈ 6 Md€ d'économies à l'horizon 2032 à encadrement constant, « environ un milliard au handicap et au moins deux milliards au reste de la réforme, notamment aux rémunérations »",
+        "url": "https://www.unenouvelleenergie.fr/dans-valeurs-actuelles-david-lisnard-detaille-sa-revolution-educative/"
+      },
+      "note": "Montant fixé par le candidat : « environ un milliard d'euros » par an, pris sur les économies de la baisse démographique « arrivées à plein régime », pour « prendre en charge 20 000 enfants supplémentaires sur le quinquennat » (manque de places en IME, 75 700 places, 21 mois d'attente). Les IME relèvent de l'Assurance maladie (objectif médico-social de l'ONDAM) : poste santé. Montée en charge sur 5 ans (hypothèse)."
     },
     {
       "uid": "ln27-impot-residentiel",
@@ -384,16 +419,78 @@
     },
     {
       "uid": "ln27-successions",
-      "template": "non-chiffree",
-      "label": "Successions : taux marginal ramené à 20 %, transmission d'entreprise exonérée",
+      "template": "droits-succession",
+      "label": "Successions : droits supprimés en ligne directe, transmission d'entreprise libérée",
       "enabled": true,
-      "params": {},
-      "fiabilite": "tracker",
-      "source": {
-        "titre": "Polradar — mesures de David Lisnard (fiscalité)",
-        "url": "https://polradar.fr/candidats/lisnard/"
+      "params": {
+        "ligneDirecte": "exonerees",
+        "tauxEffectif": 0
       },
-      "note": "Baisse de recettes non chiffrée par le candidat."
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Nouvelle Énergie — « Quel candidat à la présidentielle 2027 veut supprimer les droits de succession ? » (mis à jour le 27/11/2026), citant le message de David Lisnard du 10/11/2026 : « je propose au contraire de supprimer les droits de mutation, l'IFI et les droits de succession en ligne directe »",
+        "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/"
+      },
+      "references": [
+        {
+          "titre": "Cour des comptes — « Les droits de succession », communication à la commission des finances de l'Assemblée nationale (juin 2024, publiée en sept. 2024), annexe n° 7, p. 92 : droits acquittés par les enfants 7,1 Md€ sur 13,4 Md€ de droits de succession (modèle de microsimulation du Trésor, 2018), taux moyen 8 %",
+          "url": "https://www.vie-publique.fr/files/rapport/pdf/295513.pdf"
+        },
+        {
+          "titre": "CAE, note n° 69 « Repenser l'héritage » (déc. 2021), p. 2 : les successions et donations en ligne indirecte, moins de 10 % du capital transmis, rapportent plus de 50 % des DMTG",
+          "url": "https://www.cae-eco.fr/staticfiles/pdf/cae-note069.pdf"
+        },
+        {
+          "titre": "Polradar — mesures de David Lisnard (fiscalité)",
+          "url": "https://polradar.fr/candidats/lisnard/"
+        }
+      ],
+      "note": "Calculé : droits de succession en ligne directe supprimés, soit la part des enfants dans les droits (7,1 sur 13,4 Md€, 53 %, Cour des comptes d'après le Trésor, données 2018) appliquée aux 16,1 Md€ de droits de succession de 2025, ≈ 8,5 Md€ de recettes en moins. Les donations en ligne directe ne sont pas visées ; le report d'une partie des donations vers les successions n'est pas chiffré.",
+      "parametres": "publies"
+    },
+    {
+      "uid": "ln27-ifi",
+      "template": "impot-patrimoine",
+      "label": "Suppression de l'impôt sur la fortune immobilière (IFI)",
+      "enabled": true,
+      "params": {
+        "forme": "excedent",
+        "taux": 0,
+        "remplaceIFI": "oui",
+        "evitement": 0
+      },
+      "fiabilite": "officiel",
+      "parametres": "publies",
+      "source": {
+        "titre": "Nouvelle Énergie — « Quel candidat à la présidentielle 2027 veut supprimer les droits de succession ? » (mis à jour le 27/11/2026), citant le message de David Lisnard du 10/11/2026 : « je propose au contraire de supprimer les droits de mutation, l'IFI et les droits de succession en ligne directe »",
+        "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/"
+      },
+      "note": "Calculé : le module retire le produit de l'IFI (2,3 Md€ en 2025, 193 600 foyers, Voies et moyens, PLF 2026), sans impôt de remplacement (taux nul). Selon la veille, le Livre noir de Nouvelle Énergie parlerait de le remplacer par une fiscalité foncière (à vérifier) : non modélisée (voir aussi la ligne « impôt résidentiel universel »). Baisse non chiffrée par le candidat."
+    },
+    {
+      "uid": "ln27-dmto",
+      "template": "recette-ciblee",
+      "label": "Suppression des droits de mutation à titre onéreux (« frais de notaire », recette des collectivités)",
+      "enabled": true,
+      "params": {
+        "montant": -16.7,
+        "poste": "autresImpots",
+        "anneeEuros": 2025
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "a-calculer",
+      "source": {
+        "titre": "Nouvelle Énergie — « Quel candidat à la présidentielle 2027 veut supprimer les droits de succession ? » (mis à jour le 27/11/2026), citant le message de David Lisnard du 10/11/2026 : « je propose au contraire de supprimer les droits de mutation, l'IFI et les droits de succession en ligne directe »",
+        "url": "https://www.unenouvelleenergie.fr/questions/quel-candidat-veut-supprimer-les-droits-de-succession/"
+      },
+      "references": [
+        {
+          "titre": "OFGL — Les finances des collectivités locales en 2026 (pré-rapport), vue d'ensemble sur l'année 2025, p. 13 : « les recettes de DMTO (hors mises en réserve) s'élèvent à 16,7 Md€, en augmentation de + 18,5 % » ; 20 Md€ en 2021 et 2022",
+          "url": "https://www.collectivites-locales.gouv.fr/files/files/Etudes-et-statistiques/OFGL/pre%20rapport%202026/1-%20Vue%20d%27ensemble.pdf"
+        }
+      ],
+      "note": "Montant à calculer, sans module : produit des DMTO perçus par l'ensemble des collectivités en 2025 (16,7 Md€, OFGL, budgets principaux), repris en entier. Le simulateur porte sur l'ensemble des administrations publiques : les DMTO sont dans les « autres impôts » de la référence, et la perte pèse sur le solde public que l'État compense ou non les départements. Lecture à vérifier : le candidat écrit « les droits de mutation » à côté des « droits de succession en ligne directe », ce qui désigne ici les droits sur les ventes (DMTO) ; ni calendrier, ni compensation, ni chiffrage publiés. Le produit varie fortement avec le marché immobilier (≈ 16 à 20 Md€ selon les années). Montant estimé par le simulateur, non chiffré par le candidat : il n'apparaît pas comme montant annoncé.",
+      "montantEstime": true
     },
     {
       "uid": "ln27-travail",

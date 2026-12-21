@@ -512,7 +512,7 @@
     {
       "uid": "lfi27-garantie-autonomie",
       "template": "revenu-universel",
-      "label": "Garantie d'autonomie des jeunes (1 337 € par mois)",
+      "label": "Garantie d'autonomie : volet jeunes de 2027 (1 337 € par mois)",
       "enabled": true,
       "params": {
         "montant": 1337,
@@ -525,7 +525,7 @@
         "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
         "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
       },
-      "note": "Reconstitué : LFI publie le montant (1 337 € par mois, seuil de pauvreté) et le coût (9,5 Md€), pas le nombre de bénéficiaires ni le caractère différentiel. 9,5 Md€ correspondent à ≈ 0,6 million de jeunes à taux plein (ou davantage en version différentielle). Aucune prestation remplacée n'est comptée.",
+      "note": "Reconstitué sur le volet jeunes du budget 2027 : « avancer immédiatement vers la garantie d'autonomie pour les jeunes », plus aucun jeune sous le seuil de pauvreté (1 337 € par mois), « ce qui coûtera 9,5 milliards d'euros » (dossier de presse, p. 8). 9,5 Md€ correspondent à ≈ 0,6 million de jeunes à taux plein, ou davantage en version différentielle. Aucune prestation remplacée n'est comptée : les moins de 25 ans sont aujourd'hui exclus des minima sociaux. Cible du mandat (plan pauvreté du 16/11/2026, p. 17-18) : garantie différentielle pour toute personne résidant en France, jusqu'au seuil de pauvreté selon la composition du ménage (2 807 € pour un couple avec deux enfants de moins de 14 ans), qui remplace le RSA, dès 18 ans (16 ans en lycée professionnel), versée par l'État ; « plus de dix millions de personnes » en bénéficieraient. LFI ne chiffre pas cette extension : elle n'est pas comptée ici (son coût dépend de l'écart de chaque ménage au seuil, que le module revenu-universel, à montant uniforme, ne sait pas calculer).",
       "annonce": {
         "montant": -9.5,
         "source": {
@@ -533,7 +533,75 @@
           "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
         }
       },
-      "parametres": "reconstitues"
+      "parametres": "reconstitues",
+      "references": [
+        {
+          "titre": "LFI — plan thématique « Abolir la pauvreté » (16/11/2026), p. 16-18 de la version PDF",
+          "url": "https://melenchon2027.fr/plans-thematiques/pauvrete/"
+        }
+      ]
+    },
+    {
+      "uid": "lfi27-aah-smic",
+      "template": "depense-ciblee",
+      "label": "AAH portée au SMIC revalorisé (1 700 € net)",
+      "enabled": false,
+      "params": {
+        "montant": 10,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "a-calculer",
+      "source": {
+        "titre": "LFI — plan thématique « Abolir la pauvreté » (16/11/2026), p. 16-18 de la version PDF",
+        "url": "https://melenchon2027.fr/plans-thematiques/pauvrete/"
+      },
+      "note": "« Porter l'Allocation aux adultes handicapés au niveau du SMIC revalorisé » (plan pauvreté, p. 16), parmi les mesures « dès le début du mandat ». Non chiffré par LFI et absent du budget 2027 (106,4 / 81,7 / 24,7) : ligne désactivée pour ne pas changer ses totaux. Estimation du simulateur, à vérifier : AAH maximale 1 041,59 € (service-public.gouv.fr, F12242, vérifié le 14/09/2026) portée à 1 700 €, soit +658 € par mois ; ≈ 1,35 million d'allocataires fin 2023 (DREES, Minima sociaux, éd. 2024) : ≈ 10,7 Md€ par an à effectifs inchangés ; ou +63 % des 15,6 Md€ de crédits d'AAH du PLF 2027 (Sénat, rapport spécial, 28/11/2026) ≈ 9,9 Md€. Retenu : 10 Md€, sans les nouveaux entrants (revenus entre l'ancien et le nouveau plafond).",
+      "references": [
+        {
+          "titre": "Service-public.gouv.fr — AAH, montant (F12242, vérifié le 14/09/2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F12242"
+        },
+        {
+          "titre": "Sénat — PLF 2027, mission « Solidarité, insertion et égalité des chances », synthèse (28/11/2026), p. 2-3 : AAH 15,6 Md€",
+          "url": "https://www.senat.fr/rap/l26-156-330/l26-156-330-syn.pdf"
+        },
+        {
+          "titre": "DREES — Minima sociaux et prestations sociales, éd. 2024 : 1,35 million d'allocataires de l'AAH fin 2023",
+          "url": "https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse/panoramas-de-la-drees/minima-sociaux-et-prestations-sociales"
+        }
+      ],
+      "montantEstime": true
+    },
+    {
+      "uid": "lfi27-aspa-seuil",
+      "template": "depense-ciblee",
+      "label": "Minimum vieillesse (ASPA) porté au seuil de pauvreté (1 337 €)",
+      "enabled": false,
+      "params": {
+        "montant": 2.7,
+        "poste": "social",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "a-calculer",
+      "source": {
+        "titre": "LFI — plan thématique « Abolir la pauvreté » (16/11/2026), p. 16-18 de la version PDF",
+        "url": "https://melenchon2027.fr/plans-thematiques/pauvrete/"
+      },
+      "note": "« Le minimum vieillesse [...] (ASPA) est lui aussi porté au niveau du seuil de pauvreté » (plan pauvreté, p. 18), soit 1 337 € par mois pour une personne seule. Non chiffré par LFI et absent du budget 2027 : ligne désactivée. Estimation minimale du simulateur, à vérifier : ASPA maximale 1 043,59 € par mois depuis le 1/1/2026 (service-public.gouv.fr, F16871), +293 € par mois pour 752 800 allocataires fin 2024 (DREES, Minima sociaux éd. 2025, fiche 28) ≈ 2,7 Md€ par an. Sans les nouveaux entrants (retraités entre 1 044 et 1 337 €, bien plus nombreux) ni le barème des couples : le coût réel est sans doute nettement plus élevé.",
+      "references": [
+        {
+          "titre": "Service-public.gouv.fr — ASPA, montant (F16871, vérifié le 23/06/2026)",
+          "url": "https://www.service-public.gouv.fr/particuliers/vosdroits/F16871"
+        },
+        {
+          "titre": "DREES — Minima sociaux et prestations de solidarité, éd. 2025, fiche 28 : 752 800 allocataires fin 2024",
+          "url": "https://www.drees.solidarites-sante.gouv.fr/sites/default/files/2025-12/MS2025%20-%20Fiche%2028%20-%20Les%20allocations%20du%20minimum%20vieillesse.pdf"
+        }
+      ],
+      "montantEstime": true
     },
     {
       "uid": "lfi27-cantine",
@@ -808,6 +876,19 @@
       "note": "Non chiffrée dans le budget 2027."
     },
     {
+      "uid": "lfi27-100-secu",
+      "template": "non-chiffree",
+      "label": "100 % Sécu : complémentaires intégrées à l'Assurance maladie, fin des franchises",
+      "enabled": true,
+      "params": {},
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "LFI — plan thématique Santé (2/11/2026), 2.1 « Instaurer le 100 % Sécu » et 3.1.1, p. 16 et 19-20 de la version PDF",
+        "url": "https://melenchon2027.fr/programme/plans-thematiques/sante/"
+      },
+      "note": "Intégrer les complémentaires à la Sécurité sociale et rembourser à 100 % les soins prescrits, financé par « la transformation des primes versées aux complémentaires en cotisations sociales », ≈ 10 Md€ de frais de gestion économisés, la fin des dépassements d'honoraires et la régulation des prix (p. 19-20) ; suppression des franchises médicales et participations forfaitaires (p. 16). Non chiffré : transfert de l'ordre des 46,5 Md€ de cotisations santé des complémentaires (2024, p. 10) en dépenses et en cotisations publiques, présenté comme neutre ou bénéficiaire pour l'Assurance maladie. Absent du budget 2027. Les 10 Md€ sont une économie pour les assurés, pas une amélioration du solde public."
+    },
+    {
       "uid": "lfi27-bce",
       "template": "non-chiffree",
       "label": "Gel ou annulation de la dette détenue par la BCE",
@@ -823,7 +904,7 @@
     {
       "uid": "lfi27-pole-bancaire",
       "template": "non-chiffree",
-      "label": "Pôle public bancaire : 100 Md€ d'investissements par an",
+      "label": "Pôle public bancaire : 100 Md€ d'investissements de plus par an (200 Md€ au total)",
       "enabled": true,
       "params": {},
       "fiabilite": "officiel",
@@ -831,7 +912,13 @@
         "titre": "LFI — dossier de presse « Comment nous allons remettre de l'ordre dans les comptes publics » (budget 2027, 14/10/2026)",
         "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
       },
-      "note": "Financé par l'épargne (livret A, « livret B ») : hors budget des administrations dans ce modèle."
+      "note": "Le pôle financier public injecte ≈ 100 Md€ par an aujourd'hui ; l'objectif est « non plus 100 Md€ mais 200 Md€ par an » (dossier de presse du pôle, p. 9 et 14), soit les 100 Md€ de plus du budget 2027 : pas de contradiction. Moyens : SFIL (+30 Md€), centralisation des livrets réglementés de 60 à 80 % (+140 Md€), plafond du livret A de 23 000 à 30 000 € (+40 Md€), livret B. Le pôle « ne deviendr[a] pas [une administration publique] au sens de la comptabilité nationale » (p. 15) : hors solde public dans ce modèle. Non chiffré : le livret A rémunéré au moins à l'inflation, avec des aides à la pierre pour compenser les bailleurs sociaux (p. 13, note 3).",
+      "references": [
+        {
+          "titre": "LFI — dossier de presse « Pour un pôle public bancaire au service des besoins » (27/10/2026), p. 13-15",
+          "url": "https://melenchon2027.fr/wp-content/uploads/2026/10/DP-POLE-PUBLIC-BANCAIRE_ST.pdf"
+        }
+      ]
     },
     {
       "uid": "lfi27-outre-mer",

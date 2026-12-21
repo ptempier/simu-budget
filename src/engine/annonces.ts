@@ -26,7 +26,7 @@ export function annonceMesure(m: MeasureInstance, echelleDe?: (annee: number) =>
   const v = m.params.montant;
   const brut: Annonce | null = m.annonce
     ? { ...m.annonce, implicite: false }
-    : signe && typeof v === "number" && !montantParBeneficiaire(m.params)
+    : signe && typeof v === "number" && !montantParBeneficiaire(m.params) && !m.montantEstime
       ? { montant: signe * v, implicite: true, source: m.source, anneeEuros: typeof m.params.anneeEuros === "number" ? m.params.anneeEuros : undefined }
       : null;
   if (!brut || !echelleDe || !brut.anneeEuros) return brut;

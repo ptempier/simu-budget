@@ -567,6 +567,7 @@
       "enabled": true,
       "params": {
         "taux": 1,
+        "assiette": "plafonnee",
         "rampe": 6
       },
       "fiabilite": "officiel",
@@ -574,14 +575,24 @@
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
         "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
       },
-      "note": "1 % de la masse salariale privée soumise à cotisations (739 Md€ en 2025, Urssaf). Le candidat compte 6 Md€ sur une base de ≈ 600 Md€. Prélèvement nouveau : il n'améliore le solde que si les fonds restent dans un organisme public (réglage « part gérée par un organisme public »).",
+      "note": "Calculé : 1 % du salaire « dans la limite du plafond de la Sécurité sociale », moitié salarié, moitié employeur (mesure 112, màj 15/10/2026). Assiette sous plafond : 83 % de la masse salariale privée soumise à cotisations (739 Md€ en 2025, Urssaf), part de 2016 (COR, doc. n° 9 du 20/12/2018, p. 5), à vérifier pour 2025. Résultat ≈ 6,1 Md€, proche des 6 Md€ annoncés pour 2032. Prélèvement nouveau : il n'améliore le solde que si les fonds restent dans un organisme public (réglage « part gérée par un organisme public »).",
       "annonce": {
         "montant": 6.0,
         "source": {
           "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
           "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
         }
-      }
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 112 : donner à chaque salarié un capital pour sa retraite (màj 15/10/2026) : « cotisation de 1 % du salaire, dans la limite du plafond de la Sécurité sociale, versée pour moitié par le salarié et pour moitié par l'employeur, soit 6 milliards d'euros à l'horizon 2032 »",
+          "url": "https://www.avecretailleau.fr/projet/mesure/donner-a-chaque-francais-un-capital-pour-sa-retraite"
+        },
+        {
+          "titre": "COR, séance du 20/12/2018, document n° 9 « Taux, assiettes et plafonds de cotisation des régimes de retraite en 2018 », p. 5 : en 2016, l'assiette sous plafond représente 83 % des rémunérations totales des salariés relevant de la CNAV",
+          "url": "https://www.cor-retraites.fr/sites/default/files/2019-06/doc-4390.pdf"
+        }
+      ]
     },
     {
       "uid": "lr27-retraites-rafp",
@@ -782,7 +793,7 @@
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 8",
         "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
       },
-      "note": "Fiche 8 : 30 Md€ = assurance chômage 14 + compte social unique 10 + gain mécanique d'IS 4 + RIA 2. Le gain d'IS (15 Md€ de baisse de cotisations patronales × 25 %) est un effet de second tour de la baisse de cotisations, pas une économie : il n'est pas retenu ici. Non calculable : aucun barème n'est publié pour le revenu d'activité (RIA) ni pour le compte social unique.",
+      "note": "Fiche 8 : 30 Md€ = assurance chômage 14 + compte social unique 10 + gain mécanique d'IS 4 + RIA 2. Le gain d'IS (15 Md€ de baisse de cotisations patronales × 25 %) est un effet de second tour de la baisse de cotisations, pas une économie : il n'est pas retenu ici. Le barème du RIA est publié (mesure 25, màj 11/09/2026) : 300 €/mois sans activité, + 250 € dès 15 h de formation ou de recherche d'emploi, puis complément diminué de 30 % du salaire, nul au-delà de 1 833 € par mois ; il remplace RSA, prime d'activité et ASS, pour « un gain annuel de 2 milliards d'euros ». À calculer : aucun module ne simule encore ce barème (il faudrait une réforme OpenFisca sur la population synthétique, comme pour le plafond des aides) ; le montant du candidat est gardé.",
       "annonce": {
         "montant": 5.9,
         "source": {
@@ -791,7 +802,13 @@
         },
         "note": "Reste du thème Travail : 30 − 14,1 (assurance chômage) − 10 (compte social unique) = 5,9, soit RIA 2 + gain mécanique d'IS 4 (arrondis du candidat). Seul le RIA est retenu."
       },
-      "chiffrage": "non-calculable"
+      "chiffrage": "a-calculer",
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure 25 : permettre à ceux qui reprennent un emploi de gagner plus (màj 11/09/2026) : RIA de 300 €/mois, + 250 € dès 15 h de formation ou de recherche d'emploi, puis complément diminué de 30 % du salaire, nul au-delà de 1 833 € de revenus d'activité mensuels ; remplace RSA, prime d'activité et ASS ; « un gain annuel de 2 milliards d'euros »",
+          "url": "https://www.avecretailleau.fr/projet/mesure/faire-gagner-plus-a-ceux-qui-reprennent-un-emploi"
+        }
+      ]
     },
     {
       "uid": "lr27-arrets-maladie",
