@@ -80,9 +80,9 @@
       "uid": "rn27-carrieres-longues",
       "template": "depense-ciblee",
       "label": "Départ à 60 ans pour les carrières commencées avant 20 ans",
-      "enabled": false,
+      "enabled": true,
       "params": {
-        "montant": 4,
+        "montant": 0,
         "poste": "retraites",
         "rampe": 3,
         "anneeEuros": 2032
@@ -92,16 +92,7 @@
         "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
         "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
       },
-      "note": "Déjà compris dans la ligne « Abrogation de la réforme 2023 » : le module fait partir les départs anticipés deux ans avant l'âge légal, soit 60 ans avec un âge légal à 62 (≈ 6,7 Md€ en 2031). Ligne gardée pour mémoire, désactivée pour éviter un double compte.",
-      "annonce": {
-        "montant": -4,
-        "source": {
-          "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
-          "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
-        },
-        "anneeEuros": 2032
-      },
-      "chiffrage": "a-calculer"
+      "note": "Ramené à 0 : déjà calculé par la ligne « Abrogation de la réforme 2023 ». Le module retraites fait partir les départs anticipés deux ans avant l'âge légal, soit 60 ans avec un âge légal à 62 (≈ 6,7 Md€ en 2031). Le RN chiffre cette mesure à 4 Md€ en 2032 ; ce chiffre est compris dans son chiffrage d'ensemble des retraites, porté par la ligne d'abrogation."
     },
     {
       "uid": "rn27-retraite-parametres",
@@ -634,7 +625,8 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "a-calculer"
+      "chiffrage": "montant-fixe",
+      "note": "Montant fixé : la compensation carbone des industries électro-intensives est un crédit budgétaire ; le supprimer économise ce crédit."
     },
     {
       "uid": "rn27-gestion-des-bons-du-tresor-a-taux-fixe-e",

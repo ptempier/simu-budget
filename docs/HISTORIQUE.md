@@ -602,3 +602,9 @@ Question de l'utilisateur : la hausse des taux quand la dette augmente est-elle 
 Dette 2050 (central), avant → après : référence 210,5 → 229,1 % ; RN 212,8 → 232,1 % ; LFI 249,0 → 278,4 % ; Retailleau 129,9 → 136,0 %. Dette 2035 : +1,1 à +1,5 point selon les programmes. Prudent, référence 2050 : 291,9 → 305,3 %. 450 tests verts.
 
 Recherche complémentaire du même jour : Laubach (≈ 4 points de base, taux américains), Rachel et Summers (3 à 4), Trésor (≈ 1, écart France-Allemagne rapporté aux OAT) confirment la fourchette ; réglages inchangés, sources ajoutées à la Méthode et au code.
+
+## 21/12/2026 — Doublons de niches et mesures déjà calculées
+
+- **Niches fiscales** : la TVA réduite en restauration (4,2 Md€) et l'abattement de 10 % sur les pensions (4,7 Md€) ne se règlent plus dans le module niches. Elles se règlent dans « TVA sur une classe de produits » et dans le barème de l'IR, plus fins. On ne peut plus les supprimer deux fois dans l'Atelier. Le bloc « autres niches » reste à 47,65 Md€, donc le chiffrage LFI ne change pas.
+- **Carrières longues (RN 2027, Le Pen 2022)** : elles étaient marquées « à calculer » alors que le module retraites les calcule déjà (départs anticipés deux ans avant l'âge légal). Elles sont ramenées à 0 et affichées « sans effet », comme les autres doubles comptes.
+- **Compensation carbone (RN) et contrats aidés, service civique et SNU (Retailleau)** passent de « à calculer » à « montant fixé » : ce sont des crédits budgétaires.

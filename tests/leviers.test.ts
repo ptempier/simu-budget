@@ -159,9 +159,14 @@ describe("retraites : décote et plancher de trimestres", () => {
     expect(p160).toBeLessThan(2);
     expect(p166).toBeGreaterThan(p160);
   });
-  it("carrières longues RN : désactivées, car comprises dans le retour à 62 ans", () => {
+  it("carrières longues (RN 2027, Le Pen 2022) : ramenées à 0, car comprises dans le retour à 62 ans", () => {
     const rn = PROGRAMMES.find((p) => p.id === "rn-2027")!.mesures;
-    expect(rn.find((m) => m.uid === "rn27-carrieres-longues")!.enabled).toBe(false);
+    const mlp = PROGRAMMES.find((p) => p.id === "lepen-2022")!.mesures;
+    for (const m of [rn.find((x) => x.uid === "rn27-carrieres-longues")!, mlp.find((x) => x.uid === "mlp22-carrieres-longues")!]) {
+      expect(m.params.montant).toBe(0);
+      expect(m.chiffrage).toBeUndefined(); // ni « à calculer » ni montant repris : effet déjà calculé par le module retraites
+      expect(m.annonce).toBeUndefined(); // le chiffrage du candidat est compris dans celui de la ligne retraites
+    }
     expect(rn.find((m) => m.uid === "rn27-retraite-62")!.params.plancher).toBe(160);
   });
 });

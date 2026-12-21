@@ -3,7 +3,8 @@ import { num, rampe } from "./_util";
 import { NICHES } from "./_assiettes";
 
 const NOMMEES = NICHES.liste.reduce((s, n) => s + n.montant, 0);
-const AUTRES = NICHES.total - NOMMEES;
+const AILLEURS = NICHES.ailleurs.reduce((s, n) => s + n.montant, 0);
+const AUTRES = NICHES.total - NOMMEES - AILLEURS;
 
 /** Réduction des niches fiscales, niche par niche sur leur coût publié, plus une part des autres. */
 export const nichesFiscales: MeasureDef = {
@@ -11,7 +12,7 @@ export const nichesFiscales: MeasureDef = {
   label: "Niches fiscales (réduction ou suppression)",
   categorie: "fiscalite",
   description:
-    `Les ${NICHES.total} Md€ de dépenses fiscales (PLF 2026) : les principales une par une, les ${AUTRES.toFixed(1)} Md€ restants en bloc. Le coût publié d'une niche est un chiffrage statique : sa suppression rapporte moins, car les contribuables changent de comportement (part réglable).`,
+    `Les ${NICHES.total} Md€ de dépenses fiscales (PLF 2026) : les principales une par une, les ${AUTRES.toFixed(1)} Md€ restants en bloc. ${NICHES.ailleurs.map((n) => `${n.label} (${n.montant} Md€) : voir le module ${n.module}`).join(" ; ")}. Le coût publié d'une niche est un chiffrage statique : sa suppression rapporte moins, car les contribuables changent de comportement (part réglable).`,
   sources: NICHES.sources,
   params: [
     ...NICHES.liste.map((n) => ({ id: n.id, label: `${n.label} (${n.montant} Md€) : part supprimée`, unite: "%", min: 0, max: 100, pas: 5, defaut: 0, nature: "politique" as const })),

@@ -45,9 +45,9 @@
       "uid": "mlp22-carrieres-longues",
       "template": "depense-ciblee",
       "label": "Retraite à 60 ans pour les carrières commencées avant 20 ans",
-      "enabled": false,
+      "enabled": true,
       "params": {
-        "montant": 4,
+        "montant": 0,
         "poste": "retraites",
         "rampe": 3
       },
@@ -56,8 +56,7 @@
         "titre": "Institut Montaigne — 4 points du programme",
         "url": "https://institutmontaigne.org/expressions/les-quatre-points-retenir-du-programme-de-marine-le-pen"
       },
-      "note": "Désactivée par défaut : la ligne « Retraite à 62 ans » fait déjà partir les carrières longues deux ans avant l'âge légal, soit à 60 ans ; ajouter 4 Md€ compterait deux fois l'essentiel de la mesure. Reste non simulée la condition de 40 annuités au lieu de la durée de droit commun pour ces départs. Le chiffrage de 4 Md€ attribué à l'Institut Montaigne n'a pas pu être relu (site inaccessible aux outils).",
-      "chiffrage": "a-calculer"
+      "note": "Ramené à 0 : la ligne « Retraite à 62 ans » fait déjà partir les carrières longues deux ans avant l'âge légal, soit à 60 ans. Reste non simulée la condition de 40 annuités au lieu de la durée de droit commun pour ces départs. Le chiffrage de 4 Md€ attribué à l'Institut Montaigne n'a pas pu être relu (site inaccessible aux outils)."
     },
     {
       "uid": "mlp22-tva-pn",

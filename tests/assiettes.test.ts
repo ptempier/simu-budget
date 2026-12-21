@@ -47,9 +47,18 @@ describe("impôts de production, successions, niches, CSG", () => {
     const b = effet("droits-succession", { tauxEffectif: 31, evitement: 0 });
     expect(b - a).toBeCloseTo(400 * (0.133 + 0.063) * 0.01, 9);
   });
-  it("niches : tout supprimer rapporte au plus le total publié", () => {
+  it("niches : tout supprimer rapporte le total publié, moins les niches réglées par un autre module", () => {
     const tout = Object.fromEntries([...NICHES.liste.map((n) => [n.id, 100]), ["autres", 100], ["rendement", 100]]);
-    expect(effet("niches-fiscales", tout)).toBeCloseTo(NICHES.total, 9);
+    const ailleurs = NICHES.ailleurs.reduce((s, n) => s + n.montant, 0);
+    expect(ailleurs).toBeCloseTo(8.9, 9);
+    expect(effet("niches-fiscales", tout)).toBeCloseTo(NICHES.total - ailleurs, 9);
+  });
+  it("niches : restauration et abattement sur les pensions ne se règlent plus ici (doublons), le bloc « autres » est inchangé", () => {
+    const ids: string[] = NICHES.liste.map((n) => n.id);
+    expect(ids).not.toContain("tvaRestauration");
+    expect(ids).not.toContain("abattementPensions");
+    // 88,3 − 7 niches nommées (31,75) − 8,9 réglées ailleurs = 47,65 Md€, comme avant le retrait (88,3 − 40,65)
+    expect(effet("niches-fiscales", { autres: 100, rendement: 100, rampe: 1 })).toBeCloseTo(47.65, 9);
   });
   it("CSG : 1 point sur toutes les assiettes ≈ 18 Md€ (Fipeco)", () => {
     expect(effet("csg-taux", { activite: 1, remplacement: 1, capital: 1, retourIR: 0 })).toBeCloseTo(18, 0);

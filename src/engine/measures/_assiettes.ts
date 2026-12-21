@@ -160,13 +160,19 @@ export const NICHES = {
   liste: [
     { id: "cir", label: "Crédit d'impôt recherche", montant: 8.1, poste: "is" },
     { id: "emploiDomicile", label: "Emploi à domicile (crédit d'impôt)", montant: 7.2, poste: "ir" },
-    { id: "abattementPensions", label: "Abattement de 10 % sur les pensions", montant: 4.7, poste: "ir" },
     { id: "tvaTravaux", label: "TVA réduite sur les travaux", montant: 4.6, poste: "tva" },
-    { id: "tvaRestauration", label: "TVA réduite en restauration", montant: 4.2, poste: "tva" },
     { id: "dutreil", label: "Pacte Dutreil (transmission d'entreprise)", montant: 4.5, poste: "autresImpots" },
     { id: "epargneSalariale", label: "Épargne salariale", montant: 2.9, poste: "ir" },
     { id: "heuresSup", label: "Heures supplémentaires défiscalisées", montant: 2.25, poste: "ir" },
     { id: "dons", label: "Réduction d'impôt pour dons", montant: 2.2, poste: "ir" },
+  ] as const,
+  /**
+   * Niches réglées par un autre module, plus finement : elles sortent de ce module pour qu'on ne puisse pas les
+   * supprimer deux fois. Leur coût reste dans le total, et le bloc « autres » ne change pas.
+   */
+  ailleurs: [
+    { id: "abattementPensions", label: "Abattement de 10 % sur les pensions", montant: 4.7, module: "barème de l'impôt sur le revenu (plafond de l'abattement sur les pensions)" },
+    { id: "tvaRestauration", label: "TVA réduite en restauration", montant: 4.2, module: "TVA sur une classe de produits (classe restauration)" },
   ] as const,
   sources: [
     { titre: "PLF 2026, Voies et moyens tome II : 88,3 Md€ de dépenses fiscales", url: "https://www.budget.gouv.fr/documentation/documents-budgetaires" },

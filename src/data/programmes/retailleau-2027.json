@@ -429,8 +429,8 @@
           "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
         }
       ],
-      "note": "Base citée par le candidat : LFI 2026. Non calculé : montant de l'annonce (niveau de 2032).",
-      "chiffrage": "a-calculer"
+      "note": "Base citée par le candidat : LFI 2026. Montant fixé : baisse de crédits budgétaires décidée (niveau de 2032), le montant est la mesure elle-même.",
+      "chiffrage": "montant-fixe"
     },
     {
       "uid": "lr27-perimetre-autres",
