@@ -210,14 +210,14 @@
     },
     {
       "uid": "attal27-chomage",
-      "template": "assurance-chomage",
+      "template": "depense-ciblee",
       "label": "Réforme de l'assurance chômage (5 Md€)",
       "enabled": true,
       "params": {
-        "coefficient": 0.58,
+        "montant": -5,
+        "poste": "chomage",
         "rampe": 3
       },
-      "parametres": "reconstitues",
       "fiabilite": "officiel",
       "source": {
         "titre": "Gabriel Attal — programme, finances publiques : « Réformer l'assurance chômage et réaliser cinq milliards d'économies »",
@@ -230,7 +230,8 @@
           "url": "https://attalpresident.fr/programme/thematiques/finances-publiques"
         }
       },
-      "note": "Leviers non précisés : reconstitué en durée des droits (coefficient 0,75 → 0,58). Fait partie des 150 Md€ (enveloppe désactivée)."
+      "note": "Non calculable : leviers non précisés par le candidat. Montant annoncé repris tel quel (fait partie des 150 Md€, enveloppe désactivée). Le module assurance chômage n'est pas utilisé : régler la durée des droits serait notre choix, pas celui du candidat.",
+      "chiffrage": "non-calculable"
     }
   ]
 }

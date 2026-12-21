@@ -615,3 +615,18 @@ Recherche complémentaire du même jour : Laubach (≈ 4 points de base, taux am
 - **Volumes** : ventes 2025 de la DGEC (France continentale, relues dans le PDF) au lieu des chiffres Ufip relayés par l'AFP : gazole 31,58 Mm³, essences 14,66 Mm³ (E10, SP95, SP98 ; l'E85, au tarif réduit, à part).
 - **Kérosène des vols intérieurs (PS)** : la ligne passe de « à calculer » (300 M€ repris de la question écrite n° 89260, 2016, au tarif de 33 €/hl) à « calculé ». Nouveau paramètre du module carburants. Volume déduit des 1,5 Mt de CO₂ de 2024 (DGAC) avec 3,16 t de CO₂ par tonne et 0,8 kg/l (hypothèses usuelles, à vérifier ; même rapport que dans la réponse de 2016), taxé à 72,56 €/hl : ≈ 0,43 Md€, sans baisse du trafic.
 - Effet : dette 2050 du RN −0,1 point, du PS −0,2 point. 455 tests verts.
+
+## 21/12/2026 — Reclassement des montants non calculés et reconstitués
+
+Relecture des 171 lignes « non calculé » et « reconstitué » (sous-agent, lecture seule), avec une règle : le montant annoncé est-il la décision elle-même (montant fixé), un résultat attendu d'un levier précis (à calculer, ou calculé/reconstitué si un module existe), ou un résultat sans levier (non calculable) ? 21 changements proposés, validés par l'utilisateur.
+
+- **Reconstitué → non calculable**, le réglage du module étant notre choix et non celui du candidat : chômage (Attal, 5 Md€), aides « improductives » (Philippe, 50 Md€), arrêts maladie (Retailleau, 4 Md€). Montants repris tels quels.
+- **Reconstitué → calculé** : désindexation des pensions au-dessus de 2 200 € (Lisnard), tirée de la règle publiée.
+- **Vers un module, reconstitué** : IS plus progressif (LFI, taux normal à 26,1 %), agences (Lisnard, module opérateurs à son maximum de 60 %, 16,5 Md€ pour 17), autres impôts de production (Lisnard, 28,5 Md€), une rupture conventionnelle tous les 10 ans (RN, 9 % des allocations après rupture).
+- **Montant fixé** (crédits ou budget décidés) : hôpitaux (LFI), culture et médias (Retailleau), audiovisuel, presse et France Compétences, train de vie des pouvoirs publics (RN).
+- **À calculer** : frontaliers et alternance (Retailleau), aide à l'apprentissage avant la licence, 30 000 places de prison (RN).
+- **Ramenés à 0, chiffre du candidat gardé en annonce** : fermeture des régimes spéciaux (Retailleau, 3 Md€, déjà dans la projection du COR à législation en vigueur), TSCA aux SDIS (RN, transfert entre administrations).
+- **Gardés en « reconstitué »**, faute de module ou de données, avec une note : héritages (PS, pas de barème par tranche dans le module), ruptures conventionnelles (Retailleau, pas de répartition des allocations par durée), TVA vétérinaire (RN, pas de séparation soins / toilettage). Baisse des cotisations de Lisnard (−87,5) gardée en montant fixé : le module des cotisations ne descend qu'à −5 points (≈ 37 Md€).
+- **Textes du site** : « reconstitué » et « montant fixé » réécrits dans l'onglet Annoncé / simulé.
+
+Dette 2050 (central), avant → après : Lisnard 259,8 → 248,7 % ; Philippe 203,0 → 194,3 % ; Retailleau 136,0 → 139,0 % ; Attal 214,2 → 215,4 % ; LFI 278,4 → 278,9 % ; RN 232,0 → 231,4 %.

@@ -373,8 +373,8 @@
           "url": "https://avecretailleau.fr/projet/mesure/faire-moins-perimetre-revu-politiques-au-tamis-dispositifs"
         }
       ],
-      "note": "Base citée par le candidat : dotation de l'audiovisuel public ≈ 4 Md€ ; Pass Culture, programme 361. Non calculé : montant de l'annonce (niveau de 2032).",
-      "chiffrage": "non-calculable"
+      "note": "Montant fixé : baisse de crédits budgétaires (dotation de l'audiovisuel public ≈ 4 Md€, Pass Culture, programme 361), niveau de 2032.",
+      "chiffrage": "montant-fixe"
     },
     {
       "uid": "lr27-perimetre-maprimerenov",
@@ -615,7 +615,7 @@
       "label": "Retraites : conséquence de la fermeture des régimes spéciaux en 2023",
       "enabled": true,
       "params": {
-        "montant": -3.0,
+        "montant": 0,
         "poste": "retraites",
         "rampe": 6,
         "anneeEuros": 2032
@@ -625,16 +625,16 @@
         "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
         "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
       },
-      "note": "3 Md€ en 2032 (base du candidat : mission Régimes sociaux et de retraite, ≈ 6 Md€).",
+      "note": "Ramené à 0 : effet de la fermeture des régimes spéciaux votée en 2023, déjà compris dans la projection de référence des retraites (COR, rapport 2026, à législation en vigueur). Le candidat l'estime à 3 Md€ en 2032 (base : mission Régimes sociaux et de retraite, ≈ 6 Md€).",
       "annonce": {
         "montant": 3.0,
         "source": {
           "titre": "Bruno Retailleau — fiches presse « Rétablir l'ordre dans les comptes publics » (12/10/2026), source faisant foi, fiche 6",
           "url": "https://www.avecretailleau.fr/api/media/file/20261011_Fiches_presse_comptes_publics_mise_en_page%20(1).pdf"
         },
-        "anneeEuros": 2032
-      },
-      "chiffrage": "non-calculable"
+        "anneeEuros": 2032,
+        "note": "Chiffre du candidat ; ramené à 0 dans la simulation (déjà dans la référence)."
+      }
     },
     {
       "uid": "lr27-retraites-fraude",
@@ -722,7 +722,7 @@
           "url": "https://www.unedic.org/publications/etude-dimpact-de-la-reduction-de-la-duree-de-droit-post-rupture-conventionnelle"
         }
       ],
-      "note": "Reconstitué : 7,5 Md€ = 78 % des ≈ 9,6 Md€ d'allocations versées après une rupture conventionnelle (Unédic : 9,4 Md€ en 2024, 26 % des allocations). Le candidat écrit que les ruptures conventionnelles « coûtent entre 7 et 8 milliards » : son économie revient à supprimer presque toute leur indemnisation. Ordre de grandeur : l'Unédic chiffre à 730 à 900 M€ par an le passage de 18 à 15 mois (en vigueur depuis septembre 2026) ; une limite à six mois rapporterait davantage, mais pas l'essentiel des allocations, qui restent versées pendant les six premiers mois. Chiffrage comptable, sans effet de comportement."
+      "note": "Reconstitué : 7,5 Md€ = 78 % des ≈ 9,6 Md€ d'allocations versées après une rupture conventionnelle (Unédic : 9,4 Md€ en 2024, 26 % des allocations). Le candidat écrit que les ruptures conventionnelles « coûtent entre 7 et 8 milliards » : son économie revient à supprimer presque toute leur indemnisation. Ordre de grandeur : l'Unédic chiffre à 730 à 900 M€ par an le passage de 18 à 15 mois (en vigueur depuis septembre 2026) ; une limite à six mois rapporterait davantage, mais pas l'essentiel des allocations, qui restent versées pendant les six premiers mois. Chiffrage comptable, sans effet de comportement. Reste « reconstitué » : le levier (6 mois au plus) est publié, mais le module ne sait pas le traduire faute de répartition publiée des allocations par durée."
     },
     {
       "uid": "lr27-chomage-autres",
@@ -739,8 +739,8 @@
         "titre": "Bruno Retailleau — mesure 03.04 : réduire les durées et plafonner les allocations chômage (12,5 à 15,7 Md€ par an, dont 4 à 5 Md€ pour les règles de juin 2024)",
         "url": "https://avecretailleau.fr/projet/mesure/reduire-les-durees-et-plafonner-les-allocations-chomage"
       },
-      "note": "Milieu des fourchettes du candidat : frontaliers 0,5 à 0,7, alternance emploi-chômage 1 à 2 Md€. Non modélisable avec les leviers du CAE : montant non calculé, repris de l'annonce. Les ruptures conventionnelles (7 à 8 Md€) sont calculées dans la ligne dédiée.",
-      "chiffrage": "non-calculable"
+      "note": "Milieu des fourchettes du candidat : frontaliers 0,5 à 0,7, alternance emploi-chômage 1 à 2 Md€. À calculer : le volet frontaliers a un levier précis et un surcoût publié par l'Unédic ; le volet alternance est plus flou. Les ruptures conventionnelles (7 à 8 Md€) sont calculées dans la ligne dédiée.",
+      "chiffrage": "a-calculer"
     },
     {
       "uid": "lr27-aides-70-smic",
@@ -795,22 +795,21 @@
     },
     {
       "uid": "lr27-arrets-maladie",
-      "template": "arrets-maladie",
+      "template": "depense-ciblee",
       "label": "Arrêts maladie",
       "enabled": true,
       "params": {
-        "carenceFP": 1,
-        "baisseIJ": 41,
-        "report": 20,
-        "rampe": 5
+        "montant": -4,
+        "poste": "sante",
+        "rampe": 5,
+        "anneeEuros": 2032
       },
       "fiabilite": "presse",
       "source": {
         "titre": "LCP — Retailleau présente un plan d'économies de 197 Md€ (12/10/2026)",
         "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
       },
-      "note": "Reconstitué : le candidat ne détaille pas la mesure (LCP : « 4 milliards sur les arrêts maladie », niveau de 2032). 4 Md€ = 41 % des 12,1 Md€ d'indemnités journalières maladie (DREES), net des 20 % reportés sur les employeurs publics. Les trois jours de carence de la fonction publique sont comptés à part (ligne « Absentéisme »).",
-      "parametres": "reconstitues",
+      "note": "Non calculable : le candidat ne détaille pas la mesure (LCP : « 4 milliards sur les arrêts maladie », niveau de 2032). Montant annoncé repris tel quel. Les trois jours de carence de la fonction publique sont comptés à part (ligne « Absentéisme »).",
       "annonce": {
         "montant": 4,
         "source": {
@@ -818,7 +817,8 @@
           "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de"
         },
         "anneeEuros": 2032
-      }
+      },
+      "chiffrage": "non-calculable"
     },
     {
       "uid": "lr27-fraude-sociale",

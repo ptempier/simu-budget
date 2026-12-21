@@ -75,13 +75,12 @@
     },
     {
       "uid": "ep27-aides",
-      "template": "aides-entreprises",
+      "template": "depense-ciblee",
       "label": "Suppression d'autant d'aides publiques jugées improductives",
       "enabled": true,
       "params": {
-        "subventions": 52.6,
-        "fiscales": 52.6,
-        "declassees": 52.6,
+        "montant": -50,
+        "poste": "autres",
         "rampe": 5
       },
       "fiabilite": "officiel",
@@ -89,7 +88,6 @@
         "titre": "Polradar — mesures d'Édouard Philippe",
         "url": "https://polradar.fr/candidats/philippe/"
       },
-      "parametres": "reconstitues",
       "annonce": {
         "montant": 50,
         "source": {
@@ -97,7 +95,9 @@
           "url": "https://www.publicsenat.fr/actualites/politique/dette-retraites-fiscalite-que-retenir-du-premier-debat-des-candidats-a-lelection-presidentielle"
         }
       },
-      "note": "Reconstitué : 50 Md€ = 52,6 % de chaque catégorie d'aides du Sénat (subventions, dépenses fiscales, déclassées et TVA ; 95 Md€ hors allègements et Bpifrance), faute de liste publiée. Avec 70 % effectivement économisés par défaut. Contrepartie de la baisse de 50 Md€ des impôts de production (« jeu à somme nulle »)."
+      "note": "Non calculable : aucune liste d'aides publiée. Montant annoncé repris tel quel. Contrepartie de la baisse de 50 Md€ des impôts de production (« jeu à somme nulle »). Les aides visées mêlent subventions et dépenses fiscales : le montant est porté en dépense, ce qui ne change pas le solde.",
+      "chiffrage": "non-calculable",
+      "fonction": "GF04"
     },
     {
       "uid": "ep27-epargne-1er-emploi",

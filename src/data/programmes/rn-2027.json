@@ -501,20 +501,27 @@
     },
     {
       "uid": "rn27-une-rupture-conventionnelle-au-plus-tous",
-      "template": "depense-ciblee",
+      "template": "assurance-chomage",
       "label": "Une rupture conventionnelle au plus tous les 10 ans",
       "enabled": true,
       "params": {
-        "montant": -0.9,
-        "poste": "chomage",
-        "anneeEuros": 2027
+        "ruptures": 9
       },
       "fiabilite": "officiel",
       "source": {
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "non-calculable"
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": 0.9,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "note": "Reconstitué : une rupture conventionnelle au plus tous les 10 ans, 0,9 Md€ selon le RN, soit environ 9 % des ≈ 9,6 Md€ d'allocations versées après une rupture conventionnelle (Unédic)."
     },
     {
       "uid": "rn27-aide-publique-au-developpement-et-action",
@@ -598,7 +605,8 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "non-calculable"
+      "chiffrage": "a-calculer",
+      "note": "À calculer : le public de l'aide change (avant la licence seulement) ; le nombre d'apprentis par niveau et l'aide unitaire sont publiés (Dares). Montant du contre-budget repris en attendant."
     },
     {
       "uid": "rn27-aides-au-logement-plafonnees-a-90-du-loy",
@@ -753,7 +761,8 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "non-calculable"
+      "chiffrage": "montant-fixe",
+      "note": "Montant fixé : baisse des dotations des pouvoirs publics (Élysée, Assemblée, Sénat, CESE), donc des crédits."
     },
     {
       "uid": "rn27-acces-direct-au-kinesitherapeute-et-aux-",
@@ -1619,7 +1628,8 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "montant-fixe"
+      "chiffrage": "a-calculer",
+      "note": "À calculer : la décision porte sur le nombre de places, et le coût par place est public. Montant du contre-budget repris en attendant."
     },
     {
       "uid": "rn27-mesures-sectorielles-du-programme-presid",
@@ -1759,8 +1769,8 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "note": "Baisse de la dotation à l'audiovisuel public, puis privatisation : +0,154 ; Aides à la presse : +0,030 ; Fin de la subvention d'équilibre à France Compétences : +0,270",
-      "chiffrage": "non-calculable"
+      "note": "Montant fixé : crédits baissés ou supprimés. Baisse de la dotation à l'audiovisuel public, puis privatisation : +0,154 ; aides à la presse : +0,030 ; fin de la subvention d'équilibre à France Compétences : +0,270.",
+      "chiffrage": "montant-fixe"
     },
     {
       "uid": "rn27-eco-securite-sociale-sante",
@@ -1952,7 +1962,7 @@
         "anneeEuros": 2027
       },
       "parametres": "reconstitues",
-      "note": "Reconstitué : passer de 20 % à 10 % sur les services vétérinaires (6,0 Md€ TTC en 2024, Insee, poste qui inclut aussi le toilettage et la garde) coûterait 0,50 Md€ ; les 0,42 Md€ annoncés correspondent à 84 % du poste. Le taux nul des refuges (dépenses marginales) n'est pas chiffré à part.",
+      "note": "Reconstitué : passer de 20 % à 10 % sur les services vétérinaires (6,0 Md€ TTC en 2024, Insee, poste qui inclut aussi le toilettage et la garde) coûterait 0,50 Md€ ; les 0,42 Md€ annoncés correspondent à 84 % du poste. Le taux nul des refuges (dépenses marginales) n'est pas chiffré à part. Reste « reconstitué » : le taux est publié, mais aucune donnée ne sépare les soins vétérinaires du toilettage et de la garde dans le poste Insee.",
       "references": [
         {
           "titre": "Insee, comptes nationaux annuels base 2020 — Consommation des ménages en 2024, consommation effective par fonction (T_CONSO_EFF_FONCTION)",
@@ -2005,7 +2015,7 @@
       "label": "Part de la TSCA aux SDIS et compensation à la Sécurité sociale",
       "enabled": true,
       "params": {
-        "montant": 0.4,
+        "montant": 0,
         "poste": "autres",
         "anneeEuros": 2027
       },
@@ -2015,7 +2025,16 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "montant-fixe"
+      "note": "Ramené à 0 : transfert entre administrations publiques (taxe affectée aux SDIS, compensation à la Sécurité sociale), sans effet sur le solde public, comme les autres transferts du contre-budget. Le contre-budget l'inscrit à 0,4 Md€.",
+      "annonce": {
+        "montant": -0.4,
+        "source": {
+          "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
+          "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
+        },
+        "anneeEuros": 2027,
+        "note": "Coût inscrit au contre-budget ; ramené à 0 dans la simulation (transfert entre administrations)."
+      }
     },
     {
       "uid": "rn27-mesures-gouv",

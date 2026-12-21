@@ -77,7 +77,6 @@
         "annees": 3
       },
       "fiabilite": "presse",
-      "parametres": "reconstitues",
       "source": {
         "titre": "BFMTV — Grand Oral 2027 (22/11/2026), vers 52 min : « si l'inflation est à 4 %, de la réajuster de 2 % et pas de 4 », au-dessus du revenu médian (2 200 €)",
         "url": "https://www.youtube.com/watch?v=_AWWtgUQ2dA&t=3140s"
@@ -88,7 +87,7 @@
           "url": "https://www.youtube.com/watch?v=STiJWAERCFo&t=2414s"
         }
       ],
-      "note": "Reconstitué : les pensions de plus de 2 200 € par mois (environ 25 % des retraités et 45 % de la masse des pensions dans la population du précalcul, d'après la répartition DREES ; à vérifier) suivent la moitié de l'inflation, soit −1 point par an avec 2 % d'inflation, donc −0,45 point sur l'ensemble des pensions. Durée « provisoire » non chiffrée : 3 ans retenus (hypothèse). Le candidat la présente comme conditionnelle (« si on n'arrive pas à équilibrer une fois qu'on a augmenté l'âge »)."
+      "note": "Calculé à partir de la règle publiée : les pensions de plus de 2 200 € par mois (environ 25 % des retraités et 45 % de la masse des pensions dans la population du précalcul, d'après la répartition DREES ; à vérifier) suivent la moitié de l'inflation, soit −1 point par an avec 2 % d'inflation, donc −0,45 point sur l'ensemble des pensions. Durée « provisoire » non chiffrée : 3 ans retenus (hypothèse). Le candidat la présente comme conditionnelle (« si on n'arrive pas à équilibrer une fois qu'on a augmenté l'âge »)."
     },
     {
       "uid": "ln27-fonction-publique",
@@ -123,19 +122,16 @@
     },
     {
       "uid": "ln27-agences",
-      "template": "depense-ciblee",
+      "template": "operateurs",
       "label": "Agences et organismes de l'État : moitié supprimée, ARS, DREAL et DREETS comprises",
       "enabled": true,
       "params": {
-        "montant": -17,
-        "poste": "autres",
-        "rampe": 3,
-        "anneeEuros": 2026
+        "moyens": 60,
+        "rampe": 3
       },
       "fonction": "S13112",
       "fiabilite": "presse",
       "parametres": "reconstitues",
-      "chiffrage": "non-calculable",
       "source": {
         "titre": "Meeting de la Maison de la Mutualité (20/01/2026), vers 83 min : agences « à minima 86 milliards » dans le budget de l'État, « jusqu'à 110 milliards » selon le périmètre ; « 10 ou 20 % d'économie sur ces agences »",
         "url": "https://www.youtube.com/watch?v=NPLdqhuClvI&t=5010s"
@@ -146,7 +142,15 @@
           "url": "https://www.unenouvelleenergie.fr/questions/quelles-economies-david-lisnard-propose-t-il-et-ou-exactement/"
         }
       ],
-      "note": "Reconstitué : 20 % (haut de la fourchette « 10 ou 20 % » du candidat) de 86 Md€, le budget des agences qu'il cite. Sa base comprend des dépenses d'intervention (France compétences, Anah…) : le Sénat chiffre à 2,2 Md€ une baisse de 8 % des seules charges de personnel et de fonctionnement des opérateurs (≈ 27,5 Md€). Recoupe en partie les 450 000 postes (les agents des agences sont des agents publics)."
+      "note": "Reconstitué : le candidat vise 10 à 20 % des 86 Md€ de budget des agences, soit 17 Md€ en haut de fourchette. Le module des opérateurs ne porte que sur leurs charges de personnel et de fonctionnement (≈ 27,5 Md€, Sénat) : 17 Md€ en demanderaient 62 %, au-delà de son maximum de 60 % (16,5 Md€). La base du candidat comprend des dépenses d'intervention (France compétences, Anah…). Recoupe en partie les 450 000 postes (les agents des agences sont des agents publics).",
+      "annonce": {
+        "montant": 17,
+        "source": {
+          "titre": "Meeting de la Maison de la Mutualité (20/01/2026), vers 83 min : agences « à minima 86 milliards » dans le budget de l'État, « jusqu'à 110 milliards » selon le périmètre ; « 10 ou 20 % d'économie sur ces agences »",
+          "url": "https://www.youtube.com/watch?v=NPLdqhuClvI&t=5010s"
+        },
+        "anneeEuros": 2026
+      }
     },
     {
       "uid": "ln27-etrangers-prestations",
@@ -305,23 +309,28 @@
     },
     {
       "uid": "ln27-production-reste",
-      "template": "recette-ciblee",
+      "template": "impots-production",
       "label": "Autres baisses d'impôts de production (reste de l'enveloppe de 40 Md€)",
       "enabled": true,
       "params": {
-        "montant": -28.5,
-        "poste": "autresImpots",
-        "rampe": 3,
-        "anneeEuros": 2025,
-        "instrument": "offre"
+        "autres": 28.5,
+        "rampe": 3
       },
       "fiabilite": "officiel",
-      "chiffrage": "montant-fixe",
       "source": {
         "titre": "Nouvelle Énergie — « Que ferait David Lisnard des 200 milliards ? » : 40 Md€ (20 %) en baisse des impôts de production, « ce qui nous mettrait dans la moyenne européenne »",
         "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
       },
-      "note": "Montant fixé : 40 Md€ moins les 11,5 Md€ de C3S et CVAE. Impôts visés non précisés."
+      "note": "Reconstitué : 40 Md€ de baisse des impôts de production, moins les 11,5 Md€ de C3S et CVAE (ligne dédiée), portés sur les « autres impôts de production » (impôts visés non précisés). Une part revient en impôt sur les sociétés (hypothèse du module).",
+      "parametres": "reconstitues",
+      "annonce": {
+        "montant": -28.5,
+        "source": {
+          "titre": "Nouvelle Énergie — « Que ferait David Lisnard des 200 milliards ? » : 40 Md€ (20 %) en baisse des impôts de production, « ce qui nous mettrait dans la moyenne européenne »",
+          "url": "https://www.unenouvelleenergie.fr/questions/que-ferait-david-lisnard-des-200-milliards-d-economies/"
+        },
+        "anneeEuros": 2025
+      }
     },
     {
       "uid": "ln27-capitalisation",

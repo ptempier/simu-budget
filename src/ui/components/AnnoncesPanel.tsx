@@ -12,7 +12,7 @@ import { idAncre } from "../navigation";
 
 const TYPES: Record<TypeChiffre, { label: string; aide: string }> = {
   calcule: { label: "calculé", aide: "Paramètres publiés appliqués à une assiette publique" },
-  reconstitue: { label: "reconstitué", aide: "Seul un montant est publié : paramètres déduits de ce montant, l'écart ne vient que des comportements" },
+  reconstitue: { label: "reconstitué", aide: "Le candidat donne un montant mais pas le réglage (taux, seuil, part visée). On choisit le réglage du module qui redonne ce montant : le chiffre ne vérifie pas l'annonce, il montre ce qu'il faudrait faire pour l'obtenir, et ce que les comportements en retirent. Si le candidat publie le réglage, la ligne est « calculé »" },
   "non-calcule": { label: "non calculé", aide: "Aucun module ne permet de le calculer : montant annoncé repris tel quel, modulé par le taux de réalisation : ce n'est pas une vérification" },
   "non-simule": { label: "non simulé", aide: "Hors du champ du modèle" },
 };
@@ -20,7 +20,7 @@ const TYPES: Record<TypeChiffre, { label: string; aide: string }> = {
 /** Un montant non calculé s'affiche avec sa famille : à calculer, montant fixé ou non calculable. */
 const FAMILLES: Record<FamilleNonCalcule, { label: string; aide: string }> = {
   "a-calculer": { label: "à calculer", aide: "Non calculé, mais calculable : un module pourrait le chiffrer à partir d'une assiette publique ; pas encore fait. Montant annoncé repris tel quel en attendant" },
-  "montant-fixe": { label: "montant fixé", aide: "Enveloppe de dépense décidée : le montant est la mesure elle-même, il n'y a rien à calculer (seul le taux de réalisation peut le moduler)" },
+  "montant-fixe": { label: "montant fixé", aide: "Enveloppe de dépense décidée, ou crédit budgétaire supprimé ou baissé d'un montant donné : le montant est la mesure elle-même, il n'y a rien à calculer (seul le taux de réalisation peut le moduler)" },
   "non-calculable": { label: "non calculable", aide: "Pas d'assiette publique ou mécanisme trop vague (fraude, « gestion », objectif non ventilé…) : montant annoncé repris tel quel, aucune vérification possible" },
 };
 function badge(l: LigneComparaison): { cls: string; label: string; aide: string; ordre: number } {
