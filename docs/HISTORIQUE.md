@@ -630,3 +630,17 @@ Relecture des 171 lignes « non calculé » et « reconstitué » (sous-agent, l
 - **Textes du site** : « reconstitué » et « montant fixé » réécrits dans l'onglet Annoncé / simulé.
 
 Dette 2050 (central), avant → après : Lisnard 259,8 → 248,7 % ; Philippe 203,0 → 194,3 % ; Retailleau 136,0 → 139,0 % ; Attal 214,2 → 215,4 % ; LFI 278,4 → 278,9 % ; RN 232,0 → 231,4 %.
+
+## 21/12/2026 — Veille des programmes, lot 1 (mesures faciles et sourcées par les candidats)
+
+Veille du jour : un sous-agent par candidat, en lecture seule ; constats détaillés dans TODO.md (section 3, point 14). Premier lot intégré : les changements calculables avec un module existant et sourcés par le candidat.
+
+- **Retailleau, immigration** : la ligne de moyens (+2,4 Md€) est ramenée à 0. Le livret de novembre 2026 (p. 54-55) annonce « 10 milliards d'euros d'économies nettes par an à l'horizon 2032 - une fois intégralement payé le réarmement » (moyens portés de 1,6 à environ 4 Md€) : phrase relue dans le texte du PDF.
+- **Retailleau, impôts de production** : ventilation officielle (C3S 5,3, CVAE 4,3, part industrielle de la CFE 1,9) ; la CFE n'est plus supprimée en entier (23 %). Nouvelle ligne « forfait social » (−2,8 Md€, à calculer). Le test du total de la fiche 14 tient compte de l'écart d'arrondi (14,3 au lieu de « près de 15 »).
+- **Retailleau, IS à 20 %** : ligne désactivée, note mise à jour (aucune source du candidat ; son site compte au contraire 4 Md€ de hausse d'IS).
+- **RN, décote** : 2,5 % par trimestre manquant, plafond 50 % (marinelepen.com, 24/11/2026), réglée dans le module retraites ; la ligne « paramètres » est ramenée à 0, chiffre du RN (2,7 Md€) gardé en annonce. Le module en tire ≈ 1,3 Md€.
+- **Attal, droit au brut** : nouvelle ligne, CSG supprimée sur les salaires jusqu'à 3 000 € bruts, ≈ 40 Md€ (livret du 2/12/2026, p. 16-17), reconstituée par −3,3 points de CSG sur les revenus d'activité. Son financement fait partie des 150 Md€ d'économies, encore désactivés faute de ventilation intégrée : la dette d'Attal monte nettement en attendant.
+- **Attal, enseignants** : +2,5 Md€ par an (livret, p. 13), montant fixé ; les 4 Md€ d'économies démographiques qui les financent ne sont pas ajoutés.
+- **LFI, plan outre-mer** : 2 Md€ par an (melenchon2027.fr, 10/12/2026), montant fixé.
+
+Dette 2050 (central), avant → après : Attal 215,4 → 265,0 % ; LFI 278,9 → 281,6 % ; Retailleau 139,0 → 134,8 % ; RN 231,4 → 231,0 %. 455 tests verts.

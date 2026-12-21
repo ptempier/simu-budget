@@ -58,14 +58,15 @@
       "enabled": true,
       "params": {
         "age": 62,
-        "plancher": 160
+        "plancher": 160,
+        "decote": 10
       },
       "fiabilite": "officiel",
       "source": {
         "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
         "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
       },
-      "note": "Le module fait partir les départs anticipés deux ans avant l'âge légal : le retour à 62 ans ramène donc les carrières longues à 60 ans, comme le propose le RN. Le plancher de 160 trimestres oblige les assurés qui partiraient à 62 ans avec décote à attendre d'avoir 160 trimestres : le modèle n'en tire que 0,3 Md€ en 2032, contre 5,8 annoncés, car peu d'assurés partant avec décote ont moins de 160 trimestres à 62 ans. Le contre-budget 2027 inscrit pour la première année 1,9 Md€ de coût et 3 Md€ d'économies (« réparation du système de retraite actuel ») : non ajoutés ici pour ne pas compter deux fois les retraites.",
+      "note": "Le module fait partir les départs anticipés deux ans avant l'âge légal : le retour à 62 ans ramène donc les carrières longues à 60 ans, comme le propose le RN. Le plancher de 160 trimestres oblige les assurés qui partiraient à 62 ans avec décote à attendre d'avoir 160 trimestres : le modèle n'en tire que 0,3 Md€ en 2032, contre 5,8 annoncés, car peu d'assurés partant avec décote ont moins de 160 trimestres à 62 ans. Le contre-budget 2027 inscrit pour la première année 1,9 Md€ de coût et 3 Md€ d'économies (« réparation du système de retraite actuel ») : non ajoutés ici pour ne pas compter deux fois les retraites. Décote : 2,5 % par trimestre manquant (10 % par année), dans la limite de 50 % (soit 20 trimestres, comme aujourd'hui), d'après la page retraites du 24/11/2026.",
       "annonce": {
         "montant": -12.8,
         "source": {
@@ -74,7 +75,13 @@
         },
         "note": "Chiffrage RN pour 2032 : 18,6 Md€ de coût brut pour les mesures d'âge et de droits (dont les carrières longues), moins 5,8 Md€ d'économies attribuées au plancher de 160 trimestres.",
         "anneeEuros": 2032
-      }
+      },
+      "references": [
+        {
+          "titre": "Marine Le Pen — « Marine Le Pen présente sa réforme pour réparer le système de retraites » (24/11/2026) : « La décote est de 2,5% par trimestre manquant, dans la limite de 50% »",
+          "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-sa-reforme-pour-reparer-le-systeme-de-retraites"
+        }
+      ]
     },
     {
       "uid": "rn27-carrieres-longues",
@@ -100,7 +107,7 @@
       "label": "Retraites : modification de la décote (nouveau taux non publié)",
       "enabled": true,
       "params": {
-        "montant": -2.7,
+        "montant": 0,
         "poste": "retraites",
         "rampe": 5,
         "anneeEuros": 2032
@@ -110,8 +117,16 @@
         "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
         "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
       },
-      "note": "2,7 Md€ d'économies en 2032 selon le RN (Polradar : « gains attribués aux paramètres de la réforme »). Le nouveau taux de décote n'est pas publié : montant non calculé, repris de l'annonce. Ordre de grandeur du module retraites : même en doublant la décote (10 % par année manquante au lieu de 5 %), l'économie n'est que de 1,3 Md€ en 2032, car seuls ≈ 11 % des retraités partent avec une décote (DREES). Le plancher de 160 trimestres (5,8 Md€ annoncés) est désormais calculé dans la ligne « Abrogation de la réforme 2023 ».",
-      "chiffrage": "non-calculable"
+      "note": "Ramené à 0 : la décote publiée le 24/11/2026 (2,5 % par trimestre manquant, plafond 50 %) est maintenant calculée dans la ligne « Abrogation de la réforme 2023 » (module retraites). Le module en tire ≈ 1,3 Md€ en 2032, contre 2,7 annoncés, car seuls ≈ 11 % des retraités partent avec une décote (DREES).",
+      "annonce": {
+        "montant": 2.7,
+        "source": {
+          "titre": "Le Pen, Bardella, Tanguy — conférence retraites (17/11/2026), via Polradar",
+          "url": "https://www.youtube.com/watch?v=zKjV6bmKSF8"
+        },
+        "anneeEuros": 2032,
+        "note": "Gains attribués par le RN aux paramètres de la réforme, en 2032."
+      }
     },
     {
       "uid": "rn27-iff",

@@ -920,24 +920,43 @@
       "enabled": true,
       "params": {
         "cvae": 100,
-        "cfe": 100,
+        "cfe": 23,
         "c3s": 100,
         "rampe": 3
       },
       "fiabilite": "tracker",
-      "note": "Entreprises : 30 Md€ de baisses dont « la suppression d'impôts de production » (LCP). C3S 5,3, CVAE 3,7, CFE 8,1 Md€ en 2025, dont une partie revient en IS. Le montant de 15 Md€ vient de sites de suivi.",
+      "note": "Ventilation du candidat : C3S 5,3, CVAE 4,3, part industrielle de la CFE 1,9 Md€ (le forfait social, 2,8, est une ligne à part), « près de 15 milliards » au total. Le module supprime la C3S et la CVAE sur leur produit 2025 et 23 % de la CFE (1,9 sur 8,1 Md€) ; une partie revient en IS.",
       "annonce": {
-        "montant": -15,
+        "montant": -11.5,
         "source": {
-          "titre": "Bruno Retailleau — trajectoire financière 2032 (197 Md€ dont 146 pour le déficit)",
-          "url": "https://www.avecretailleau.fr/projet/mesure/la-trajectoire-financiere-du-projet-197-md-dont-146-md-pour"
-        }
+          "titre": "Bruno Retailleau — mesure « Réduire de 60 % le handicap fiscal de nos entreprises » (mise à jour le 11/09/2026) : C3S 5,3, CVAE 4,3, forfait social 2,8, part industrielle de la CFE 1,9 Md€",
+          "url": "https://www.avecretailleau.fr/projet/mesure/reduire-de-60-le-handicap-fiscal-de-nos-entreprises-par"
+        },
+        "note": "C3S 5,3 + CVAE 4,3 + part industrielle de la CFE 1,9 ; le forfait social (2,8) est une ligne à part."
       },
       "parametres": "publies",
       "source": {
-        "titre": "votons-2027 — programme économie de Bruno Retailleau (site de suivi)",
-        "url": "https://votons-2027.fr/candidats/retailleau/programme/economie"
+        "titre": "Bruno Retailleau — mesure « Réduire de 60 % le handicap fiscal de nos entreprises » (mise à jour le 11/09/2026) : C3S 5,3, CVAE 4,3, forfait social 2,8, part industrielle de la CFE 1,9 Md€",
+        "url": "https://www.avecretailleau.fr/projet/mesure/reduire-de-60-le-handicap-fiscal-de-nos-entreprises-par"
       }
+    },
+    {
+      "uid": "lr27-forfait-social",
+      "template": "recette-ciblee",
+      "label": "Refonte du forfait social (20 % sur la seule participation obligatoire)",
+      "enabled": true,
+      "params": {
+        "montant": -2.8,
+        "poste": "cotisations",
+        "rampe": 3
+      },
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Bruno Retailleau — mesure « Réduire de 60 % le handicap fiscal de nos entreprises » (mise à jour le 11/09/2026) : C3S 5,3, CVAE 4,3, forfait social 2,8, part industrielle de la CFE 1,9 Md€",
+        "url": "https://www.avecretailleau.fr/projet/mesure/reduire-de-60-le-handicap-fiscal-de-nos-entreprises-par"
+      },
+      "chiffrage": "a-calculer",
+      "note": "Forfait social maintenu à 20 % sur la participation obligatoire ; intéressement et épargne retraite individuelle exonérés. 2,8 Md€ selon le candidat. À calculer : assiette du forfait social par dispositif publiée (Urssaf, PLFSS)."
     },
     {
       "uid": "lr27-protection-sociale",
@@ -1049,10 +1068,16 @@
         "taux": 20
       },
       "fiabilite": "tracker",
-      "note": "Attribuée par une seule source : désactivée par défaut.",
+      "note": "Désactivée : aucune source du candidat. Son site ne propose pas de baisse de l'IS et compte au contraire une « hausse de l'impôt sur les sociétés (4 Md€) » dans le financement de la baisse des cotisations (mesure « Rendre 30 milliards d'euros aux salariés et aux entreprises », 24/09/2026). Ligne gardée pour mémoire.",
       "source": {
         "titre": "Source non retrouvée lors de l'audit des sources (déc. 2026) : à vérifier"
-      }
+      },
+      "references": [
+        {
+          "titre": "Bruno Retailleau — mesure « Rendre 30 milliards d'euros aux salariés et aux entreprises » (mise à jour le 24/09/2026)",
+          "url": "https://www.avecretailleau.fr/projet/mesure/rendre-30-milliards-d-euros-aux-salaries-et-aux-entreprises"
+        }
+      ]
     },
     {
       "uid": "lr27-ia-budget",
@@ -1079,7 +1104,7 @@
       "label": "Moyens contre l'immigration irrégulière : de 1,6 à environ 4 Md€/an",
       "enabled": true,
       "params": {
-        "montant": 2.4,
+        "montant": 0,
         "poste": "autres"
       },
       "fonction": "GF03",
@@ -1088,7 +1113,13 @@
         "titre": "Bruno Retailleau — programme de candidature, via Poligraph",
         "url": "https://poligraph.fr/elections/presidentielle-2027/montants-annonces"
       },
-      "chiffrage": "montant-fixe"
+      "references": [
+        {
+          "titre": "Bruno Retailleau — livret « Reprendre le contrôle de l'immigration » (nov. 2026), annexe, p. 54-55",
+          "url": "https://www.avecretailleau.fr/api/media/file/LR_Reprendre%20le%20contro%CC%82le%20de%20l'immigration%20v111126-3.pdf"
+        }
+      ],
+      "note": "Ramené à 0 : le livret immigration (nov. 2026, p. 54-55) annonce « 10 milliards d'euros d'économies nettes par an à l'horizon 2032 - une fois intégralement payé le réarmement de la lutte contre l'immigration illégale (budget porté de 1,6 à environ 4 milliards d'euros par an) ». Ces moyens (+2,4 Md€) sont donc déjà déduits des 10 Md€ (ligne « Immigration », 7 Md€ sociaux, et 3 Md€ État dans le périmètre)."
     },
     {
       "uid": "lr27-cpf",

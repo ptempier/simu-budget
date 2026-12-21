@@ -106,7 +106,9 @@ describe("programmes ventilés : cohérence avec les totaux publiés", () => {
     const eco = annonces("retailleau-2027", (m) => (annonceMesure(m)?.montant ?? 0) > 0 && m.uid !== "lr27-ia-budget");
     const rendus = annonces("retailleau-2027", (m) => (annonceMesure(m)?.montant ?? 0) < 0 && m.template !== "depense-ciblee");
     expect(eco).toBeCloseTo(197, 6);
-    expect(rendus).toBeCloseTo(-51, 6);
+    // Fiche 14 : 51 Md€ rendus, dont « près de 15 » d'impôts de production ; la ventilation officielle (C3S 5,3, CVAE 4,3,
+    // forfait social 2,8, part industrielle de la CFE 1,9) en fait 14,3, d'où 0,7 Md€ de moins.
+    expect(rendus).toBeCloseTo(-51 + 0.7, 6);
   });
 });
 

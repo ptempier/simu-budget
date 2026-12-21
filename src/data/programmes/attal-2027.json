@@ -232,6 +232,54 @@
       },
       "note": "Non calculable : leviers non précisés par le candidat. Montant annoncé repris tel quel (fait partie des 150 Md€, enveloppe désactivée). Le module assurance chômage n'est pas utilisé : régler la durée des droits serait notre choix, pas celui du candidat.",
       "chiffrage": "non-calculable"
+    },
+    {
+      "uid": "attal27-droit-au-brut",
+      "template": "csg-taux",
+      "label": "« Droit au brut » : CSG supprimée sur les salaires jusqu'à 3 000 € bruts",
+      "enabled": true,
+      "params": {
+        "activite": -3.3
+      },
+      "parametres": "reconstitues",
+      "fiabilite": "officiel",
+      "source": {
+        "titre": "Gabriel Attal — livret « Prenons un temps d'avance » (2/12/2026)",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "annonce": {
+        "montant": -40,
+        "source": {
+          "titre": "Gabriel Attal — livret « Prenons un temps d'avance » (2/12/2026), p. 16-17 : « La suppression de la CSG sur les salaires inférieurs à 3 000 € bruts coûte environ 40 Mds€ »",
+          "url": "https://doc.attal.app/programme.pdf"
+        },
+        "anneeEuros": 2027
+      },
+      "references": [
+        {
+          "titre": "Gabriel Attal — mesure « Droit au brut » (mise à jour le 19/12/2026)",
+          "url": "https://attalpresident.fr/programme/mesures/droit-au-brut"
+        }
+      ],
+      "note": "Reconstitué : ≈ 40 Md€ selon le candidat, dès l'été 2027, jusqu'à 270 € nets de plus par mois. Approché par une baisse de 3,3 points de la CSG sur tous les revenus d'activité (≈ 12,1 Md€ par point) : le total est juste, la répartition par décile ne l'est pas (la mesure vise les 3 000 premiers euros bruts). Financement annoncé dans les 150 Md€ d'économies (gel des dépenses de l'État, mille-feuille, assurance chômage, gel des prestations), non ajouté ici."
+    },
+    {
+      "uid": "attal27-enseignants",
+      "template": "depense-ciblee",
+      "label": "Revalorisation des enseignants",
+      "enabled": true,
+      "params": {
+        "montant": 2.5,
+        "poste": "fonctionPublique",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "montant-fixe",
+      "source": {
+        "titre": "Gabriel Attal — livret « Prenons un temps d'avance » (2/12/2026), p. 13 : « 2,5 Mds€ par an, entièrement financés par la baisse du nombre d'élèves […] 4 Mds€ d'économies »",
+        "url": "https://doc.attal.app/programme.pdf"
+      },
+      "note": "Montant fixé : 2,5 Md€ par an. Les 4 Md€ d'économies liées à la baisse du nombre d'élèves qui les financent ne sont pas ajoutés : la ventilation des 150 Md€ (p. 21) reste à intégrer."
     }
   ]
 }

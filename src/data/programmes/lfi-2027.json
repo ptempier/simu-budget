@@ -832,6 +832,25 @@
         "url": "https://melenchon2027.fr/wp-content/uploads/2026/11/DOSSIER-DE-PRESSE-BUDGET_VF_ST.pdf"
       },
       "note": "Financé par l'épargne (livret A, « livret B ») : hors budget des administrations dans ce modèle."
+    },
+    {
+      "uid": "lfi27-outre-mer",
+      "template": "depense-ciblee",
+      "label": "Plan outre-mer (2 Md€ par an)",
+      "enabled": true,
+      "params": {
+        "montant": 2,
+        "poste": "autres",
+        "anneeEuros": 2027
+      },
+      "fiabilite": "officiel",
+      "chiffrage": "montant-fixe",
+      "fonction": null,
+      "source": {
+        "titre": "Jean-Luc Mélenchon — plan thématique Outre-mer (10/12/2026, modifié le 11/12) : « Nous engagerons 2 milliards par an, soit 10 milliards sur tout le quinquennat »",
+        "url": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
+      },
+      "note": "Montant fixé : 2 Md€ par an, 10 Md€ sur le quinquennat. Absent des lignes du budget 2027 de LFI reprises ici ; à vérifier qu'il ne recoupe pas une ligne de ce budget."
     }
   ]
 }
