@@ -366,7 +366,22 @@
         "titre": "Groupe RN — contre-budget 2027, annexe « Postes d'économies et de dépenses » (oct. 2026)",
         "url": "https://back.deputes-rn.fr/wp-content/uploads/2026/10/GRN-CONTRE-BUDGET-2027-DOSSIER.pdf"
       },
-      "chiffrage": "a-calculer"
+      "chiffrage": "non-calculable",
+      "note": "Non calculable : aucune source officielle ne chiffre l'économie d'une aide médicale d'urgence. Le rapport Évin-Stefanini (déc. 2023, p. 21-22) juge qu'« il n'est pas acquis » qu'elle produise des économies, et l'IGAS-IGF (2019) qu'une réduction du panier de soins est « peu pertinente », les soins retardés revenant plus cher à l'hôpital. Repères : dépense réelle d'AME 1 465 M€ en 2025 (1 340 de droit commun, 125 de soins urgents), 454 111 bénéficiaires fin 2025 (Sénat, rapport général n° 156, 2026-2027, annexe 28 « Santé », p. 19-20). Montant du candidat repris tel quel.",
+      "references": [
+        {
+          "titre": "Sénat, rapport général n° 156 (2026-2027), PLF 2027, annexe 28 « Santé », p. 19-20 : dépense réelle d'AME et bénéficiaires",
+          "url": "https://www.senat.fr/rap/l26-156-328/l26-156-3281.pdf"
+        },
+        {
+          "titre": "Évin et Stefanini, rapport sur l'aide médicale de l'État (déc. 2023), p. 20-22",
+          "url": "https://www.vie-publique.fr/files/rapport/pdf/292122.pdf"
+        },
+        {
+          "titre": "IGAS-IGF, l'aide médicale de l'État (oct. 2019), synthèse p. 3",
+          "url": "https://www.vie-publique.fr/files/rapport/pdf/271649.pdf"
+        }
+      ]
     },
     {
       "uid": "rn27-reforme-de-la-politique-de-l-asile",
