@@ -676,3 +676,17 @@ Un sous-agent par candidat, qui modifie seulement le fichier de son candidat ; l
 - **Retailleau** : cotisation de 1 % sous plafond (calculée, ≈ 6,1 Md€) ; RIA à calculer (barème publié, précalcul OpenFisca nécessaire).
 
 Dette 2050 (central), avant → après : Attal 163,5 → 202,8 % ; Lisnard 248,7 → 290,8 % ; PS 224,3 → 232,9 % ; Philippe 194,3 → 198,2 % ; Retailleau 134,8 → 135,9 % ; LFI 281,6 et RN 231,0 inchangés. 458 tests verts.
+
+## 22/12/2026 — Module « annulation ou gel de la dette » ; position de LFI
+
+**Moteur** : une mesure peut désormais agir sur la dette elle-même (`Effects.dette`) : dette annulée (par l'ajustement stock-flux), dette sans intérêt (perpétuelle à taux nul), prime de risque sur les nouvelles émissions, dette annulée à la Banque de France qui reste comptée pour la prime de risque liée à la dette. Le taux de la dette qui porte intérêt (`tauxPorteur`) est séparé du taux apparent affiché (intérêts / dette totale), pour que l'identité de la dette reste vraie.
+
+**Module `dette-annulation`** : forme (annulation ou perpétuelle à taux nul), cible (titres de la Banque de France, ou toute la dette avec décote), part, année, encours (488 Md€ au 30/06/2026, Banque de France), retour vers l'État des intérêts de la Banque de France (100 %, rapport Arthuis), prime de crédibilité (0,5 point sur 5 ans, illustration BNP Paribas) et, pour une décote sur toute la dette, prime de Cruces et Trebesch. Sources dans `_assiettes.ts` (`DETTE_BANQUE_DE_FRANCE`, `PRIME_DEFAUT`).
+
+Évaluation sur la référence (dette 2050 : 229,1 % du PIB) :
+- gel de toute la dette de la Banque de France, prime 0,5 sur 5 ans : 2032 +0,9 pt, 2050 +3,6 pt (−23 Md€ de solde en 2050) ; sans prime : ≈ 0 ;
+- même chose avec retour 0 % (la Banque de France ne reversait rien) : 2050 −19 pt ;
+- annulation : −15,4 pt l'année de l'opération, puis l'écart s'efface (2050 : −4,1 pt avec la prime, −8,2 sans) ;
+- décote de 20 % sur toute la dette : −23 pt en 2027, −39 pt en 2050, hors pertes des créanciers.
+
+**LFI** (recherche du 22/12/2026) : LFI vise la seule dette détenue par la banque centrale, convertie en dette perpétuelle à taux nul (proposition de résolution n° 2914 de 2020, Avenir en commun 2022 p. 97, programme 2027 selon LCP) ; annulation dans l'amendement I-1047 de 2025 (« les 25 % ») et certains discours de 2026. LFI cite 18 % de la dette ; la Banque de France en détient ≈ 13,6 %. Absent du budget 2027 de LFI. Nouvelle ligne `lfi27-dette-bce` (gel, calculée) : dette 2050 de LFI 281,6 → 285,9 % (prime de crédibilité). 464 tests verts.

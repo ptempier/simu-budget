@@ -938,6 +938,51 @@
         "url": "https://melenchon2027.fr/programme/plans-thematiques/outre-mer/"
       },
       "note": "Montant fixé : 2 Md€ par an, 10 Md€ sur le quinquennat. Absent des lignes du budget 2027 de LFI reprises ici ; à vérifier qu'il ne recoupe pas une ligne de ce budget."
+    },
+    {
+      "uid": "lfi27-dette-bce",
+      "template": "dette-annulation",
+      "label": "Gel de la dette détenue par la BCE : conversion en dette perpétuelle à taux nul",
+      "enabled": true,
+      "params": {
+        "forme": "perpetuelle",
+        "cible": "banqueCentrale",
+        "part": 100,
+        "annee": 2027,
+        "encours": 488,
+        "retour": 100,
+        "prime": 0.5,
+        "dureePrime": 5
+      },
+      "fiabilite": "presse",
+      "parametres": "publies",
+      "source": {
+        "titre": "LCP (06/11/2026), « Présidentielle 2027 : ce qui change dans le nouveau programme de Jean-Luc Mélenchon » : « gel » de la part de la dette détenue par la BCE maintenu, interdiction pour la BCE de revendre ses titres",
+        "url": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841"
+      },
+      "references": [
+        {
+          "titre": "Proposition de résolution n° 2914 (11/05/2020, Mélenchon, Panot…) : « transformation de la dette actuelle des États par la banque centrale européenne en dette perpétuelle à taux nul. Aujourd'hui, 18 % de la dette publique française est stockée à la banque centrale »",
+          "url": "https://questions.assemblee-nationale.fr/dyn/15/textes/l15b2914_proposition-resolution.pdf"
+        },
+        {
+          "titre": "L'Avenir en commun 2022, « Refuser le chantage : annuler la dette publique » : « que la Banque centrale européenne (BCE) transforme la part de dette des États qu'elle possède en dettes perpétuelles à taux nul »",
+          "url": "https://laec.fr/section/49/refuser-le-chantage-annuler-la-dette-publique"
+        },
+        {
+          "titre": "Amendement LFI I-1047 au PLF 2026 (21/10/2025, rejeté) : « la Banque centrale européenne doit supprimer les 25 % de dette publique française qu'elle détient »",
+          "url": "https://www.assemblee-nationale.fr/dyn/17/amendements/1906A/AN/1047.pdf"
+        },
+        {
+          "titre": "Public Sénat (25/08/2026) : la piste d'une annulation partielle défendue par Jean-Luc Mélenchon",
+          "url": "https://www.publicsenat.fr/actualites/politique/dette-publique-la-piste-dune-annulation-partielle-defendue-par-jean-luc-melenchon-se-heurte-a-de-nombreuses-difficultes"
+        },
+        {
+          "titre": "Euronews (11/09/2026) : Christine Lagarde parle d'une « violation pure du traité »",
+          "url": "https://fr.euronews.com/2026/09/11/christine-lagarde-contre-la-proposition-de-jean-luc-melenchon-dannuler-la-dette-francaise"
+        }
+      ],
+      "note": "Calculé. LFI vise la seule dette détenue par la banque centrale, pas toute la dette : conversion en dette perpétuelle à taux nul dans les programmes (2020, 2022, 2027), annulation dans l'amendement de 2025 et certains discours. LFI cite 18 % (2020, 2026) ou 25 % (2025) de la dette ; la Banque de France détient 488 Md€ de titres publics au 30/06/2026, ≈ 13,6 % de la dette (546 Md€ fin 2025). La dette au sens de Maastricht ne change pas. Les intérêts économisés revenaient à l'État par le résultat de la Banque de France (retour 100 % : « jeu à somme nulle », rapport Arthuis). Prime de crédibilité de 0,5 point sur 5 ans (hypothèse, illustration BNP Paribas), la BCE jugeant la mesure contraire au traité. Absent du chiffrage du budget 2027 de LFI."
     }
   ]
 }

@@ -27,6 +27,7 @@ import { retraites } from "./measures/retraites";
 import { plafondAides } from "./measures/plafond-aides";
 import { cotisationSalaires } from "./measures/cotisation-salaires";
 import { ticpeCarburants } from "./measures/ticpe-carburants";
+import { detteAnnulation } from "./measures/dette-annulation";
 import { taxeTransferts } from "./measures/taxe-transferts";
 import { rachatsActions } from "./measures/rachats-actions";
 import { aidesLogement } from "./measures/aides-logement";
@@ -60,6 +61,7 @@ export const MEASURES: MeasureDef[] = [
   plafondAides,
   cotisationSalaires,
   ticpeCarburants,
+  detteAnnulation,
   taxeTransferts,
   rachatsActions,
   aidesLogement,

@@ -473,3 +473,47 @@ export const TVA_PRODUITS = {
     { titre: "Fipeco (14/12/2023), « Les nouvelles possibilités de baisse des taux de TVA », d'après le rapport 2023 du CPO : taux réduits 47 Md€ en 2021 (10 % : 12 ; 5,5 % : 26 ; 2,1 % : 7), alimentation à 5,5 % : 20 Md€, taux nul sur l'alimentation : 7 Md€ de plus", url: "https://fipeco.fr/pdf/TauxReduitsTVA2023.pdf" },
   ] as Source[],
 } as const;
+
+/* ------------------------------------------------------------------ */
+/* Dette publique détenue par la Banque de France ; prime de risque     */
+/* ------------------------------------------------------------------ */
+
+/**
+ * Titres publics français détenus par la Banque de France au titre des programmes d'achats (APP, PEPP), en coût amorti.
+ * Le stock baisse : les titres échus ne sont plus réinvestis (APP depuis juillet 2023, PEPP depuis janvier 2025).
+ * Ces titres sont entièrement aux risques de la Banque de France : seuls 20 % des achats publics sont mutualisés
+ * (part de la BCE et titres supranationaux).
+ */
+export const DETTE_BANQUE_DE_FRANCE = {
+  encours2025: 546, // Md€ au 31/12/2025
+  encoursJuin2026: 488, // Md€ au 30/06/2026
+  rendementTitres: 0.68, // % : rémunération moyenne des titres APP et PEPP en 2025
+  capitauxPropres: 7.7, // Md€ fin 2025
+  versementEtat2019: 6.1, // Md€ : IS 2,6 + dividende 3,5 (rapport Arthuis)
+  versementEtat2025: 2.2,
+  sources: [
+    { titre: "Banque de France, communiqué du 12/09/2026 : dette publique détenue au titre de l'APP et du PEPP, 546 Md€ au 31/12/2025, 488 Md€ au 30/06/2026 (coût amorti)", url: "https://www.banque-france.fr/system/files/2026-09/CP_BDF_Dette_120926.pdf" },
+    { titre: "Banque de France, « Comprendre les comptes annuels et les équilibres financiers 2025 », p. 9-12 : titres rémunérés à 0,68 %, réserves à 2,26 % ; capitaux propres 7,7 Md€ ; 2,2 Md€ versés à l'État au titre de 2025", url: "https://www.banque-france.fr/system/files/2026-03/Comprendre-les-comptes-2025.pdf" },
+    { titre: "BCE, questions-réponses PSPP et PEPP : 20 % des achats publics soumis au partage des risques", url: "https://www.ecb.europa.eu/mopo/implement/pepp/html/pepp-qa.en.html" },
+    { titre: "Rapport Arthuis (Commission pour l'avenir des finances publiques, mars 2021), p. 37 : 6,1 Md€ versés à l'État en 2019 ; annuler la dette détenue par la BCE serait « budgétairement, un jeu à somme nulle »", url: "https://www.vie-publique.fr/files/rapport/pdf/279092.pdf" },
+  ] as Source[],
+} as const;
+
+/**
+ * Hausse des écarts de taux après une restructuration avec décote sur les créanciers (Cruces et Trebesch) :
+ * par point de décote, +6,75 pb la première année et +3,16 pb les années 4 et 5 ; effet significatif jusqu'à 7 ans.
+ * Aucune estimation publiée pour l'annulation des titres détenus par sa propre banque centrale : la prime de
+ * crédibilité de 0,5 point reprend une illustration de BNP Paribas (2021).
+ */
+export const PRIME_DEFAUT = {
+  parPointDecoteAn1: 0.0675, // pt de taux par point de décote, première année
+  parPointDecoteAn4: 0.0316, // années 4 et 5
+  dureeMax: 7,
+  primeCredibilite: 0.5, // pt, illustration BNP Paribas
+  sources: [
+    { titre: "Cruces et Trebesch, « Sovereign Defaults: The Price of Haircuts », CESifo WP 3604 (2011), publié dans AEJ: Macroeconomics 5(3), 2013 : un écart-type de décote (22 points) ≈ +150 pb la 1re année, +70 pb les années 4 et 5", url: "https://www.econstor.eu/bitstream/10419/52478/1/669443050.pdf" },
+    { titre: "Borensztein et Panizza, « The Costs of Sovereign Default », FMI WP/08/238 : +400 pb l'année qui suit un défaut, effet peu durable", url: "https://www.imf.org/external/pubs/ft/wp/2008/wp08238.pdf" },
+    { titre: "BNP Paribas (W. De Vijlder), février 2021, via Allnews : illustration d'une hausse durable de 50 pb du coût d'emprunt (résumé lu, pas le texte intégral)", url: "https://allnews.ch/node/43923" },
+    { titre: "Christine Lagarde, entretien au JDD (7/02/2021) : annuler la dette détenue par la BCE « est inenvisageable », contraire au traité", url: "https://www.ecb.europa.eu/press/inter/date/2021/html/ecb.in210207~f6e34f3b90.fr.html" },
+  ] as Source[],
+} as const;

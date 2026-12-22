@@ -386,3 +386,40 @@ describe("leviers du lot 2 de la veille (21/12/2026)", () => {
     expect(estimes).toEqual(["attal27-defense", "ep27-rsa", "lfi27-aah-smic", "lfi27-aspa-seuil", "ln27-dmto"]);
   });
 });
+
+describe("annulation ou gel de la dette", () => {
+  const run = (params?: Record<string, number | string>) =>
+    project(BASELINE, { mesures: params ? [inst("dette-annulation", params)] : [], hyp: PRESETS.central }, 25, SERVICES);
+  const an = (r: ReturnType<typeof run>, a: number) => r.annees.find((x) => x.annee === a)!;
+  const ref = run();
+  it("gel en dette perpétuelle : la dette au sens de Maastricht ne baisse pas ; sans prime et retour 100 %, effet quasi nul", () => {
+    const r = run({ forme: "perpetuelle", cible: "banqueCentrale", part: 100, prime: 0, retour: 100 });
+    expect(an(r, 2027).stockFlux).toBeCloseTo(an(ref, 2027).stockFlux, 6);
+    expect(Math.abs(an(r, 2032).solde - an(ref, 2032).solde)).toBeLessThan(3);
+    // Sans retour vers l'État, l'économie d'intérêts est entière.
+    const r0 = run({ forme: "perpetuelle", cible: "banqueCentrale", part: 100, prime: 0, retour: 0 });
+    expect(an(r0, 2027).interets - an(ref, 2027).interets).toBeLessThan(-10);
+  });
+  it("annulation : la dette baisse de l'encours visé par l'ajustement stock-flux, l'année de l'opération", () => {
+    const r = run({ forme: "annulation", cible: "banqueCentrale", part: 50, encours: 400, prime: 0 });
+    expect(an(r, 2027).stockFlux - an(ref, 2027).stockFlux).toBeCloseTo(-200, 6);
+    expect(an(r, 2028).stockFlux).toBeCloseTo(an(ref, 2028).stockFlux, 6);
+  });
+  it("la prime de risque renchérit les intérêts et décroît sur sa durée", () => {
+    const m = getMeasure("dette-annulation")!;
+    const p = { forme: "perpetuelle", cible: "banqueCentrale", part: 100, annee: 2027, encours: 488, retour: 100, prime: 0.5, dureePrime: 5 };
+    expect(m.apply(p, ctx(0)).dette!.primeRisque).toBeCloseTo(0.5, 6);
+    expect(m.apply(p, ctx(4)).dette!.primeRisque).toBeCloseTo(0.1, 6);
+    expect(m.apply(p, ctx(5)).dette!.primeRisque).toBeCloseTo(0, 6);
+    const avec = run({ forme: "perpetuelle", cible: "banqueCentrale", part: 100, prime: 0.5 });
+    const sans = run({ forme: "perpetuelle", cible: "banqueCentrale", part: 100, prime: 0 });
+    expect(an(avec, 2032).interets).toBeGreaterThan(an(sans, 2032).interets);
+  });
+  it("décote sur toute la dette : annulation, prime de Cruces et Trebesch (0,0675 pt par point de décote la 1re année)", () => {
+    const m = getMeasure("dette-annulation")!;
+    const e = m.apply({ forme: "perpetuelle", cible: "toute", part: 20, annee: 2027, encours: 488, retour: 100, prime: 0, dureePrime: 5 }, { ...ctx(0), dettePrecedente: 3600, tauxApparentPrecedent: 0.025 });
+    expect(e.dette!.annulee).toBeCloseTo(720, 6);
+    expect(e.dette!.sansInteret).toBe(0);
+    expect(e.dette!.primeRisque).toBeCloseTo(1.35, 6);
+  });
+});

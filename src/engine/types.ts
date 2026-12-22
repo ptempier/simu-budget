@@ -152,6 +152,10 @@ export interface YearContext {
   echelleDe?: (annee: number) => number;
   baseRecettes: Montants<PosteRecette>; // référence de l'année, en Md€ courants
   baseDepenses: Montants<PosteDepense>;
+  /** Dette à la fin de l'année précédente (Md€) et taux apparent de cette année-là, pour les mesures qui portent sur la dette. */
+  dettePrecedente?: number;
+  tauxApparentPrecedent?: number; // taux de la dette qui porte intérêt
+
   /** Services de micro-simulation injectés par l'appelant (absents ⇒ les mesures qui en dépendent valent 0). */
   services?: Services;
 }
@@ -281,6 +285,22 @@ export interface Effects {
   recettes?: Partial<Montants<PosteRecette>>;
   depenses?: Partial<Montants<PosteDepense>>;
   chomagePts?: number;
+  /** Effets sur la dette elle-même (annulation, conversion, prime de risque) : hors recettes et dépenses. */
+  dette?: EffetsDette;
+}
+
+export interface EffetsDette {
+  /** Dette annulée au début de l'année (Md€, opération ponctuelle) : le stock baisse, les intérêts sur cette part cessent. */
+  annulee?: number;
+  /** Stock de dette qui ne porte plus intérêt cette année (Md€), par exemple une dette perpétuelle à taux nul : il reste dans la dette. */
+  sansInteret?: number;
+  /** Hausse du taux des nouvelles émissions (points de pourcentage). */
+  primeRisque?: number;
+  /**
+   * Dette annulée qui reste une perte dans le secteur public au sens large (titres de la Banque de France) :
+   * elle est comptée dans le niveau de dette qui fixe la prime de risque liée à la dette (Md€).
+   */
+  consolidee?: number;
 }
 
 export type Incertitude = "faible" | "moyenne" | "forte";
@@ -388,7 +408,9 @@ export interface YearResult {
   solde: number;
   dette: number;
   stockFlux: number; // ajustement stock-flux (Md€), hors solde
-  tauxApparent: number; // fraction
+  tauxApparent: number; // fraction : intérêts / dette de l'année précédente
+  /** Taux moyen de la dette qui porte intérêt (fraction) : différent du taux apparent si une partie ne porte plus intérêt. */
+  tauxPorteur: number;
   chomage: number;
   deficitPct: number; // solde négatif ⇒ déficit positif, en % du PIB
   dettePct: number;

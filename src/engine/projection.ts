@@ -162,6 +162,7 @@ export function project(baseline: Baseline, scenario: Scenario, horizon = HORIZO
       dette: baseline.dette,
       stockFlux: 0,
       tauxApparent: baseline.interets / baseline.dettePrecedente,
+      tauxPorteur: baseline.interets / baseline.dettePrecedente,
       chomage: baseline.chomage,
       deficitPct: (-solde0 / baseline.pib) * 100,
       dettePct: (baseline.dette / baseline.pib) * 100,
@@ -221,12 +222,16 @@ export function project(baseline: Baseline, scenario: Scenario, horizon = HORIZO
     const dRec = zeros<PosteRecette>(POSTES_RECETTES);
     const dDep = zeros<PosteDepense>(POSTES_DEPENSES);
     let dChomage = 0;
+    let detteAnnulee = 0;
+    let detteSansInteret = 0;
+    let primeMesures = 0;
+    let detteConsolidee = 0;
     const niveau: Record<Instrument, number> = { demande: 0, offre: 0, investissement: 0, structurel: 0 };
     const effetMesures: Record<string, number> = {};
     let plafonnements: Plafonnement[] = [];
     const menages: YearResult["menages"] = { revenuDirect: 0, taxesConso: 0, nonAttribue: 0, indicePrix: prev.menages.indicePrix * (1 + piAn), parMesure: {} };
     if (k >= 0) {
-      const ctx: YearContext = { annee, k, scale, inflation: piAn, hyp, baseRecettes, baseDepenses, services, echelleDe };
+      const ctx: YearContext = { annee, k, scale, inflation: piAn, hyp, baseRecettes, baseDepenses, services, echelleDe, dettePrecedente: prev.dette, tauxApparentPrecedent: prev.tauxPorteur };
       const effets = actives.map((a) => ({ ...a, e: a.def.apply(a.params, ctx) }));
       // Aucun poste ne peut passer sous zéro : les baisses cumulées sont réduites au prorata, et signalées.
       const r = plafonner(effets.map((x) => ({ uid: x.inst.uid, e: x.e })), baseRecettes, baseDepenses);
@@ -237,6 +242,10 @@ export function project(baseline: Baseline, scenario: Scenario, horizon = HORIZO
         for (const [p, v] of Object.entries(e.recettes ?? {})) dRec[p as PosteRecette] += v;
         for (const [p, v] of Object.entries(e.depenses ?? {})) dDep[p as PosteDepense] += v;
         dChomage += e.chomagePts ?? 0;
+        detteAnnulee += e.dette?.annulee ?? 0;
+        detteSansInteret += e.dette?.sansInteret ?? 0;
+        primeMesures += e.dette?.primeRisque ?? 0;
+        detteConsolidee += e.dette?.consolidee ?? 0;
         effetMesures[inst.uid] = effetNet(e);
         const em = effetMenages(inst.template, effets[j].params, e, baseline.menages);
         menages.revenuDirect += em.revenu;
@@ -289,18 +298,23 @@ export function project(baseline: Baseline, scenario: Scenario, horizon = HORIZO
       ? interpoler(traj.tauxMarche, annee)
       : hyp.tauxMarginal + (hyp.tauxLongTerme - hyp.tauxMarginal) * avancement + (piAn * 100 - INFLATION_TAUX);
     // Prime de risque : au-delà de la dette de l'année de base (déjà rémunérée par les taux de marché saisis) plus l'écart choisi.
-    const prime = hyp.sensibiliteTauxDette * Math.max(0, prev.dettePct - (dettePctBase + hyp.ecartSeuilDette));
-    const tauxMarginal = (tauxMarche + prime) / 100;
-    const tauxApparent =
+    // Une dette annulée à la Banque de France reste une perte du secteur public : elle compte toujours pour cette prime.
+    const prime = hyp.sensibiliteTauxDette * Math.max(0, prev.dettePct + (detteConsolidee / prev.pib) * 100 - (dettePctBase + hyp.ecartSeuilDette));
+    const tauxMarginal = (tauxMarche + prime + primeMesures) / 100;
+    const tauxPorteur =
       prevision?.interetsPct !== undefined
         ? (prevision.interetsPct / 100) * pibTend / prev.dette
-        : prev.tauxApparent + (tauxMarginal - prev.tauxApparent) * partRefinancee(i);
-    const interets = tauxApparent * prev.dette;
+        : prev.tauxPorteur + (tauxMarginal - prev.tauxPorteur) * partRefinancee(i);
+    // Dette annulée en début d'année et dette sans intérêt (conversion à taux nul) : les intérêts ne portent que sur le reste.
+    const detteDebut = Math.max(0, prev.dette - detteAnnulee);
+    const interets = tauxPorteur * Math.max(0, detteDebut - detteSansInteret);
+    const tauxApparent = prev.dette > 0 ? interets / prev.dette : tauxPorteur;
 
     const recettes = somme(detailRecettes);
     const depensesPrimaires = somme(detailDepenses);
     const solde = recettes - depensesPrimaires - interets;
-    const stockFlux = prevision ? (prevision.ajustementStockFluxPct / 100) * pib : 0;
+    // Une annulation de dette passe par l'ajustement stock-flux : elle réduit la dette sans être un excédent.
+    const stockFlux = (prevision ? (prevision.ajustementStockFluxPct / 100) * pib : 0) - (prev.dette - detteDebut);
     const dette = prev.dette - solde + stockFlux;
 
     annees.push({
@@ -316,6 +330,7 @@ export function project(baseline: Baseline, scenario: Scenario, horizon = HORIZO
       dette,
       stockFlux,
       tauxApparent,
+      tauxPorteur,
       chomage,
       deficitPct: (-solde / pib) * 100,
       dettePct: (dette / pib) * 100,
