@@ -690,3 +690,14 @@ Dette 2050 (central), avant → après : Attal 163,5 → 202,8 % ; Lisnard 248,7
 - décote de 20 % sur toute la dette : −23 pt en 2027, −39 pt en 2050, hors pertes des créanciers.
 
 **LFI** (recherche du 22/12/2026) : LFI vise la seule dette détenue par la banque centrale, convertie en dette perpétuelle à taux nul (proposition de résolution n° 2914 de 2020, Avenir en commun 2022 p. 97, programme 2027 selon LCP) ; annulation dans l'amendement I-1047 de 2025 (« les 25 % ») et certains discours de 2026. LFI cite 18 % de la dette ; la Banque de France en détient ≈ 13,6 %. Absent du budget 2027 de LFI. Nouvelle ligne `lfi27-dette-bce` (gel, calculée) : dette 2050 de LFI 281,6 → 285,9 % (prime de crédibilité). 464 tests verts.
+
+## 22/12/2026 — Sources des niches fiscales
+
+Vérification des chiffres d'une vidéo militante sur les niches (agent, sources lues) et reprise des sources du module `niches-fiscales` :
+- total de 88,3 Md€ retrouvé : prévision 2026 du PLF 2026 dans la nouvelle convention TVA (100,9 − (25,01 − 12,36), Cour des comptes, NEB 2026 « Dépenses fiscales », tableau n° 3 et note 10) ; les 105,6 Md€ sont le coût 2025 dans l'ancienne convention ;
+- montants des sept niches nommées sourcés sur le tableau n° 11 de la même note (coûts 2026) : crédit d'impôt recherche 8,1 → 8,0 Md€, pacte Dutreil 4,5 → 4,0 Md€ (réévalué après le rapport de la Cour de novembre 2025 : 5 Md€ en 2024, 4 Md€ en 2025 et 2026) ; le bloc « autres » passe de 47,65 à 48,25 Md€ ;
+- à vérifier : TVA réduite sur les travaux (4,6 Md€) et en restauration (4,2 Md€) ; le PLF 2026 ne compte plus que la part de l'État (2,47 et 2,28 Md€).
+
+Hors module, pour mémoire (non ajoutés) : niche Copé 7,1 Md€ par an en moyenne 2019-2024 (Cour des comptes, juin 2026, coût théorique, hors liste des dépenses fiscales ; la Cour recommande de la garder) ; apport-cession : 23,5 Md€ de plus-values placées en report en 2023 par 84 foyers (note CPO de septembre 2026), un montant de plus-values et non d'impôt : la fin de l'effacement à la transmission rapporterait 0,5 Md€ en 2027 (PLF 2027).
+
+Dette 2050 (central) : LFI 285,9 → 285,6 % (sa ligne niches est reconstituée sur le bloc « autres »).

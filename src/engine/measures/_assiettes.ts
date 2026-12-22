@@ -159,13 +159,21 @@ export const SUCCESSIONS = {
 /* Niches fiscales                                                     */
 /* ------------------------------------------------------------------ */
 
+/**
+ * Montants : prévision 2026 du PLF 2026, lus dans Cour des comptes, NEB 2026 « Dépenses fiscales », tableau n° 11 (p. 31-32).
+ * Le total de 88,3 Md€ pour 465 dépenses fiscales est déduit de la même note : 100,9 Md€ en 2026 dans l'ancienne
+ * convention TVA (tableau n° 3, p. 13), moins l'écart de convention sur la TVA (25,01 − 12,36 Md€, note 10 p. 12).
+ * Dans la nouvelle convention, les dépenses de TVA ne comptent que la part de l'État. Les montants des niches de TVA
+ * (travaux 4,6, restauration 4,2) sont à vérifier : le tableau n° 11 donne 2,47 Md€ (TVA à 10 % sur les travaux)
+ * et 2,28 Md€ (restauration), part de l'État seule ; supprimer le taux réduit rapporte aussi aux autres administrations.
+ */
 export const NICHES = {
-  total: 88.3, // 465 dépenses fiscales, PLF 2026
+  total: 88.3, // 465 dépenses fiscales, prévision 2026 du PLF 2026, nouvelle convention TVA
   liste: [
-    { id: "cir", label: "Crédit d'impôt recherche", montant: 8.1, poste: "is" },
+    { id: "cir", label: "Crédit d'impôt recherche", montant: 8.0, poste: "is" },
     { id: "emploiDomicile", label: "Emploi à domicile (crédit d'impôt)", montant: 7.2, poste: "ir" },
     { id: "tvaTravaux", label: "TVA réduite sur les travaux", montant: 4.6, poste: "tva" },
-    { id: "dutreil", label: "Pacte Dutreil (transmission d'entreprise)", montant: 4.5, poste: "autresImpots" },
+    { id: "dutreil", label: "Pacte Dutreil (transmission d'entreprise)", montant: 4.0, poste: "autresImpots" },
     { id: "epargneSalariale", label: "Épargne salariale", montant: 2.9, poste: "ir" },
     { id: "heuresSup", label: "Heures supplémentaires défiscalisées", montant: 2.25, poste: "ir" },
     { id: "dons", label: "Réduction d'impôt pour dons", montant: 2.2, poste: "ir" },
@@ -179,7 +187,9 @@ export const NICHES = {
     { id: "tvaRestauration", label: "TVA réduite en restauration", montant: 4.2, module: "TVA sur une classe de produits (classe restauration)" },
   ] as const,
   sources: [
-    { titre: "PLF 2026, Voies et moyens tome II : 88,3 Md€ de dépenses fiscales", url: "https://www.budget.gouv.fr/documentation/documents-budgetaires" },
+    { titre: "Cour des comptes, NEB 2026 « Dépenses fiscales » (avril 2026), tableau n° 11 p. 31-32 : coûts 2026 au PLF 2026 (CIR 8 041 M€, emploi à domicile 7 208, pacte Dutreil 4 000, abattement de 10 % sur les pensions 4 665, épargne salariale 2 890, heures supplémentaires 2 250, dons 2 204) ; tableau n° 3 p. 13 et note 10 p. 12 : total 2026 de 100,9 Md€ dans l'ancienne convention TVA, dont 25,01 Md€ de TVA (12,36 Md€ dans la nouvelle) ; tableau n° 7 : 465 dépenses fiscales au PLF 2026", url: "https://www.ccomptes.fr/sites/default/files/2026-04/NEB-2026-Depenses-fiscales.pdf" },
+    { titre: "Cour des comptes, « Le pacte Dutreil : un dispositif fiscal en forte croissance à mieux cibler » (novembre 2025) : coût réévalué, repris au PLF 2026 à 5 Md€ pour 2024 et 4 Md€ pour 2025 et 2026 (NEB 2026, p. 17)" },
+    { titre: "PLF 2026, Voies et moyens tome II (document source des chiffrages, non relu directement)", url: "https://www.budget.gouv.fr/documentation/documents-budgetaires" },
     { titre: "Fipeco : les principales dépenses fiscales", url: "https://www.fipeco.fr/" },
   ] as Source[],
 };

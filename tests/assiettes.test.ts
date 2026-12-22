@@ -57,8 +57,8 @@ describe("impôts de production, successions, niches, CSG", () => {
     const ids: string[] = NICHES.liste.map((n) => n.id);
     expect(ids).not.toContain("tvaRestauration");
     expect(ids).not.toContain("abattementPensions");
-    // 88,3 − 7 niches nommées (31,75) − 8,9 réglées ailleurs = 47,65 Md€, comme avant le retrait (88,3 − 40,65)
-    expect(effet("niches-fiscales", { autres: 100, rendement: 100, rampe: 1 })).toBeCloseTo(47.65, 9);
+    // 88,3 − 7 niches nommées (31,15) − 8,9 réglées ailleurs = 48,25 Md€ (CIR et pacte Dutreil au PLF 2026, prévision 2026)
+    expect(effet("niches-fiscales", { autres: 100, rendement: 100, rampe: 1 })).toBeCloseTo(48.25, 9);
   });
   it("CSG : 1 point sur toutes les assiettes ≈ 18 Md€ (Fipeco)", () => {
     expect(effet("csg-taux", { activite: 1, remplacement: 1, capital: 1, retourIR: 0 })).toBeCloseTo(18, 0);
