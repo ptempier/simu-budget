@@ -9,11 +9,35 @@ import { ThTri, useTri } from "./Triable";
 import { Renvoi, useRenvoi } from "../renvoi";
 import { idAncre } from "../navigation";
 
+type Entree = [id: string, titre: string, sous?: [string, string][]];
+
+/** Sommaire de la page : identifiants des titres ci-dessous (et de MicrosimMethode pour « methode-ir »). */
+const SOMMAIRE: Entree[] = [
+  ["methode-principes", "Méthode", [["methode-limites", "Limites"]]],
+  ["methode-reference", "Données de référence", [["methode-sources", "Sources des données"], ["methode-fichiers", "Fichiers de données téléchargés"]]],
+  ["methode-historique", "Contrôle du moteur sur l'historique"],
+  ["methode-ir", "Micro-simulation de l'impôt sur le revenu"],
+  ["methode-precalc", "Prestations précalculées (OpenFisca)"],
+  ["methode-modeles", "Catalogue des modèles de mesures"],
+  ["methode-audience", "Mesure d'audience"],
+];
+
 export function MethodePanel() {
   const { ancre } = useRenvoi(); // modèle visé par un renvoi (carte de mesure) : ouvert d'emblée
   return (
     <main className="methode">
-      <h2>Méthode</h2>
+      <nav className="sommaire" aria-label="Sommaire de la page">
+        <strong>Sommaire</strong>
+        <ol>
+          {SOMMAIRE.map(([id, titre, sous]) => (
+            <li key={id}>
+              <Renvoi vers="methode" ancre={id}>{titre}</Renvoi>
+              {sous && <ul>{sous.map(([i, t]) => <li key={i}><Renvoi vers="methode" ancre={i}>{t}</Renvoi></li>)}</ul>}
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <h2 id="methode-principes">Méthode</h2>
       <ol>
         <li><strong>Situation de départ :</strong> comptes des administrations publiques en {BASELINE.annee} (INSEE), ventilés par grands postes.</li>
         <li><strong>Référence à politique inchangée, calée sur les projections officielles :</strong> 2026 reprend la prévision du budget de fin de gestion (déficit de 5,44 % du PIB, charge d'intérêts de 2,7 %, avis du HCFP du 2 novembre 2026). Ensuite, le PIB suit la croissance potentielle de la Commission européenne (Debt Sustainability Monitor 2025 jusqu'en 2036, puis Ageing Report 2024), et l'écart de production (−0,5 % en 2026) se referme en 2030 : les recettes suivent le PIB effectif, les dépenses le PIB potentiel, le chômage suit la loi d'Okun. Les retraites suivent la trajectoire du COR en % du PIB ; la santé, la dépendance et l'éducation suivent l'Ageing Report 2024 (+0,5 point de santé et +0,5 point de dépendance d'ici 2050, −0,5 point d'éducation). Aucune mesure de redressement n'est supposée après 2026. Contrôle : nourri du point de départ de la Commission, le moteur retrouve sa trajectoire de dette (141,5 % en 2036 pour 144 %).</li>
@@ -28,7 +52,7 @@ export function MethodePanel() {
         <li><strong>Vraisemblance :</strong> dans l'onglet <Renvoi vers="annonces">« Annoncé / simulé »</Renvoi>, chaque économie annoncée est rapportée à l'assiette qu'elle touche (indemnités journalières, allocations chômage, aides aux entreprises, collectivités, ou le poste de dépense visé), mesure par mesure et en cumul par programme. Au-delà de 15 % de l'assiette, l'économie est signalée « à vérifier » ; au-delà de 35 %, « peu plausible ». Ce sont des repères de lecture, pas des limites.</li>
         <li><strong>Crédibilité des chiffrages :</strong> les recettes nouvelles et les économies annoncées sont multipliées par un taux de réalisation, le même pour tous les candidats. Les baisses d'impôts et les dépenses nouvelles sont supposées certaines.</li>
       </ol>
-      <h3>Limites</h3>
+      <h3 id="methode-limites">Limites</h3>
       <ul>
         <li>Pas d'effets d'offre de long terme : âge de départ, compétitivité, investissement.</li>
         <li>Effets par décile seulement pour l'impôt sur le revenu (micro-simulation ci-dessous) ; pas encore pour la CSG, la TVA ni les prestations.</li>
@@ -43,7 +67,7 @@ export function MethodePanel() {
       </div>
       <p>PIB {md1(BASELINE.pib)} · dette {md1(BASELINE.dette)} · intérêts {md1(BASELINE.interets)} · chômage {BASELINE.chomage} %</p>
 
-      <h3>Sources des données</h3>
+      <h3 id="methode-sources">Sources des données</h3>
       <ul>
         {Object.entries(BASELINE.sources).map(([k, s]) => (
           <li key={k}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.titre}</a> : s.titre}</li>
@@ -53,7 +77,7 @@ export function MethodePanel() {
       <h3 id="methode-fichiers">Fichiers de données téléchargés</h3>
       <FichiersSources />
 
-      <h2>Contrôle du moteur sur l'historique (2000-{BASELINE.annee})</h2>
+      <h2 id="methode-historique">Contrôle du moteur sur l'historique (2000-{BASELINE.annee})</h2>
       <HistoriqueMethode />
 
       <MicrosimMethode />
@@ -69,7 +93,7 @@ export function MethodePanel() {
         </details>
       ))}
 
-      <h2>Mesure d'audience</h2>
+      <h2 id="methode-audience">Mesure d'audience</h2>
       <p>
         Le site publié compte les visites avec GoatCounter, sans cookie et sans conserver d'adresse IP. Seul le nom de l'onglet
         consulté est envoyé, jamais le scénario ni les hypothèses choisis (la partie de l'adresse après « &amp;d= »).

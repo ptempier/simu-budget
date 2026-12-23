@@ -35,7 +35,7 @@ export function MicrosimMethode() {
   const pop = CALAGE_IR.population;
   return (
     <section>
-      <h2>Micro-simulation de l'impôt sur le revenu</h2>
+      <h2 id="methode-ir">Micro-simulation de l'impôt sur le revenu</h2>
       <p>
         La mesure « Impôt sur le revenu : barème détaillé » n'applique pas un pourcentage au produit de l'impôt. Elle recalcule
         l'impôt de {num(pop.n, 0)} types de foyers, qui représentent ensemble {num(CIBLES_IR.foyers / 1e6, 1)} millions de foyers fiscaux,

@@ -424,6 +424,10 @@ button.renvoi { background: none; border: none; padding: 0; margin: 0; font: inh
   text-decoration: underline; text-decoration-color: rgba(27, 100, 190, 0.4); text-underline-offset: 2px; }
 button.renvoi:hover { text-decoration-color: currentColor; }
 button.renvoi.discret { color: inherit; text-decoration-style: dotted; text-decoration-color: var(--texte-2); }
+.sommaire { border: 1px solid var(--bord); border-radius: 6px; padding: 8px 14px; margin: 8px 0 16px; font-size: 0.92rem; }
+.sommaire ol { margin: 4px 0 0; padding-left: 1.4em; }
+.sommaire ul { margin: 2px 0; padding-left: 1.2em; }
+.sommaire li { margin: 2px 0; }
 .liens-renvoi { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0; }
 
 /* Onglet « Vérifications » (coulisses) : classes repérées par une icône et leur nom, jamais par la couleur seule */
