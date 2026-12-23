@@ -19,7 +19,6 @@ const SOMMAIRE: Entree[] = [
   ["methode-ir", "Micro-simulation de l'impôt sur le revenu"],
   ["methode-precalc", "Prestations précalculées (OpenFisca)"],
   ["methode-modeles", "Catalogue des modèles de mesures"],
-  ["methode-audience", "Mesure d'audience"],
 ];
 
 export function MethodePanel() {
@@ -93,11 +92,6 @@ export function MethodePanel() {
         </details>
       ))}
 
-      <h2 id="methode-audience">Mesure d'audience</h2>
-      <p>
-        Le site publié compte les visites avec GoatCounter, sans cookie et sans conserver d'adresse IP. Seul le nom de l'onglet
-        consulté est envoyé, jamais le scénario ni les hypothèses choisis (la partie de l'adresse après « &amp;d= »).
-      </p>
     </main>
   );
 }
