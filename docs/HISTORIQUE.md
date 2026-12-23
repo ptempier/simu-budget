@@ -701,3 +701,7 @@ Vérification des chiffres d'une vidéo militante sur les niches (agent, sources
 Hors module, pour mémoire (non ajoutés) : niche Copé 7,1 Md€ par an en moyenne 2019-2024 (Cour des comptes, juin 2026, coût théorique, hors liste des dépenses fiscales ; la Cour recommande de la garder) ; apport-cession : 23,5 Md€ de plus-values placées en report en 2023 par 84 foyers (note CPO de septembre 2026), un montant de plus-values et non d'impôt : la fin de l'effacement à la transmission rapporterait 0,5 Md€ en 2027 (PLF 2027).
 
 Dette 2050 (central) : LFI 285,9 → 285,6 % (sa ligne niches est reconstituée sur le bloc « autres »).
+
+## 23/12/2026 — Fichiers de données téléchargés, sur le site
+
+L'onglet « Méthode & sources » liste désormais le manifeste des téléchargements (`sources/manifeste.json`) : 76 fichiers et réponses d'API lus par les scripts d'import, regroupés par producteur (Insee, OFGL, Eurostat, DGFiP…), avec lien, date de lecture, taille et empreinte SHA-256 (composant `FichiersSources`, test `fichiers-sources.test.ts` : chaque entrée est complète et chaque site a un nom de producteur). Le stock INPI n'apparaît que par sa mention ; aucune donnée individuelle n'est publiée.

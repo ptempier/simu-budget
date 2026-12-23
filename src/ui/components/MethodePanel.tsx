@@ -4,6 +4,7 @@ import { md1 } from "../format";
 import { MicrosimMethode } from "./MicrosimMethode";
 import { PrecalcMethode } from "./PrecalcMethode";
 import { HistoriqueMethode } from "./HistoriqueMethode";
+import { FichiersSources } from "./FichiersSources";
 import { ThTri, useTri } from "./Triable";
 import { Renvoi, useRenvoi } from "../renvoi";
 import { idAncre } from "../navigation";
@@ -48,6 +49,9 @@ export function MethodePanel() {
           <li key={k}>{s.url ? <a href={s.url} target="_blank" rel="noreferrer">{s.titre}</a> : s.titre}</li>
         ))}
       </ul>
+
+      <h3 id="methode-fichiers">Fichiers de données téléchargés</h3>
+      <FichiersSources />
 
       <h2>Contrôle du moteur sur l'historique (2000-{BASELINE.annee})</h2>
       <HistoriqueMethode />
